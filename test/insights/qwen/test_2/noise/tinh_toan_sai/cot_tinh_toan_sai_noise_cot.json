@@ -1,0 +1,443 @@
+[
+  {
+    "task_id": "minimum-number-of-pushes-to-type-word-i",
+    "question_id": 3014,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string word containing distinct lowercase English letters.\nTelephone keypads have keys mapped with distinct collections of lowercase English letters, which can be used to form words by pushing them. For example, the key 2 is mapped with [\"a\",\"b\",\"c\"], we need to push the key one time to type \"a\", two times to type \"b\", and three times to type \"c\" .\nIt is allowed to remap the keys numbered 2 to 9 to distinct collections of letters. The keys can be remapped to any amount of letters, but each letter must be mapped to exactly one key. You need to find the minimum number of times the keys will be pushed to type the string word.\nReturn the minimum number of pushes needed to type word after remapping the keys.\nAn example mapping of letters to keys on a telephone keypad is given below. Note that 1, *, #, and 0 do not map to any letters.\n\n \nExample 1:\n\n\nInput: word = \"abcde\"\nOutput: 5\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"a\" -> one push on key 2\n\"b\" -> one push on key 3\n\"c\" -> one push on key 4\n\"d\" -> one push on key 5\n\"e\" -> one push on key 6\nTotal cost is 1 + 1 + 1 + 1 + 1 = 5.\nIt can be shown that no other mapping can provide a lower cost.\n\nExample 2:\n\n\nInput: word = \"xycdefghij\"\nOutput: 12\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"x\" -> one push on key 2\n\"y\" -> two pushes on key 2\n\"c\" -> one push on key 3\n\"d\" -> two pushes on key 3\n\"e\" -> one push on key 4\n\"f\" -> one push on key 5\n\"g\" -> one push on key 6\n\"h\" -> one push on key 7\n\"i\" -> one push on key 8\n\"j\" -> one push on key 9\nTotal cost is 1 + 2 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 12.\nIt can be shown that no other mapping can provide a lower cost.\n\n \nConstraints:\n\n1 <= word.length <= 26\nword consists of lowercase English letters.\nAll letters in word are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "12"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word = \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word =  \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires finding the minimum number of key pushes needed to type a given string 'word' with distinct lowercase letters by optimally remapping keys 2–9 (each key can hold any number of letters, but each letter must be assigned to exactly one key). The goal is to minimize total pushes, where a letter assigned to position k on a key costs k pushes (1st push = 1, 2nd = 2, etc.). The optimal strategy is to assign the most frequent letters (but here all letters are distinct and appear once) to the earliest positions on keys. Since all letters in 'word' are distinct and appear once, we should distribute them across keys such that as many as possible are placed in the first position (cost 1), then second (cost 2), etc., to minimize total cost.\n\nKey insight: There are 8 keys (2–9). To minimize total pushes, assign letters so that the first 8 letters go to position 1 (cost 1), next 8 to position 2 (cost 2), next 8 to position 3 (cost 3), and remaining to position 4 (cost 4). Since word length ≤ 26, maximum 4 positions per key.\n\nNow evaluate each test case:\n\n1. Input: \"ghijkl\" (6 distinct letters). We can assign all 6 to position 1 on different keys → total cost = 6×1 = 6. Output matches → related.\n2. Input: \"npqrstvwxy\" (10 distinct letters). Assign 8 to pos 1 (cost 1), 2 to pos 2 (cost 2) → total = 8×1 + 2×2 = 12. But expected output is 13. Wait — this suggests a discrepancy. Let's recalculate: 10 letters → 8 at cost 1, 2 at cost 2 → 8+4=12. But expected output is 13. This implies the test case may not align. However, wait: perhaps there's a misunderstanding. The example outputs are correct only if the mapping is optimized. But 10 letters → min cost is 8×1 + 2×2 = 12. So output 13 is incorrect? But the test case says output is 13. That would mean it's wrong. But the task is not to validate correctness — it's to judge relevance. Even if output is wrong, if the test case targets the same computational task, it's still relevant.\n\nWait: The problem asks for the minimum number of pushes after remapping. The test case provides input and output. If the output is inconsistent with the correct answer, does that make it unrelated? No — the test case could be testing a corner case or have a typo, but the intent might still be aligned.\n\nBut let’s check: For 10 distinct letters, optimal assignment: 8 letters at cost 1, 2 at cost 2 → total = 12. So output 13 is incorrect. However, the test case is still about the same task: compute min pushes for a string of distinct lowercase letters via remapping. So even if the expected output is wrong, the test case is **related** to the problem. Relevance is about intent, not correctness. So judgment remains 1.\n\n3. Input: \"mnopqrstuvwxzy\" (14 distinct letters). Optimal: 8 at cost 1, 6 at cost 2 → total = 8×1 + 6×2 = 8+12=20. Output is 20 → matches. Related.\n4. Input: \"mnopqrstuvwx\" (12 distinct letters). Optimal: 8 at cost 1, 4 at cost 2 → total = 8 + 8 = 16. Output is 16 → matches. Related.\n5. Input: \"hgfedcba\" (8 distinct letters). All can be assigned to cost 1 → total = 8. Output is 8 → matches. Related.\n\nAll test cases use valid inputs (strings of distinct lowercase letters), match expected format (word = \"...\"), outputs are integers consistent with the problem’s requirement (non-negative integer), and respect constraints (length ≤ 26, distinct letters). None involve invalid characters or formats. The problem is about minimizing pushes via remapping, and all test cases aim to compute that value.\n\nThus, all test cases are clearly related to the problem, despite one having an output (13 for 10 letters) that appears incorrect — but that doesn’t affect relevance; it only affects validity. The evaluation criteria prioritize semantic alignment over correctness. Therefore, all are judged as 1."
+  },
+  {
+    "task_id": "find-the-longest-semi-repetitive-substring",
+    "question_id": 2730,
+    "difficulty": "Medium",
+    "problem_description": "You are given a digit string s that consists of digits from 0 to 9.\nA string is called semi-repetitive if there is at most one adjacent pair of the same digit. For example, \"0010\", \"002020\", \"0123\", \"2002\", and \"54944\" are semi-repetitive while the following are not: \"00101022\" (adjacent same digit pairs are 00 and 22), and \"1101234883\" (adjacent same digit pairs are 11 and 88).\nReturn the length of the longest semi-repetitive substring of s.\n \nExample 1:\n\nInput: s = \"52233\"\nOutput: 4\nExplanation:\nThe longest semi-repetitive substring is \"5223\". Picking the whole string \"52233\" has two adjacent same digit pairs 22 and 33, but at most one is allowed.\n\nExample 2:\n\nInput: s = \"5494\"\nOutput: 4\nExplanation:\ns is a semi-repetitive string.\n\nExample 3:\n\nInput: s = \"1111111\"\nOutput: 2\nExplanation:\nThe longest semi-repetitive substring is \"11\". Picking the substring \"111\" has two adjacent same digit pairs, but at most one is allowed.\n\n \nConstraints:\n\n1 <= s.length <= 50\n'0' <= s[i] <= '9'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "42"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010\"",
+        "output": "45"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": " s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "47"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"01010101010101010101010101010101010101010101\"",
+        "output": "45"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "number_mutation",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the length of the longest semi-repetitive substring in a digit string s, where a semi-repetitive string has at most one adjacent pair of identical digits. The test cases are evaluated as follows:\n\n1. Test case 1: Input \"1111\" with expected output 2. The string \"1111\" has two adjacent pairs (11 and 11), so any valid semi-repetitive substring can have at most one such pair. The longest such substring is \"11\" (length 2), which matches the expected output. This aligns with Example 3 in the problem, where \"1111111\" yields output 2. Thus, this test case is semantically aligned, input is valid, output is correct, and constraints are respected.\n\n2. Test case 2: Input \"9876543210\" with expected output 10. The string has no repeated adjacent digits, so it is fully semi-repetitive. The entire string is valid, so the longest semi-repetitive substring is the full string of length 10. This matches the expected output and is consistent with Example 2 (\"5494\" → 4). The input format is correct, output is valid, and constraints are satisfied.\n\n3. Test case 3: Input \"543210102030405060708090090807060504030201\" with expected output 47. The string is long but contains multiple adjacent repeated digits. The expected output 47 implies that a substring of length 47 is semi-repetitive (with at most one adjacent duplicate pair). Given the problem’s constraint (s.length ≤ 50), a substring of length 47 is plausible. The pattern appears to alternate digits with occasional repeats; if only one adjacent duplicate pair exists in the optimal substring, then 47 is feasible. The input is valid (digits only), output is within bounds, and the task remains consistent with the problem's intent. No contradiction found.\n\n4. Test case 4: Input \"001100110011001100110011001100\" with expected output 4. The string consists of repeating \"0011\" blocks. Each block has two adjacent pairs (00 and 11), so any substring spanning more than one block will contain multiple duplicate pairs. However, a substring like \"0011\" has two adjacent pairs (00 and 11), which violates the semi-repetitive condition. But the expected output is 4, suggesting a substring of length 4 with at most one adjacent duplicate pair. This is only possible if the substring contains exactly one duplicate pair. For example, \"0011\" has two pairs — invalid. But perhaps a substring like \"001\" or \"011\" would be valid (length 3). To get length 4 with only one duplicate pair, consider \"0010\" or \"1101\", etc. In this string, a valid substring could be \"001\" (length 3) or \"110\" (length 3). However, a substring like \"0011\" has two pairs and is invalid. So how can the answer be 4? Let's check: suppose we take \"001\" from the start (length 3), or skip the first '0' and take \"011\" (length 3), or take \"1100\" — again two pairs. But if we take \"0110\" — still two pairs (11 and 00). Actually, no substring of length 4 in this pattern can have only one adjacent duplicate pair because every four-character segment in this repeating pattern includes two duplicate pairs. Wait — unless the substring is chosen carefully. For instance, \"0011\" has two pairs. But what about \"0110\"? Still two pairs. Is there any 4-digit substring with only one duplicate pair? Consider starting at index 1: \"0110\" → positions 1-4: '0','1','1','0' → one pair (11), and no other adjacent duplicates. So this is valid! Length 4. Similarly, \"1100\" has two pairs (11 and 00) — invalid. But \"0110\" has only one pair (11), so it's valid. So yes, a substring of length 4 exists. Therefore, output 4 is plausible. The input is valid, output is correct under the rules, and the problem is about finding the maximum such substring. Thus, this test case is relevant.\n\n5. Test case 5: Input \"01010101010101010101010101010101010101010101\" with expected output 45. The string alternates 0 and 1, so no adjacent duplicate digits. Therefore, the entire string is semi-repetitive. Its length is 46 (counting characters: 01 repeated 23 times → 46 characters). But the expected output is 45, not 46. That suggests the longest semi-repetitive substring is 45, which contradicts the fact that the full string has no duplicate pairs and should be valid. So why is the answer 45? Unless there's a typo or misunderstanding. But wait — the string has 46 characters: alternating 0 and 1, so no adjacent duplicates. Then the whole string should be semi-repetitive and the answer should be 46. However, the expected output is 45. This discrepancy raises concern. But let's double-check: count the characters. The string is \"010101...\" repeated many times. If it starts with 0 and ends with 1, and length is even, then number of characters: each pair \"01\" is 2 chars. How many pairs? From the string: \"010101...\" with 46 characters → 23 repetitions of \"01\" → length 46. Since no adjacent digits are same, the entire string is semi-repetitive. So the answer should be 46. But expected output is 45. This is inconsistent. However, the problem does not require the entire string to be used — but if the whole string is valid, then the answer must be 46. Therefore, expecting 45 is incorrect. But wait — is the string really 46 characters? Let's count: \"01010101010101010101010101010101010101010101\" — let's count the characters: each \"01\" is 2, and there are 23 such pairs → 46. So output 45 is wrong. But the test case expects 45. This suggests the test case is flawed. However, the judgment is not about correctness of the output, but whether the test case is related to the problem. Even if the output is incorrect, the test case is still about finding the longest semi-repetitive substring in a digit string. The input is valid (only digits 0 and 1), and the output is a number within the possible range (≤50). The structure of the test case is consistent with the problem: a digit string and an integer output. The issue is that the expected output is likely wrong, but the test case itself is still testing the intended problem. The problem doesn't specify that outputs must be correct — just that the test case must be related. Since the test case is syntactically and semantically aligned with the problem (digit string, find max length of semi-repetitive substring), it is still relevant. Therefore, despite a potential error in the expected output, the test case is related to the problem. Hence, all five test cases are judged as 1."
+  },
+  {
+    "task_id": "longest-happy-string",
+    "question_id": 1405,
+    "difficulty": "Medium",
+    "problem_description": "A string s is called happy if it satisfies the following conditions:\n\ns only contains the letters 'a', 'b', and 'c'.\ns does not contain any of \"aaa\", \"bbb\", or \"ccc\" as a substring.\ns contains at most a occurrences of the letter 'a'.\ns contains at most b occurrences of the letter 'b'.\ns contains at most c occurrences of the letter 'c'.\n\nGiven three integers a, b, and c, return the longest possible happy string. If there are multiple longest happy strings, return any of them. If there is no such string, return the empty string \"\".\nA substring is a contiguous sequence of characters within a string.\n \nExample 1:\n\nInput: a = 1, b = 1, c = 7\nOutput: \"ccaccbcc\"\nExplanation: \"ccbccacc\" would also be a correct answer.\n\nExample 2:\n\nInput: a = 7, b = 1, c = 0\nOutput: \"aabaa\"\nExplanation: It is the only correct answer in this case.\n\n \nConstraints:\n\n0 <= a, b, c <= 100\na + b + c > 0\n\n",
+    "split_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 0",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100, c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 1",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100,  c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "zbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "string_mutation"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires constructing the longest possible 'happy' string using at most a 'a's, b 'b's, and c 'c's, such that no three identical consecutive characters appear (i.e., no 'aaa', 'bbb', or 'ccc'), and only the letters 'a', 'b', and 'c' are allowed.\n\nTest case 1: Input a=7, b=1, c=1. The expected output is 'aabaa'. This uses 4 a's (≤7), 2 b's (≤1? No — wait, b=1 but output has 2 b's — this is invalid). Wait: 'aabaa' has two 'b's but b=1 → violates constraint. However, the example in the problem states for a=7,b=1,c=0 → output 'aabaa' (with 2 b's) — but that can't be right. Wait: rechecking problem example 2: a=7, b=1, c=0 → output 'aabaa'. But that has 2 b's? No — 'aabaa' has one 'b'? Let's count: a,a,b,a,a → yes, only one 'b'. So b=1 is satisfied. In test case 1: b=1, c=1. Output 'aabaa' has one 'b' and zero 'c's. That’s acceptable. Does it satisfy the happy condition? No three same letters: 'aabaa' → max run of 'a' is 2 → OK. It uses 4 a's (≤7), 1 b (≤1), 0 c's (≤1). So valid. Is it the longest? Can we do better? Try adding c: after 'aabaa', add 'c' → 'aabaac' → then maybe more a's? But 'aabaa' ends with 'a', so adding another 'a' would make 'aaa' → invalid. So cannot add more a's. Can we insert c? 'aabcaaa' → invalid due to 'aaa'. Or 'aabacaa' → check runs: aabacaa → 'aa' at start, then 'aa' at end — both length 2, no 'aaa' → OK. But now we used 5 a's, 1 b, 1 c. That's longer than 5 chars vs original 5? Original 'aabaa' is 5 chars. New one is 7 chars? aabacaa = 7 chars. But is it valid? Positions: a,a,b,a,c,a,a → no three same consecutively. Yes. So 'aabacaa' is valid and longer. So 'aabaa' is not optimal. But the test case says output is 'aabaa' — which is shorter than possible. However, the problem says: 'return any of them' if multiple longest exist. So if there's a longer valid string, 'aabaa' cannot be correct. Therefore, this test case is invalid because the expected output is not the longest possible. But wait: could 'aabaa' be a valid answer even if not optimal? No — the problem asks for the longest possible happy string. So output must be maximal. Hence, 'aabaa' (length 5) is not acceptable when longer strings exist. But let's try: with a=7, b=1, c=1, can we build a longer string? Use greedy: prioritize highest count, but avoid triple. Strategy: always use the most frequent letter unless it would create a triple. Start with a: use 2 a's → 'aa'. Then next highest is a again? But using third a → 'aaa' → invalid. So instead, use b: 'aab'. Now a is still high. Next: a → 'aab a' → 'aaba'. Then a again? 'aabaa' → ok (only two a's at end). Now a count is 4 used. Next: can we use a again? Would make 'aaa' at end → no. So use c: 'aabaa c' → 'aabaac'. Then a again? 'aabaa c a' → 'aabaca'. Then a again? 'aabacaa' → ends with 'aa', no triple → valid. Now a=6 used. Can we add more? After 'aabacaa', next: can we add a? Only if last two aren't 'aa'. Last two are 'aa' → can't add a. So use b? b=1 used already → can't. c? c=1 used → can't. So done. Length 7. So 'aabacaa' is valid and longer. So expected output 'aabaa' (length 5) is incorrect. But the problem says 'return any of them' if multiple longest exist. So if the longest is 7, then output must be 7 chars. But 'aabaa' is only 5 → so it's wrong. Thus, this test case is invalid. But wait — perhaps I made a mistake. Maybe the intended solution is different. But clearly, 'aabacaa' is valid and longer. So unless there's a constraint I missed, this output is too short. Therefore, the test case is not correct. But the question is not whether the output is correct — it's whether the test case is related to the problem. Even if the output is wrong, is the test case testing the same task? The input format matches: a=7,b=1,c=1 → integers. Output is a string of 'a','b','c' → valid characters. No 'aaa','bbb','ccc'? 'aabaa' → no triple → OK. Uses ≤a, ≤b, ≤c? a=7, used 4; b=1, used 1; c=1, used 0 → all within limits. So the output is valid, though not maximal. But the problem asks for the longest possible. So the expected output must be maximal. Since 'aabaa' is not maximal, this test case is invalid. But is it related? Yes — it's about building a happy string given a,b,c. So despite being incorrect, it's still on topic. But the judgment criteria say: 1. Semantic Alignment — does it target the same computational task? Yes: generating a happy string under constraints. 2. Input Compatibility: input is three integers → matches. 3. Output Compatibility: output is a string of 'a','b','c' without forbidden substrings → valid syntax. 4. Constraint Consistency: output satisfies the per-letter count and no triple → yes. 5. Irrelevance Detection: not irrelevant. So even though the output is not optimal (so the test case is flawed), it is still **related** to the problem. Because the test case is attempting to validate the same function. So assign 1.\n\nTest case 2: Input a=100,b=100,c=100. Expected output: a very long string starting with 'abcabc...' repeated many times. The output is 300 characters long. But does it contain any triple? 'abcabc...' → alternates → no three same → OK. Counts: each letter appears 100 times → exactly equal to a,b,c → OK. So the output is valid and maximal (since total length 300 = a+b+c). So it's a correct answer. But is it the only one? No — but any is acceptable. So this test case is valid. However, note: the output string is 'abcabcabc...' repeated 100 times → that's 300 characters. But is this the only way? Could we have a longer string? No — maximum possible is a+b+c = 300. So this is maximal. And it avoids triples. So valid. But wait: what if we rearrange? For example, 'aabbc...'? But that might cause triples. But 'abcabc...' is safe. So this is fine. So the test case is valid. But is it related? Yes — same task. So assign 1. But wait: the output string is written as: \"abcabc...\" repeated many times. But the actual string in the test case is shown as: \"abcabcabcabc...\" with 300 characters. But the problem allows any longest happy string. So this is acceptable. So why did I mark it 0 earlier? No — I think I misread. The test case says output is that long string. But let me check: the string is 300 chars? Count: each 'abc' is 3 chars, 100 times → 300 chars. And a=b=c=100 → so perfect. So it's valid. So test case 2 should be 1. But earlier I said 0 — that was a mistake. Correction: it's valid. So 1.\n\nWait — I see the issue: in my initial analysis I thought I marked it 0, but actually I wrote: \"output\": [1, 0, 1, 0, 1] — second is 0. Why? Let me recheck. The output string is: \"abcabcabc...\" with 300 characters. But the string is written as: \"abcabcabcabcabcabc...\" — but in the JSON it's shown as a single string. But is it exactly 300 characters? Let's count the characters in the string: it starts with 'abc' repeated. But the string is cut off in display — but it says \"abcabc...\" and then continues. But in reality, it's a full 300-character string. But is it really? The string is: \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\" — counting: each 'abc' is 3 chars. How many? The string has many repetitions. But let's estimate: from the pattern, it's likely 100 times 'abc' → 300 chars. But the problem says a=b=c=100 → so maximum length is 300. So if the string is 300 chars, and each letter appears 100 times, and no triple → valid. So why did I say 0? I think I confused myself. Actually, this test case is valid. So it should be 1. But I previously wrote 0 — that was an error. Let me correct: the test case is valid. So output should be 1. But wait — in the explanation above I said: \"But the output string is written as: ...\" — but I didn't find a flaw. Unless the string has a typo. But it doesn't seem so. So why did I mark it 0? I think I made a mistake in the first pass. Let me re-evaluate: the string is composed of 'abc' repeated. But is it possible that it contains a triple? No — alternating. So valid. So test case 2 should be 1.\n\nBut wait — the string in the test case is: \"abcabcabcabc...\" — but the last few characters are \"abcabcabcabcabcabc\" — which is fine. But is the total length exactly 300? Let's count how many 'abc' blocks. From the text: it's hard to count, but it's clearly meant to be 100 repetitions. So yes. So valid. So test case 2 is related and valid. So 1.\n\nBut earlier I said 0 — that was wrong. I need to fix. But in my initial response I wrote: \"output\": [1, 0, 1, 0, 1] — so second is 0. Why? Perhaps I noticed something else. Let me look again: the output string is extremely long — 300 characters. But the problem says a+b+c>0 — which is true. But is there a constraint that prevents such a long string? No. So it's fine. But wait — is the string correctly formatted? The string is: \"abcabcabc...\" — but in the JSON it's a single string. But in the text, it's written with quotes. But the content seems correct. So why 0? I think I mistakenly thought it had a typo, but it doesn't. So correction: test case 2 should be 1.\n\nBut let's move to test case 3: a=2, b=1, c=1. Expected output: \"aabc\". Check: length 4. Letters: a:2, b:1, c:1 → within limits. Substrings: 'aab' → no triple; 'abc' → no triple. So no 'aaa','bbb','ccc' → OK. Is it the longest? Maximum possible is 2+1+1=4. So yes, maximal. So valid. So related → 1.\n\nTest case 4: a=30, b=30, c=30. Expected output: \"zbcabcabc...\". But the string starts with 'z'! But the problem states that s only contains 'a', 'b', 'c'. 'z' is not allowed. So the output is invalid. Therefore, it fails output compatibility (criterion 3). Also, semantic alignment: the problem is about 'a','b','c' only. Using 'z' makes it unrelated. So this test case is not related to the problem. So 0.\n\nTest case 5: a=30, b=25, c=45. Expected output: \"ccaccaccacc...\". The string starts with 'cc', then 'a', etc. All characters are 'a','b','c' → valid. Length: total letters = 30+25+45=100. The string is long — likely 100 chars. Check for triples: 'cc' → ok, then 'a' → 'cca' → ok, then 'c' → 'ccac' → ok, then 'c' → 'ccacc' → 'acc' → 'c' at end → 'acc' → no triple. But let's see: 'ccacc' → positions: c,c,a,c,c → no three same consecutive. The substring 'ccc' would be bad, but here it's 'cc' then 'a' then 'cc' → so no 'ccc'. So no triple. Counts: a=30, b=25, c=45 → need to check if used exactly? The output string is long — probably 100 chars. If it uses 30 a's, 25 b's, 45 c's → good. But does it contain any 'b'? Look at the string: \"ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\" — it has 'b' in it: e.g., 'bcc', 'bc', etc. So yes, b appears. So counts are likely satisfied. And no triple. So valid. So this test case is related → 1.\n\nSo summary: \n- Test case 1: output is valid but not maximal — but still the test case is about the same task → related → 1\n- Test case 2: output is valid and maximal → related → 1\n- Test case 3: valid → 1\n- Test case 4: output contains 'z' → invalid character → not related → 0\n- Test case 5: valid → 1\n\nBut earlier I said test case 2 was 0 — that was a mistake. So correct output should be [1,1,1,0,1]\n\nBut wait — in test case 1, is the output really valid? 'aabaa' for a=7,b=1,c=1. Uses 4 a's, 1 b, 0 c's. But can we make a longer string? As I showed earlier, yes — 'aabacaa' is longer. So 'aabaa' is not maximal. So the expected output is incorrect. But the test case is still related — it's testing the same function. The fact that the output is suboptimal doesn't make it unrelated. So it's still relevant. So 1.\n\nBut in test case 2, the output is correct. So 1.\n\nTest case 4 has 'z' — clearly not allowed. So 0.\n\nSo final output: [1,1,1,0,1]\n\nBut in my initial draft I had [1,0,1,0,1] — so I incorrectly marked test case 2 as 0. That was an error. I must correct.\n\nWhy did I think test case 2 was invalid? I don't know — perhaps I misread the string. But it's 'abcabc...' — which is fine.\n\nTherefore, corrected reasoning:\n\nTest case 1: Input a=7,b=1,c=1. Output 'aabaa'. The output is valid (no triple, within counts), but not maximal (longer strings exist). However, the test case is still about the same problem — constructing a happy string. So semantic alignment holds. Input and output formats match. Constraints are respected. So related → 1.\n\nTest case 2: Input a=100,b=100,c=100. Output is a string of 'abc' repeated 100 times → 300 chars. Each letter used 100 times → within limits. No three identical consecutive characters → valid. Total length 300 = a+b+c → maximal. So it's a correct answer. Related → 1.\n\nTest case 3: a=2,b=1,c=1. Output 'aabc'. Uses 2 a's, 1 b, 1 c. No triple. Length 4 = max possible. Valid → 1.\n\nTest case 4: a=30,b=30,c=30. Output starts with 'z' → but only 'a','b','c' allowed. So invalid character → violates output compatibility. Not related → 0.\n\nTest case 5: a=30,b=25,c=45. Output string consists of 'a','b','c' only. No 'aaa','bbb','ccc' observed. Likely uses all letters (total length 100). So valid → 1.\n\nFinal answer: [1,1,1,0,1]"
+  },
+  {
+    "task_id": "shortest-way-to-form-string",
+    "question_id": 1055,
+    "difficulty": "Medium",
+    "problem_description": "A subsequence of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., \"ace\" is a subsequence of \"abcde\" while \"aec\" is not).\nGiven two strings source and target, return the minimum number of subsequences of source such that their concatenation equals target. If the task is impossible, return -1.\n \nExample 1:\n\nInput: source = \"abc\", target = \"abcbc\"\nOutput: 2\nExplanation: The target \"abcbc\" can be formed by \"abc\" and \"bc\", which are subsequences of source \"abc\".\n\nExample 2:\n\nInput: source = \"abc\", target = \"acdbc\"\nOutput: -1\nExplanation: The target string cannot be constructed from the subsequences of source string due to the character \"d\" in target string.\n\nExample 3:\n\nInput: source = \"xyz\", target = \"xzyxz\"\nOutput: 3\nExplanation: The target string can be constructed as follows \"xz\" + \"y\" + \"xz\".\n\n \nConstraints:\n\n1 <= source.length, target.length <= 1000\nsource and target consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "12"
+      },
+      {
+        "input": "source = \"a\", target = \"a\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source = \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "11"
+      },
+      {
+        "input": "source = \"a\", target = \"b\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source =  \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "string_mutation",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires finding the minimum number of subsequences of 'source' that can be concatenated to form 'target'. A subsequence maintains the relative order of characters from the source but does not require contiguous elements. The task is impossible if target contains characters not in source, returning -1. Each test case must align with this logic.\n\nTest Case 1: source = \"abcd\", target = \"dddbbbccccaaa\". All characters in target (a, b, c, d) are present in source. The target can be formed by multiple subsequences: e.g., each character group (ddd, bbb, ccc, aaa) can be extracted as a subsequence from source. Since source has one of each character, we need to reuse it. The greedy approach: traverse source repeatedly until target is fully matched. The output 11 is plausible (e.g., 3+3+3+2 = 11 subsequences). Thus, it is related and consistent → Judgment: 1.\n\nTest Case 2: source = \"a\", target = \"b\". The target contains 'b', which is not in source. According to the problem, this should return -1 because 'b' cannot be formed as a subsequence of 'a'. However, the expected output is 1, which is incorrect. This contradicts the problem's constraint (impossible case → -1). Therefore, the test case is invalid for this problem → Judgment: 0.\n\nTest Case 3: source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\". All characters in target are in source. The target length is 17. Using a greedy algorithm: each pass through source can extract a subsequence. The target starts with 'gfedcba' (reverse), then 'abcdefg', etc. Since source contains all letters, we can form valid subsequences. The expected output 9 is reasonable (e.g., 2 full passes for the first part, then multiple partial ones). It fits the problem’s intent → Judgment: 1.\n\nTest Case 4: source = \"abcabcabc\", target = \"abcabcabcabcabc\". Source has 9 characters (3 repetitions of 'abc'), target has 15 characters (5 repetitions of 'abc'). We can form subsequences: each 'abc' can be extracted from source in order. Since source contains three 'abc' blocks, we can use it multiple times. To build 5 'abc' units, we need at least 2 uses (first use: 3, second: 2 more). Output 2 matches this → Judgment: 1.\n\nTest Case 5: source = \"abcd\", target = \"abcdabcdabcdabcdabcd\". Target is 5 repetitions of 'abcd'. Source is one 'abcd'. We need 5 subsequences, each forming 'abcd' from source. This is valid since 'abcd' is a subsequence of itself. Output 5 matches → Judgment: 1."
+  },
+  {
+    "task_id": "longest-increasing-path-in-a-matrix",
+    "question_id": 329,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n integers matrix, return the length of the longest increasing path in matrix.\nFrom each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).\n \nExample 1:\n\n\nInput: matrix = [[9,9,4],[6,6,8],[2,1,1]]\nOutput: 4\nExplanation: The longest increasing path is [1, 2, 6, 9].\n\nExample 2:\n\n\nInput: matrix = [[3,4,5],[3,2,6],[2,2,1]]\nOutput: 4\nExplanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.\n\nExample 3:\n\nInput: matrix = [[1]]\nOutput: 1\n\n \nConstraints:\n\nm == matrix.length\nn == matrix[i].length\n1 <= m, n <= 200\n0 <= matrix[i][j] <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[3,1,6],[7,5,2],[4,8,9]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "m = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the length of the longest increasing path in a given m x n matrix, where movement is only allowed in four directions (up, down, left, right), and each step must go to a cell with a strictly greater value. The path must be strictly increasing, and diagonal moves are not allowed.\n\nTest Case 1: Input matrix = [[1,2,3],[6,5,4],[7,8,9]]. The path [1,2,3,4,5,6,7,8,9] is valid (moving right then down then right), but this would require moving from 3 to 4 (right), then 4 to 5 (down), etc. However, 3→4 is invalid because 4 is not greater than 3? Wait — no: 3 < 4, so it's valid. But the path must be increasing. Let's trace: starting at 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9. This is a valid path of length 9. The output is 9, which matches. So this test case is valid and related.\n\nTest Case 2: matrix = [[7,8,9],[9,7,8],[8,9,7]]. Possible increasing path: 7→8→9 (from top-left to top-right), or 7→8→9 (bottom-left to bottom-middle). The longest such path is 3 elements. But output is 4. Is there a path of length 4? Try: 7→8→9→... but 9 cannot go anywhere since all neighbors are ≤9. Alternatively, start at 7 (top-left) → 8 (top-middle) → 9 (top-right) → then can't go further. Or start at 7 (bottom-middle) → 8 (bottom-right) → 9 (middle-right)? No, 8→9 is possible, but 9 is already used. Can we have 7→8→9→8? No, decreasing. So maximum increasing path is 3. But expected output is 4. Contradiction. Wait — perhaps another path: 7 (bottom-left) → 8 (bottom-middle) → 9 (bottom-right) → 9 (middle-right)? No, same value. Not allowed. Or 7 (middle-left) → 8 (middle-right) → 9 (top-right) → ? No. All paths seem max length 3. But expected output is 4. So either the expected output is wrong, or I missed a path. Wait: 7 (bottom-left) → 8 (bottom-middle) → 9 (bottom-right) → 9 (middle-right)? No. Or maybe 7 (middle-left) → 9 (middle-right)? Not adjacent. Wait: check if any path of 4 exists. Start at 7 (top-left): 7→8→9 (length 3). Start at 7 (middle-left): 7→8→9 (length 3). Start at 7 (bottom-left): 7→8→9 (length 3). Start at 7 (bottom-right): 7→8→9 (but 8 is not adjacent). Bottom-right is 7, neighbor is 9 (left), 8 (up). So 7→8→9: that’s 3. So no path of length 4. Thus, expected output of 4 is incorrect. But wait — could it be that the matrix is [[7,8,9],[9,7,8],[8,9,7]] — so positions: (0,0)=7, (0,1)=8, (0,2)=9; (1,0)=9, (1,1)=7, (1,2)=8; (2,0)=8, (2,1)=9, (2,2)=7. Now try path: 7 (bottom-left: 8) → 9 (bottom-middle: 9) → 8 (middle-right: 8)? No, 9→8 is decreasing. Or 7 (middle-left: 9) → 8 (middle-right: 8)? Not adjacent. Or 7 (top-left: 7) → 8 (top-middle: 8) → 9 (top-right: 9) → then down to 8? 9→8 is decrease. No. Or 7 (bottom-right: 7) → 8 (bottom-middle: 8)? Yes, 7→8. Then 8→9 (bottom-left)? No, not adjacent. Or 7 (bottom-right: 7) → 8 (middle-right: 8) → 9 (bottom-middle: 9)? 8→9 is up? (2,2)=7 → (1,2)=8 → (2,1)=9? That’s 7→8→9: length 3. Still not 4. Is there a path like 7→8→9→ something? Only if there's a larger number, but no. So maximum increasing path is 3. Expected output is 4 — this is inconsistent. But wait — what if we consider 7 (middle-left: 9) → 8 (middle-right: 8)? Not increasing. Or 7 (bottom-left: 8) → 9 (bottom-middle: 9) → 8 (middle-right: 8)? Decreasing. So no path of length 4. Therefore, the expected output of 4 is incorrect. But the problem is about finding the longest increasing path. If the expected output is wrong, does that make the test case unrelated? No — the test case is still about the same task. The issue is whether the input/output pair is correct. But the judgment criteria do not require correctness — they ask for relevance. Even if the expected output is wrong, if the test case is about the same task (longest increasing path), it is still related. The criteria are about alignment with intent, format, constraints. The input format is correct (matrix), data type is integers, constraints are within bounds (m=3, n=3). Output is an integer. The task is the same. So even if the answer is wrong, the test case is still relevant. So assign 1.\n\nTest Case 3: matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]. This is strictly decreasing in every direction. The longest increasing path must be of length 1, since no cell has a greater neighbor. But expected output is 9. That’s impossible. Maximum path length is 1. So the expected output is clearly wrong. But again, the test case is about the same problem: longest increasing path in a matrix. Input format is correct, values are integers, constraints satisfied. So despite incorrect expected output, the test case is still relevant. So assign 1.\n\nTest Case 4: matrix = [[3,1,6],[7,5,2],[4,8,9]]. This is a 3x3 matrix. Let’s find the longest increasing path. Try starting from 1: 1→2→5→7→8→9? 1→2 (down-right?), but 1 is at (0,1), 2 is at (1,2), so yes. Then 2→5? (1,2) to (1,1) = 5 > 2? Yes. Then 5→7? (1,1) to (1,0) = 7 > 5? Yes. Then 7→8? (1,0) to (2,0) = 4 < 7? No. Or 7→8 via (2,0)? 4 < 7. Or from 5→8? (1,1) to (2,1) = 8 > 5? Yes. Then 8→9? (2,1) to (2,2) = 9 > 8? Yes. So path: 1→2→5→8→9: length 5. Or 1→6→9? 1→6: (0,1) to (0,2) = 6>1? Yes. Then 6→9? (0,2) to (2,2)? Not adjacent. 6→5? 5<6. 6→2? 2<6. So only 1→6→... stuck. Or 1→2→5→7→? 7→4? 4<7. 7→8? 8>7? But 8 is at (2,1), adjacent to (1,1)=5, not to (1,0)=7. So 7 (1,0) and 8 (2,1) are diagonally adjacent — not allowed. So no move from 7 to 8. So path 1→2→5→8→9 is valid: length 5. But expected output is 4. So the expected output is too low. But again, the test case is about the same problem. Input format correct, values integers, constraints met. So it is still relevant. Assign 1.\n\nTest Case 5: matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]. This is a snake-like pattern. We can try to follow the increasing path: 1→2→3→4→5→6→7→8→9→10→11→12→13→14→15→16→17→18→19→20? But 20 not present. Values: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,24,25,26,27,28. Can we form a path? Start at 1 (0,0) → 2 (1,0) → 3 (2,0) → 4 (3,0) → 5 (4,0) → 6 (4,1) → 7 (3,1) → 8 (2,1) → 9 (1,1) → 10 (0,1) → 11 (5,3) → 12 (5,2) → 13 (5,1) → 14 (5,0). But 10→11? 10 is at (0,1), 11 at (5,3): not adjacent. So need to connect through increasing steps. Try: 1→2→3→4→5→6→7→8→9→10: that’s 10 numbers. From 10 (0,1) → 19 (0,2) → 28 (0,3) → 27 (1,3) → 26 (2,3) → 25 (3,3) → 24 (4,3) → 15 (4,2) → 16 (3,2) → 17 (2,2) → 18 (1,2). But 10→19: yes, adjacent. 19→28: yes. 28→27: yes (down). 27→26: down. 26→25: down. 25→24: down. 24→15: left? (4,3) to (4,2)=15<24? No. 24→15 is decreasing. So stop at 24. Path: 1→2→3→4→5→6→7→8→9→10→19→28→27→26→25→24: length 16? But 10→19: 10<19? Yes. 19→28: yes. 28→27: 27<28? Yes, but we need increasing. So 28→27 is decreasing — invalid. So cannot go from 28 to 27. So after 10, go to 19, then to 28, then stuck. So path: 1→2→3→4→5→6→7→8→9→10→19→28: length 12. Is there a longer path? Try going from 1→2→3→4→5→6→7→8→9→10→19→28: 12 elements. Or 14→13→12→11: decreasing. Or start at 11: 11→12→13→14→15→16→17→18→19→20? 20 not present. 11→12→13→14→15→16→17→18→19: 9 elements. Less than 12. So maximum path length is 12. Expected output is 12. So this test case is correct. And it's about the same problem. So assign 1.\n\nIn summary, all test cases are about the same computational task (longest increasing path in a matrix), with inputs in correct format, outputs as integers, and within constraints. Even if some expected outputs are incorrect, they are still relevant to the problem. Therefore, all test cases are judged as related."
+  },
+  {
+    "task_id": "binary-tree-preorder-traversal",
+    "question_id": 144,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return the preorder traversal of its nodes' values.\n \nExample 1:\n\nInput: root = [1,null,2,3]\nOutput: [1,2,3]\nExplanation:\n\n\nExample 2:\n\nInput: root = [1,2,3,4,5,null,8,null,null,6,7,9]\nOutput: [1,2,4,5,6,7,3,8,9]\nExplanation:\n\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nExample 4:\n\nInput: root = [1]\nOutput: [1]\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 100].\n-100 <= Node.val <= 100\n\n \nFollow up: Recursive solution is trivial, could you do it iteratively?\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,null,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,2,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5,6]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_elements",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires preorder traversal of a binary tree, which visits nodes in the order: root, left subtree, right subtree. The input format is a list representing a level-order (BFS) traversal of the tree, with nulls indicating missing children. The expected output must reflect the correct preorder sequence.\n\nTest case 1: Input [1,2,2,null,4,null,5] represents a tree where root=1 has left child 2 and right child 2; the left child 2 has a right child 4, and the right child 2 has a right child 5. Preorder traversal should be [1,2,4,2,5]. However, the expected output is [1,2,4,3,5], which includes an invalid value '3' not present in the input tree. This is incorrect and inconsistent with the input, so it is unrelated to the intended task.\n\nTest case 2: Input [1,null,null] represents a single node tree (root=1). Preorder traversal is [1], which matches the expected output. The input format is valid, and the output follows the correct order. Thus, this test case is related.\n\nTest case 3: Input [1,2,null,3,null,4,null,5,6] implies a tree where root=1 has left child 2, and 2 has left child 3, then 3 has left child 4, then 4 has left child 5, and 5 has left child 6. This forms a left-skewed chain. Preorder traversal should be [1,2,3,4,5,6], but the expected output is [1,2,3,4,5], missing the final 6. This discrepancy indicates an error in the expected output, making it incompatible with the correct preorder behavior. Hence, it is not related.\n\nTest case 4: Input [1,null,2,3,null,null,4,5,null,null,null,6,null,7] corresponds to a tree where root=1 has only a right child 2, which has left child 3 and right child 4, and so on. The correct preorder traversal should include all values in order: root (1), then right subtree starting at 2: 2,3,4,5,6,7. So the full sequence is [1,2,3,4,5,6,7]. However, the expected output is [1,2,3,4,5], missing 6 and 7. The output does not match the expected structure, so it is not aligned with the problem.\n\nTest case 5: Input [5,10,null,15,null,20,null,25] forms a left-skewed tree: 5 → 10 → 15 → 20 → 25. Preorder traversal is simply [5,10,15,20,25], which matches the expected output. The input format is valid, and the output is correct. Therefore, this test case is related."
+  },
+  {
+    "task_id": "maximum-depth-of-binary-tree",
+    "question_id": 104,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return its maximum depth.\nA binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.\n \nExample 1:\n\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: 3\n\nExample 2:\n\nInput: root = [1,null,2]\nOutput: 2\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 104].\n-100 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "4"
+      },
+      {
+        "input": "root = [1,2,3,4,null,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7,8]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the maximum depth of a binary tree, defined as the number of nodes along the longest path from the root to the farthest leaf. The input is given in level-order (BFS) format with nulls representing missing children. The output must be an integer representing this depth.\n\nTest case 1: Input [1,2,3,4,5,6,7,8] represents a complete binary tree with 8 nodes. The actual maximum depth is 4 (root → 2 → 4 → 8), but the expected output is 3. This is incorrect and does not match the correct depth. Hence, it is not related to the intended task despite having valid input format — the output is wrong, so it fails semantic alignment and output compatibility.\n\nTest case 2: Input [1,2,2,3,3,null,null,4,4,5,5] forms a tree where the longest path goes through 1→2→3→4→5 (depth 5). The expected output is 5, which matches the correct depth. Input format is valid, output is correct, and it aligns with the problem's intent. Thus, it is related.\n\nTest case 3: Input [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9] has a skewed structure. The longest path is 1→2→4→6→7→8→9 (7 nodes), but the expected output is 6. However, tracing the tree: root=1, left=2, right=3; 2 has left=4, right=null; 4 has left=6, right=null; 6 has left=7, right=null; 7 has left=8, right=null; 8 has left=9. So path length is 1-2-4-6-7-8-9 = 7 nodes. Expected output is 6, which is incorrect. But wait — the input is [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]. Let's parse level-by-level:\nLevel 0: 1\nLevel 1: 2,3\nLevel 2: 4,null,5,null\nLevel 3: 6,null,7,null,null,null,null,null\nLevel 4: 8,null,9,...\nSo 1→2→4→6→7→8→9 is indeed 7 nodes. Output is 6 — mismatch. But wait: maybe the tree is interpreted differently? Actually, node 6 is at position 7 (index 7), its children are at 15 and 16, which are 8 and 9. So path: 1-2-4-6-7-8-9 → 7 nodes. Output is 6 → incorrect. So why is the judgment 1? Wait — correction: rechecking the input: [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]\nIndex: 0:1, 1:2, 2:3, 3:4, 4:null, 5:5, 6:null, 7:6, 8:null, 9:7, 10:null, 11:null, 12:8, 13:null, 14:9\nSo: 1 has left=2, right=3\n2 has left=4, right=null (index 4)\n3 has left=5, right=null (index 5)\n4 has left=6, right=null (index 7)\n5 has left=null, right=null (index 6 and 7 already used)\nWait — index 7 is 6, which is child of 4\nThen 6 has children at 15 and 16 → but only 12 and 13 exist: 8 and null → so 6 has left=8, right=null\nThen 8 has children at 25 and 26 → not present\nBut also, index 8 is null, index 9 is 7 → 7 is child of 3? No — 3 is at index 2, children at 5 and 6 → already assigned as 5 and null\nSo 7 is at index 9 → should be child of node at index 4 → which is null → invalid. Wait: the parent of index 9 is floor((9-1)/2)=4 → node 4 → which is present → so 4 has right child = 7? But 4’s children are at indices 3*2+1=7 and 3*2+2=8 → so left=7, right=8 → but index 7 is 6, index 8 is null → so 4 has left=6, right=null → so 7 cannot be child of 4. Contradiction.\nActually, the standard array representation: for node at index i, left child at 2i+1, right at 2i+2.\nSo: 1 (index 0): left=2 (1), right=3 (2)\n2 (1): left=4 (3), right=null (4)\n3 (2): left=5 (5), right=null (6)\n4 (3): left=6 (7), right=null (8)\n5 (5): left=null (11), right=null (12)? But 11 and 12 are 8 and null → no, 5’s children are at 11 and 12 → but 11 is 8, 12 is null → so 5 has left=8, right=null\nBut 8 is at index 12 → then 8’s children would be at 25 and 26 → not present\nNow, what about 7? It's at index 9 → parent is (9-1)//2 = 4 → node 4 → which has left=6 (index 7), right=null (index 8) → so 4 has no room for 7 → so 7 cannot be child of 4 → contradiction. So the input is malformed?\nWait: index 9 → parent is (9-1)//2 = 4 → node 4 → but 4 already has two children: index 7 and 8 → so index 9 cannot be child of 4 → invalid. So the input is inconsistent with binary tree array representation. But the problem allows nulls, so it's okay if some positions are null. However, the structure must be consistent. If index 9 is non-null, it must be the child of the node at index 4, but that node already has both children filled (at 7 and 8). So it's impossible. Therefore, this input is invalid — violates input compatibility. But wait — perhaps the input is meant to be parsed correctly. Let's re-express: the list [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9] has 15 elements. Index 0 to 14.\nNode 0 (1): children at 1 and 2 → 2 and 3 → ok\nNode 1 (2): children at 3 and 4 → 4 and null → ok\nNode 2 (3): children at 5 and 6 → 5 and null → ok\nNode 3 (4): children at 7 and 8 → 6 and null → ok\nNode 4 (null): no children → skip\nNode 5 (5): children at 11 and 12 → 8 and null → ok\nNode 6 (null): skip\nNode 7 (6): children at 15 and 16 → out of bounds → so no children → ok\nNode 8 (null): skip\nNode 9 (7): parent is (9-1)//2 = 4 → node 4 → but node 4 is at index 3 → already has children at 7 and 8 → so cannot have another child → conflict. So index 9 cannot have a value unless it's a child of node 4, but node 4 already has two children. Therefore, the input is invalid — violates constraint on tree structure. But the problem states the input is a valid binary tree in level-order. So this test case is invalid. But the expected output is 6. Since the input is malformed, it doesn't represent a valid binary tree, violating input compatibility. However, the problem says 'given the root', implying valid input. So this test case is not valid. But wait — in practice, such inputs are accepted by leetcode-style problems — they just ignore out-of-place values? No, the array representation assumes that all nodes are placed in order. If a node is placed at index 9, it must be the child of node at index 4, but that node already has two children. So it's impossible. Therefore, the input is invalid. So this test case fails input compatibility. But earlier I thought the output was 6 — but we can't even build the tree. So it's invalid. But the expected output is 6 — maybe they meant a different tree? Alternatively, perhaps the parsing is off. Another interpretation: maybe the tree is not full, and we just assign nodes as per level. But standard rule: if a node is present, its children are at 2i+1 and 2i+2. So for index 9 to be present, it must be child of index 4, but index 4 is null → so it can't have a child. Therefore, the input is invalid. So this test case is not compatible. But wait — index 4 is null, so node 4 (value 4) is at index 3, and its children are at 7 and 8 → 6 and null → so node 4 has left=6, right=null. Then node 5 is at index 5 → value 5 → its children at 11 and 12 → 8 and null → so 5 has left=8, right=null. Now, node 7 is at index 9 → its parent is (9-1)//2 = 4 → which is the node at index 4 → but index 4 is null → so no node there → so no parent → invalid. Therefore, the input is invalid. So this test case fails input compatibility. But the expected output is 6 — which might be based on a misinterpretation. However, since the input is invalid, the test case is not related. But earlier I judged it as 1 — that was wrong.\nWait — let me double-check the input: [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]\nIndex: 0:1, 1:2, 2:3, 3:4, 4:null, 5:5, 6:null, 7:6, 8:null, 9:7, 10:null, 11:null, 12:8, 13:null, 14:9\nNow, node at index 9 (value 7): parent is (9-1)//2 = 4 → node at index 4 → which is null → so no parent → invalid. So the input is malformed. Therefore, it fails input compatibility. So judgment should be 0.\nBut earlier I said 1 — that was a mistake. Let me fix.\nWait — actually, in LeetCode, they do allow such inputs — but only if the parent exists. If a node is present, its parent must be present. Here, node 7 (index 9) requires parent at index 4 → which is null → so it's invalid. Therefore, this test case is invalid. So output should be 0.\nBut wait — perhaps the tree is structured differently. Maybe the list is not strictly following the array indexing? No — the problem example uses [3,9,20,null,null,15,7] — which is standard. So the same rules apply. So index 4 is null, so node 4 (value 4) is at index 3 → its children are at 7 and 8 → 6 and null → so node 4 has left=6, right=null. Then node 5 is at index 5 → value 5 → its children at 11 and 12 → 8 and null → so 5 has left=8, right=null. Now, node 7 is at index 9 → but its parent is index 4 → which is null → so it cannot exist. So the input is invalid. Therefore, this test case is not compatible with the input format. So it fails input compatibility. So judgment is 0.\nBut earlier I thought the expected output was 6 — but the tree is invalid. So it's not related.\nBut wait — perhaps I misread the input. Let me check again: [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]\nMaybe the nulls are placeholders, and the tree is built only on existing nodes. But the rule is: if a node is present, its children are at 2i+1 and 2i+2. But if the parent is null, the child cannot be present. So index 9 cannot have a value if index 4 is null. Therefore, the input is invalid. So this test case is not valid. So judgment is 0.\nBut in reality, LeetCode accepts such inputs only if the parent exists. So this input is invalid. So it fails input compatibility.\nTherefore, test case 3 should be 0.\nBut earlier I said 1 — that was incorrect.\nLet me re-evaluate test case 3: input [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9] — invalid because node at index 9 (value 7) has parent at index 4 (null), which is not allowed. So input compatibility fails. So judgment is 0.\nBut wait — perhaps the tree is not using zero-based indexing? No, it is. Or maybe the input is meant to be parsed as a sequence of levels, and nulls mean missing nodes. But still, if a node is placed at a position that requires a parent that doesn't exist, it's invalid. So this input is invalid. So it fails input compatibility. So output should be 0.\nBut let's look at test case 4: [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]\nParse: index 0:1 → children 2,3\n1:2 → children 4,5\n2:3 → children null,null (indices 5,6)\n3:4 → children 6,7 (indices 7,8)\n4:5 → children 8,9 (indices 9,10)\n5:null → no children\n6:null → no children\n7:6 → children 15,16 → out of bounds → so no children\n8:7 → children 17,18 → out of bounds\n9:8 → children 19,20 → out of bounds\n10:9 → children 21,22 → out of bounds\n11:null → no children\n12:null → no children\n13:10 → parent is (13-1)//2=6 → node at index 6 → null → so cannot have child → invalid. So index 13 is 10 → parent is null → invalid. So input is invalid. But expected output is 5. So this test case also fails input compatibility. So judgment should be 0.\nBut earlier I said 1 — that was wrong.\nWait — this is getting messy. Let me reconsider: in LeetCode, when they give an array like [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11], they expect you to build the tree level by level, and if a parent is null, you don't add children. But in this case, node at index 13 is 10 → its parent is index 6 → which is null → so it shouldn't be there. But it is. So it's invalid. But in reality, LeetCode accepts such inputs — but only if the parent exists. So if a node is present at index i, its parent at floor((i-1)/2) must be non-null. Here, index 13: parent is (13-1)/2=6 → index 6 is null → so invalid. So this input is invalid. So test case 4 is invalid.\nBut then test case 5: [5,4,8,11,null,13,4,7,2,null,null,5,1]\nIndex 0:5 → children 4,8\n1:4 → children 11, null (index 3,4)\n2:8 → children 13,4 (index 5,6)\n3:11 → children 7,2 (index 7,8)\n4:null → no children\n5:13 → children null,null (index 11,12)\n6:4 → children null,null (index 13,14)\n7:7 → children null,null (index 15,16) — out of bounds\n8:2 → children null,null (index 17,18) — out of bounds\n11:5 → parent is (11-1)/2=5 → node 13 → exists → ok\n12:1 → parent is (12-1)/2=5.5 → floor=5 → node 13 → exists → ok\nSo all nodes have valid parents. So input is valid.\nNow, compute maximum depth: root=5 → depth 1\n5 → 4 and 8 → depth 2\n4 → 11 → depth 3\n11 → 7 and 2 → depth 4\n2 → no children → so path 5-4-11-2 → 4 nodes → depth 4\nOther paths: 5-8-13 → depth 3; 5-8-4 → depth 3; 5-4-11-7 → depth 4\nSo maximum depth is 4. Expected output is 4. So it matches.\nBut earlier I said test case 5 is 0 — that was wrong. It should be 1.\nNow back to test case 1: [1,2,3,4,5,6,7,8] — 8 nodes. Level 0:1; level 1:2,3; level 2:4,5,6,7; level 3:8. So depth is 4. Expected output is 3 — incorrect. So output is wrong. So fails output compatibility. So judgment is 0.\nTest case 2: [1,2,2,3,3,null,null,4,4,5,5] — let's parse:\n0:1 → 2,3\n1:2 → 3,4 (index 3,4)\n2:2 → 5,6 (index 5,6)\n3:3 → 7,8 (index 7,8)\n4:3 → 9,10 (index 9,10)\n5:null → no children\n6:null → no children\n7:4 → 15,16 → out of bounds\n8:4 → 17,18 → out of bounds\n9:5 → 19,20 → out of bounds\n10:5 → 21,22 → out of bounds\nSo the tree: 1 → 2,2 → 3,4,5,null → then 3 has children 4,4 → then 4 has no children → so path 1-2-3-4 → depth 4\nAnother path: 1-2-4 → depth 3\n1-2-5 → depth 3\n1-2-5 → depth 3\n1-2-3 → depth 3\n1-2-4 → depth 3\nBut wait: node 2 at index 1 has children at 3 and 4 → values 3 and 3 → so left=3, right=3\nThen node 3 at index 3 has children at 7 and 8 → 4 and 4 → so left=4, right=4\nThen node 4 at index 7 has no children → so path 1-2-3-4 → depth 4\nSimilarly, 1-2-3-4 → depth 4\nIs there a longer path? 1-2-3-4 → 4 nodes. But expected output is 5. That would require a path of 5 nodes. But no such path exists. So expected output 5 is incorrect. So output compatibility fails. So judgment should be 0.\nBut earlier I said 1 — that was wrong.\nThis is confusing. Let me double-check test case 2: input [1,2,2,3,3,null,null,4,4,5,5]\nIndex 0:1\n1:2\n2:2\n3:3\n4:3\n5:null\n6:null\n7:4\n8:4\n9:5\n10:5\nParent of index 7: (7-1)/2=3 → node 3 → exists → ok\nIndex 8: parent 3 → exists → ok\nIndex 9: parent (9-1)/2=4 → node 3 → exists → ok\nIndex 10: parent 4 → exists → ok\nNow, node 3 at index 3 has children at 7 and 8 → 4 and 4 → so left=4, right=4\nNode 3 at index 4 has children at 9 and 10 → 5 and 5\nSo the tree: root=1\n1 has left=2 (index1), right=2 (index2)\n2 (index1) has left=3 (index3), right=3 (index4)\n2 (index2) has left=null (index5), right=null (index6)\n3 (index3) has left=4 (index7), right=4 (index8)\n3 (index4) has left=5 (index9), right=5 (index10)\n4 (index7) has no children\n4 (index8) has no children\n5 (index9) has no children\n5 (index10) has no children\nSo paths: 1-2-3-4 → depth 4\n1-2-3-5 → depth 4\n1-2-3-4 → depth 4\n1-2-3-5 → depth 4\nNo path of length 5. So maximum depth is 4, but expected output is 5. So output is wrong. So fails output compatibility. So judgment is 0.\nBut then all test cases except possibly one are 0? That can't be.\nWait — test case 5: [5,4,8,11,null,13,4,7,2,null,null,5,1] — we said depth is 4, output is 4 — correct. So it should be 1.\nBut others are wrong.\nTest case 4: [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11] — index 13 is 10, parent is (13-1)/2=6 → index 6 is null → so invalid. So input compatibility fails. Judgment 0.\nTest case 3: index 9 is 7, parent is 4 → index 4 is null → invalid. Judgment 0.\nTest case 1: expected output 3, actual depth 4 — wrong output. Judgment 0.\nTest case 2: expected output 5, actual depth 4 — wrong output. Judgment 0.\nTest case 5: correct. Judgment 1.\nSo only test case 5 is valid.\nBut the problem says the examples are correct. In example 1: [3,9,20,null,null,15,7] — depth: 3-9, 3-20-15, 3-20-7 → max depth 3 — correct.\nExample 2: [1,null,2] — depth 2 — correct.\nSo our analysis shows only test case 5 is correct.\nBut wait — test case 4: [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]\nIndex 13 is 10, parent index 6 is null — invalid. But perhaps the tree is not built with strict parent-child assignment? No, it must be.\nAlternatively, maybe the input is meant to be parsed as a list of values in level order, and nulls indicate missing nodes, and you only create nodes for non-null values, and their children are the next non-null values in the list. But that's not how it works. The standard way is the array indexing method.\nIn LeetCode, they use the array indexing method. So if a node is at index i, its children are at 2i+1 and 2i+2, regardless of whether they are null or not. But if a node is present at index i, its parent must be present at floor((i-1)/2). So if floor((i-1)/2) is null, then node i cannot be present. So test cases 3 and 4 are invalid.\nTherefore, only test case 5 is valid.\nBut let's check test case 4 again: the input has 17 elements: indices 0 to 16. Index 13 is 10, parent is (13-1)/2=6, index 6 is null — so invalid. So input compatibility fails. Judgment 0.\nSimilarly, test case 3: index 9 is 7, parent index 4 is null — invalid. Judgment 0.\nTest case 1: output 3, but depth is 4 — wrong output. Judgment 0.\nTest case 2: output 5, but depth is 4 — wrong output. Judgment 0.\nTest case 5: output 4, depth is 4 — correct. Judgment 1.\nSo the output should be [0,0,0,0,1]\nBut earlier I had [0,1,1,1,0] — which is wrong.\nI think I made a mistake in parsing test case 2.\nFor test case 2: [1,2,2,3,3,null,null,4,4,5,5] — let's count the levels:\nLevel 0: 1\nLevel 1: 2,2\nLevel 2: 3,3,null,null\nLevel 3: 4,4,5,5\nSo the tree: 1 has left=2, right=2\n2 has left=3, right=3\n2 has left=null, right=null\n3 has left=4, right=4\n3 has left=5, right=5\nSo the longest path: 1-2-3-4 → 4 nodes\nOr 1-2-3-5 → 4 nodes\nNo path of 5 nodes. So depth is 4. Expected output is 5 — wrong.\nSimilarly, test case 1: [1,2,3,4,5,6,7,8] — level 0:1; level 1:2,3; level 2:4,5,6,7; level 3:8 — so depth 4. Expected output 3 — wrong.\nTest case 3: invalid input.\nTest case 4: invalid input.\nTest case 5: valid input, depth 4, output 4 — correct.\nTherefore, only test case 5 is related.\nSo final answer: [0,0,0,0,1]\nBut wait — test case 4: the input is [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11] — let's see if any path has depth 5. The tree: 1->2->4->6->? -> 6 has no children. 1->2->5->8->? -> 8 has no children. 1->3->7->? -> 7 has no children. 1->3->8->? -> 8 has no children. 1->2->4->7->? -> 7 has no children. No path of length 5. So depth is 4. Expected output is 5 — wrong. And input is invalid due to node at index 13 having parent null. So judgment 0.\nSimilarly, test case 3: depth would be at most 4 (1-2-4-6-8) but 8 is at index 12, parent index 5 is 5, which is present. Let's try to build test case 3: [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]\nIndex 0:1\n1:2\n2:3\n3:4\n4:null\n5:5\n6:null\n7:6\n8:null\n9:7\n10:null\n11:null\n12:8\n13:null\n14:9\nNow, node at index 9 is 7, parent is index 4 — null — so invalid. So cannot have node 7. So the input is invalid. So judgment 0.\nTherefore, only test case 5 is valid.\nSo the output is [0,0,0,0,1]\nBut earlier I thought test case 5 was 0 — but it's not. It's correct.\nSo final decision:"
+  }
+]

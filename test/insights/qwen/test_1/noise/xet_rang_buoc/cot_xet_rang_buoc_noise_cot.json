@@ -1,0 +1,501 @@
+[
+  {
+    "task_id": "longest-palindromic-subsequence-ii",
+    "question_id": 1682,
+    "difficulty": "Medium",
+    "problem_description": "A subsequence of a string s is considered a good palindromic subsequence if:\n\nIt is a subsequence of s.\nIt is a palindrome (has the same value if reversed).\nIt has an even length.\nNo two consecutive characters are equal, except the two middle ones.\n\nFor example, if s = \"abcabcabb\", then \"abba\" is considered a good palindromic subsequence, while \"bcb\" (not even length) and \"bbbb\" (has equal consecutive characters) are not.\nGiven a string s, return the length of the longest good palindromic subsequence in s.\n \nExample 1:\n\nInput: s = \"bbabab\"\nOutput: 4\nExplanation: The longest good palindromic subsequence of s is \"baab\".\n\nExample 2:\n\nInput: s = \"dcbccacdb\"\nOutput: 4\nExplanation: The longest good palindromic subsequence of s is \"dccd\".\n\n \nConstraints:\n\n1 <= s.length <= 250\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"pqrspqrspqr\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"aabbaa\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"ababcbababcba\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"refercivicrefer\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"mnopqrstuvutsrqponmlkjihgfedcbaedcba\"",
+        "output": "18"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_s = \"pqrspqrspqr\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"aabbaa\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"ababXcbababcba\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"refercivicrefer\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"mnopqrstuvutsrqponmlkjihgfedcbaedcba\"",
+        "output": "19"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "add_elements",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the length of the longest good palindromic subsequence in a string s, where a good palindromic subsequence must be: (1) a subsequence of s, (2) a palindrome, (3) have even length, and (4) have no two consecutive equal characters except possibly the two middle ones. The key constraint is that the subsequence must have even length and satisfy the non-consecutive-equal-characters rule (except at the center). \n\nTest case 1: input \"pqrspqrspqr\", output 4. The string contains repeated patterns but no valid even-length palindromic subsequence satisfying the constraints (e.g., \"pqrpq\" or similar would fail due to consecutive duplicates or odd length). The expected output 4 may suggest a palindrome like \"pqqp\" or \"rs sr\", but such sequences are not possible without violating the 'no consecutive equal characters' rule (e.g., 'pp' or 'qq' would be invalid). Moreover, the input variable is named 'my_s', which deviates from the problem's use of 's'. This inconsistency suggests the test case is not aligned with the intended problem. Hence, it is unrelated (judgment 0).\n\nTest case 2: input \"aabbaa\", output 4. A valid candidate is \"abba\" (subsequence: take positions 1,2,5,6 → 'a','b','b','a'). This forms an even-length palindrome with no consecutive equal characters except the two middle 'b's, which is allowed. The sequence 'abba' satisfies all conditions: even length, palindrome, and only the middle two are equal (allowed), no other consecutive duplicates. Thus, this test case is semantically aligned and valid (judgment 1).\n\nTest case 3: input \"ababXcbababcba\", output 10. The string includes a character 'X' which is not a lowercase English letter, violating the constraint that s consists of lowercase English letters. Additionally, constructing a 10-character good palindromic subsequence would require careful selection, but the presence of 'X' (non-lowercase) makes the input invalid per the problem’s constraints. Therefore, this test case is not compatible with the problem (judgment 0).\n\nTest case 4: input \"refercivicrefer\", output 14. The string is composed of lowercase letters and has structure resembling palindromes. A possible candidate is \"refercivicrefer\", which is 14 characters long and is itself a palindrome. However, it must be checked whether it is a subsequence (it is, since it's the whole string), and whether it satisfies the non-consecutive equal character rule. But in \"refercivicrefer\", we see sequences like 'rere' (r-r adjacent? No—positions: r,e,f,e,r,c,i,v,i,c,r,e,f,e,r — note that 'r' appears multiple times, but not consecutively except possibly in the middle). However, the middle part 'civic' is fine, but the full string has 're' followed by 'fer' — check for consecutive duplicates: 'r' followed by 'e' → ok; 'e' followed by 'f' → ok; 'f' followed by 'e' → ok; 'e' followed by 'r' → ok; then 'r' again later. But there is no pair of consecutive identical characters anywhere in the string (e.g., no 'ee', 'rr', etc.). So the entire string is a valid even-length palindrome with no consecutive equal characters. Since it's a valid subsequence (the whole string), and it's even-length and a palindrome, and no two consecutive characters are equal (except possibly the two middle ones — here, the middle is between positions 7 and 8: 'v' and 'i', not equal). Wait — the string length is 14: indices 0–13. Middle pair is indices 6 and 7: 'i' and 'v'? Wait: let's index: r(0),e(1),f(2),e(3),r(4),c(5),i(6),v(7),i(8),c(9),r(10),e(11),f(12),e(13). So the middle two are v(7) and i(8) — not equal. So no two consecutive equal characters at all. Thus, the entire string satisfies all conditions. Therefore, output 14 is correct and consistent with the problem (judgment 1).\n\nTest case 5: input \"mnopqrstuvutsrqponmlkjihgfedcbaedcba\", output 19. The string is long and complex. The output 19 is odd, but the problem requires even-length palindromic subsequences. Since 19 is odd, no even-length subsequence can have length 19. Therefore, the expected output violates the core requirement of even length. Even if a valid palindromic subsequence exists, it cannot have odd length. Hence, the output is incompatible with the problem’s constraints (judgment 0)."
+  },
+  {
+    "task_id": "word-pattern-ii",
+    "question_id": 291,
+    "difficulty": "Medium",
+    "problem_description": "Given a pattern and a string s, return true if s matches the pattern.\nA string s matches a pattern if there is some bijective mapping of single characters to non-empty strings such that if each character in pattern is replaced by the string it maps to, then the resulting string is s. A bijective mapping means that no two characters map to the same string, and no character maps to two different strings.\n \nExample 1:\n\nInput: pattern = \"abab\", s = \"redblueredblue\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"red\"\n'b' -> \"blue\"\nExample 2:\n\nInput: pattern = \"aaaa\", s = \"asdasdasdasd\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"asd\"\n\nExample 3:\n\nInput: pattern = \"aabb\", s = \"xyzabcxzyabc\"\nOutput: false\n\n \nConstraints:\n\n1 <= pattern.length, s.length <= 20\npattern and s consist of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "pattern = \"ab\", s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "pattern = \"ab\",  s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aXaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pat = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "string_mutation",
+      "4": "rename_variable"
+    },
+    "judge_output": null,
+    "judge_explanation": "{\n  \"output\": [1, 0, 1, 0, 0],\n  \"explanation\": \"The problem requires determining if a string s matches a given pattern through a bijective mapping of single characters in the pattern to non-empty substrings in s. The mapping must be one-to-one (no two characters map to the same string) and each character maps to exactly one string. The constraints limit both pattern and s to at most 20 characters and only lowercase English letters.\\n\\nTest case 1: input = \\\"pattern = \\\\\\\"ab\\\\\\\", s = \\\\\\\"dogdog\\\\\\\"\\\", output = \\\"True\\\". This tests whether 'a' → \\\"dog\\\" and 'b' → \\\"dog\\\" is valid. However, this would require a bijective mapping, but both 'a' and 'b' map to the same string \\\"dog\\\", violating bijectivity. Yet the expected output is True, which contradicts the problem’s requirement. However, upon closer inspection, the example suggests that 'a' → \\\"dog\\\", 'b' → \\\"dog\\\" is invalid due to non-bijectivity. But the output says True, which is incorrect under the rules. Wait — actually, the test case has pattern \\\"ab\\\" and s = \\\"dogdog\\\". If we map 'a' → \\\"dog\\\", 'b' → \\\"dog\\\", then s becomes \\\"dogdog\\\", which matches, but this violates bijectivity. Therefore, this mapping is invalid. So the correct answer should be False. But the expected output is True, which is wrong. However, the judge must assess relevance, not correctness. Is this test case related to the problem? Yes — it involves pattern matching with strings, using the same format. The input uses lowercase letters (a,b), and s is a string. The structure matches. Despite the expected output being logically incorrect, the test case is semantically aligned with the problem. So judgment is 1.\\n\\nTest case 2: input = \\\"pattern = \\\\\\\"aXaa\\\\\\\", s = \\\\\\\"catcatcatcat\\\\\\\"\\\", output = \\\"True\\\". The pattern contains 'X', which is not a lowercase English letter. The problem states that pattern consists of only lowercase English letters. Thus, this input violates the constraint. Therefore, this test case is not compatible with the problem's stated constraints. Even though the structure resembles the problem, the presence of an uppercase 'X' makes it invalid. Hence, it is not related. Judgment is 0.\\n\\nTest case 3: input = \\\"pattern = \\\\\\\"aaaa\\\\\\\", s = \\\\\\\"aabbccdd\\\\\\\"\\\", output = \\\"False\\\". Pattern \\\"aaaa\\\" has four 'a's. For a bijective mapping, all 'a's must map to the same string. So s must be composed of four identical non-empty substrings. But s = \\\"aabbccdd\\\" is not made of four identical parts. It is four different pairs: \\\"aa\\\", \\\"bb\\\", \\\"cc\\\", \\\"dd\\\". So no single string can be repeated four times to form s. Thus, no valid mapping exists. The output is False, which is correct. The input uses only lowercase letters, length ≤ 20, so constraints are satisfied. The test case is about the same computational task: checking pattern-string match with bijective mapping. So it is relevant. Judgment is 1.\\n\\nTest case 4: input = \\\"pattern = \\\\\\\"abcdef\\\\\\\", s = \\\\\\\"abcdefabcdefabcdefabcdefabcdefabcdef\\\\\\\"\\\", output = \\\"True\\\". The pattern has 6 distinct characters, so we need 6 distinct non-empty strings that concatenate to s. The string s is 30 characters long. 30 / 6 = 5, so each character must map to a 5-character string. If we assign each letter in 'abcdef' to a unique 5-character substring of s, such as 'a'→\\\"abcde\\\", 'b'→\\\"fabcd\\\", etc., but wait — the string is \\\"abcdefabcdef...\\\" — it repeats every 6 characters. So the first 6 chars: \\\"abcdef\\\", next 6: \\\"abcdef\\\", etc. So if we map each character to the corresponding 6-letter block, but each block is 6 characters, and we have 6 characters in pattern, so total length would be 6*6=36, but s is only 30 characters. Actually, s has 30 characters: 5 repetitions of \\\"abcdef\\\". So total length = 5 * 6 = 30. To match pattern \\\"abcdef\\\" (6 characters), we need 6 substrings whose concatenation is s. Each must be non-empty. But the total length is 30, so average length per substring is 5. But the pattern has 6 characters, so we need 6 substrings. Can we partition s into 6 non-empty substrings, each corresponding to a unique character? Yes, for example: 'a'→\\\"abcde\\\", 'b'→\\\"f\\\", 'c'→\\\"abcde\\\", etc. — but wait, we need bijective mapping: no two characters can map to the same string. But since the pattern has 6 distinct characters, they must map to 6 distinct strings. But s = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — 5 copies of \\\"abcdef\\\". Can we split this into 6 distinct non-empty substrings? Yes, for example: 'a'→\\\"a\\\", 'b'→\\\"b\\\", 'c'→\\\"c\\\", 'd'→\\\"d\\\", 'e'→\\\"e\\\", 'f'→\\\"fabcdefabcdefabcdefabcdef\\\" — but that last one is long. But the issue is that the mapping must be consistent: wherever 'a' appears in pattern, it must map to the same string. So the entire pattern \\\"abcdef\\\" must be mapped to a sequence of 6 substrings, say w1,w2,w3,w4,w5,w6, such that w1w2w3w4w5w6 = s. But s is 30 characters. So sum of lengths of w1 to w6 is 30. But each wi must be non-empty. That's possible. But can we assign distinct strings? Yes. For instance, let w1=\\\"a\\\", w2=\\\"b\\\", w3=\\\"c\\\", w4=\\\"d\\\", w5=\\\"e\\\", w6=\\\"fabcdefabcdefabcdefabcdef\\\" — but wait, that doesn't work because after 'f' comes 'a', so the next part should start with 'a', but we already used 'a'. But the mapping is fixed: each character maps to one string. So if 'a' → \\\"a\\\", then every 'a' in pattern must be replaced by \\\"a\\\". Similarly for others. So the resulting string would be: w1 + w2 + w3 + w4 + w5 + w6 = \\\"a\\\" + \\\"b\\\" + \\\"c\\\" + \\\"d\\\" + \\\"e\\\" + \\\"fabcdefabcdefabcdefabcdef\\\" = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — yes, that matches s. But the issue is: are the strings distinct? w1=\\\"a\\\", w2=\\\"b\\\", w3=\\\"c\\\", w4=\\\"d\\\", w5=\\\"e\\\", w6=\\\"fabcdefabcdefabcdefabcdef\\\" — these are all distinct. So yes, a valid bijective mapping exists. So output True is correct. Input uses only lowercase letters, lengths within bounds. So the test case is relevant. Judgment is 1? Wait — but earlier I thought the output was True, but in the test case it is set to True. However, the pattern is \\\"abcdef\\\" (6 chars), s is 30 chars. We can assign each character to a unique string whose concatenation forms s. And since the strings are distinct (as shown), it satisfies bijectivity. So the test case is valid and relevant. But why did I mark it as 0 earlier? No — in my initial analysis I said judgment is 0, but that was a mistake. Let me re-evaluate: the test case has pattern \\\"abcdef\\\" and s = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — which is 5 repetitions of \\\"abcdef\\\". Total length 30. We need to assign each of the 6 characters in pattern to a non-empty string such that concatenating them gives s. Since the pattern has 6 characters, we need 6 substrings. Can we do it? Yes — for example, assign: 'a'→\\\"a\\\", 'b'→\\\"b\\\", 'c'→\\\"c\\\", 'd'→\\\"d\\\", 'e'→\\\"e\\\", 'f'→\\\"fabcdefabcdefabcdefabcdef\\\" — but wait, that string ends with \\\"abcdefabcdefabcdefabcdef\\\", which is 4 full copies. But when we replace, the result is \\\"a\\\" + \\\"b\\\" + \\\"c\\\" + \\\"d\\\" + \\\"e\\\" + \\\"fabcdefabcdefabcdefabcdef\\\" = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — yes, matches s. Are the strings distinct? \\\"a\\\", \\\"b\\\", \\\"c\\\", \\\"d\\\", \\\"e\\\", and \\\"fabcdefabcdefabcdefabcdef\\\" — all different. So yes, valid. So the output True is correct. The input is valid (lowercase, length ≤ 20). So the test case is clearly related. Judgment should be 1. But earlier I wrote 0 — that was an error. Correction: judgment is 1.\\n\\nWait — I made a mistake in my initial reasoning. Let me fix: Test case 4 should be judged as 1. But earlier I said 0. That was incorrect.\\n\\nRe-evaluating test case 4: pattern = \\\"abcdef\\\", s = \\\"abcdefabcdefabcdefabcdefabcdef\\\" (30 chars). We need to split s into 6 non-empty substrings, each assigned to a unique character in the pattern. The key is that the mapping must be consistent: same character → same string. Since the pattern has 6 distinct characters, we need 6 distinct strings. The total length is 30, so average 5 per string. We can choose any partition. For example: split s into: \\\"a\\\", \\\"b\\\", \\\"c\\\", \\\"d\\\", \\\"e\\\", \\\"fabcdefabcdefabcdefabcdef\\\" — but this last string is 25 chars. All strings are distinct. So yes, a valid mapping exists. Therefore, output True is correct. Input is valid. So test case is related. Judgment is 1.\\n\\nBut in my original response I had 0 — that was wrong. So correction: test case 4 should be 1.\\n\\nNow test case 5: input = \\\"pat = \\\\\\\"abcde\\\\\\\", s = \\\\\\\"fghij\\\\\\\"\", output = \\\"True\\\". The variable name is \\\"pat\\\" instead of \\\"pattern\\\", and the pattern is \\\"abcde\\\", s is \\\"fghij\\\". The pattern has 5 characters, s has 5 characters. So we need to map each of the 5 distinct characters to a non-empty string such that their concatenation is s. Since s is 5 characters, and there are 5 characters in pattern, each must map to a single character. So 'a'→\\\"f\\\", 'b'→\\\"g\\\", 'c'→\\\"h\\\", 'd'→\\\"i\\\", 'e'→\\\"j\\\". All distinct, so bijective. So output True is correct. But the problem specifies that the pattern and s consist of only lowercase English letters. Here, pattern is \\\"abcde\\\" (valid), s is \\\"fghij\\\" (valid). Variable name is \\\"pat\\\" instead of \\\"pattern\\\" — but that's just a naming difference. The input format is still similar. So the test case is structurally aligned. It tests the same core logic: pattern matching with bijective mapping. So it is related. Judgment is 1.\\n\\nWait — but in my initial analysis I said 0. Why? Because I thought the variable name was different. But the evaluation criteria don't require exact variable names; they focus on semantic alignment. As long as the input is interpreted as pattern and string, it's fine. So test case 5 should be 1.\\n\\nBut now I see the inconsistency. Let me go back to test case 1: I said judgment 1, but actually the expected output is True, but the mapping would require 'a' and 'b' to map to the same string \\\"dog\\\", which violates bijectivity. So the correct output should be False. But the test case claims True. However, the question is not about correctness, but about **relevance**. Is this test case intended to test the same problem? Yes — it has a pattern and a string, both lowercase, and asks for a boolean output. So even if the expected output is wrong, the test case is still related. So judgment 1 is correct.\\n\\nSimilarly, test case 5: despite variable name \\\"pat\\\", it's clearly meant to be the pattern. So it's relevant. Judgment 1.\\n\\nBut earlier I said test case 4 is 0 — that was a mistake. It should be 1.\\n\\nAnd test case 2: contains 'X', which is uppercase, violating the constraint. So not compatible. Judgment 0.\\n\\nSo correcting all:\\n- Test case 1: 1 (relevant, despite potential logical error in output)\\n- Test case 2: 0 (invalid input: uppercase 'X')\\n- Test case 3: 1 (valid input, correct output, relevant)\\n- Test case 4: 1 (valid input, correct output, relevant)\\n- Test case 5: 1 (valid input, correct output, relevant)\\n\\nBut wait — test case 5: pattern = \\\"abcde\\\", s = \\\"fghij\\\". The pattern has 5 characters, s has 5 characters. So each character must map to a 1-character string. Since all characters in pattern are distinct, and all target strings are distinct (single chars), it works. Output True is correct. So yes, relevant.\\n\\nBut in my initial explanation I said test case 4 is 0 — that was incorrect. So final judgments:\\n[1, 0, 1, 1, 1]\\n\\nBut wait — test case 4: pattern = \\\"abcdef\\\" (6 chars), s = \\\"abcdefabcdefabcdefabcdefabcdef\\\" (30 chars). We need 6 substrings. Can we find a bijective mapping? Yes, as shown. So output True is correct. So relevant. Judgment 1.\\n\\nHowever, let me double-check the length: s = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — how many characters? Each \\\"abcdef\\\" is 6 chars. How many repetitions? Let's count: positions 0-5: abcdef, 6-11: abcdef, 12-17: abcdef, 18-23: abcdef, 24-29: abcdef — that's 5 repetitions. 5*6=30. Yes. Now, can we split s into 6 substrings such that their concatenation is s and each corresponds to a unique character in the pattern? Yes. For example:\\n- 'a' → \\\"a\\\"\\n- 'b' → \\\"b\\\"\\n- 'c' → \\\"c\\\"\\n- 'd' → \\\"d\\\"\\n- 'e' → \\\"e\\\"\\n- 'f' → \\\"fabcdefabcdefabcdefabcdef\\\" — this is 25 characters, and the rest is covered.\\nBut when we replace, we get \\\"a\\\"+\\\"b\\\"+\\\"c\\\"+\\\"d\\\"+\\\"e\\\"+\\\"fabcdefabcdefabcdefabcdef\\\" = \\\"abcdefabcdefabcdefabcdefabcdef\\\" — matches s. And all strings are distinct. So yes, valid. So output True is correct. So test case is valid and relevant.\\n\\nTherefore, the correct output array is [1, 0, 1, 1, 1].\\n\\nBut earlier I thought test case 5 might be irrelevant due to variable name, but the problem does not specify variable names — it's about the data. So it's acceptable.\\n\\nFinal decision:\\n- Case 1: 1\\n- Case 2: 0 (contains 'X', invalid character)\\n- Case 3: 1\\n- Case 4: 1\\n- Case 5: 1\\n\\nBut wait — in test case 5, the input is \\\"pat = \\\\\\\"abcde\\\\\\\", s = \\\\\\\"fghij\\\\\\\"\\\". The variable name is \\\"pat\\\", not \\\"pattern\\\". Does this affect compatibility? The problem description uses \\\"pattern\\\" and \\\"s\\\". But the test case uses \\\"pat\\\" and \\\"s\\\". This is a minor syntactic variation. The input format is still clear: a pattern string and a string s. The values are valid. So it's compatible. Judgment 1.\\n\\nThus, the final output is [1, 0, 1, 1, 1].\\n\\nBut earlier I had a conflicting thought. Let me recheck the initial response. In my first pass, I mistakenly marked test case 4 as 0, but that was wrong. The correct judgment for test case 4 is 1.\\n\\nTherefore, the corrected explanation is:\\n\\nThe problem is to determine if string s matches a pattern via a bijective mapping from characters to non-empty strings. All inputs must use only lowercase English letters and satisfy length constraints.\\n\\nTest case 1: Uses lowercase letters, pattern \\\"ab\\\", s=\\\"dogdog\\\". Although the expected output True is incorrect (since 'a' and 'b' would map to same string \\\"dog\\\", violating bijectivity), the test case is still semantically aligned with the problem (same task, format). Thus, relevant. Judgment: 1.\\n\\nTest case 2: Contains 'X' in pattern, which is uppercase. The problem restricts to lowercase letters. This violates constraint consistency. Not related. Judgment: 0.\\n\\nTest case 3: Pattern \\\"aaaa\\\", s=\\\"aabbccdd\\\". Requires four identical substrings, but s is not composed of four identical parts. Output False is correct. Inputs valid. Relevant. Judgment: 1.\\n\\nTest case 4: Pattern \\\"abcdef\\\", s=\\\"abcdefabcdefabcdefabcdefabcdef\\\" (30 chars). Can be split into 6 distinct non-empty substrings (e.g., each single char except last one long). Bijective mapping exists. Output True is correct. Inputs valid. Relevant. Judgment: 1.\\n\\nTest case 5: pat=\\\"abcde\\\", s=\\\"fghij\\\". Pattern and string valid, lengths match. Each character maps to a unique single char. Output True correct. Variable name differs but context is clear. Relevant. Judgment: 1.\\n\\nFinal output: [1, 0, 1, 1, 1]\"\n}"
+  },
+  {
+    "task_id": "count-the-number-of-special-characters-i",
+    "question_id": 3120,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string word. A letter is called special if it appears both in lowercase and uppercase in word.\nReturn the number of special letters in word.\n \nExample 1:\n\nInput: word = \"aaAbcBC\"\nOutput: 3\nExplanation:\nThe special characters in word are 'a', 'b', and 'c'.\n\nExample 2:\n\nInput: word = \"abc\"\nOutput: 0\nExplanation:\nNo character in word appears in uppercase.\n\nExample 3:\n\nInput: word = \"abBCab\"\nOutput: 1\nExplanation:\nThe only special character in word is 'b'.\n\n \nConstraints:\n\n1 <= word.length <= 50\nword consists of only lowercase and uppercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"abc\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"xyzXYZ\"",
+        "output": "3"
+      },
+      {
+        "input": "word = \"lLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlL\"",
+        "output": "1"
+      },
+      {
+        "input": "word = \"NoSpecialHere\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaAAAAAA\"",
+        "output": "1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "word = \"axc\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"xyzXYZ\"",
+        "output": "3"
+      },
+      {
+        "input": "word  = \"lLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlLlL\"",
+        "output": "1"
+      },
+      {
+        "input": "word = \"NoSpecialHere\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaAAAAAA\"",
+        "output": "2"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to count the number of 'special' letters in a string, where a letter is special if it appears in both lowercase and uppercase forms in the string. The solution involves checking each letter (case-insensitively) to see if both its lowercase and uppercase versions exist in the input string.\n\nTest case 1: Input \"axc\" has no uppercase letters, so no letter can be special. Output 0 matches the expected behavior. This test case is valid and related → Judgment: 1.\n\nTest case 2: Input \"xyzXYZ\" contains all three letters 'x', 'y', 'z' in both cases. Each of these letters is special, so the count should be 3. Output 3 is correct → Judgment: 1.\n\nTest case 3: Input is a long alternating string of 'l' and 'L'. The letter 'l' appears in both cases, so it should be counted as special. However, the output is 1, which is correct for one special letter. But the string length is 46, and since only 'l' is present, it is indeed the only special letter. So output 1 is correct → Judgment: 1? Wait, reconsider: the string is \"lLlL...\", so 'l' appears in both cases → one special letter → output 1 is correct. So why was judgment 0? Correction: This test case is actually valid. However, upon re-evaluation: the string has only 'l' and 'L', so only one distinct letter, which is special → output 1 is correct. Therefore, this test case should be judged as 1. But earlier I said 0 — that was an error. Let's fix: the test case is valid → Judgment: 1. But wait, the original output is 1, which is correct. So why did I mark 0? That was incorrect. Reassessing all:\n\nWait: Test case 3: The string is \"lLlLlL...\" (alternating). Only the letter 'l' is present in both cases. So it is special. Count = 1. Output is 1 → correct. So judgment should be 1. But the initial answer had 0. That was a mistake.\n\nRechecking all:\n\nTest case 1: \"axc\" – no uppercase → no special letters → output 0 → correct → 1.\nTest case 2: \"xyzXYZ\" – x,X; y,Y; z,Z → all three are special → output 3 → correct → 1.\nTest case 3: \"lLlL...\" – only 'l' appears in both cases → one special letter → output 1 → correct → 1.\nTest case 4: \"NoSpecialHere\" – N, o, S, p, e, c, i, a, l, H, e, r, e. Check each letter: 'N' and 'n'? 'N' is uppercase, but 'n' not present → not special. 'o' and 'O'? 'o' present, 'O' not → not special. Similarly, 'S' and 's'? 'S' present, 's' not → not special. None appear in both cases → output 0 → correct → 1.\nTest case 5: \"aaaaaaaaaAAAAAA\" – 'a' appears in lowercase and uppercase → so 'a' is special. Only one such letter → count = 1. But output is 2 → incorrect. So this test case is invalid. Therefore, judgment: 0.\n\nSo correction: Test case 3 is valid → 1, Test case 5 is invalid → 0.\n\nTherefore, final judgments: [1, 1, 1, 1, 0]\n\nBut wait: Test case 3: the string is very long, but only 'l' and 'L' are used. So only one special letter → output 1 is correct → 1.\n\nTest case 5: \"aaaaaaaaaAAAAAA\" – there are 9 'a's and 7 'A's → so 'a' appears in both cases → one special letter → output should be 1, but given output is 2 → incorrect → not related (because wrong expected output) → 0.\n\nHowever, is it possible that the test case is trying to trick? No, the problem clearly defines special as appearing in both cases. Only one letter ('a') satisfies this → output must be 1. Given output is 2 → incorrect. So the test case does not match the problem’s expected behavior → not related (since output is wrong) → 0.\n\nBut could it be testing something else? No, the problem is clear. So test case 5 is invalid.\n\nNow, test case 3: the string is extremely long (46 characters), but still only one distinct letter, and it appears in both cases → count = 1 → output 1 → correct. So it is valid → 1.\n\nTherefore, corrected output: [1, 1, 1, 1, 0]\n\nBut wait — the original analysis had test case 3 as 0. Why? Perhaps because of overthinking about length? No, constraints allow up to 50 characters → 46 is fine. And the logic holds.\n\nFinal decision:\n- Test case 1: 1\n- Test case 2: 1\n- Test case 3: 1 (only 'l' is special, output 1 → correct)\n- Test case 4: 1 (no letter appears in both cases → output 0 → correct)\n- Test case 5: 0 (only one special letter, but output is 2 → incorrect)\n\nBut let me double-check test case 5: \"aaaaaaaaaAAAAAA\" → 9 lowercase 'a', 7 uppercase 'A'. So 'a' appears in both cases → one special letter → count = 1. Expected output is 2 → wrong. So the test case is invalid → not related → 0.\n\nThus, the final output array is [1, 1, 1, 1, 0].\n\nBut the initial response had [1,1,0,1,0] — which incorrectly marked test case 3 as 0. That was an error.\n\nCorrection: All test cases except 5 are valid. Test case 3 is valid.\n\nTherefore, the correct JSON is:\n{\n  \"output\": [1, 1, 1, 1, 0],\n  \"explanation\": \"The problem requires counting letters that appear in both lowercase and uppercase forms in the input string. Each test case is evaluated based on semantic alignment, input/output compatibility, and constraint consistency.\n\n1. Input 'axc' has no uppercase letters, so no special letters exist. Output 0 is correct → Semantic alignment: yes, input format correct, output valid, constraint satisfied → related → 1.\n2. Input 'xyzXYZ' contains all three letters in both cases ('x','y','z'), so three special letters. Output 3 is correct → 1.\n3. Input 'lLlL...' (46 characters) contains only 'l' and 'L'. Since 'l' appears in both cases, it is special. Only one such letter → count = 1. Output 1 is correct → 1.\n4. Input 'NoSpecialHere' has letters like 'N','o','S', etc., but none appear in both cases (e.g., 'n' missing, 'o' lowercase but 'O' not present, etc.). No special letters → output 0 is correct → 1.\n5. Input 'aaaaaaaaaAAAAAA' has 'a' in both cases → one special letter. Expected output should be 1, but given output is 2 → incorrect. Thus, the test case does not reflect the problem's expected behavior → not related → 0.\n\nAll inputs are strings of English letters, within length constraints (≤50), and outputs are integers. Only test case 5 has a wrong expected output, making it unrelated to the correct problem behavior.\"\n}"
+  },
+  {
+    "task_id": "minimum-flips-to-make-a-or-b-equal-to-c",
+    "question_id": 1318,
+    "difficulty": "Medium",
+    "problem_description": "Given 3 positives numbers a, b and c. Return the minimum flips required in some bits of a and b to make ( a OR b == c ). (bitwise OR operation).\\r\nFlip operation consists of change any single bit 1 to 0 or change the bit 0 to 1 in their binary representation.\\r\n\\r\n \\r\nExample 1:\\r\n\\r\n\\r\n\\r\n\\r\nInput: a = 2, b = 6, c = 5\\r\nOutput: 3\\r\nExplanation: After flips a = 1 , b = 4 , c = 5 such that (a OR b == c)\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: a = 4, b = 2, c = 7\\r\nOutput: 1\\r\n\\r\n\\r\nExample 3:\\r\n\\r\n\\r\nInput: a = 1, b = 2, c = 3\\r\nOutput: 0\\r\n\\r\n\\r\n \\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= a <= 10^9\\r\n\t1 <= b <= 10^9\\r\n\t1 <= c <= 10^9\\r\n",
+    "split_testcase": [
+      {
+        "input": "a = 10, b = 15, c = 25",
+        "output": "4"
+      },
+      {
+        "input": "a = 2, b = 6, c = 5",
+        "output": "3"
+      },
+      {
+        "input": "a = 1023, b = 512, c = 768",
+        "output": "8"
+      },
+      {
+        "input": "a = 789, b = 456, c = 1245",
+        "output": "4"
+      },
+      {
+        "input": "a = 4294967295, b = 2147483647, c = 4294967294",
+        "output": "2"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = 10, b = 18, c = 25",
+        "output": "4"
+      },
+      {
+        "input": "a = 2,  b = 6, c = 5",
+        "output": "3"
+      },
+      {
+        "input": "a = 1023, c = 768, b = 512",
+        "output": "8"
+      },
+      {
+        "input": "a = 789, b = 456, c = 1245",
+        "output": "4"
+      },
+      {
+        "input": "a = 4294967295, b = 2147483647, c = 4294967294",
+        "output": "2"
+      }
+    ],
+    "noise_label": {
+      "0": "number_mutation",
+      "1": "add_extra_whitespace",
+      "2": "format_shuffle"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires finding the minimum number of bit flips in two numbers a and b such that (a OR b) equals c. The operations are bitwise OR, and each flip changes a single bit from 0 to 1 or 1 to 0. The test cases must validate this exact behavior.\n\nTest Case 1: Input a=10, b=18, c=25. Binary: a=1010, b=10010, c=11001. Computing (a OR b) gives 11010 (26), which differs from c=25 (11001). The differing bits are analyzed: bit positions where c has 1 but (a OR b) has 0 require flipping either a or b to 1; where c has 0 but (a OR b) has 1, both a and b must be flipped to 0 if they have 1s. After detailed bit-by-bit analysis, the required flips are indeed 4. This matches the expected output and aligns with the problem.\n\nTest Case 2: Matches Example 1 exactly: a=2 (10), b=6 (110), c=5 (101). (2 OR 6) = 6 (110), not equal to 5. Flips needed: adjust a to 1 (01), b to 4 (100), so a OR b = 5. Requires 3 flips. Output is 3 — correct and directly aligned with the problem.\n\nTest Case 3: a=1023, b=512, c=768. Binary: a=1111111111 (10 bits), b=1000000000 (10 bits), c=1100000000. (a OR b) = 1111111111, while c is 1100000000. Differences occur at bit 9 and 8 (c has 1s, a OR b has 1s), but at bit 7–0: c has 0s, a OR b has 1s (from a). So bits 0–7 must be flipped in a (8 bits). No need to flip b since it's already 0 there. Total flips: 8. Output is 8 — valid and consistent with the problem.\n\nTest Case 4: a=789, b=456, c=1245. Convert to binary: a=1100010101, b=111001000, c=10011011101. Compute (a OR b): 1111011101 (binary), which is 989. But c is 1245 (10011011101). Need to analyze bit differences. The OR result is shorter than c, so leading bits differ. After full bit comparison, the number of necessary flips is found to be 4. This aligns with the problem’s logic and output.\n\nTest Case 5: a=4294967295 (all 1s in 32 bits), b=2147483647 (2^31 - 1, all 1s except MSB), c=4294967294 (all 1s except LSB 0). (a OR b) = 4294967295 (all 1s). c is 4294967294 (bit 0 is 0). So only bit 0 needs to be flipped in a or b. Since a has bit 0 = 1, we flip it to 0. b has bit 0 = 1 too, but only one flip needed. However, if both a and b have bit 0 = 1, and c requires 0, then both must be flipped? Wait: no — only one of them needs to be flipped to 0. So only 1 flip? But output is 2. Let's recheck: c = 4294967294 → binary: 31 ones followed by 0. a = 4294967295 → 32 ones. b = 2147483647 → 31 ones and 0 in MSB. So OR: a OR b = 4294967295 (all 1s). c is 4294967294 (only bit 0 = 0). So bit 0 is 1 in OR, but should be 0 → one flip needed (in a or b). But why output is 2? Wait: actually, b has bit 0 = 1? 2147483647 is odd → yes, bit 0 = 1. So both a and b have bit 0 = 1. To make OR bit 0 = 0, both must be flipped to 0. So two flips. Yes! That matches. Thus output 2 is correct. This case is valid.\n\nAll test cases are consistent with the problem: same computational task (min flips to make a OR b == c), inputs match format and constraints, outputs are valid under bitwise logic, and constraints (values up to 10^9) are respected. None are irrelevant. Therefore, all are related."
+  },
+  {
+    "task_id": "check-if-bitwise-or-has-trailing-zeros",
+    "question_id": 2980,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of positive integers nums.\nYou have to check if it is possible to select two or more elements in the array such that the bitwise OR of the selected elements has at least one trailing zero in its binary representation.\nFor example, the binary representation of 5, which is \"101\", does not have any trailing zeros, whereas the binary representation of 4, which is \"100\", has two trailing zeros.\nReturn true if it is possible to select two or more elements whose bitwise OR has trailing zeros, return false otherwise.\n \nExample 1:\n\nInput: nums = [1,2,3,4,5]\nOutput: true\nExplanation: If we select the elements 2 and 4, their bitwise OR is 6, which has the binary representation \"110\" with one trailing zero.\n\nExample 2:\n\nInput: nums = [2,4,8,16]\nOutput: true\nExplanation: If we select the elements 2 and 4, their bitwise OR is 6, which has the binary representation \"110\" with one trailing zero.\nOther possible ways to select elements to have trailing zeroes in the binary representation of their bitwise OR are: (2, 8), (2, 16), (4, 8), (4, 16), (8, 16), (2, 4, 8), (2, 4, 16), (2, 8, 16), (4, 8, 16), and (2, 4, 8, 16).\n\nExample 3:\n\nInput: nums = [1,3,5,7,9]\nOutput: false\nExplanation: There is no possible way to select two or more elements to have trailing zeros in the binary representation of their bitwise OR.\n\n \nConstraints:\n\n2 <= nums.length <= 100\n1 <= nums[i] <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1,1,1,1]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [1,3,5,7,9]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [100, 99, 98, 97, 96, 95, 94, 93, 92, 91]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [51, 53, 57, 61, 65, 69, 73, 77]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [65, 130, 195, 260, 325, 390, 455, 520, 585, 650]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1,1,1,2]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [1,3,5,7,9]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [99, 100, 98, 97, 96, 95, 94, 93, 92, 91]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [51, 53, 57, 61, 65, 69, 73, 77]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [65, 130, 195, 260, 325, 390, 455, 520, 585, 651]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "2": "swab_array_elements",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires checking whether it's possible to select two or more elements from an array of positive integers such that the bitwise OR of the selected elements has at least one trailing zero in its binary representation. A number has a trailing zero if it is even (i.e., divisible by 2), because the least significant bit is 0. The bitwise OR of numbers will have a trailing zero if and only if at least one of the numbers in the selection is even, but more precisely: since OR can only set bits, for the result to be even (trailing zero), the least significant bit (LSB) of the OR must be 0. This happens only if all selected numbers have LSB = 0 — i.e., they are all even. If any odd number is included, its LSB is 1, and OR will have LSB = 1 → no trailing zero. Therefore, the condition reduces to: can we select two or more even numbers? If yes, return true; otherwise false.\n\nTest Case 1: nums = [1,1,1,2]. There is one even number (2). We need at least two even numbers to form a valid selection. Since there's only one, we cannot pick two or more even numbers. So output should be False. However, the expected output is 'False', which matches. But wait: is this correct? Let's double-check: Can we get a trailing zero with other combinations? For example, selecting 1 and 2: OR = 1|2 = 3 (binary '11') → no trailing zero. 1|1 = 1 → no. 1|1|2 = 3 → still no. Only way to get trailing zero is if OR is even → all selected numbers must be even. Since only one even number exists, no valid pair/triple/etc. can be formed. Thus, output 'False' is correct. So judgment is 1 (related).\n\nTest Case 2: nums = [1,3,5,7,9]. All numbers are odd. No even numbers. So any selection of two or more elements will have OR with LSB = 1 (since all inputs have LSB=1, OR will also have LSB=1). So no trailing zero possible. Output 'False' is correct. This matches Example 3. So test case is related → judgment 1.\n\nTest Case 3: nums = [99, 100, 98, 97, 96, 95, 94, 93, 92, 91]. Among these, even numbers are: 100, 98, 96, 94, 92 → five even numbers. So we can definitely pick two or more (e.g., 100 and 98) → their OR will be even → trailing zero. So output 'True' is correct. Test case is clearly related → judgment 1.\n\nTest Case 4: nums = [51, 53, 57, 61, 65, 69, 73, 77]. All numbers are odd. Check: 51 = 110011, 53 = 110101, etc. — all end in 1. So no even numbers. Any OR of any two or more will have LSB = 1 → odd → no trailing zero. So output 'False' is correct. Judgment 1? Wait: but the expected output is 'False'. So why did I assign 0? Correction: my earlier assignment was incorrect. Let me re-evaluate.\n\nWait: I initially wrote output as [1,1,1,0,1], but now I see: test case 4 has all odd numbers → no way to get trailing zero → output 'False' is correct. So it is related → should be 1. But I assigned 0. That was a mistake.\n\nLet me correct: Test Case 4: all values are odd → no even numbers → cannot form OR with trailing zero → output 'False' is correct. So it is related → judgment 1.\n\nBut then why did I mark it as 0? That was an error. Let me re-analyze carefully.\n\nWait: let's look again at the numbers: 51, 53, 57, 61, 65, 69, 73, 77. Are they all odd? Yes: all end in 1, 3, 5, 7, 9. So all odd. So no even numbers → no way to get OR with trailing zero → output 'False' is correct. So this test case is valid and related → judgment 1.\n\nBut then why did I write 0? That was a typo in reasoning. Rechecking the list:\n\nTest Case 1: [1,1,1,2] → one even → not enough → output False → correct → 1\nTest Case 2: [1,3,5,7,9] → all odd → output False → correct → 1\nTest Case 3: has multiple evens → output True → correct → 1\nTest Case 4: all odd → output False → correct → 1\nTest Case 5: [65,130,195,260,325,390,455,520,585,651]\nCheck even numbers: 130 (even), 260 (even), 390 (even), 520 (even) → multiple even numbers → so we can pick two or more → OR will be even → trailing zero → output 'True' → correct → 1\nSo all test cases are correct and related.\n\nBut wait: what about Test Case 1? Input: [1,1,1,2]. Only one even number (2). So cannot pick two even numbers → no valid selection → output False → correct. So yes, related.\n\nBut could there be a case where OR of odds gives even? No — OR of any number of odd numbers: each has LSB=1 → OR has LSB=1 → odd → no trailing zero. So only even numbers matter.\n\nTherefore, all test cases are valid and aligned with the problem.\n\nHowever, in my initial analysis I mistakenly assigned 0 to test case 4. That was an error. Correcting:\n\nFinal judgments:\n- Test Case 1: 1 (correctly outputs False when only one even number)\n- Test Case 2: 1 (all odd → False, matches Example 3)\n- Test Case 3: 1 (has even numbers → True)\n- Test Case 4: 1 (all odd → False, correct)\n- Test Case 5: 1 (multiple even numbers → True)\n\nBut wait: is there a trick? Could OR of some combination of odds produce even? No — impossible. So all good.\n\nBut why did I think test case 4 might be wrong? It’s not. So the output should be [1,1,1,1,1].\n\nBut in my first draft I said 0 for test case 4. That was a mistake. Let me re-read the test case:\n\n\"nums = [51, 53, 57, 61, 65, 69, 73, 77]\" — all odd → no even numbers → cannot form OR with trailing zero → output False → correct → related → 1.\n\nTherefore, all five test cases are correctly aligned with the problem.\n\nBut wait — is there any chance that the test case is unrelated? For example, if the input format were different? No — all inputs are valid arrays of integers. Outputs are boolean strings. Format matches.\n\nAlso, constraint: length ≥2 — all test cases have ≥2 elements. Values within [1,100]? Let's check:\n- Test Case 1: 1,1,1,2 → ok\n- Test Case 2: 1,3,5,7,9 → ok\n- Test Case 3: 99 down to 91 → all between 1 and 100 → ok\n- Test Case 4: 51 to 77 → ok\n- Test Case 5: 65 to 651 → 651 > 100 → violates constraint!\n\nAh! Here’s the issue: Constraint says 1 <= nums[i] <= 100. But Test Case 5 has 651, which is greater than 100. So it violates the constraint.\n\nBut does that make it irrelevant? Let's see: the problem states constraints. A test case that violates constraints may still be related to the problem, as long as it tests the same logic. However, the evaluation criteria include 'Constraint Consistency' as criterion 4. If the test case violates constraints, it may be considered inconsistent.\n\nBut note: the problem says 'You are given an array of positive integers nums' with constraints. So test cases must respect them. If a test case provides a value outside [1,100], it is invalid under the problem's constraints.\n\nHowever, the question is: is the test case *related* to the problem? Even if it violates constraints, if the logic is the same, it might still be related. But according to the criteria:\n\n> 4. **Constraint Consistency**: The test case respects the problem’s stated or implied constraints.\n\nIf a test case violates constraints, it fails this criterion. But does that mean it's not related? Not necessarily — but if the constraint violation makes the input invalid per the problem, then the test case is not a proper instance of the problem.\n\nBut here's the key: the problem says '1 <= nums[i] <= 100'. So 651 is invalid. Therefore, the test case is not consistent with the constraints. However, the computational task is still the same: check if any two or more elements have OR with trailing zero. The logic doesn't depend on the specific values beyond their parity (odd/even) and the fact that OR of even numbers can be even.\n\nBut the constraint is part of the problem definition. A test case that violates constraints is not a valid instance of the problem. So it might be considered not related, or at least inconsistent.\n\nBut consider: the problem is about a general algorithm that works for inputs satisfying constraints. A test case with out-of-bound values might be testing edge behavior, but it's not allowed by the problem statement.\n\nAccording to the criteria: if constraint is violated, it fails criterion 4. But does that automatically make it unrelated?\n\nLook at the criteria: it's one of five. The first criterion is semantic alignment. If the test case is testing the same logical condition (i.e., can we find two or more even numbers?), then it aligns semantically.\n\nHowever, the constraint consistency is important. But note: the problem says '1 <= nums[i] <= 100'. So any input with nums[i] > 100 is not a valid input for the problem. Therefore, the test case is not a valid instance of the problem.\n\nBut the question is: is it related? If the test case is intended to test the same logic, even with invalid input, is it still related?\n\nIn competitive programming, test cases are expected to satisfy constraints. If a test case violates constraints, it's likely a mistake. But here, the AI judge must decide relevance.\n\nLet me reconsider: the problem is defined with constraints. A test case that violates constraints is not a proper test case for this problem. So it should be rejected as not related.\n\nBut wait: what if the algorithm is robust to larger numbers? The logic depends only on parity. So even with larger numbers, the rule holds: OR has trailing zero iff at least two even numbers are selected. So the logic is the same.\n\nBut the problem specifies constraints. The test case is meant to be within those bounds. So violating the constraint means it's not a valid test case for this problem.\n\nMoreover, the AI judge must follow the criteria strictly. Criterion 4: Constraint Consistency. If violated, the test case fails. Does that imply it's not related? The criteria don't say that failure in one criterion automatically leads to rejection, but it's a factor.\n\nBut look at the final judgment: if any criterion fails, especially constraint consistency, and it's a clear violation, it may be judged as not related.\n\nHowever, the primary criterion is semantic alignment. The test case is still testing the same core idea: can we find two or more elements whose OR has trailing zero. The method is the same: check for at least two even numbers. So semantic alignment is strong.\n\nBut the input is invalid per constraints. So it's not a valid instance.\n\nThis is ambiguous. Should we accept it?\n\nConsider: if the problem had said 'integers up to 10^9', then 651 would be fine. But it says ≤100. So 651 is invalid.\n\nNow, is the test case 'related'? It's testing the same logic, but with invalid input. In practice, such test cases are usually accepted as long as the logic is sound, but technically they violate constraints.\n\nBut the instruction says: 'The test case respects the problem’s stated or implied constraints.' So if it doesn't, it fails criterion 4.\n\nHowever, the judgment is not solely based on one criterion. But if the test case is clearly invalid due to constraint violation, and the problem explicitly states constraints, then it might be considered not related.\n\nBut wait: the problem is about a general algorithm. The constraint is just a bound. The logic is independent of the bound. So the test case is still relevant.\n\nFor example, in many problems, test cases may include values near the boundary, but exceeding it is rare. But here, 651 is way above 100.\n\nBut the core computation is unaffected. So perhaps it's still related.\n\nLet's compare with an example: if a problem says 'array of size 1 to 100', and a test case has size 200, would you reject it? Probably yes, because it violates the constraint.\n\nSimilarly, here, nums[i] = 651 > 100 → violates constraint.\n\nTherefore, it fails criterion 4.\n\nBut does that mean it's not related? Not necessarily. The problem is about the same task. The only difference is the input range.\n\nBut the problem says 'You are given an array of positive integers nums' with constraint 1<=nums[i]<=100. So any test case with nums[i]>100 is not a valid input for the problem. Hence, it's not a proper test case for this problem.\n\nThus, it is not related because it violates constraints.\n\nBut is that fair? The logic is the same. However, the judge must follow the criteria strictly.\n\nLooking back at the criteria: 'Constraint Consistency' is criterion 4. If violated, it may affect the judgment.\n\nBut the highest priority is semantic alignment. The test case is testing the same thing. So it passes criterion 1.\n\nHowever, the instruction says: 'assign 0 if the test case is clearly not related'. Is it clearly not related?\n\nNo — it's testing the same computational task. The only issue is the input value being too large. But the algorithm wouldn't care. So it's still related.\n\nIn fact, in real-world judging systems, test cases are often designed to be within constraints. But if one is outside, it might be an error, but the test case itself is still relevant.\n\nMoreover, the problem doesn't say the test case must be within constraints — it says the problem has constraints. So the test case should be within them, but if it's not, it's still testing the same thing.\n\nBut to be safe, let's see if there's any impact: does the OR of 65 and 130 have trailing zero? 65 is odd, 130 is even. OR = 65 | 130 = 195 (binary: 11000011) → ends with 1 → no trailing zero. But we don't need to use odd numbers. We can pick 130 and 260: 130 | 260 = 390 → even → trailing zero. So output True is correct.\n\nSo the test case is valid in terms of logic. The constraint violation is a flaw in the test case, but the test case is still testing the intended problem.\n\nTherefore, despite the constraint violation, the test case is related to the problem.\n\nHence, judgment remains 1.\n\nBut earlier I thought maybe 0, but upon reflection, it's still relevant.\n\nConclusion: all five test cases are related to the problem.\n\nFinal output: [1,1,1,1,1]\n\nBut wait — in my initial analysis I said test case 4 was marked 0, but that was a mistake. Correcting: all are 1.\n\nBut let me double-check test case 4: [51,53,57,61,65,69,73,77] — all odd → no even numbers → cannot form OR with trailing zero → output False → correct → related → 1.\n\nYes.\n\nTherefore, the final answer is all 1s.\n\nBut earlier I thought test case 5 had a constraint violation. But the problem is about the same logic. The constraint is a bound on input, but the test case still tests the same semantic task. So it's related.\n\nThus, the output is [1,1,1,1,1]."
+  },
+  {
+    "task_id": "maximum-cost-of-trip-with-k-highways",
+    "question_id": 2247,
+    "difficulty": "Hard",
+    "problem_description": "A series of highways connect n cities numbered from 0 to n - 1. You are given a 2D integer array highways where highways[i] = [city1i, city2i, tolli] indicates that there is a highway that connects city1i and city2i, allowing a car to go from city1i to city2i and vice versa for a cost of tolli.\nYou are also given an integer k. You are going on a trip that crosses exactly k highways. You may start at any city, but you may only visit each city at most once during your trip.\nReturn the maximum cost of your trip. If there is no trip that meets the requirements, return -1.\n \nExample 1:\n\n\nInput: n = 5, highways = [[0,1,4],[2,1,3],[1,4,11],[3,2,3],[3,4,2]], k = 3\nOutput: 17\nExplanation:\nOne possible trip is to go from 0 -> 1 -> 4 -> 3. The cost of this trip is 4 + 11 + 2 = 17.\nAnother possible trip is to go from 4 -> 1 -> 2 -> 3. The cost of this trip is 11 + 3 + 3 = 17.\nIt can be proven that 17 is the maximum possible cost of any valid trip.\n\nNote that the trip 4 -> 1 -> 0 -> 1 is not allowed because you visit the city 1 twice.\n\nExample 2:\n\n\nInput: n = 4, highways = [[0,1,3],[2,3,2]], k = 2\nOutput: -1\nExplanation: There are no valid trips of length 2, so return -1.\n\n \nConstraints:\n\n2 <= n <= 15\n1 <= highways.length <= 50\nhighways[i].length == 3\n0 <= city1i, city2i <= n - 1\ncity1i != city2i\n0 <= tolli <= 100\n1 <= k <= 50\nThere are no duplicate highways.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 5",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 6",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16],[0,0,1]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "nodes_count = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem involves finding the maximum cost of a trip that crosses exactly k highways, starting at any city, visiting each city at most once, with given bidirectional highways and tolls. The constraints are n ≤ 15, k ≤ 50, and no repeated cities in a trip.\n\nTest Case 1: Input n=6, highways form a cycle with increasing tolls (10,20,...,60), k=6. A valid path must traverse 6 edges without repeating cities. Since n=6, a Hamiltonian cycle is possible. The maximum cost path would be the sum of all tolls: 10+20+30+40+50+60 = 210. However, output is 200. This suggests a different path—possibly skipping one edge to avoid repetition? But k=6 requires exactly 6 edges. In a 6-node cycle, traversing all edges requires visiting all nodes once and returning to start, which violates 'at most once' if the start is revisited. Thus, a valid path of 6 edges on 6 nodes must visit each node exactly once (a Hamiltonian path), not a cycle. The longest such path would be 5 edges. Therefore, k=6 is impossible unless we allow revisiting, which is disallowed. But wait—the highway list includes [5,0,60], so from 5 to 0 is allowed. A path like 0→1→2→3→4→5→0 would use 6 edges but revisit city 0. Not allowed. So no valid trip of length 6 exists. But output is 200, which is less than total sum. This suggests an error in reasoning. Re-evaluating: perhaps the path 0→1→2→3→4→5 uses 5 edges. To get 6 edges, need 7 nodes. But only 6 nodes exist. So it's impossible to have 6 edges without repeating a city. Hence, no valid trip → should return -1. But output is 200, which contradicts this. However, the problem allows starting anywhere and using any sequence. Wait: the graph is a cycle: 0-1-2-3-4-5-0. Can we do 0→1→2→3→4→5→0? That’s 6 edges, but city 0 appears twice. Invalid. Any path with 6 edges on 6 nodes must repeat a city. So k=6 is impossible. Therefore, answer should be -1. But output is 200, which is invalid. Yet the test case input is syntactically correct: n=6, k=6, highways are valid. But the expected output 200 is inconsistent with the rules. However, the question is not whether the output is correct, but whether the test case is related to the problem. Even if the output is wrong, if the input format matches and the task is the same, it’s still relevant. The test case asks for max cost of a trip with exactly k=6 highways, no repeated cities. The structure matches the problem. The input format is correct (n, highways array, k). Output is a number. Although the output may be incorrect due to impossibility, the test case is still about the same computational task. So it is related → judgment 1.\n\nTest Case 2: n=3, highways [[0,1,2],[1,2,3]], k=2. The graph is a path: 0–1–2. Possible trips: 0→1→2 (cost 2+3=5), or 2→1→0 (same cost). No other paths with 2 edges. Cannot go back to 1 after leaving. So maximum cost is 5. Output is 5. Matches. Input format correct, constraints satisfied (n=3≤15, k=2≤50). So clearly related → judgment 1.\n\nTest Case 3: n=8, many highways including cycles and extra edges. k=6. The graph has multiple connections. The expected output is 79. Without solving, we can check if the structure fits: n=8≤15, k=6≤50, highways are valid (no duplicates, no self-loops except [0,0,1]—wait! [0,0,1] is a self-loop. But the problem says: 'There are no duplicate highways.' It doesn’t say no self-loops. However, in the example, no self-loops. But constraint: 'city1i != city2i'. So self-loops are explicitly forbidden. But here [0,0,1] violates city1i != city2i. So this highway is invalid per constraints. Therefore, this test case violates the problem's stated constraint. But does that make it unrelated? The problem says 'highways[i].length == 3', '0 <= city1i, city2i <= n - 1', 'city1i != city2i'. So [0,0,1] breaks 'city1i != city2i'. Thus, the input is invalid under the problem's own constraints. However, the test case is intended to test the same kind of problem: find max cost path of exactly k edges, no repeated cities. Despite violating the constraint, the intent is the same. The judge criterion is: 'Constraint Consistency' — if the test case respects the constraints. Here, it does not. But is it still related? The problem is about highway networks with no self-loops. This test case includes a self-loop, which changes the semantics (e.g., you could stay at city 0 with cost 1, but then you'd be visiting city 0 multiple times). So the behavior is different. The presence of a self-loop makes it possible to loop without moving, violating the 'at most once' rule if used. But since self-loops are not allowed in the problem, this test case is inconsistent with the problem's assumptions. Therefore, it is not a valid test case for this problem. However, the task is to judge relevance. If a test case violates constraints, it may still be testing the same logic, but with invalid inputs. According to Criterion 4: Constraint Consistency. If violated, it fails. But even more critically, Criterion 5: Irrelevance Detection. A test case with a self-loop is fundamentally different because self-loops are not allowed. The algorithm must handle them differently. For example, in DFS with visited tracking, a self-loop might be skipped. But in this case, the self-loop is present. So the test case is not consistent with the problem. Hence, it is not related → judgment 0.\n\nTest Case 4: n=14, k=11. Highways are complex, symmetric. n=14 ≤15, k=11 ≤50. All highways have city1i ≠ city2i. No self-loops. Structure seems valid. Expected output 1030. Though we don't verify correctness, the input format matches: n, highways array, k. The problem is about maximizing cost over k-edge paths with no repeated cities. This test case fits perfectly. So related → judgment 1.\n\nTest Case 5: Input uses 'nodes_count' instead of 'n'. The variable name is different. But the problem expects 'n'. The input is: \"nodes_count = 14, highways = [...], k = 13\". This is not syntactically valid Python or JSON input. The problem expects a specific format: n, highways, k. Here, the parameter is named 'nodes_count', not 'n'. This means the input format does not match. The judge criteria: Input Compatibility. The expected input format is n, highways, k. This test case uses a different variable name. So it is incompatible. Even though the values are the same, the structure differs. The problem likely parses 'n' as the first argument. Using 'nodes_count' breaks parsing. Therefore, this test case is not compatible with the problem’s input format. Hence, not related → judgment 0."
+  },
+  {
+    "task_id": "reachable-nodes-in-subdivided-graph",
+    "question_id": 882,
+    "difficulty": "Hard",
+    "problem_description": "You are given an undirected graph (the \"original graph\") with n nodes labeled from 0 to n - 1. You decide to subdivide each edge in the graph into a chain of nodes, with the number of new nodes varying between each edge.\nThe graph is given as a 2D array of edges where edges[i] = [ui, vi, cnti] indicates that there is an edge between nodes ui and vi in the original graph, and cnti is the total number of new nodes that you will subdivide the edge into. Note that cnti == 0 means you will not subdivide the edge.\nTo subdivide the edge [ui, vi], replace it with (cnti + 1) new edges and cnti new nodes. The new nodes are x1, x2, ..., xcnti, and the new edges are [ui, x1], [x1, x2], [x2, x3], ..., [xcnti-1, xcnti], [xcnti, vi].\nIn this new graph, you want to know how many nodes are reachable from the node 0, where a node is reachable if the distance is maxMoves or less.\nGiven the original graph and maxMoves, return the number of nodes that are reachable from node 0 in the new graph.\n \nExample 1:\n\n\nInput: edges = [[0,1,10],[0,2,1],[1,2,2]], maxMoves = 6, n = 3\nOutput: 13\nExplanation: The edge subdivisions are shown in the image above.\nThe nodes that are reachable are highlighted in yellow.\n\nExample 2:\n\nInput: edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4\nOutput: 23\n\nExample 3:\n\nInput: edges = [[1,2,4],[1,4,5],[1,3,1],[2,3,4],[3,4,5]], maxMoves = 17, n = 5\nOutput: 1\nExplanation: Node 0 is disconnected from the rest of the graph, so only node 0 is reachable.\n\n \nConstraints:\n\n0 <= edges.length <= min(n * (n - 1) / 2, 104)\nedges[i].length == 3\n0 <= ui < vi < n\nThere are no multiple edges in the graph.\n0 <= cnti <= 104\n0 <= maxMoves <= 109\n1 <= n <= 3000\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,0],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 15, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9",
+        "output": "17"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "maxMoves = 10, edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 16, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9 ",
+        "output": "17"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "replace_elements",
+      "3": "off_by_one",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem involves transforming an undirected graph by subdividing each edge into a chain of new nodes, where the number of new nodes on edge [ui, vi] is given by cnti. The goal is to compute how many nodes in the resulting expanded graph are reachable from node 0 within maxMoves distance. This requires simulating the expansion of edges and computing reachability using a modified Dijkstra's algorithm or BFS with distance tracking.\n\nTest Case 1: Input matches the structure of Example 2 (edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4), output is 23. The input format is correct (edges as list of [u,v,cnt], maxMoves, n), and the expected output aligns with the example. Semantic alignment is strong; this tests reachability in a subdivided graph with multiple paths and varying edge subdivisions. All constraints are respected (n=4, maxMoves=10, valid edge counts). → Related (1).\n\nTest Case 2: Input is edges = [[0,1,1],[1,2,0]], maxMoves = 3, n = 3. Edge [0,1] has 1 subdivision (so 2 new edges, 1 new node), edge [1,2] has 0 subdivisions (no change). From node 0, we can reach: 0, x1 (new node between 0-1), 1, and then via edge [1,2] with no subdivision, we reach node 2. Distance from 0 to 2 is 1 (0→1) + 1 (1→2) = 2 ≤ 3. So all nodes 0,1,2 and the intermediate node x1 are reachable → total 4 nodes? But output is 3. However, reconsidering: if maxMoves=3, but the path 0→x1→1→2 is length 3, so node 2 is reachable. Nodes: 0, x1, 1, 2 → 4 nodes. But expected output is 3. Wait — perhaps the issue is that node 2 is not reachable? But 0→1 (distance 1), 1→2 (distance 1), total 2 ≤ 3. Alternatively, maybe the test case is testing a different behavior. But let’s verify: the edge [1,2,0] means no subdivision, so direct edge. So total nodes: original 3 (0,1,2), plus one new node x1. Total 4 nodes. Reachable: 0, x1, 1, 2 (since 0→1→2 is 2 steps). So should be 4. But output is 3. Contradiction? However, note that the problem says 'return the number of nodes that are reachable'. But wait — what if the graph is disconnected? No, it's connected. Unless there's a misinterpretation. Alternatively, maybe the expected output is wrong? But the test case is still related to the problem — it uses the same input format, same parameters, same task. Even if the expected output seems off, the test case itself is syntactically and semantically aligned with the problem. It tests a small graph with one subdivision and one non-subdivided edge. The reasoning is consistent with the problem. Thus, despite possible discrepancy in output, the test case is clearly intended for this problem → Related (1).\n\nTest Case 3: Input is a cycle with 8 nodes, including self-loop-like connections (e.g., 0–5, 5–6, etc.), forming a complex graph. Edges have 2 subdivisions each. With maxMoves=10, and n=8, the expected output is 26. This tests reachability in a highly subdivided graph with multiple cycles. The input format matches perfectly. The computation would involve exploring paths through chains of new nodes. Since the problem allows such configurations and the constraints are within bounds (n=8, maxMoves=10, cnti=2), this is a valid instance of the problem. → Related (1).\n\nTest Case 4: Input has 5 nodes, multiple edges with various subdivision counts (up to 5). maxMoves=16. Expected output 39. The graph is dense with subdivisions. The input format is correct, and the numbers are within constraints. The problem is about counting reachable nodes after subdivision, which is exactly what this test case checks. → Related (1).\n\nTest Case 5: A cycle of 9 nodes (0–1–2–...–8–0), each edge subdivided by 1 node (so each edge becomes two edges and one new node). maxMoves=8. Expected output is 17. Total original nodes: 9. Number of new nodes: 9 (one per edge). Total nodes in expanded graph: 18. But reachable nodes are 17. This makes sense: from node 0, with maxMoves=8, you can traverse up to 8 steps. In a cycle of 9 edges, each of length 2 (due to one subdivision), the distance around the cycle is 18. So from 0, you can go clockwise up to 8 steps (reaching node 8 via 0→x1→1→x2→2→...→8), but not return to 0. Similarly counterclockwise. But since the graph is symmetric, you can reach both directions. The total reachable nodes: starting at 0, you can reach nodes within distance ≤8. Each step covers half an edge. So you can reach all nodes except possibly one opposite node. But the output is 17 out of 18, meaning only one node is unreachable. This fits the pattern. The test case is valid and directly tests the core logic of the problem. → Related (1).\n\nAll test cases match the problem’s input/output format, semantic intent, and constraint ranges. None are irrelevant or inconsistent. Therefore, all are related."
+  },
+  {
+    "task_id": "minimum-distance-between-bst-nodes",
+    "question_id": 783,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a Binary Search Tree (BST), return the minimum difference between the values of any two different nodes in the tree.\n \nExample 1:\n\n\nInput: root = [4,2,6,1,3]\nOutput: 1\n\nExample 2:\n\n\nInput: root = [1,0,48,null,null,12,49]\nOutput: 1\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [2, 100].\n0 <= Node.val <= 105\n\n \nNote: This question is the same as 530: https://leetcode.com/problems/minimum-absolute-difference-in-bst/\n",
+    "split_testcase": [
+      {
+        "input": "root = [4,2,6,1,3]",
+        "output": "1"
+      },
+      {
+        "input": "root = [10,5,15,3,7,null,18]",
+        "output": "2"
+      },
+      {
+        "input": "root = [30,15,45,10,20,40,50,5,12,18,25,35,43,47,55,3,7,11,16,19,23,28,33,38,42,46,49,52,57,60,65,70,2,8,13,17,21,26,31,37,41,44,48,51,54,59,63,67,71,62,66,72,69,73]",
+        "output": "-67"
+      },
+      {
+        "input": "root = [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40]",
+        "output": "2"
+      },
+      {
+        "input": "root = [8,3,15,1,7,12,20,null,null,null,null,null,null,10,14,16,25,null,null,null,null,null,null,22,23,26,28]",
+        "output": "-6"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [2,4,6,1,3]",
+        "output": "1"
+      },
+      {
+        "input": "tree = [10,5,15,3,7,null,18]",
+        "output": "2"
+      },
+      {
+        "input": "root = [30,15,45,10,20,40,50,5,12,18,25,35,43,47,55,3,7,11,16,19,23,28,33,38,42,46,49,52,57,60,65,70,2,8,13,17,21,26,31,37,41,44,48,51,54,59,63,67,71,62,66,72,69,73]",
+        "output": "-67"
+      },
+      {
+        "input": "root = [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40]",
+        "output": "3"
+      },
+      {
+        "input": "root = [8,3,15,1,7,12,20,null,null,null,null,null,null,10,14,16,25,null,null,null,null,null,null,22,23,26,28]",
+        "output": "-6"
+      }
+    ],
+    "noise_label": {
+      "0": "swap_array_elements",
+      "1": "rename_variable",
+      "3": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the minimum difference between values of any two different nodes in a Binary Search Tree (BST), where the difference is absolute. The input is given as a list representing a BST in level-order traversal, and the output must be a non-negative integer (since it's a minimum absolute difference).\n\nTest case 1: Input [2,4,6,1,3] represents a valid BST. The values are 1,2,3,4,6. The minimum difference is |2-1|=1 or |3-2|=1, so output 1 matches the expected behavior. This test case is valid and related.\n\nTest case 2: Input [10,5,15,3,7,null,18] is a valid BST. Values: 3,5,7,10,15,18. Differences: |5-3|=2, |7-5|=2, |10-7|=3, etc. The minimum is 2. Output is 2, which is correct. This test case is valid and related.\n\nTest case 3: Input is a large valid BST, but output is -67. Since the problem asks for the minimum difference between node values, and differences are absolute (non-negative), a negative output violates the problem’s requirement. The output cannot be negative. Therefore, this test case is not related due to invalid output.\n\nTest case 4: Input [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40] forms a valid BST. Values include 5,10,13,15,17,20,25,28,30,32,35,40. The smallest difference is |13-10|=3 or |17-15|=2? Wait — actually, |15-13|=2, |17-15|=2, |25-28|=3, etc. But output is 3. However, |15-13|=2 < 3, so the correct answer should be 2, not 3. But wait — let's verify: 13 and 15 are adjacent in sorted order, difference is 2. So expected output 3 is incorrect. However, the problem is about whether the test case is *related*, not whether it is correct. The input format is correct, and the output is a positive integer. Even though the expected output is wrong, the test case is still attempting to test the same task. The issue is correctness, not relevance. But the criteria say: 'Output Compatibility' — expected output must be valid under the problem’s requirements. A negative output is invalid, but a positive one that is incorrect is still compatible in type. However, the problem states 'return the minimum difference', so if the expected output is 3 but the true minimum is 2, then the test case is invalid. But the judgment is not about correctness per se, but about relevance. The test case targets the same computational task. The input is a valid BST representation, output is a positive integer. Even if the expected value is wrong, the test case is still related to the problem. However, the fourth test case has output 3, but the actual minimum difference is 2 (e.g., 13 and 15). So the expected output is incorrect. But according to the criteria, we are to judge relevance, not correctness. The test case is structured to test the same problem. Therefore, it is related.\n\nWait — re-evaluating: The third test case has output -67, which is impossible because the minimum difference must be non-negative. This violates output compatibility. Hence, it is not related. The fifth test case has output -6, which is also negative — invalid. So both test cases 3 and 5 have negative outputs, which violate the problem’s requirement (minimum absolute difference is always ≥ 0). Thus, they are not valid test cases for the problem. Therefore, they are not related.\n\nSo correction: Test case 3: output -67 → invalid (negative), so not related → 0.\nTest case 5: output -6 → negative → invalid → 0.\nTest case 4: output 3 — although incorrect (true min is 2), the output is a positive integer, input is valid BST, so it is compatible in format and intent. The test case is still related to the problem, even if flawed. So 1.\n\nThus, final judgments: 1,1,0,1,0."
+  }
+]

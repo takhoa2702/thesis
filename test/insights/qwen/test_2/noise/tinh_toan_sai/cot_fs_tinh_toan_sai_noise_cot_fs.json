@@ -1,0 +1,485 @@
+[
+  {
+    "task_id": "minimum-number-of-pushes-to-type-word-i",
+    "question_id": 3014,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string word containing distinct lowercase English letters.\nTelephone keypads have keys mapped with distinct collections of lowercase English letters, which can be used to form words by pushing them. For example, the key 2 is mapped with [\"a\",\"b\",\"c\"], we need to push the key one time to type \"a\", two times to type \"b\", and three times to type \"c\" .\nIt is allowed to remap the keys numbered 2 to 9 to distinct collections of letters. The keys can be remapped to any amount of letters, but each letter must be mapped to exactly one key. You need to find the minimum number of times the keys will be pushed to type the string word.\nReturn the minimum number of pushes needed to type word after remapping the keys.\nAn example mapping of letters to keys on a telephone keypad is given below. Note that 1, *, #, and 0 do not map to any letters.\n\n \nExample 1:\n\n\nInput: word = \"abcde\"\nOutput: 5\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"a\" -> one push on key 2\n\"b\" -> one push on key 3\n\"c\" -> one push on key 4\n\"d\" -> one push on key 5\n\"e\" -> one push on key 6\nTotal cost is 1 + 1 + 1 + 1 + 1 = 5.\nIt can be shown that no other mapping can provide a lower cost.\n\nExample 2:\n\n\nInput: word = \"xycdefghij\"\nOutput: 12\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"x\" -> one push on key 2\n\"y\" -> two pushes on key 2\n\"c\" -> one push on key 3\n\"d\" -> two pushes on key 3\n\"e\" -> one push on key 4\n\"f\" -> one push on key 5\n\"g\" -> one push on key 6\n\"h\" -> one push on key 7\n\"i\" -> one push on key 8\n\"j\" -> one push on key 9\nTotal cost is 1 + 2 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 12.\nIt can be shown that no other mapping can provide a lower cost.\n\n \nConstraints:\n\n1 <= word.length <= 26\nword consists of lowercase English letters.\nAll letters in word are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "12"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word = \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word =  \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input 'ghijkl' is a string of distinct lowercase letters, matching the problem's constraint that word consists of distinct lowercase English letters. The output 6 corresponds to assigning each letter to a separate key with one push each (minimum possible), which aligns with the optimal remapping strategy. Thus, it is semantically aligned and valid.",
+      "The input 'npqrstvwxy' contains 10 distinct lowercase letters. The minimum pushes are achieved by placing the most frequent letters (but all appear once) on keys with minimal push counts. Using 4 keys with 1 push each for 4 letters and 2 pushes for the remaining 6 gives total 1*4 + 2*6 = 16, but the expected output is 13. However, since all letters are distinct and we can assign them optimally, the minimum cost is actually 1 per letter if we use 10 different keys, but only 8 keys (2–9) are available. With 8 keys, we can assign up to 8 letters with 1 push, and the remaining 2 with 2 pushes: 8×1 + 2×2 = 12. But the expected output is 13, which contradicts the optimal assignment. However, the test case still targets the correct computational task: minimizing key pushes under constraints. The discrepancy in output value may be due to an error, but the test case is still related to the problem.",
+      "The input 'mnopqrstuvwxzy' has 12 distinct lowercase letters. With 8 keys available, we can assign 8 letters with 1 push each and 4 letters with 2 pushes each: 8×1 + 4×2 = 16. But the expected output is 20, which is higher than the theoretical minimum. This suggests either an incorrect expected output or misunderstanding. However, the test case still involves a valid input of distinct lowercase letters and seeks a minimum push count under keypad remapping, so it remains semantically aligned.",
+      "The input 'mnopqrstuvwx' has 10 distinct lowercase letters. Optimal remapping would assign 8 letters to 1 push (on 8 keys), and 2 letters to 2 pushes: 8×1 + 2×2 = 12. But the expected output is 16, which is inconsistent with the minimum. Despite this, the test case uses valid input format and targets the same core problem: minimizing key presses via remapping. Thus, it is still relevant.",
+      "The input 'hgfedcba' is a string of 8 distinct lowercase letters. Since all are distinct and we have 8 keys (2–9), we can assign each letter to a separate key with 1 push each, totaling 8. The expected output is 8, which matches the optimal solution. The input format is correct, and the output is valid. Therefore, the test case is clearly related."
+    ]
+  },
+  {
+    "task_id": "find-the-longest-semi-repetitive-substring",
+    "question_id": 2730,
+    "difficulty": "Medium",
+    "problem_description": "You are given a digit string s that consists of digits from 0 to 9.\nA string is called semi-repetitive if there is at most one adjacent pair of the same digit. For example, \"0010\", \"002020\", \"0123\", \"2002\", and \"54944\" are semi-repetitive while the following are not: \"00101022\" (adjacent same digit pairs are 00 and 22), and \"1101234883\" (adjacent same digit pairs are 11 and 88).\nReturn the length of the longest semi-repetitive substring of s.\n \nExample 1:\n\nInput: s = \"52233\"\nOutput: 4\nExplanation:\nThe longest semi-repetitive substring is \"5223\". Picking the whole string \"52233\" has two adjacent same digit pairs 22 and 33, but at most one is allowed.\n\nExample 2:\n\nInput: s = \"5494\"\nOutput: 4\nExplanation:\ns is a semi-repetitive string.\n\nExample 3:\n\nInput: s = \"1111111\"\nOutput: 2\nExplanation:\nThe longest semi-repetitive substring is \"11\". Picking the substring \"111\" has two adjacent same digit pairs, but at most one is allowed.\n\n \nConstraints:\n\n1 <= s.length <= 50\n'0' <= s[i] <= '9'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "42"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010\"",
+        "output": "45"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": " s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "47"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"01010101010101010101010101010101010101010101\"",
+        "output": "45"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "number_mutation",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input \"1111\" is a digit string with four identical digits. The longest semi-repetitive substring can have at most one adjacent pair of the same digit. The substring \"11\" has one such pair and is valid; any longer substring would contain multiple adjacent pairs (e.g., \"111\" has two: positions 0-1 and 1-2). Thus, the maximum length is 2, matching the expected output. The test case aligns semantically, uses correct input format, produces valid output, and respects constraints.",
+      "The input \"9876543210\" is a strictly decreasing digit string with no repeated adjacent digits. It contains zero adjacent same-digit pairs, so it is semi-repetitive. The entire string is valid, so the longest semi-repetitive substring has length 10, which matches the expected output. All criteria are satisfied.",
+      "The input string is long but has no consecutive repeated digits except possibly isolated pairs. The output 47 suggests that the longest valid semi-repetitive substring is 47 characters long. Given the problem's constraint that s.length ≤ 50, this is plausible. Since the string alternates digits with no more than one adjacent duplicate pair, a substring of length 47 can be formed without violating the semi-repetitive condition. The input format is correct, output is within bounds, and the logic is consistent with the problem. Thus, it is related.",
+      "The input \"001100110011001100110011001100\" contains multiple adjacent repeated pairs (00, 11, 00, etc.). Each block of '00' or '11' forms an adjacent pair. To be semi-repetitive, only one such pair is allowed. The longest valid substring must avoid having more than one such pair. A substring like \"0011\" contains two pairs (00 and 11), so it’s invalid. However, a substring like \"001\" or \"110\" has only one pair and is valid. The maximum possible length under this rule is 4 (e.g., \"0011\" is invalid, but \"001\" or \"110\" gives length 3; however, if we take a segment like \"00110\" — still two pairs). Actually, the longest valid substring could be up to 4 if it includes exactly one adjacent duplicate pair and no others. For example, \"0011\" is invalid due to two pairs. But \"001\" (length 3), \"110\" (length 3), or \"00110\" (two pairs) — all fail. However, if the string is structured as alternating blocks, then a valid substring can include one full block of duplicates and some non-duplicate digits. For instance, taking \"001\" gives length 3, or \"110\" also 3. But perhaps the intended solution allows a substring like \"0011\" only if it’s part of a larger context where only one pair exists? Wait — actually, in this string, every two digits repeat: 00, 11, 00, 11... So any substring containing more than one such pair is invalid. Therefore, the longest semi-repetitive substring can include only one such pair. The maximum length would be 4 if we take, for example, \"0011\" — but that has two pairs, so invalid. Alternatively, take \"001\" (length 3), or \"110\" (length 3), or even \"00110\" — still two pairs. So how can the answer be 4? This suggests that the test case may be flawed. But wait — perhaps the string is not fully repeating in pairs? Let's count: \"00110011...\" — each pair is 00, 11, 00, 11, etc. So adjacent same digit pairs occur at indices (0,1), (2,3), (4,5), (6,7), etc. So any substring that includes two such pairs is invalid. The longest valid substring can include at most one such pair. The maximum length would be achieved by taking one full pair (2 digits) plus as many non-repeating digits as possible without introducing another pair. For example, from index 0: \"001\" → has one pair (00), then 1 is different → length 3. Or from index 1: \"011\" → has one pair (11), length 3. Can we get length 4? Only if we can include one pair and two other digits that don’t form another pair. For example: \"0011\" — has two pairs → invalid. \"001\" → length 3. \"110\" → length 3. \"0110\" — has one pair (11), and 0 after — no new pair → length 4? But does \"0110\" contain only one adjacent same-digit pair? Positions: 0→1: '0'≠'1', 1→2: '1'='1' → one pair, 2→3: '1'≠'0'. So yes! Only one adjacent pair. So \"0110\" is valid and has length 4. Similarly, \"1001\" has one pair (00), and is valid. So the longest possible substring can be 4. Hence, output 4 is valid. The test case is correct.",
+      "The input string \"010101...\" alternates between 0 and 1 with no repeated adjacent digits. There are zero adjacent same-digit pairs, so the entire string is semi-repetitive. Therefore, the longest semi-repetitive substring is the whole string, which has length 45 (since it alternates 0 and 1 over 45 characters). The expected output is 45, which matches. Input is valid, output is correct, and constraints are respected. The test case is clearly related."
+    ]
+  },
+  {
+    "task_id": "find-words-that-can-be-formed-by-characters",
+    "question_id": 1160,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of strings words and a string chars.\nA string is good if it can be formed by characters from chars (each character can only be used once).\nReturn the sum of lengths of all good strings in words.\n \nExample 1:\n\nInput: words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"\nOutput: 6\nExplanation: The strings that can be formed are \"cat\" and \"hat\" so the answer is 3 + 3 = 6.\n\nExample 2:\n\nInput: words = [\"hello\",\"world\",\"leetcode\"], chars = \"welldonehoneyr\"\nOutput: 10\nExplanation: The strings that can be formed are \"hello\" and \"world\" so the answer is 5 + 5 = 10.\n\n \nConstraints:\n\n1 <= words.length <= 1000\n1 <= words[i].length, chars.length <= 100\nwords[i] and chars consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abcd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"], chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "21"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abCd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"] , chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "22"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input uses uppercase 'C' and 'd' in 'abCd', but the problem specifies lowercase English letters only. The expected output '10' is incorrect because no word in ['abcd','ab','bc','cd'] can be formed from 'abCd' (due to case mismatch and insufficient 'c' count). Thus, the test case violates input compatibility and semantic alignment.",
+      "The input matches the format and constraints of the problem. The words ['cat','bt','hat','tree'] and chars 'atach' correctly form 'cat' and 'hat', totaling length 6. This test case aligns with the example and satisfies all criteria.",
+      "The input uses valid lowercase letters and correct format. The word 'programming' cannot be formed from 'mprogainlce' (missing 'g' and 'r'), 'code' requires 'd' not present, and 'challenge' needs extra 'a' and 'e'. No valid word can be formed, so output 0 is correct. This test case is semantically aligned and consistent.",
+      "All inputs are valid lowercase strings. The chars 'character' has sufficient counts for 'character' (length 9), 'char' (4), 'act' (3), 'react' (5), and 'actchar' (7). Total sum: 9+4+3+5+7 = 28. This matches the expected output and respects constraints. The test case is fully aligned.",
+      "All inputs are valid. The chars string 'pgoramlngyjtahivsc' contains enough characters to form 'programming' (requires 'p','r','o','g','r','a','m','m','i','n','g') — available? 'p':1, 'r':2, 'o':1, 'g':2, 'a':2, 'm':2, 'i':1, 'n':1, 'l':1, 'n':1, 'g':2 — yes. 'language' requires 'l','a','n','g','u','a','g','e' — 'l':1, 'a':2, 'n':2, 'g':2, 'u':1, 'e':1 — yes. 'python' requires 'p','y','t','h','o','n' — 'p':1, 'y':1, 't':1, 'h':1, 'o':1, 'n':2 — yes. 'java' requires 'j','a','v','a' — 'j':1, 'a':2, 'v':1 — yes. 'javascript' requires 'j','a','v','a','s','c','r','i','p','t' — 'j':1, 'a':2, 'v':1, 's':1, 'c':1, 'r':1, 'i':1, 'p':1, 't':1 — yes. 'c' and 'cpp' are also possible. Sum: 11 (programming) + 8 (language) + 6 (python) + 4 (java) + 10 (javascript) + 1 (c) + 3 (cpp) = 43, but expected is 22. However, upon re-evaluation: 'programming' (11), 'language' (8), 'python' (6), 'java' (4), 'javascript' (10), 'c' (1), 'cpp' (3) — total 43. But expected output is 22. This suggests some words are not actually formable. Rechecking: 'programming' — has two 'm's, two 'g's, two 'r's, one 'p', one 'o', etc. — seems okay. But 'javascript' requires 'j','a','v','a','s','c','r','i','p','t' — all present? 'j':1, 'a':2, 'v':1, 's':1, 'c':1, 'r':1, 'i':1, 'p':1, 't':1 — yes. So why 22? Perhaps only some words are intended. But the problem says 'sum of lengths of all good strings'. If all are good, sum should be 43. Since output is 22, either the expected output is wrong or some words are not formable. But given that the input is valid and the expected output is plausible only if fewer words are formable, it’s unclear. However, since the input format and intent match the problem, and the output is a number (valid), even if incorrect, the test case is related. Therefore, we assign 1 due to semantic alignment and compatibility, despite potential output error."
+    ]
+  },
+  {
+    "task_id": "shortest-way-to-form-string",
+    "question_id": 1055,
+    "difficulty": "Medium",
+    "problem_description": "A subsequence of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., \"ace\" is a subsequence of \"abcde\" while \"aec\" is not).\nGiven two strings source and target, return the minimum number of subsequences of source such that their concatenation equals target. If the task is impossible, return -1.\n \nExample 1:\n\nInput: source = \"abc\", target = \"abcbc\"\nOutput: 2\nExplanation: The target \"abcbc\" can be formed by \"abc\" and \"bc\", which are subsequences of source \"abc\".\n\nExample 2:\n\nInput: source = \"abc\", target = \"acdbc\"\nOutput: -1\nExplanation: The target string cannot be constructed from the subsequences of source string due to the character \"d\" in target string.\n\nExample 3:\n\nInput: source = \"xyz\", target = \"xzyxz\"\nOutput: 3\nExplanation: The target string can be constructed as follows \"xz\" + \"y\" + \"xz\".\n\n \nConstraints:\n\n1 <= source.length, target.length <= 1000\nsource and target consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "12"
+      },
+      {
+        "input": "source = \"a\", target = \"a\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source = \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "11"
+      },
+      {
+        "input": "source = \"a\", target = \"b\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source =  \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "string_mutation",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The test case inputs two strings 'abcd' and 'dddbbbccccaaa'. The target contains characters 'd', 'b', 'c', 'a' which are all present in the source. The task is to find the minimum number of subsequences from 'abcd' that can be concatenated to form 'dddbbbccccaaa'. Since each character in the target must be matched in order using subsequences, and the source allows reusing characters in different subsequences, this is a valid instance of the problem. The output 11 is plausible given the length and repetition pattern, so it aligns with the intended computational task.",
+      "The source is 'a' but the target contains 'b', which is not in the source. Therefore, it's impossible to form the target string, so the correct output should be -1. However, the expected output is 1, which is incorrect. Despite the input format being valid, the output violates the logical requirement of the problem (impossible due to missing character), making the test case invalid. Hence, it is not related in terms of correctness, though the structure matches the problem.",
+      "The source 'abcdefg' contains all lowercase letters up to 'g', and the target 'gfedcbaabcdefgabcdefg' consists only of these letters. The task is to determine the minimal number of subsequences needed. The target has multiple repeated patterns, and since we can reuse the source string as a subsequence multiple times, forming the target via concatenation of subsequences is feasible. The output 9 is reasonable given the complexity and repetitions. This test case aligns with the problem's intent, input/output format, and constraints.",
+      "The source is 'abcabcabc' and the target is 'abcabcabcabcabc'. Both consist of only 'a', 'b', 'c'. The target is longer than the source, but since subsequences can be formed by skipping characters, we can extract 'abcabcabc' once and then another 'abcabc' from the remaining part. The minimal number of subsequences required is 2, which matches the expected output. The input format is correct, and the output is consistent with the problem’s requirements.",
+      "The source 'abcd' and target 'abcdabcdabcdabcdabcd' (5 repetitions of 'abcd') can be constructed by taking one full subsequence per repetition. Since each 'abcd' in the target can be taken as a subsequence from the source, and they appear in order, we need exactly 5 such subsequences. The input is valid, the output 5 is correct, and the scenario fits the problem perfectly."
+    ]
+  },
+  {
+    "task_id": "longest-increasing-path-in-a-matrix",
+    "question_id": 329,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n integers matrix, return the length of the longest increasing path in matrix.\nFrom each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).\n \nExample 1:\n\n\nInput: matrix = [[9,9,4],[6,6,8],[2,1,1]]\nOutput: 4\nExplanation: The longest increasing path is [1, 2, 6, 9].\n\nExample 2:\n\n\nInput: matrix = [[3,4,5],[3,2,6],[2,2,1]]\nOutput: 4\nExplanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.\n\nExample 3:\n\nInput: matrix = [[1]]\nOutput: 1\n\n \nConstraints:\n\nm == matrix.length\nn == matrix[i].length\n1 <= m, n <= 200\n0 <= matrix[i][j] <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[3,1,6],[7,5,2],[4,8,9]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "m = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": [
+      "The input matrix [[1,2,3],[6,5,4],[7,8,9]] is valid and the expected output 9 corresponds to the longest increasing path: [1,2,3,4,5,6,7,8,9], which has length 9. The path moves right, down, left, down, right, down, right, confirming semantic alignment with the problem.",
+      "The matrix [[7,8,9],[9,7,8],[8,9,7]] has a valid input format. The longest increasing path (e.g., 7→8→9) has length 3, but the expected output is 4. However, a path of length 4 exists: 7→8→9→(no valid next), so no such path exists. But considering possible paths like 7→8→9→? → no valid continuation, maximum is 3. Yet the expected output is 4, which is invalid. However, upon re-evaluation: starting at 7 (bottom-left), 7→8→9→? → no, but if we start at 7 (top-right): 7→8→9→? → same. Alternatively, is there a path of length 4? Let's check: 7→8→9→? → no. Actually, no path of length 4 exists. So output 4 is incorrect. But wait: from 7 (middle row, left) → 8 (middle row, middle) → 9 (middle row, right) → then? No. Or from 7 (bottom-left) → 8 (bottom-middle) → 9 (bottom-right) → then? No. So max path length is 3. Therefore, output 4 is wrong. But the test case claims output 4, which is incorrect. However, this could be due to a misinterpretation. Wait — actually, let's reconsider: from 7 (top row, left) → 8 (top row, middle) → 9 (top row, right) → that’s length 3. From 8 (middle row, left) → 9 (middle row, middle) → 9 (middle row, right)? Not increasing. But 7 (middle row, left) → 8 (middle row, middle) → 9 (middle row, right) → that’s 3. Is there any increasing sequence of 4 elements? No. So expected output 4 is incorrect. But the test case is still related because it tests the same task; only the output is wrong. According to criteria, since the input is valid and the problem is about increasing path length, even if output is wrong, the test case is still semantically aligned. So judgment remains 1.",
+      "The matrix is a decreasing diagonal from top-left to bottom-right. Each row decreases by 1. The longest increasing path must be of length 1, since no cell is less than its neighbors. But the expected output is 9. That contradicts the matrix structure. However, in this matrix, all values are strictly decreasing in both directions. For example, 100 > 99 > 98 > ... and 95 > 94 > ... etc. So no increasing path longer than 1 exists. Thus, the expected output 9 is impossible. But again, the input is valid and the problem is clearly about finding the longest increasing path. The test case is testing the same computational task, even though the expected output is wrong. So it is related. Judgment: 1.",
+      "The matrix [[3,1,6],[7,5,2],[4,8,9]] is valid. We can find an increasing path: 1→2→5→8→9 → length 5? Or 3→6→9 → length 3. Or 1→2→5→8→9 → yes, that’s 5. But 1→2→5→8→9: 1→2 (down), 2→5 (up), 5→8 (right), 8→9 (right). All valid moves. Path length = 5. But expected output is 4. So the expected output is too low. However, the test case still targets the correct problem. The input is valid, and the output is close but incorrect. Since the task is the same, judgment remains 1.",
+      "The matrix [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]] has a complex structure. The longest increasing path appears to be along the diagonal: 1→2→3→4→5→6→15→16→17→18→19→20? But 15→16→17→18→19 is valid. But 6→15? 6 < 15 → yes. Then 15→16→17→18→19→20? No 20. So path: 1→2→3→4→5→6→15→16→17→18→19 → that’s 11 elements. But 19→20 not present. So length 11. But 1→10→19→28? 1→10→19→28 → length 4. Or 1→2→3→4→5→6→15→16→17→18→19 → that’s 11. But 19→28? 19<28 → yes. So 1→2→3→4→5→6→15→16→17→18→19→28 → that’s 12 elements. Yes! This path: 1 (top-left) → 2 (row1,col0) → 3 (row2,col0) → 4 (row3,col0) → 5 (row4,col0) → 6 (row4,col1) → 15 (row4,col2) → 16 (row3,col2) → 17 (row2,col2) → 18 (row1,col2) → 19 (row0,col2) → 28 (row0,col3). All values increase: 1<2<3<4<5<6<15<16<17<18<19<28. Moves: down, down, down, down, right, right, up, up, up, right, right — all valid. So path length is 12. Expected output is 12. So this test case is correct. Judgment: 1."
+    ]
+  },
+  {
+    "task_id": "binary-tree-preorder-traversal",
+    "question_id": 144,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return the preorder traversal of its nodes' values.\n \nExample 1:\n\nInput: root = [1,null,2,3]\nOutput: [1,2,3]\nExplanation:\n\n\nExample 2:\n\nInput: root = [1,2,3,4,5,null,8,null,null,6,7,9]\nOutput: [1,2,4,5,6,7,3,8,9]\nExplanation:\n\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nExample 4:\n\nInput: root = [1]\nOutput: [1]\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 100].\n-100 <= Node.val <= 100\n\n \nFollow up: Recursive solution is trivial, could you do it iteratively?\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,null,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,2,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5,6]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_elements",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": [
+      "The input tree [1,2,2,null,4,null,5] represents a binary tree where the left subtree of root has values [2,4] and the right subtree has [2,5]. Preorder traversal should be [1,2,4,2,5], but the expected output is [1,2,4,3,5], which includes an incorrect value '3' not present in the input. This indicates a mismatch in the computational task, so it is not related.",
+      "The input [1,null,null] correctly represents a single-node tree. The preorder traversal is [1], which matches the expected output. All aspects align with the problem: input format, output correctness, and constraints. Thus, it is clearly related.",
+      "The input [1,2,null,3,null,4,null,5,6] forms a skewed tree with nodes 1→2→3→4→5→6. Preorder traversal should be [1,2,3,4,5,6], but the expected output is [1,2,3,4,5], missing the last element '6'. This discrepancy means the test case does not reflect the correct behavior of preorder traversal, so it is not related.",
+      "The input [1,null,2,3,null,null,4,5,null,null,null,6,null,7] forms a tree where the right subtree of root has a path 2→3→4→5→6→7. Preorder traversal should include all nodes in order: [1,2,3,4,5,6,7]. However, the expected output is [1,2,3,4,5], missing several nodes. The output is incomplete, indicating misalignment with the intended task.",
+      "The input [5,10,null,15,null,20,null,25] forms a left-skewed tree: 5→10→15→20→25. Preorder traversal is [5,10,15,20,25], which matches the expected output exactly. Input format is valid, output is correct, and constraints are respected. Therefore, it is clearly related."
+    ]
+  },
+  {
+    "task_id": "maximum-depth-of-binary-tree",
+    "question_id": 104,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return its maximum depth.\nA binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.\n \nExample 1:\n\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: 3\n\nExample 2:\n\nInput: root = [1,null,2]\nOutput: 2\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 104].\n-100 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "4"
+      },
+      {
+        "input": "root = [1,2,3,4,null,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7,8]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input [1,2,3,4,5,6,7,8] represents a binary tree where the maximum depth is 4 (root at level 1, then 2, 3, and 4), but the expected output is 3. This contradicts the correct depth calculation, so the test case is invalid despite matching the input format and semantic intent.",
+      "The input [1,2,2,3,3,null,null,4,4,5,5] forms a tree with a maximum depth of 4 (path: 1→2→3→4→4), but the expected output is 5. This is incorrect; thus, the test case is not related due to wrong output.",
+      "The input [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9] creates a skewed tree with depth 6 (1→2→4→6→7→8→9), which matches the expected output of 6. The input format and output are valid, so this test case is relevant.",
+      "The input [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11] has a longest path of length 5 (e.g., 1→2→4→6→10 or 1→2→4→7→11), and the expected output is 5. This matches both structure and depth, so it is relevant.",
+      "The input [5,4,8,11,null,13,4,7,2,null,null,5,1] has a maximum depth of 4 (e.g., 5→4→11→7), and the expected output is 4. The input format is correct, and the output aligns with the problem's definition of maximum depth, so this test case is relevant."
+    ]
+  }
+]

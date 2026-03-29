@@ -1,0 +1,380 @@
+[
+  {
+    "task_id": "course-schedule",
+    "question_id": 207,
+    "difficulty": "Medium",
+    "problem_description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nFor example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.\n\nReturn true if you can finish all courses. Otherwise, return false.\n \nExample 1:\n\nInput: numCourses = 2, prerequisites = [[1,0]]\nOutput: true\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0. So it is possible.\n\nExample 2:\n\nInput: numCourses = 2, prerequisites = [[1,0],[0,1]]\nOutput: false\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0, and to take course 0 you should also have finished course 1. So it is impossible.\n\n \nConstraints:\n\n1 <= numCourses <= 2000\n0 <= prerequisites.length <= 5000\nprerequisites[i].length == 2\n0 <= ai, bi < numCourses\nAll the pairs prerequisites[i] are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "numCourses = 3, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]] ",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "Test Case 1: The problem asks whether all `numCourses` can be completed given a list of `prerequisites`. This translates to detecting cycles in a directed graph where courses are nodes and prerequisites `[ai, bi]` represent an edge from `bi` to `ai`. For `numCourses = 3, prerequisites = [[1,0],[0,1]]`, course 1 requires course 0, and course 0 requires course 1. This forms a cycle (0 -> 1 -> 0), making it impossible to finish both courses 0 and 1, and thus impossible to finish *all* courses. The input is compatible, the output `False` is correct for a cyclic dependency, and all constraints (`1 <= 3 <= 2000`, `0 <= 2 <= 5000`, `0 <= ai, bi < 3`) are satisfied. Therefore, this test case is clearly related.\n\nTest Case 2: For `numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]`, the dependencies are: 1 depends on 4, 2 depends on 4, 3 depends on 1, and 3 depends on 2. This forms a directed acyclic graph (DAG) where 4 is a root, leading to 1 and 2, which both lead to 3. Course 0 has no prerequisites. A possible order to take courses is 4, 1, 2, 3, and 0 (or any order for 0). Since no cycles are present, all courses can be finished. The input is compatible, the output `True` is correct for an acyclic graph, and all constraints (`1 <= 5 <= 2000`, `0 <= 4 <= 5000`, `0 <= ai, bi < 5`) are satisfied. Therefore, this test case is clearly related.\n\nTest Case 3: For `numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]]`, the problem specifies that course labels range from `0` to `numCourses - 1`. Here, `numCourses = 8`, so valid course labels are 0 through 7. However, the prerequisite `[7,8]` indicates that course 7 requires course 8. Course 8 is outside the valid range of `0 <= bi < numCourses` (i.e., `0 <= 8 < 8` is false). This test case violates a fundamental input constraint of the problem (Constraint Consistency). Therefore, it is clearly not related to the problem as defined.\n\nTest Case 4: For `numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]`, this is a larger and more complex set of prerequisites involving courses 0 through 14. Tracing these dependencies (e.g., 0 -> 1 -> 2 -> 5 -> 8 -> 11 -> 14, and 0 -> 3 -> 6 -> 9 -> 12 -> 14), one can determine that this graph does not contain any cycles. All courses can be topologically sorted and completed. The input is compatible, the output `True` is correct, and all constraints (`1 <= 15 <= 2000`, `0 <= 15 <= 5000`, `0 <= ai, bi < 15`) are satisfied. This tests the problem's logic with a larger, valid acyclic graph. Therefore, this test case is clearly related.\n\nTest Case 5: For `numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]`, courses are labeled 0 through 6. The prerequisites form a direct cycle: 0 requires 1, 1 requires 2, ..., 5 requires 6, and 6 requires 0. This circular dependency (0 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 0) makes it impossible to complete any of these courses, and thus impossible to finish *all* courses. The input is compatible, the output `False` is correct for a cyclic dependency, and all constraints (`1 <= 7 <= 2000`, `0 <= 7 <= 5000`, `0 <= ai, bi < 7`) are satisfied. Therefore, this test case is clearly related."
+  },
+  {
+    "task_id": "graph-valid-tree",
+    "question_id": 261,
+    "difficulty": "Medium",
+    "problem_description": "You have a graph of n nodes labeled from 0 to n - 1. You are given an integer n and a list of edges where edges[i] = [ai, bi] indicates that there is an undirected edge between nodes ai and bi in the graph.\nReturn true if the edges of the given graph make up a valid tree, and false otherwise.\n \nExample 1:\n\n\nInput: n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]\nOutput: true\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]\nOutput: false\n\n \nConstraints:\n\n1 <= n <= 2000\n0 <= edges.length <= 5000\nedges[i].length == 2\n0 <= ai, bi < n\nai != bi\nThere are no self-loops or repeated edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 2, edges = [[0,1]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[0,2],[1,3],[2,4]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[1,3],[2,4]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]",
+        "output": "True"
+      },
+      {
+        "input": "n  =  20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given graph, defined by `n` nodes and a list of `edges`, forms a valid tree. A graph is a tree if and only if it is connected and has no cycles. For a graph with `n` nodes, this also implies it must have exactly `n-1` edges if it's connected (or acyclic). The output should be `true` or `false` (case-insensitive for boolean values in test cases, but the problem example shows 'true'/'false' so 'True'/'False' is acceptable output format). Input compatibility requires `n` and `edges` as specified, with nodes labeled from 0 to `n-1` and edges correctly formatted. Constraints for `n` and `edges.length` must be met.\n\nHere's the evaluation for each test case:\n\n1.  **Input: n = 3, edges = [[0,1]], Output: True**\n    *   **Semantic Alignment:** The test case checks for tree properties.\n    *   **Input Compatibility:** `n=3` and `edges=[[0,1]]` are correctly formatted and within constraints.\n    *   **Problem Logic:** For `n=3` nodes, a valid tree must have `n-1 = 2` edges and be connected. The given graph has only 1 edge `(0,1)`. Node 2 is isolated, making the graph disconnected. Therefore, it is not a tree. The correct output should be `False`.\n    *   **Conclusion:** The provided output `True` is incorrect for the given input. Thus, it is not related as a valid test for a correct solution. Judgment: `0`.\n\n2.  **Input: n = 5, edges = [[0,1],[0,2],[0,3],[1,4]], Output: True**\n    *   **Semantic Alignment:** The test case checks for tree properties.\n    *   **Input Compatibility:** `n=5` and `edges` are correctly formatted and within constraints. This input directly matches Example 1 in the problem description.\n    *   **Problem Logic:** For `n=5` nodes, a tree must have `n-1 = 4` edges. The input has 4 edges. We need to check connectivity. All nodes (0, 1, 2, 3, 4) are reachable from node 0 (e.g., 0-1-4, 0-2, 0-3). Since it has `n-1` edges and is connected, it is a valid tree. The correct output is `True`.\n    *   **Conclusion:** The input and output are consistent with the problem's definition of a valid tree and match a provided example. Judgment: `1`.\n\n3.  **Input: n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[1,3],[2,4]], Output: False**\n    *   **Semantic Alignment:** The test case checks for tree properties.\n    *   **Input Compatibility:** `n=5` and `edges` are correctly formatted and within constraints.\n    *   **Problem Logic:** For `n=5` nodes, a tree must have `n-1 = 4` edges. The input has 6 edges. Since the number of edges (6) is greater than `n-1` (4), the graph must contain cycles (e.g., `1-2-3-1` and `2-3-4-2`). A graph with cycles is not a tree. The correct output is `False`.\n    *   **Conclusion:** The input and output are consistent with the problem's definition of a non-tree due to excess edges and cycles. Judgment: `1`.\n\n4.  **Input: n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]], Output: True**\n    *   **Semantic Alignment:** The test case checks for tree properties.\n    *   **Input Compatibility:** `n=7` and `edges` are correctly formatted and within constraints.\n    *   **Problem Logic:** For `n=7` nodes, a tree must have `n-1 = 6` edges. The input has 6 edges. We need to check connectivity. All nodes (0-6) are reachable (e.g., 0-1-4, 0-1-5, 0-2-6, 0-3). Since it has `n-1` edges and is connected, it is a valid tree. The correct output is `True`.\n    *   **Conclusion:** The input and output are consistent with the problem's definition of a valid tree. Judgment: `1`.\n\n5.  **Input: n = 20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]], Output: True**\n    *   **Semantic Alignment:** The test case checks for tree properties, using larger `n` to test scalability.\n    *   **Input Compatibility:** `n=20` is within `1 <= n <= 2000`. The number of edges is 19, which is `n-1`. All node indices are within `0` to `n-1`. The input is correctly formatted and within constraints.\n    *   **Problem Logic:** For `n=20` nodes, a tree must have `n-1 = 19` edges. The input has 19 edges. The given edge list describes a connected, acyclic structure where each node (except leaves) has children, forming a valid tree. A detailed check would confirm connectivity and lack of cycles, consistent with `n-1` edges. The correct output is `True`.\n    *   **Conclusion:** The input and output are consistent with the problem's definition of a valid tree, testing a larger valid case. Judgment: `1`."
+  },
+  {
+    "task_id": "is-graph-bipartite",
+    "question_id": 785,
+    "difficulty": "Medium",
+    "problem_description": "There is an undirected graph with n nodes, where each node is numbered between 0 and n - 1. You are given a 2D array graph, where graph[u] is an array of nodes that node u is adjacent to. More formally, for each v in graph[u], there is an undirected edge between node u and node v. The graph has the following properties:\n\nThere are no self-edges (graph[u] does not contain u).\nThere are no parallel edges (graph[u] does not contain duplicate values).\nIf v is in graph[u], then u is in graph[v] (the graph is undirected).\nThe graph may not be connected, meaning there may be two nodes u and v such that there is no path between them.\n\nA graph is bipartite if the nodes can be partitioned into two independent sets A and B such that every edge in the graph connects a node in set A and a node in set B.\nReturn true if and only if it is bipartite.\n \nExample 1:\n\n\nInput: graph = [[1,2,3],[0,2],[0,1,3],[0,2]]\nOutput: false\nExplanation: There is no way to partition the nodes into two independent sets such that every edge connects a node in one and a node in the other.\nExample 2:\n\n\nInput: graph = [[1,3],[0,2],[1,3],[0,2]]\nOutput: true\nExplanation: We can partition the nodes into two sets: {0, 2} and {1, 3}.\n \nConstraints:\n\ngraph.length == n\n1 <= n <= 100\n0 <= graph[u].length < n\n0 <= graph[u][i] <= n - 1\ngraph[u] does not contain u.\nAll the values of graph[u] are unique.\nIf graph[u] contains v, then graph[v] contains u.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[],[3],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[],[2,4,6],[1,4,8,9],[7,8],[1,2,8,9],[6,9],[1,5,7,8,9],[3,6,9],[2,3,4,6,9],[2,4,5,6,7,8]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[1,2,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "graph = [[],[2],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given undirected graph is bipartite. A graph is bipartite if its nodes can be divided into two disjoint sets, A and B, such that every edge connects a node in A to one in B, which implies no odd-length cycles. The input is an adjacency list representation `graph`, and the output should be a boolean (`true` or `false`). Key constraints include `n` (number of nodes) between 1 and 100, no self-edges, no parallel edges, and critically, the graph must be undirected (if `v` is in `graph[u]`, then `u` must be in `graph[v]`).\n\n**Test Case 1 (`graph = [[],[2],[],[1]]`, Output: `True`):**\n- **Problem Intent:** Tests bipartiteness.\n- **Test Case Behavior:** The input graph describes a graph with 4 nodes (0, 1, 2, 3). Node 1 is adjacent to 2 (`graph[1]` contains `2`), and node 3 is adjacent to 1 (`graph[3]` contains `1`).\n- **Relate/Differ:** The problem explicitly states a constraint: \"If graph[u] contains v, then graph[v] contains u.\" This means the graph must be undirected. In this test case, `graph[1]` contains `2`, but `graph[2]` is empty and does not contain `1`. Similarly, `graph[3]` contains `1`, but `graph[1]` contains only `2` and does not contain `3`. These inconsistencies violate the undirected property constraint, making the input graph invalid according to the problem's definition.\n- **Conclusion:** The test case input violates a fundamental constraint of the problem's graph definition, making it clearly not related.\n- **Judgment:** 0\n\n**Test Case 2 (`graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]`, Output: `False`):**\n- **Problem Intent:** Tests bipartiteness.\n- **Test Case Behavior:** The input represents a graph with 10 nodes (0 to 9). All nodes, adjacency list lengths, and neighbor indices are within the specified constraints (1 <= n <= 100, 0 <= graph[u].length < n, 0 <= graph[u][i] <= n-1). It also correctly adheres to no self-edges, unique neighbors, and the undirected property.\n- **Relate/Differ:** This graph contains an odd-length cycle, for example, the cycle 1-2-4-1 (length 3). If node 1 is assigned to set A, then its neighbors 2 and 4 must be assigned to set B. However, there is an edge between 2 and 4 (`graph[2]` contains `4` and `graph[4]` contains `2`), meaning two nodes in the same set B are connected, which violates the definition of a bipartite graph. Therefore, the graph is not bipartite. The expected output `False` is consistent with this analysis.\n- **Conclusion:** This test case provides a valid, non-bipartite graph according to the problem's definition and correctly evaluates its bipartiteness. It is clearly related.\n- **Judgment:** 1\n\n**Test Case 3 (`graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]`, Output: `True`):**\n- **Problem Intent:** Tests bipartiteness.\n- **Test Case Behavior:** The input is a graph with 11 nodes (0 to 10). All constraints regarding graph dimensions, node values, self-edges, unique neighbors, and undirected property are met.\n- **Relate/Differ:** This graph demonstrates a clear bipartite structure. All even-indexed nodes (0, 2, 4, 6, 8, 10) are exclusively connected to odd-indexed nodes (1, 3, 5, 7, 9), and vice-versa. This allows for a valid partition into two independent sets (e.g., Set A = {even nodes}, Set B = {odd nodes}), meaning no two nodes within the same set are connected. Thus, the graph is bipartite. The expected output `True` is correct.\n- **Conclusion:** This test case provides a valid bipartite graph as per the problem's definition, and the expected output is correct. It is clearly related.\n- **Judgment:** 1\n\n**Test Case 4 (`graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]`, Output: `False`):**\n- **Problem Intent:** Tests bipartiteness.\n- **Test Case Behavior:** The input is a graph with 7 nodes (0 to 6). All constraints regarding graph dimensions, node values, self-edges, unique neighbors, and undirected property are met.\n- **Relate/Differ:** This graph contains an odd-length cycle, specifically the cycle 0-1-2-0 (length 3). If node 0 is colored with set A, then its neighbors 1 and 2 must be colored with set B. However, node 1 and node 2 are connected by an edge (`graph[1]` contains `2` and `graph[2]` contains `1`). This means two nodes within set B are connected, which violates the bipartite condition. Therefore, the graph is not bipartite. The expected output `False` is correct.\n- **Conclusion:** This test case provides a valid, non-bipartite graph according to the problem's definition, and the expected output is correct. It is clearly related.\n- **Judgment:** 1\n\n**Test Case 5 (`graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]`, Output: `True`):**\n- **Problem Intent:** Tests bipartiteness, potentially with disconnected components.\n- **Test Case Behavior:** The input is a graph with 11 nodes (0 to 10). All constraints regarding graph dimensions, node values, self-edges, unique neighbors, and undirected property are met.\n- **Relate/Differ:** The graph can be observed to consist of two disconnected components. One component involves nodes 0 through 8, and the other involves nodes 9 and 10. Both of these components are individually bipartite. For the 0-8 component, a valid 2-coloring exists (e.g., {0,1,2,5,7,8} in one set, and {3,4,6} in the other). For the 9-10 component, nodes 9 and 10 are connected only to each other, making them trivially bipartite ({9} in one set, {10} in another). Since a graph is bipartite if and only if all its connected components are bipartite, the entire graph is bipartite. The expected output `True` is correct.\n- **Conclusion:** This test case provides a valid bipartite graph, including the scenario of disconnected components, and the expected output is correct. It is clearly related.\n- **Judgment:** 1"
+  },
+  {
+    "task_id": "possible-bipartition",
+    "question_id": 886,
+    "difficulty": "Medium",
+    "problem_description": "We want to split a group of n people (labeled from 1 to n) into two groups of any size. Each person may dislike some other people, and they should not go into the same group.\nGiven the integer n and the array dislikes where dislikes[i] = [ai, bi] indicates that the person labeled ai does not like the person labeled bi, return true if it is possible to split everyone into two groups in this way.\n \nExample 1:\n\nInput: n = 4, dislikes = [[1,2],[1,3],[2,4]]\nOutput: true\nExplanation: The first group has [1,4], and the second group has [2,3].\n\nExample 2:\n\nInput: n = 3, dislikes = [[1,2],[1,3],[2,3]]\nOutput: false\nExplanation: We need at least 3 groups to divide them. We cannot put them in two groups.\n\n \nConstraints:\n\n1 <= n <= 2000\n0 <= dislikes.length <= 104\ndislikes[i].length == 2\n1 <= ai < bi <= n\nAll the pairs of dislikes are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, dislikes = [[1,2],[1,3],[2,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, dislikes = [[1,2],[2,3],[3,4],[4,5],[1,5]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[9,2],[10,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 8, dislikes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,1],[8,2]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[7,9],[8,10]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 5, dislikes = [[1,2],[1,3],[2,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, dislikes = [[1,2],[2,3],[3,4],[4,5],[1,5]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[9,2],[10,4],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 8, dislikes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,1],[8,2]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 10, dislikes = [[3,4],[1,2],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[7,9],[8,10]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "swap_array_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a group of 'n' people, with specified 'dislikes', can be split into two groups such that no two disliked people are in the same group. This is equivalent to checking if the graph formed by people as nodes and dislikes as edges is bipartite (2-colorable). The output should be a boolean (true or false).\n\nTest Case 1: Input: n = 5, dislikes = [[1,2],[1,3],[2,4]], Output: True.\n- Semantic Alignment: The input defines a graph where person 1 dislikes 2 and 3, and person 2 dislikes 4. Person 5 is isolated. We can assign 1 to Group A; then 2 and 3 must go to Group B. Since 2 is in Group B, 4 must go to Group A. Person 5 can go to either group (e.g., Group A). This forms valid groups (e.g., Group A: {1,4,5}, Group B: {2,3}). The graph is bipartite. The expected output is 'true'.\n- Input/Output/Constraint Compatibility: The input format, values, and constraints are all met. The output 'True' is compatible with a boolean result.\n- Conclusion: 1 (Clearly related, correct input/output, consistent with constraints).\n\nTest Case 2: Input: n = 5, dislikes = [[1,2],[2,3],[3,4],[4,5],[1,5]], Output: False.\n- Semantic Alignment: The input defines a graph where people 1, 2, 3, 4, 5 form a 5-cycle (1-2-3-4-5-1). An odd cycle is not bipartite (cannot be 2-colored). Therefore, it's not possible to split them into two groups. The expected output is 'false'.\n- Input/Output/Constraint Compatibility: The input format, values, and constraints are all met. The output 'False' is compatible with a boolean result.\n- Conclusion: 1 (Clearly related, correct input/output, consistent with constraints).\n\nTest Case 3: Input: n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[9,2],[10,4],[1,4]], Output: True.\n- Semantic Alignment: The problem asks for a bipartite graph check. Let's analyze the subgraph involving persons 1, 2, 3, 4. The dislikes include (1,2), (1,3), (1,4), and (2,4). If we assign person 1 to Group A, then persons 2, 3, and 4 must all be assigned to Group B (due to (1,2), (1,3), (1,4)). However, the dislike (2,4) indicates that persons 2 and 4 should not be in the same group. Since both 2 and 4 are in Group B, this creates a conflict, meaning the graph is not bipartite. The expected output should be 'false'.\n- Input/Output/Constraint Compatibility: The input format, values, and constraints are all met. However, the provided output 'True' contradicts the correct logical outcome ('false').\n- Conclusion: 0 (Not related, as the provided output is incorrect for the given input, violating output compatibility).\n\nTest Case 4: Input: n = 8, dislikes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,1],[8,2]], Output: True.\n- Semantic Alignment: The input defines a graph consisting of two disjoint 4-cycles: 1-3-5-7-1 and 2-4-6-8-2. Both 4-cycles are even cycles, which are bipartite. Since the graph is a collection of disjoint bipartite components, the entire graph is bipartite. Therefore, it is possible to split them into two groups. The expected output is 'true'.\n- Input/Output/Constraint Compatibility: The input format, values, and constraints are all met. The output 'True' is compatible with a boolean result and matches the expected outcome.\n- Conclusion: 1 (Clearly related, correct input/output, consistent with constraints).\n\nTest Case 5: Input: n = 10, dislikes = [[3,4],[1,2],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[7,9],[8,10]], Output: True.\n- Semantic Alignment: The input defines a complex graph. A systematic 2-coloring attempt (e.g., using BFS) shows that the graph is indeed bipartite. For example, one valid 2-coloring groups would be Group A: {1,4,5,8,9} and Group B: {2,3,6,7,10}. All disliked pairs are in different groups. Thus, it's possible to split them into two groups. The expected output is 'true'.\n- Input/Output/Constraint Compatibility: The input format, values, and constraints are all met. The output 'True' is compatible with a boolean result and matches the expected outcome.\n- Conclusion: 1 (Clearly related, correct input/output, consistent with constraints)."
+  },
+  {
+    "task_id": "satisfiability-of-equality-equations",
+    "question_id": 990,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings equations that represent relationships between variables where each string equations[i] is of length 4 and takes one of two different forms: \"xi==yi\" or \"xi!=yi\".Here, xi and yi are lowercase letters (not necessarily different) that represent one-letter variable names.\nReturn true if it is possible to assign integers to variable names so as to satisfy all the given equations, or false otherwise.\n \nExample 1:\n\nInput: equations = [\"a==b\",\"b!=a\"]\nOutput: false\nExplanation: If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.\n\nExample 2:\n\nInput: equations = [\"b==a\",\"a==b\"]\nOutput: true\nExplanation: We could assign a = 1 and b = 1 to satisfy both equations.\n\n \nConstraints:\n\n1 <= equations.length <= 500\nequations[i].length == 4\nequations[i][0] is a lowercase letter.\nequations[i][1] is either '=' or '!'.\nequations[i][2] is '='.\nequations[i][3] is a lowercase letter.\n\n",
+    "split_testcase": [
+      {
+        "input": "equations = [\"a!=a\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"a==b\", \"b==c\", \"c!=d\", \"d==e\", \"e==f\", \"f!=a\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "equations = [\"a==a\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"a==b\", \"b==c\", \"c!=x\", \"d==e\", \"e==f\", \"f!=a\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"n==o\",\"m==n\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "2": "string_mutation",
+      "4": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem Understanding: The problem asks to determine if a given array of string equations, representing equality (==) or inequality (!=) relationships between single-letter variables, can be simultaneously satisfied by assigning integer values to the variables. The output should be 'true' if possible, 'false' otherwise. Constraints dictate that each equation string is of length 4, with specific character types for variables and operators.\n\nTest Case 1: `equations = [\"a==a\"]`, Output: `\"False\"`\n- **Semantic Alignment:** The equation `\"a==a\"` states that variable `a` must be equal to itself, which is always true. It is trivially possible to satisfy this (e.g., assign `a=1`). Therefore, the problem's logic dictates the output should be `true`.\n- **Input Compatibility:** The input format `[\"a==a\"]` is valid and adheres to all constraints.\n- **Output Compatibility:** The expected output `\"False\"` is a string representation of a boolean, which is compatible in type. However, the *value* `False` is logically incorrect for the given input based on the problem statement.\n- **Conclusion:** 0 (Clearly not related) because the expected output contradicts the problem's logical outcome.\n\nTest Case 2: `equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]`, Output: `\"True\"`\n- **Semantic Alignment:** All equations are `==`. These are independent equality relationships. It is possible to satisfy them (e.g., `a=b=1`, `c=d=2`, `e=f=3`, `g=h=4`). The expected output `\"True\"` correctly reflects that a solution is possible.\n- **Input Compatibility:** The input `[\"a==b\",\"c==d\",\"e==f\",\"g==h\"]` is a valid array of strings, conforming to all constraints.\n- **Output Compatibility:** The expected output `\"True\"` is a compatible string representation of a boolean and is logically correct.\n- **Conclusion:** 1 (Clearly related) as it correctly tests independent equalities.\n\nTest Case 3: `equations = [\"a==b\", \"b==c\", \"c!=x\", \"d==e\", \"e==f\", \"f!=a\"]`, Output: `\"True\"`\n- **Semantic Alignment:** From `a==b` and `b==c`, it follows that `a`, `b`, and `c` must all be equal. Similarly, from `d==e` and `e==f`, `d`, `e`, and `f` must all be equal. The equations `c!=x` and `f!=a` introduce inequality constraints. We can satisfy these: for instance, let `a=b=c=1`, `d=e=f=2`, `x=3`. This makes `c!=x` (`1!=3`) and `f!=a` (`2!=1`) both true. A solution is possible. The expected output `\"True\"` is correct.\n- **Input Compatibility:** The input is a valid array of strings, adhering to all constraints.\n- **Output Compatibility:** The expected output `\"True\"` is a compatible string representation of a boolean and is logically correct.\n- **Conclusion:** 1 (Clearly related) as it tests transitive equality and consistent inequalities.\n\nTest Case 4: `equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]`, Output: `\"False\"`\n- **Semantic Alignment:** The first 14 equations `m==n`, `n==o`, ..., `y==z`, `z==m` form a closed cycle of equalities. This implies that all variables from `m` to `z` (14 distinct variables) must be assigned the same value. Consequently, `m` must be equal to `n`. However, the last equation is `m!=n`. These two conditions (`m==n` and `m!=n`) are contradictory, making it impossible to satisfy all equations simultaneously. The expected output `\"False\"` is correct.\n- **Input Compatibility:** The input is a valid array of strings, adhering to all constraints (e.g., `equations.length` is 15, within limits).\n- **Output Compatibility:** The expected output `\"False\"` is a compatible string representation of a boolean and is logically correct.\n- **Conclusion:** 1 (Clearly related) as it effectively tests for contradictions arising from a chain of equalities and a conflicting inequality.\n\nTest Case 5: `equations = [\"n==o\",\"m==n\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]`, Output: `\"False\"`\n- **Semantic Alignment:** Tracing the equality relationships: `m==n`, `n==o`, `o==p`, `p==q`, `q==r`, `r==s`, `s==t`, `t==m`. This forms a cycle, implying that all variables `m, n, o, p, q, r, s, t` must be equal to each other. From this, it is deduced that `m` must be equal to `o` (`m==o`). The last equation given is `m!=o`. These two conditions (`m==o` and `m!=o`) are contradictory, making the system of equations unsatisfiable. The expected output `\"False\"` is correct.\n- **Input Compatibility:** The input is a valid array of strings, adhering to all constraints (e.g., `equations.length` is 9, within limits).\n- **Output Compatibility:** The expected output `\"False\"` is a compatible string representation of a boolean and is logically correct.\n- **Conclusion:** 1 (Clearly related) as it tests for contradictions from transitive equalities in a cyclic dependency, similar to TC4 but with different variable ordering."
+  },
+  {
+    "task_id": "equal-tree-partition",
+    "question_id": 663,
+    "difficulty": "Medium",
+    "problem_description": "Given the root of a binary tree, return true if you can partition the tree into two trees with equal sums of values after removing exactly one edge on the original tree.\n \nExample 1:\n\n\nInput: root = [5,10,10,null,null,2,3]\nOutput: true\n\nExample 2:\n\n\nInput: root = [1,2,10,null,null,2,20]\nOutput: false\nExplanation: You cannot split the tree into two trees with equal sums after removing exactly one edge on the tree.\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 104].\n-105 <= Node.val <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "False"
+      },
+      {
+        "input": "root = [0,1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]",
+        "output": "False"
+      },
+      {
+        "input": "root = [1,2,2,3,4,4,3]",
+        "output": "False"
+      },
+      {
+        "input": "root = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "data=[1,2,3,4,5,6,7]",
+        "output": "False"
+      },
+      {
+        "input": "root=[0,1,0]",
+        "output": "False"
+      },
+      {
+        "input": "root=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]",
+        "output": "False"
+      },
+      {
+        "input": "root=[1,2,2,3,4,4,3]",
+        "output": "False"
+      },
+      {
+        "input": "root=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "4": "add_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks to determine if a binary tree can be partitioned into two subtrees with equal sums by removing exactly one edge. This implies calculating the total sum of all node values and checking if any proper subtree's sum equals exactly half of the total sum. The total sum must therefore be an even number. The expected output is a boolean (`true` or `false`).\n\n- **Test Case 1 (`input`: `data=[1,2,3,4,5,6,7]`, `output`: `False`):** The input variable name `data=` deviates from the problem's specified `root=`. More critically, the output `\"False\"` is a string, whereas the problem expects a boolean `false`. Although the tree's total sum (28) is even and the semantic expectation of `false` (as no subtree sums to 14) is correct, the input variable name and output type mismatches make this test case incompatible. Hence, it is judged as `0`.\n\n- **Test Case 2 (`input`: `root=[0,1,0]`, `output`: `False`):** The input format `root=[...]` is correct. The total sum of the tree is 1, which is an odd number. It's impossible to partition an odd sum into two equal integer sums, so the semantic expectation of `false` is correct. However, the output `\"False\"` is a string, not a boolean `false`, representing an output type mismatch. Thus, it is judged as `0`.\n\n- **Test Case 3 (`input`: `root=[1,2,3,...,30]`, `output`: `False`):** The input format is correct. The total sum of the tree's nodes (1 to 30) is 465, an odd number. As explained for Test Case 2, an odd total sum cannot be partitioned into two equal integer sums, making the semantic expectation of `false` correct. Nevertheless, the output `\"False\"` is a string instead of a boolean, causing an output type mismatch. Thus, it is judged as `0`.\n\n- **Test Case 4 (`input`: `root=[1,2,2,3,4,4,3]`, `output`: `False`):** The input format is correct. The total sum of the tree is 19, an odd number. Similar to previous cases, an odd total sum means it's impossible to partition the tree into two equal integer sums, so the semantic expectation of `false` is correct. However, the output `\"False\"` is a string, not a boolean, leading to an output type mismatch. Thus, it is judged as `0`.\n\n- **Test Case 5 (`input`: `root=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]`, `output`: `True`):** The input format is correct. The total sum of the tree is 0, which is an even number. If an edge is removed, for instance, between the root and its left child, both resulting subtrees would have a sum of 0, satisfying the condition. Therefore, the semantic expectation of `true` is correct. However, the output `\"True\"` is a string instead of a boolean `true`, resulting in an output type mismatch. Thus, it is judged as `0`."
+  }
+]

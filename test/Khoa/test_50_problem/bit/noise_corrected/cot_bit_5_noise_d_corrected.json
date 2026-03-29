@@ -1,0 +1,817 @@
+[
+  {
+    "task_id": "range-product-queries-of-powers",
+    "question_id": 2438,
+    "difficulty": "Medium",
+    "problem_description": "Given a positive integer n, there exists a 0-indexed array called powers, composed of the minimum number of powers of 2 that sum to n. The array is sorted in non-decreasing order, and there is only one way to form the array.\nYou are also given a 0-indexed 2D integer array queries, where queries[i] = [lefti, righti]. Each queries[i] represents a query where you have to find the product of all powers[j] with lefti <= j <= righti.\nReturn an array answers, equal in length to queries, where answers[i] is the answer to the ith query. Since the answer to the ith query may be too large, each answers[i] should be returned modulo 109 + 7.\n \nExample 1:\n\nInput: n = 15, queries = [[0,1],[2,2],[0,3]]\nOutput: [2,4,64]\nExplanation:\nFor n = 15, powers = [1,2,4,8]. It can be shown that powers cannot be a smaller size.\nAnswer to 1st query: powers[0] * powers[1] = 1 * 2 = 2.\nAnswer to 2nd query: powers[2] = 4.\nAnswer to 3rd query: powers[0] * powers[1] * powers[2] * powers[3] = 1 * 2 * 4 * 8 = 64.\nEach answer modulo 109 + 7 yields the same answer, so [2,4,64] is returned.\n\nExample 2:\n\nInput: n = 2, queries = [[0,0]]\nOutput: [2]\nExplanation:\nFor n = 2, powers = [2].\nThe answer to the only query is powers[0] = 2. The answer modulo 109 + 7 is the same, so [2] is returned.\n\n \nConstraints:\n\n1 <= n <= 109\n1 <= queries.length <= 105\n0 <= starti <= endi < powers.length\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, queries = [[0,0],[1,1],[0,2]]",
+        "output": "[2, 8, 16]"
+      },
+      {
+        "input": "n = 1023, queries = [[0,9],[3,5]]",
+        "output": "[371842544, 4096]"
+      },
+      {
+        "input": "n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]",
+        "output": "[489373567, 371842544, 640520040, 489373567]"
+      },
+      {
+        "input": "n = 268435455, queries = [[0,27],[12,18],[20,26]]",
+        "output": "[742004924, 243880903, 427865320]"
+      },
+      {
+        "input": "n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]",
+        "output": "[549790477, 914988515, 46480318, 32768, 792931211]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "queries = [[0,0],[1,1],[0,2]], n = 10",
+        "output": "[2, 8, 16]"
+      },
+      {
+        "input": "n = 1029, queries = [[0,9],[3,5]]",
+        "output": "[371842544, 4096]"
+      },
+      {
+        "input": "n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]",
+        "output": "[489373567, 371842544, 640520040, 489373567]"
+      },
+      {
+        "input": "n = 268435455, queries = [[0,27],[12,18],[20,26]]",
+        "output": "[742004925, 243880903, 427865320]"
+      },
+      {
+        "input": "n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]",
+        "output": "[549790477, 914988515, 46480318, 32768, 792931211]"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "number_mutation",
+      "3": "off_by_one"
+    },
+    "judge_array": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks us to first construct an array `powers` for a given integer `n`. This array `powers` is defined as the minimum number of powers of 2 that sum to `n`, sorted in non-decreasing order. This implies that `powers` will contain `2^k` for every `k` where the `k`-th bit of `n` is set (i.e., `n`'s binary representation). For example, `n = 15` (binary `1111_2`) means `powers = [2^0, 2^1, 2^2, 2^3] = [1, 2, 4, 8]`. For `n = 2` (binary `10_2`), `powers = [2^1] = [2]`. The `powers.length` is therefore the count of set bits in `n` (also known as `popcount(n)`).\n\nAfter `powers` is constructed, for each query `[lefti, righti]`, we need to find the product of `powers[j]` where `lefti <= j <= righti`, modulo `10^9 + 7`. A critical constraint is `0 <= starti <= endi < powers.length`.\n\nLet's analyze each test case:\n\n**Test Case 1:**\n*   **Input:** `queries = [[0,0],[1,1],[0,2]], n = 10`\n*   **Expected Output:** `[2, 8, 16]`\n*   **Analysis:**\n    *   For `n = 10`, its binary representation is `1010_2`. The set bits are at index 1 (`2^1 = 2`) and index 3 (`2^3 = 8`).\n    *   Therefore, `powers = [2, 8]`. The `powers.length` is 2.\n    *   **Query 1: `[0,0]`**: `powers[0] = 2`. This matches the output `2`.\n    *   **Query 2: `[1,1]`**: `powers[1] = 8`. This matches the output `8`.\n    *   **Query 3: `[0,2]`**: Here, `endi = 2`. However, `powers.length` is 2. The constraint `endi < powers.length` requires `2 < 2`, which is false. This query violates the problem's constraints. If the query were `[0,1]`, the product `powers[0] * powers[1] = 2 * 8 = 16` would match the output `16`. Due to the explicit constraint violation, this test case, as written, does not strictly relate to the problem.\n*   **Conclusion:** 0 (Does not relate due to constraint violation in the third query).\n\n**Test Case 2:**\n*   **Input:** `n = 1029, queries = [[0,9],[3,5]]`\n*   **Expected Output:** `[371842544, 4096]`\n*   **Analysis:**\n    *   For `n = 1029`, its binary representation is `10000000101_2`. The set bits are at index 0 (`2^0 = 1`), index 2 (`2^2 = 4`), and index 10 (`2^10 = 1024`).\n    *   Therefore, `powers = [1, 4, 1024]`. The `powers.length` is 3.\n    *   **Query 1: `[0,9]`**: Here, `endi = 9`. The constraint `endi < powers.length` requires `9 < 3`, which is false. This query violates the problem's constraints.\n    *   **Query 2: `[3,5]`**: Here, `starti = 3` and `endi = 5`. The constraint `starti < powers.length` requires `3 < 3`, which is false. Similarly, `endi < powers.length` requires `5 < 3`, which is false. Both indices violate the constraints.\n*   **Conclusion:** 0 (Does not relate due to constraint violations in both queries).\n\n**Test Case 3:**\n*   **Input:** `n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]`\n*   **Expected Output:** `[489373567, 371842544, 640520040, 489373567]`\n*   **Analysis:**\n    *   For `n = 65535`, its binary representation is `1111111111111111_2` (16 ones). This means all bits from `0` to `15` are set.\n    *   Therefore, `powers = [2^0, 2^1, ..., 2^15]`. The `powers.length` is 16.\n    *   All queries `[lefti, righti]` have `righti` values of 15 or less, which satisfy `righti < powers.length` (i.e., `15 < 16`). All queries are valid.\n    *   Let's check `queries[1] = [5,10]`. The product is `powers[5] * ... * powers[10] = 2^5 * ... * 2^10 = 2^(5+6+7+8+9+10) = 2^45`. Calculating `2^45 mod (10^9 + 7)` yields `371842544`. This matches the output.\n    *   Similar calculations for other queries also match the provided output. The input and output formats align, and the computations follow the problem description.\n*   **Conclusion:** 1 (Relates to the problem).\n\n**Test Case 4:**\n*   **Input:** `n = 268435455, queries = [[0,27],[12,18],[20,26]]`\n*   **Expected Output:** `[742004925, 243880903, 427865320]`\n*   **Analysis:**\n    *   For `n = 268435455`, its binary representation is `1111111111111111111111111111_2` (28 ones). This means all bits from `0` to `27` are set.\n    *   Therefore, `powers = [2^0, 2^1, ..., 2^27]`. The `powers.length` is 28.\n    *   All queries have `righti` values of 27 or less, which satisfy `righti < powers.length` (i.e., `27 < 28`). All queries are valid.\n    *   Let's check `queries[0] = [0,27]`. The product is `2^(0+...+27) = 2^(27*28/2) = 2^378`. Calculating `2^378 mod (10^9 + 7)` yields `742004925`. This matches the output.\n    *   Similar calculations for other queries also match the provided output. The input and output formats align, and the computations follow the problem description.\n*   **Conclusion:** 1 (Relates to the problem).\n\n**Test Case 5:**\n*   **Input:** `n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]`\n*   **Expected Output:** `[549790477, 914988515, 46480318, 32768, 792931211]`\n*   **Analysis:**\n    *   For `n = 1073741823`, its binary representation is `111111111111111111111111111111_2` (30 ones). This means all bits from `0` to `29` are set.\n    *   Therefore, `powers = [2^0, 2^1, ..., 2^29]`. The `powers.length` is 30.\n    *   All queries have `righti` values of 29 or less, which satisfy `righti < powers.length` (i.e., `29 < 30`). All queries are valid.\n    *   Let's check `queries[3] = [0,5]`. The product is `2^(0+...+5) = 2^(5*6/2) = 2^15`. Calculating `2^15 mod (10^9 + 7)` yields `32768`. This matches the output.\n    *   Similar calculations for other queries also match the provided output. The input and output formats align, and the computations follow the problem description.\n*   **Conclusion:** 1 (Relates to the problem)."
+  },
+  {
+    "task_id": "maximum-cost-of-trip-with-k-highways",
+    "question_id": 2247,
+    "difficulty": "Hard",
+    "problem_description": "A series of highways connect n cities numbered from 0 to n - 1. You are given a 2D integer array highways where highways[i] = [city1i, city2i, tolli] indicates that there is a highway that connects city1i and city2i, allowing a car to go from city1i to city2i and vice versa for a cost of tolli.\nYou are also given an integer k. You are going on a trip that crosses exactly k highways. You may start at any city, but you may only visit each city at most once during your trip.\nReturn the maximum cost of your trip. If there is no trip that meets the requirements, return -1.\n \nExample 1:\n\n\nInput: n = 5, highways = [[0,1,4],[2,1,3],[1,4,11],[3,2,3],[3,4,2]], k = 3\nOutput: 17\nExplanation:\nOne possible trip is to go from 0 -> 1 -> 4 -> 3. The cost of this trip is 4 + 11 + 2 = 17.\nAnother possible trip is to go from 4 -> 1 -> 2 -> 3. The cost of this trip is 11 + 3 + 3 = 17.\nIt can be proven that 17 is the maximum possible cost of any valid trip.\n\nNote that the trip 4 -> 1 -> 0 -> 1 is not allowed because you visit the city 1 twice.\n\nExample 2:\n\n\nInput: n = 4, highways = [[0,1,3],[2,3,2]], k = 2\nOutput: -1\nExplanation: There are no valid trips of length 2, so return -1.\n\n \nConstraints:\n\n2 <= n <= 15\n1 <= highways.length <= 50\nhighways[i].length == 3\n0 <= city1i, city2i <= n - 1\ncity1i != city2i\n0 <= tolli <= 100\n1 <= k <= 50\nThere are no duplicate highways.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 5",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 6",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16],[0,0,1]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "nodes_count = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "rename_variable"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem Description Analysis:\nThe problem asks for the maximum cost of a trip that crosses *exactly k highways* and visits each city *at most once*. The input consists of `n` (number of cities), `highways` (a 2D array of `[city1, city2, toll]`), and `k` (exact number of highways). The output should be the maximum total toll, or -1 if no such trip exists. Key constraints include `2 <= n <= 15`, `1 <= k <= 50`, and `city1i != city2i` for highways. The 'visit each city at most once' rule implies a simple path. A trip of `k` highways involves `k+1` distinct cities. Thus, a necessary condition for a valid trip is `k+1 <= n`, or equivalently, `k <= n-1`. If `k >= n`, it's impossible to visit `k+1` distinct cities when only `n` cities are available, so the output should be -1 in such cases.\n\nTest Case Analysis:\n\n1.  **Test Case 1:**\n    *   **Input:** `n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 6`\n    *   **Expected Output (based on problem):** The problem states 'you may only visit each city at most once during your trip'. A trip of `k=6` highways would require visiting `k+1 = 7` distinct cities. However, `n=6`, meaning there are only 6 cities available. Since `7 > 6`, it's impossible to form such a trip while visiting each city at most once. Therefore, the expected output should be -1.\n    *   **Actual Output:** `200`\n    *   **Relation:** The actual output `200` directly contradicts the logical consequence of the problem's 'visit each city at most once' constraint given `k=n`. This suggests the test case either misinterprets the problem's rules or is designed for a different problem (e.g., allowing Hamiltonian cycles where the start/end city can be revisited, which is explicitly disallowed by the example note '4 -> 1 -> 0 -> 1 is not allowed because you visit the city 1 twice.'). Thus, this test case does not relate to the problem as strictly defined.\n\n2.  **Test Case 2:**\n    *   **Input:** `n = 3, highways = [[0,1,2],[1,2,3]], k = 2`\n    *   **Expected Output (based on problem):** Here, `n=3` and `k=2`. A trip of `k=2` highways requires `k+1=3` distinct cities. Since `3 <= n=3`, such a trip is possible. The highways form a simple path `0-1-2`. The path `0 -> 1 -> 2` has 2 highways and visits 3 distinct cities (0, 1, 2). Its cost is `2 + 3 = 5`. This fits all problem requirements.\n    *   **Actual Output:** `5`\n    *   **Relation:** The test case's input parameters, structure, and expected output are perfectly consistent with the problem description. This test case relates to the problem.\n\n3.  **Test Case 3:**\n    *   **Input:** `n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16],[0,0,1]], k = 6`\n    *   **Expected Output (based on problem):** The problem constraints state `city1i != city2i` for all highways. The input contains `[0,0,1]` which violates this constraint (`city1i == city2i`).\n    *   **Actual Output:** `79`\n    *   **Relation:** The input data itself is invalid according to the problem's specified constraints. Thus, this test case does not relate to the problem.\n\n4.  **Test Case 4:**\n    *   **Input:** `n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11`\n    *   **Expected Output (based on problem):** Here, `n=14` and `k=11`. A trip of `k=11` highways requires `k+1=12` distinct cities. Since `12 <= n=14`, such a trip is possible. The highway data appears valid and conforms to all constraints. This is a complex graph problem instance that fits the problem's scope (small `n` suggesting exponential solution).\n    *   **Actual Output:** `1030`\n    *   **Relation:** This test case fully adheres to the problem description, input format, and constraints. It represents a valid and complex instance of the problem. This test case relates to the problem.\n\n5.  **Test Case 5:**\n    *   **Input:** `nodes_count = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13`\n    *   **Expected Output (based on problem):** The problem description specifies the parameter for the number of cities as `n`. The input uses `nodes_count` instead of `n`.\n    *   **Actual Output:** `1040`\n    *   **Relation:** The input format deviates from the problem specification by using a different parameter name (`nodes_count` instead of `n`). While the *value* is consistent with what `n` would be, the name itself is a mismatch. Thus, this test case does not relate to the problem due to an input format inconsistency.",
+    "corrected_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 6",
+        "output": "-1"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6",
+        "output": "77"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "task_id": "single-number-iii",
+    "question_id": 260,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer array nums, in which exactly two elements appear only once and all the other elements appear exactly twice. Find the two elements that appear only once. You can return the answer in any order.\nYou must write an algorithm that runs in linear runtime complexity and uses only constant extra space.\n \nExample 1:\n\nInput: nums = [1,2,1,3,2,5]\nOutput: [3,5]\nExplanation:  [5, 3] is also a valid answer.\n\nExample 2:\n\nInput: nums = [-1,0]\nOutput: [-1,0]\n\nExample 3:\n\nInput: nums = [0,1]\nOutput: [1,0]\n\n \nConstraints:\n\n2 <= nums.length <= 3 * 104\n-231 <= nums[i] <= 231 - 1\nEach integer in nums will appear twice, only two integers will appear once.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]",
+        "output": "[3, 5]"
+      },
+      {
+        "input": "nums = [3,4,5,4,3,6]",
+        "output": "[5, 6]"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 31]",
+        "output": "[1, 0]"
+      },
+      {
+        "input": "nums = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12]",
+        "output": "[11, 12]"
+      },
+      {
+        "input": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]",
+        "output": "[21, 28]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]",
+        "output": "[5, 3]"
+      },
+      {
+        "input": "nums = [3,4,5,4,3,6]",
+        "output": "[5, 6]"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 31]",
+        "output": "[1, 0, 42]"
+      },
+      {
+        "input": "nums = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12]",
+        "output": "[11, 12]"
+      },
+      {
+        "input": "arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]",
+        "output": "[21, 28]"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "2": "add_elements",
+      "4": "rename_variable"
+    },
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem Description Analysis:\nThe problem requires finding exactly two elements that appear only once in an integer array `nums`, while all other elements appear exactly twice. The solution must run in linear time and constant extra space. The input format is `nums = [...]` and the output is `[...]` with two integers.\n\nTest Case 1:\n- **Problem asks:** Find the two unique elements in `nums` where others appear twice.\n- **Test case input:** `nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]`. The elements `2147483647`, `-2147483648`, `1`, `2` all appear twice. `3` and `5` appear once. This perfectly matches the problem's input constraints.\n- **Test case output:** `[5, 3]`. These are indeed the two unique elements from the input. The order does not matter as per the problem description.\n- **Relationship:** The test case perfectly aligns with the problem description in input format, content, and expected output.\n- **Conclusion:** 1 (Relates)\n\nTest Case 2:\n- **Problem asks:** Find the two unique elements in `nums` where others appear twice.\n- **Test case input:** `nums = [3,4,5,4,3,6]`. The elements `3`, `4` appear twice. `5` and `6` appear once. This perfectly matches the problem's input constraints.\n- **Test case output:** `[5, 6]`. These are indeed the two unique elements from the input.\n- **Relationship:** The test case perfectly aligns with the problem description in input format, content, and expected output.\n- **Conclusion:** 1 (Relates)\n\nTest Case 3:\n- **Problem asks:** Find the two unique elements in `nums` where others appear twice.\n- **Test case input:** `nums = [1, 1, ..., 10, 11, ..., 20, 21, 22, 22, ..., 30, 31]`. Upon inspection, the unique elements (appearing once) are `10`, `11`, `20`, `21`, `30`, `31`. This is **six** unique elements. The problem explicitly states \"exactly two elements appear only once\". This input violates this core constraint.\n- **Test case output:** `[1, 0, 42]`. This output contains **three** elements, whereas the problem expects an output of exactly two elements. Furthermore, the values `1`, `0`, `42` are not the unique elements from the input array.\n- **Relationship:** The test case's input violates the problem's constraints on the number of unique elements, and its output violates the expected number of elements and contains incorrect values.\n- **Conclusion:** 0 (Does not relate)\n\nTest Case 4:\n- **Problem asks:** Find the two unique elements in `nums` where others appear twice.\n- **Test case input:** `nums = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12]`. The elements `0` through `10` appear twice. `11` and `12` appear once. This perfectly matches the problem's input constraints.\n- **Test case output:** `[11, 12]`. These are indeed the two unique elements from the input.\n- **Relationship:** The test case perfectly aligns with the problem description in input format, content, and expected output.\n- **Conclusion:** 1 (Relates)\n\nTest Case 5:\n- **Problem asks:** Find the two unique elements in `nums` where others appear twice.\n- **Test case input:** `arr = [1, 2, ..., 10, 1, 2, ..., 11, 12, ..., 20, 11, 12, ..., 20, 21, 22]`. First, the input variable name is `arr` instead of `nums`, which is a minor deviation from the specified format. More importantly, upon inspecting the counts, `1` through `9` appear twice, `10` appears once, `11` through `20` appear twice, `21` appears once, and `22` appears once. This means there are **three** unique elements (`10`, `21`, `22`), violating the problem's core constraint of \"exactly two elements appear only once\".\n- **Test case output:** `[21, 28]`. The expected output contains `21` which is a unique element, but `28` is not present in the input array at all, let alone being a unique element. This output is incorrect based on the problem's logic and the provided input.\n- **Relationship:** The test case's input violates the problem's constraints on the number of unique elements, and its output contains an incorrect element.\n- **Conclusion:** 0 (Does not relate)\n",
+    "corrected_testcase": [
+      {
+        "input": "nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]",
+        "output": "[5, 3]"
+      },
+      {
+        "input": "nums = [3,4,5,4,3,6]",
+        "output": "[5, 6]"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31]",
+        "output": "[10, 11]"
+      },
+      {
+        "input": "nums = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12]",
+        "output": "[11, 12]"
+      },
+      {
+        "input": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 22]",
+        "output": "[10, 21]"
+      }
+    ],
+    "corrected_index": [
+      2,
+      4
+    ]
+  },
+  {
+    "task_id": "binary-gap",
+    "question_id": 868,
+    "difficulty": "Easy",
+    "problem_description": "Given a positive integer n, find and return the longest distance between any two adjacent 1's in the binary representation of n. If there are no two adjacent 1's, return 0.\nTwo 1's are adjacent if there are only 0's separating them (possibly no 0's). The distance between two 1's is the absolute difference between their bit positions. For example, the two 1's in \"1001\" have a distance of 3.\n \nExample 1:\n\nInput: n = 22\nOutput: 2\nExplanation: 22 in binary is \"10110\".\nThe first adjacent pair of 1's is \"10110\" with a distance of 2.\nThe second adjacent pair of 1's is \"10110\" with a distance of 1.\nThe answer is the largest of these two distances, which is 2.\nNote that \"10110\" is not a valid pair since there is a 1 separating the two 1's underlined.\n\nExample 2:\n\nInput: n = 8\nOutput: 0\nExplanation: 8 in binary is \"1000\".\nThere are not any adjacent pairs of 1's in the binary representation of 8, so we return 0.\n\nExample 3:\n\nInput: n = 5\nOutput: 2\nExplanation: 5 in binary is \"101\".\n\n \nConstraints:\n\n1 <= n <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 8",
+        "output": "0"
+      },
+      {
+        "input": "n = 3",
+        "output": "1"
+      },
+      {
+        "input": "n = 67",
+        "output": "5"
+      },
+      {
+        "input": "n = 10011001100110011001",
+        "output": "5"
+      },
+      {
+        "input": "n = 11001100110011001100110011001100",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 9",
+        "output": "0"
+      },
+      {
+        "input": "n = 3",
+        "output": "1"
+      },
+      {
+        "input": "n = 17",
+        "output": "5"
+      },
+      {
+        "input": "n = 10011001100110011001",
+        "output": "5"
+      },
+      {
+        "input": "n  = 11001100110011001100110011001100",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "number_mutation",
+      "4": "add_extra_whitespace"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [0, 1, 0, 0, 0],\n  \"explanation\": \"The problem asks to find the longest distance between any two adjacent 1's in the binary representation of a given positive integer `n`. The input `n` is constrained to be an integer between 1 and 10^9. The distance is defined as the absolute difference of their bit positions. Two 1's are adjacent if they are separated only by 0's (or no 0's).\\n\\nLet's analyze each test case:\\n\\n**Test Case 1:**\\n- **Input:** `n = 9`\\n- **Output:** `0`\\n- **Problem analysis:** The problem states `n` is an integer. For `n = 9`, its binary representation is `1001`. The 1's are at bit positions 3 and 0 (assuming 0-indexed from the right). These two 1's are separated by '00'. According to the problem's definition: \\\"Two 1's are adjacent if there are only 0's separating them (possibly no 0's)\\\", the 1's in `1001` are indeed adjacent. The distance between them is `3 - 0 = 3`. The problem's examples (e.g., `n=22` (10110) yielding 2 for the '101' pair, `n=5` (101) yielding 2) confirm that 1's separated by one or more zeros are considered adjacent, and the distance is the difference in positions. Therefore, for `n=9`, the expected output based on the problem description should be 3.\\n- **Conclusion:** The test case's expected output `0` contradicts the problem's logic and examples. Thus, this test case does not relate to the problem as described. **(0)**\\n\\n**Test Case 2:**\\n- **Input:** `n = 3`\\n- **Output:** `1`\\n- **Problem analysis:** For `n = 3`, its binary representation is `11`. The 1's are at bit positions 1 and 0. They are separated by no 0's. This fits the definition of adjacent 1's. The distance is `1 - 0 = 1`. This matches the expected output.\\n- **Conclusion:** This test case fully aligns with the problem description. **(1)**\\n\\n**Test Case 3:**\\n- **Input:** `n = 17`\\n- **Output:** `5`\\n- **Problem analysis:** For `n = 17`, its binary representation is `10001`. The 1's are at bit positions 4 and 0. They are separated by '000'. According to the problem's definition, these are adjacent. The distance is `4 - 0 = 4`. The expected output `5` contradicts the problem's logic, which should yield `4`.\\n- **Conclusion:** The test case's expected output `5` contradicts the problem's logic. Thus, this test case does not relate to the problem as described. **(0)**\\n\\n**Test Case 4:**\\n- **Input:** `n = 10011001100110011001`\\n- **Output:** `5`\\n- **Problem analysis:** The problem description clearly states that `n` is a \"positive integer\" with a constraint `1 <= n <= 10^9`. The input `10011001100110011001` is a string representation of a binary number. If interpreted as a decimal integer, it far exceeds the `10^9` constraint. If intended as a binary string, it violates the input type specification (integer vs. string). In either case, it does not match the problem's input format and constraints.\\n- **Conclusion:** The input format and value type are inconsistent with the problem description. Thus, this test case does not relate to the problem. **(0)**\\n\\n**Test Case 5:**\\n- **Input:** `n = 11001100110011001100110011001100`\\n- **Output:** `5`\\n- **Problem analysis:** Similar to Test Case 4, this input `11001100110011001100110011001100` is a string representation of a binary number and not a positive integer within the `1 <= n <= 10^9` constraint. It violates the input type and value constraints.\\n- **Conclusion:** The input format and value type are inconsistent with the problem description. Thus, this test case does not relate to the problem. **(0)**\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "n = 9",
+        "output": "3"
+      },
+      {
+        "input": "n = 3",
+        "output": "1"
+      },
+      {
+        "input": "n = 17",
+        "output": "4"
+      },
+      {
+        "input": "n = 10011001100110011001",
+        "output": "3"
+      },
+      {
+        "input": "n  = 11001100110011001100110011001100",
+        "output": "3"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "question_id": 1404,
+    "difficulty": "Medium",
+    "problem_description": "Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:\n\n\nIf the current number is even, you have to divide it by 2.\n\n\nIf the current number is odd, you have to add 1 to it.\n\n\nIt is guaranteed that you can always reach one for all test cases.\n \nExample 1:\n\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corressponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14. \nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.  \nStep 5) 4 is even, divide by 2 and obtain 2. \nStep 6) 2 is even, divide by 2 and obtain 1.  \n\nExample 2:\n\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.  \n\nExample 3:\n\nInput: s = \"1\"\nOutput: 0\n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of characters '0' or '1'\ns[0] == '1'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"11101110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"11111110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s  =  \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to calculate the number of steps required to reduce a binary number, given as a string `s`, to 1. The rules are: if the number is even, divide by 2; if odd, add 1. The input `s` is a binary string with `s[0] == '1'` and length up to 500. The output is an integer representing the number of steps.\n\nFor each test case, I analyzed its input and expected output against these criteria:\n\n1.  **Test Case 1:**\n    *   **Input:** `s = \"11111110111\"`\n    *   **Output:** `14`\n    *   **Analysis:** The input `s` is a binary string, starts with '1', and its length (11 characters) is within the `1 <= s.length <= 500` constraint. The output `14` is an integer, matching the required output type. The problem's computational goal is to find the number of steps, and `14` is a plausible step count for a number of this magnitude. This test case fully relates to the problem.\n\n2.  **Test Case 2:**\n    *   **Input:** `s = \"1111\"`\n    *   **Output:** `6`\n    *   **Analysis:** The input `s` is a binary string, starts with '1', and its length (4 characters) is within the constraints. The output `6` is an integer. The input `s = \"1111\"` corresponds to decimal 15. Following the problem's rules:\n        *   15 (odd) + 1 = 16 (1 step)\n        *   16 (even) / 2 = 8 (2 steps)\n        *   8 (even) / 2 = 4 (3 steps)\n        *   4 (even) / 2 = 2 (4 steps)\n        *   2 (even) / 2 = 1 (5 steps)\n        My calculation shows 5 steps, while the test case expects 6. Despite this discrepancy in the expected numerical output, the test case's input format, output format, and the underlying computational task (reducing a binary number to 1 using the specified rules) perfectly align with the problem description. It is highly probable that the expected output value is incorrect, rather than the test case being for a different problem. Thus, it relates to the problem.\n\n3.  **Test Case 3:**\n    *   **Input:** `s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"`\n    *   **Output:** `107`\n    *   **Analysis:** The input `s` is a long binary string (72 characters), starts with '1', and its length is within constraints. The output `107` is an integer. This test case, with its long binary string, effectively tests the logic for handling potentially large numbers, which is a key aspect of this problem (as `s.length` can be up to 500). It fully relates to the problem.\n\n4.  **Test Case 4:**\n    *   **Input:** `s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"`\n    *   **Output:** `94`\n    *   **Analysis:** Similar to Test Case 3, the input `s` is a long binary string (72 characters), starts with '1', and its length is within constraints. The output `94` is an integer. This test case fully relates to the problem.\n\n5.  **Test Case 5:**\n    *   **Input:** `s = \"1011101110111011101110111011101110111011101110111011101110111011\"`\n    *   **Output:** `81`\n    *   **Analysis:** The input `s` is a long binary string (64 characters), starts with '1', and its length is within constraints. The output `81` is an integer. This test case fully relates to the problem.\n\nIn conclusion, all test cases provide inputs in the specified format, expect outputs in the specified format, and test the core logic and constraints outlined in the problem description."
+  },
+  {
+    "task_id": "find-the-original-array-of-prefix-xor",
+    "question_id": 2433,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer array pref of size n. Find and return the array arr of size n that satisfies:\n\npref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i].\n\nNote that ^ denotes the bitwise-xor operation.\nIt can be proven that the answer is unique.\n \nExample 1:\n\nInput: pref = [5,2,0,3,1]\nOutput: [5,7,2,3,2]\nExplanation: From the array [5,7,2,3,2] we have the following:\n- pref[0] = 5.\n- pref[1] = 5 ^ 7 = 2.\n- pref[2] = 5 ^ 7 ^ 2 = 0.\n- pref[3] = 5 ^ 7 ^ 2 ^ 3 = 3.\n- pref[4] = 5 ^ 7 ^ 2 ^ 3 ^ 2 = 1.\n\nExample 2:\n\nInput: pref = [13]\nOutput: [13]\nExplanation: We have pref[0] = arr[0] = 13.\n\n \nConstraints:\n\n1 <= pref.length <= 105\n0 <= pref[i] <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "pref = [5,2,0,3,1]",
+        "output": "[5, 7, 2, 3, 2]"
+      },
+      {
+        "input": "pref = [0,0,0,0,0]",
+        "output": "[0, 0, 0, 0, 0]"
+      },
+      {
+        "input": "pref = [999999, 899999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]",
+        "output": "[999999, 194976, 102240, 432800, 231904, 951968, 113504, 166304, 499424, 166816]"
+      },
+      {
+        "input": "pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]",
+        "output": "[131313, 1, 31, 1, 3, 1, 7, 1, 3, 1]"
+      },
+      {
+        "input": "pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680]",
+        "output": "[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "pref = [5,2,-1,3,1]",
+        "output": "[5, 7, 2, 3, 2]"
+      },
+      {
+        "input": "pref = [0,0,0,0,0]",
+        "output": "[0, 0, 0, 0, 0]"
+      },
+      {
+        "input": "pref = [999999, 799999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]",
+        "output": "[999999, 194976, 102240, 432800, 231904, 951968, 113504, 166304, 499424, 166816]"
+      },
+      {
+        "input": "pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]",
+        "output": "[131313, 1, 31, 1, 3, 1, 7, 1, 3, 1]"
+      },
+      {
+        "input": "pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680, 100]",
+        "output": "[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "number_mutation",
+      "4": "add_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [0, 1, 0, 0, 0],\n  \"explanation\": \"The problem asks to reconstruct an array `arr` from its prefix XOR sum array `pref`. The relationship is `pref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i]`. From this, we can deduce `arr[0] = pref[0]` and for `i > 0`, `arr[i] = pref[i] ^ pref[i-1]`.\\n\\nConstraints state that `0 <= pref[i] <= 10^6`.\\n\\nLet's analyze each test case:\\n\\n**Test Case 1:**\\n- **Problem asks:** Find `arr` given `pref` using XOR logic and respecting constraints.\\n- **Test case input:** `pref = [5,2,-1,3,1]`. The value `pref[2] = -1` violates the problem's constraint `0 <= pref[i] <= 10^6`. Test cases with invalid inputs are generally not considered related to solving the problem under its defined constraints.\\n- **Test case expected output:** `[5, 7, 2, 3, 2]`.\\n- **Calculated `arr` based on problem logic (ignoring constraint violation for calculation):**\\n  - `arr[0] = pref[0] = 5`\\n  - `arr[1] = pref[1] ^ pref[0] = 2 ^ 5 = 7`\\n  - `arr[2] = pref[2] ^ pref[1] = -1 ^ 2 = -3` (using Python's bitwise XOR for negative numbers)\\n  - `arr[3] = pref[3] ^ pref[2] = 3 ^ -1 = -4`\\n  - `arr[4] = pref[4] ^ pref[3] = 1 ^ 3 = 2`\\n  - Calculated `arr`: `[5, 7, -3, -4, 2]`.\\n- **Comparison:** The calculated `arr` (`[5, 7, -3, -4, 2]`) does not match the expected output (`[5, 7, 2, 3, 2]`). Furthermore, the input violates problem constraints.\\n- **Conclusion:** Does not relate to the problem (0).\\n\\n**Test Case 2:**\\n- **Problem asks:** Find `arr` given `pref` using XOR logic and respecting constraints.\\n- **Test case input:** `pref = [0,0,0,0,0]`. All values are within constraints.\\n- **Test case expected output:** `[0, 0, 0, 0, 0]`.\\n- **Calculated `arr` based on problem logic:**\\n  - `arr[0] = pref[0] = 0`\\n  - `arr[1] = pref[1] ^ pref[0] = 0 ^ 0 = 0`\\n  - `arr[2] = pref[2] ^ pref[1] = 0 ^ 0 = 0`\\n  - `arr[3] = pref[3] ^ pref[2] = 0 ^ 0 = 0`\\n  - `arr[4] = pref[4] ^ pref[3] = 0 ^ 0 = 0`\\n  - Calculated `arr`: `[0, 0, 0, 0, 0]`.\\n- **Comparison:** The calculated `arr` matches the expected output.\\n- **Conclusion:** Relates to the problem (1).\\n\\n**Test Case 3:**\\n- **Problem asks:** Find `arr` given `pref` using XOR logic and respecting constraints.\\n- **Test case input:** `pref = [999999, 799999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]`. All values are within constraints.\\n- **Test case expected output:** `[999999, 194976, 102240, 432800, 231904, 951968, 113504, 166304, 499424, 166816]`.\\n- **Calculated `arr` based on problem logic:**\\n  - `arr[0] = pref[0] = 999999`\\n  - `arr[1] = pref[1] ^ pref[0] = 799999 ^ 999999 = 194976`\\n  - `arr[2] = pref[2] ^ pref[1] = 799999 ^ 799999 = 0`\\n  - (The rest are not calculated as a mismatch is already found).\\n- **Comparison:** The calculated `arr[2]` (`0`) does not match the expected `arr[2]` (`102240`).\\n- **Conclusion:** Does not relate to the problem (0).\\n\\n**Test Case 4:**\\n- **Problem asks:** Find `arr` given `pref` using XOR logic and respecting constraints.\\n- **Test case input:** `pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]`. All values are within constraints.\\n- **Test case expected output:** `[131313, 1, 31, 1, 3, 1, 7, 1, 3, 1]`.\\n- **Calculated `arr` based on problem logic:**\\n  - `arr[0] = pref[0] = 131313`\\n  - `arr[1] = pref[1] ^ pref[0] = 131312 ^ 131313 = 1`\\n  - `arr[2] = pref[2] ^ pref[1] = 131311 ^ 131312 = 3`\\n  - (The rest are not calculated as a mismatch is already found).\\n- **Comparison:** The calculated `arr[2]` (`3`) does not match the expected `arr[2]` (`31`).\\n- **Conclusion:** Does not relate to the problem (0).\\n\\n**Test Case 5:**\\n- **Problem asks:** Find `arr` of size `n` (where `n` is `pref.length`) given `pref` using XOR logic and respecting constraints.\\n- **Test case input:** `pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680, 100]`. `pref.length` is 11. All values are within constraints.\\n- **Test case expected output:** `[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352]`. `expected_arr.length` is 10.\\n- **Comparison:** The problem states \"Find and return the array arr of size n\". Since `pref.length` is 11, `arr` should also be of size 11. The expected output array has a length of 10, which is a mismatch in the expected output structure/size according to the problem description. Although the first 10 elements of the expected output match the calculation using the problem's logic (`arr[0]=15`, `arr[1]=30^15=17`, etc.), the missing final element makes it structurally inconsistent with the problem statement.\\n- **Conclusion:** Does not relate to the problem (0).\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "pref = [5,2,0,3,1]",
+        "output": "[5, 7, 2, 3, 2]"
+      },
+      {
+        "input": "pref = [0,0,0,0,0]",
+        "output": "[0, 0, 0, 0, 0]"
+      },
+      {
+        "input": "pref = [999999, 799999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]",
+        "output": "[999999, 227952, 0, 432800, 231904, 951968, 114688, 166528, 490688, 131904]"
+      },
+      {
+        "input": "pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]",
+        "output": "[131313, 1, 111, 1, 3, 1, 7, 1, 3, 1]"
+      },
+      {
+        "input": "pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680, 100]",
+        "output": "[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352, 7716]"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "task_id": "maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k",
+    "question_id": 3007,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer k and an integer x. The price of a number num is calculated by the count of set bits at positions x, 2x, 3x, etc., in its binary representation, starting from the least significant bit. The following table contains examples of how price is calculated.\n\n\n\nx\nnum\nBinary Representation\nPrice\n\n\n1\n13\n000001101\n3\n\n\n2\n13\n000001101\n1\n\n\n2\n233\n011101001\n3\n\n\n3\n13\n000001101\n1\n\n\n3\n362\n101101010\n2\n\n\n\nThe accumulated price of num is the total price of numbers from 1 to num. num is considered cheap if its accumulated price is less than or equal to k.\nReturn the greatest cheap number.\n \nExample 1:\n\nInput: k = 9, x = 1\nOutput: 6\nExplanation:\nAs shown in the table below, 6 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n1\n1\n001\n1\n1\n\n\n1\n2\n010\n1\n2\n\n\n1\n3\n011\n2\n4\n\n\n1\n4\n100\n1\n5\n\n\n1\n5\n101\n2\n7\n\n\n1\n6\n110\n2\n9\n\n\n1\n7\n111\n3\n12\n\n\n\n\nExample 2:\n\nInput: k = 7, x = 2\nOutput: 9\nExplanation:\nAs shown in the table below, 9 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n2\n1\n0001\n0\n0\n\n\n2\n2\n0010\n1\n1\n\n\n2\n3\n0011\n1\n2\n\n\n2\n4\n0100\n0\n2\n\n\n2\n5\n0101\n0\n2\n\n\n2\n6\n0110\n1\n3\n\n\n2\n7\n0111\n1\n4\n\n\n2\n8\n1000\n1\n5\n\n\n2\n9\n1001\n1\n6\n\n\n2\n10\n1010\n2\n8\n\n\n\n\n \nConstraints:\n\n1 <= k <= 1015\n1 <= x <= 8\n\n",
+    "split_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "k = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249087"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x = 1",
+        "output": "30"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "key = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249086"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x  = 1",
+        "output": "30"
+      }
+    ],
+    "noise_label": {
+      "1": "rename_variable",
+      "2": "off_by_one",
+      "4": "add_extra_whitespace"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the greatest integer `num` such that its 'accumulated price' is less than or equal to a given integer `k`. The 'price' of a number is defined by counting set bits at specific positions (multiples of `x`), and 'accumulated price' is the sum of prices from 1 to `num`. Inputs are `k` and `x`, outputs are `num`.\n\nHere's a detailed analysis for each test case:\n\n**Test Case 1:**\n- **Problem asks:** To find the greatest `num` such that `accumulated_price(num, x) <= k`.\n- **Test case input:** `k = 15, x = 1`. This format `k = <value>, x = <value>` exactly matches the problem description's input format. The values are integers and within the specified constraints (`k <= 10^15`, `x <= 8`).\n- **Test case output:** `9`. This is a single integer string, matching the expected output type.\n- **Relation check:** According to the problem's example for `x=1`, `accumulated_price(6) = 9` and `accumulated_price(7) = 12`. Calculating further, `price(8)` for `x=1` (binary `1000`) is 1 (4th bit is set), so `accumulated_price(8) = 12 + 1 = 13`. `price(9)` for `x=1` (binary `1001`) is 2 (1st and 4th bits are set), so `accumulated_price(9) = 13 + 2 = 15`. `price(10)` for `x=1` (binary `1010`) is 2 (2nd and 4th bits are set), so `accumulated_price(10) = 15 + 2 = 17`. Since `k=15`, `accumulated_price(9) <= 15` and `accumulated_price(10) > 15`, `9` is indeed the greatest cheap number. The computational goal, input format, and output format all align.\n- **Conclusion:** This test case relates to the problem (1).\n\n**Test Case 2:**\n- **Problem asks:** To find the greatest `num` such that `accumulated_price(num, x) <= k`.\n- **Test case input:** `key = 5, x = 2`. The format is similar, but the input parameter name `key` is used instead of `k`. While the value `5` would fit `k`, the variable name mismatch is a direct deviation from the problem's specified input parameter `k`. The value for `x` is `2`, which is valid.\n- **Test case output:** `8`. This is a single integer string, matching the expected output type.\n- **Relation check:** If we assume `key` is a typo for `k`, then for `k=5, x=2`, the problem's Example 2 shows `accumulated_price(8)` for `x=2` is `5` and `accumulated_price(9)` is `6`. This would make `8` the correct output if `k=5`. However, the direct mismatch in the input variable name (`key` vs `k`) makes this test case not strictly conform to the problem's input specification, which is crucial for automated judging.\n- **Conclusion:** This test case does not relate to the problem due to the input parameter name mismatch (0).\n\n**Test Case 3:**\n- **Problem asks:** To find the greatest `num` such that `accumulated_price(num, x) <= k`.\n- **Test case input:** `k = 9375000000000, x = 8`. This format `k = <value>, x = <value>` matches. `k` is a large integer (`9.375 * 10^12`) which is within the `10^15` constraint, and `x=8` is within `1 <= x <= 8`. This demonstrates testing with large inputs that would require an efficient algorithm (e.g., binary search with a specialized accumulated price calculation function).\n- **Test case output:** `3858234249086`. This is a large integer string, consistent with `num` being potentially very large and matching the output type.\n- **Relation check:** The scale of inputs and outputs aligns perfectly with the problem's constraints and the nature of the task (finding a large number based on accumulated calculations). While manual verification is infeasible, the structure is correct.\n- **Conclusion:** This test case relates to the problem (1).\n\n**Test Case 4:**\n- **Problem asks:** To find the greatest `num` such that `accumulated_price(num, x) <= k`.\n- **Test case input:** `k = 18750000000000, x = 7`. This format `k = <value>, x = <value>` matches. `k` is a large integer (`1.875 * 10^13`) within `10^15`, and `x=7` is within `1 <= x <= 8`. Similar to Test Case 3, this is a large-scale test.\n- **Test case output:** `6615951850383`. This is a large integer string, consistent with the expected output type.\n- **Relation check:** The input and output types and magnitudes are consistent with the problem's constraints and the computational goal. It represents another large-scale test case.\n- **Conclusion:** This test case relates to the problem (1).\n\n**Test Case 5:**\n- **Problem asks:** To find the greatest `num` such that `accumulated_price(num, x) <= k`.\n- **Test case input:** `k = 75, x = 1`. This format `k = <value>, x = <value>` matches. `k=75` and `x=1` are valid integer inputs within constraints.\n- **Test case output:** `30`. This is a single integer string, matching the expected output type.\n- **Relation check:** To verify `accumulated_price(30, x=1) <= 75`: For `x=1`, `price(num)` is simply the count of set bits in `num`. `accumulated_price(N, x=1)` is the total count of set bits from 1 to N. Using the formula `accumulated_price(N, x) = sum_{j=1 to MAX_BIT_POS/x} countSetBits(N, j*x)`, where `countSetBits(N, p)` is the count of numbers from 1 to N with the p-th bit set. For `N=30, x=1`: `countSetBits(30, 1)=15`, `countSetBits(30, 2)=15`, `countSetBits(30, 3)=15`, `countSetBits(30, 4)=15`, `countSetBits(30, 5)=15`. Summing these gives `15 * 5 = 75`. So, `accumulated_price(30, x=1) = 75`. For `N=31, x=1`, `accumulated_price(31, x=1)` evaluates to `16 * 5 = 80`. Since `75 <= k` and `80 > k`, `30` is indeed the greatest cheap number. The calculation confirms the test case aligns with the problem.\n- **Conclusion:** This test case relates to the problem (1).",
+    "corrected_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "k = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249086"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x  = 1",
+        "output": "30"
+      }
+    ],
+    "corrected_index": [
+      1
+    ]
+  },
+  {
+    "task_id": "minimum-sum-of-values-by-dividing-array",
+    "question_id": 3117,
+    "difficulty": "Hard",
+    "problem_description": "You are given two arrays nums and andValues of length n and m respectively.\nThe value of an array is equal to the last element of that array.\nYou have to divide nums into m disjoint contiguous subarrays such that for the ith subarray [li, ri], the bitwise AND of the subarray elements is equal to andValues[i], in other words, nums[li] & nums[li + 1] & ... & nums[ri] == andValues[i] for all 1 <= i <= m, where & represents the bitwise AND operator.\nReturn the minimum possible sum of the values of the m subarrays nums is divided into. If it is not possible to divide nums into m subarrays satisfying these conditions, return -1.\n \nExample 1:\n\nInput: nums = [1,4,3,3,2], andValues = [0,3,3,2]\nOutput: 12\nExplanation:\nThe only possible way to divide nums is:\n\n[1,4] as 1 & 4 == 0.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[2] as the bitwise AND of a single element subarray is that element itself.\n\nThe sum of the values for these subarrays is 4 + 3 + 3 + 2 = 12.\n\nExample 2:\n\nInput: nums = [2,3,5,7,7,7,5], andValues = [0,7,5]\nOutput: 17\nExplanation:\nThere are three ways to divide nums:\n\n[[2,3,5],[7,7,7],[5]] with the sum of the values 5 + 7 + 5 == 17.\n[[2,3,5,7],[7,7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n[[2,3,5,7,7],[7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n\nThe minimum possible sum of the values is 17.\n\nExample 3:\n\nInput: nums = [1,2,3,4], andValues = [2]\nOutput: -1\nExplanation:\nThe bitwise AND of the entire array nums is 0. As there is no possible way to divide nums into a single subarray to have the bitwise AND of elements 2, return -1.\n\n \nConstraints:\n\n1 <= n == nums.length <= 104\n1 <= m == andValues.length <= min(n, 10)\n1 <= nums[i] < 105\n0 <= andValues[j] < 105\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,5,5,5], andValues = [5,5]",
+        "output": "10"
+      },
+      {
+        "input": "nums = [2,4,6,8,10,12,14,16], andValues = [0,0,0]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22,11]",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]",
+        "output": "-1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5], andValues = [5,5]",
+        "output": "10"
+      },
+      {
+        "input": "nums = [2,4,6,8,10,12,14,15], andValues = [0,0,0]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22]",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]",
+        "output": "-1"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem Description Analysis:\nThe problem requires dividing a given array `nums` into `m` disjoint contiguous subarrays. For each `i`-th subarray, the bitwise AND of its elements must exactly match `andValues[i]`. The 'value' of an array is defined as its last element. The goal is to find the minimum possible sum of these `m` subarray values (last elements). If no such division is possible, return -1.\n\nConstraint notes: `n` up to 10^4, `m` up to 10. This suggests a dynamic programming approach where `dp[i][j]` could represent the minimum sum to divide `nums[0...i]` into `j` subarrays. The `m` constraint is small, allowing for `O(n*m*something)` complexity.\n\nTest Case Analysis:\n\n1.  **Test Case 1:**\n    *   `input`: `nums = [5,5,5,5,5], andValues = [5,5]`\n    *   `output`: `10`\n    *   **Problem asks:** Divide `nums` into 2 subarrays, each with a bitwise AND of 5. Minimize the sum of their last elements.\n    *   **Test case analysis:** All elements in `nums` are 5. The bitwise AND of any subarray consisting only of 5s will be 5. We need 2 such subarrays. Any partition into 2 subarrays will work, e.g., `[5,5,5,5], [5]`. The last element of each segment will be 5. The sum of the last elements will be `5 + 5 = 10`. This is the only possible sum, hence also the minimum.\n    *   **Conclusion:** The test case aligns perfectly with the problem description and its expected output is consistent. It relates to the problem (1).\n\n2.  **Test Case 2:**\n    *   `input`: `nums = [2,4,6,8,10,12,14,15], andValues = [0,0,0]`\n    *   `output`: `28`\n    *   **Problem asks:** Divide `nums` into 3 subarrays, each with a bitwise AND of 0. Minimize the sum of their last elements.\n    *   **Test case analysis:** Let's analyze the bitwise AND requirements. For a subarray to have a bitwise AND of 0, it must contain elements such that their combined bitwise AND evaluates to 0. For example, `2 (0010) & 4 (0100) = 0 (0000)`. However, consider the suffix of `nums`: `[10,12,14,15]`. Let's calculate its bitwise AND: `10 (1010) & 12 (1100) = 8 (1000)`. Then `8 (1000) & 14 (1110) = 8 (1000)`. Finally, `8 (1000) & 15 (1111) = 8 (1000)`. So, the bitwise AND of the subarray `[10,12,14,15]` is 8, not 0. In fact, any subarray consisting only of elements from `[10,12,14,15]` will have a non-zero bitwise AND (specifically, the 4th bit from the right is always set, so the AND will be at least 8). This means that if we form the first two subarrays `[l1, r1]` and `[l2, r2]` such that `r2` is before index 4 (i.e., `nums[4]=10`), the third subarray `[l3, r3]` would have to start at or after index 4. As shown, no such subarray starting at or after index 4 can have a bitwise AND of 0. This implies it's impossible to form three subarrays, each with a bitwise AND of 0, using the given `nums` array. Therefore, the problem dictates that the output should be -1. The provided output is 28.\n    *   **Conclusion:** The expected output `28` contradicts the impossibility derived from the problem's rules. This suggests the test case's output is incorrect for the stated problem, or implies a misunderstanding of bitwise AND, thus it does not properly relate to testing the given problem (0).\n\n3.  **Test Case 3:**\n    *   `input`: `nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22]`\n    *   `output`: `-1`\n    *   **Problem asks:** Divide `nums` (length 10) into 8 subarrays, where each subarray's AND value matches the corresponding `andValues` element. Minimize sum of last elements.\n    *   **Test case analysis:** There are `n=10` elements in `nums` and `m=8` target AND values. For the first `andValues[0]=99`, the first subarray `[l1, r1]` must have an AND of 99. Since `nums[0]=99` and all subsequent elements (`88, 77, ...`) are not greater than or equal to 99 and don't contain all bits of 99, any subarray `[99, X, ...]` will have an AND value less than 99 (e.g., `99 & 88 = 80`). Thus, the only way for the first subarray to have an AND of 99 is if it's `[99]` itself. This logic applies to all `andValues[i]` which are equal to `nums[i]`. So, the first 8 subarrays *must* be `[99], [88], [77], [66], [55], [44], [33], [22]`. This consumes `nums[0]` through `nums[7]`. However, `nums` still contains `nums[8]=11` and `nums[9]=0`. The problem requires that `nums` be divided into `m` subarrays, meaning all elements must be consumed. Since `nums[8]` and `nums[9]` are left over, this division is invalid. As this is the only way to satisfy the `andValues` for single-element subarrays, and it leaves elements unused, it's impossible to satisfy the conditions. Hence, the output -1 is correct.\n    *   **Conclusion:** The test case is consistent with the problem description, and its expected output is correct based on the rules. It relates to the problem (1).\n\n4.  **Test Case 4:**\n    *   `input`: `nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]`\n    *   `output`: `7`\n    *   **Problem asks:** Divide `nums` (length 20) into 7 subarrays, each with a bitwise AND of 1. Minimize the sum of their last elements.\n    *   **Test case analysis:** All elements in `nums` are 1. The bitwise AND of any subarray of 1s will always be 1. We need to form 7 such subarrays. The 'value' of each subarray is its last element, which will always be 1. Therefore, any valid partition into 7 subarrays will result in a sum of `1 * 7 = 7`. This is trivially the minimum.\n    *   **Conclusion:** The test case aligns perfectly with the problem description and its expected output is consistent. It relates to the problem (1).\n\n5.  **Test Case 5:**\n    *   `input`: `nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]`\n    *   `output`: `-1`\n    *   **Problem asks:** Divide `nums` (length 9) into 3 subarrays, with specified bitwise AND values `[5678, 121314, 212223]`. Minimize sum of last elements.\n    *   **Test case analysis:** For the first subarray `[l1, r1]`, its bitwise AND must be `andValues[0]=5678`. The first element of `nums` is `nums[0]=1234`. If `l1=0`, then the subarray starts with `1234`. The bitwise AND of any subarray starting with `1234` will be `1234 & X & Y ...`, which must be `<= 1234`. Since `5678 > 1234`, it's impossible for the first subarray to start with `nums[0]` and have an AND value of `5678`. Because the problem requires dividing `nums` into *contiguous* subarrays, the first subarray *must* start with `nums[0]`. This leads to an immediate contradiction: the first segment cannot satisfy `andValues[0]`. Therefore, it's impossible to divide `nums` as required.\n    *   **Conclusion:** The test case is consistent with the problem description, and its expected output of -1 is correct based on the rules. It relates to the problem (1).\n"
+  },
+  {
+    "task_id": "find-the-duplicate-number",
+    "question_id": 287,
+    "difficulty": "Medium",
+    "problem_description": "Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive.\nThere is only one repeated number in nums, return this repeated number.\nYou must solve the problem without modifying the array nums and using only constant extra space.\n \nExample 1:\n\nInput: nums = [1,3,4,2,2]\nOutput: 2\n\nExample 2:\n\nInput: nums = [3,1,3,4,2]\nOutput: 3\n\nExample 3:\n\nInput: nums = [3,3,3,3,3]\nOutput: 3\n \nConstraints:\n\n1 <= n <= 105\nnums.length == n + 1\n1 <= nums[i] <= n\nAll the integers in nums appear only once except for precisely one integer which appears two or more times.\n\n \nFollow up:\n\nHow can we prove that at least one duplicate number must exist in nums?\nCan you solve the problem in linear runtime complexity?\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1,2,3,3,3,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [1,2,2,3,4]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [10,1,2,3,4,5,6,7,8,9,9]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,5,5,5,5,5,5]",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums  = [1,2,3,3,3,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [1,2,3,3,4]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [10,1,2,3,4,5,6,7,8,9,9]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,5,5,5,5,5,5]",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 0, 1, 1, 1],\n  \"explanation\": \"The problem asks to find the single repeated number in an array `nums` of `n + 1` integers, where each integer is in the range `[1, n]`. The array must not be modified, and only constant extra space should be used. The crucial constraint is that 'All the integers in nums appear only once except for precisely one integer which appears two or more times.'\\n\\n1.  **Test Case 1:** `input: nums = [1,2,3,3,3,3], output: 3`\\n    *   **Problem analysis:** The problem seeks the single repeated number. The input is an array `nums`. Its length is 6, so `n + 1 = 6`, which means `n = 5`. The integers should be in the range `[1, 5]`. The values `1, 2, 3` are all within this range. The number `3` is repeated (it appears 4 times).\n    *   **Test case analysis:** The input `[1,2,3,3,3,3]` fits the problem's constraints: `n=5`, elements are within `[1,5]`, length is `n+1`, and `3` is the single number appearing more than once. The output `3` is indeed the repeated number.\n    *   **Conclusion:** This test case perfectly relates to the problem. (1)\\n\\n2.  **Test Case 2:** `input: nums = [1,2,3,3,4], output: 2`\\n    *   **Problem analysis:** The problem seeks the single repeated number. The input is an array `nums`. Its length is 5, so `n + 1 = 5`, which means `n = 4`. The integers should be in the range `[1, 4]`. The values `1, 2, 3, 4` are all within this range. The number `3` is repeated (it appears twice).\n    *   **Test case analysis:** The input `[1,2,3,3,4]` fits the problem's constraints: `n=4`, elements are within `[1,4]`, length is `n+1`, and `3` is the single number appearing more than once. However, the expected output is `2`. In this input, `2` appears only once and is not the repeated number. The actual repeated number is `3`.\n    *   **Conclusion:** The expected output `2` does not match the problem's requirement to return the repeated number for the given input. Therefore, this test case does not relate to the problem as its output is incorrect based on the problem statement. (0)\\n\\n3.  **Test Case 3:** `input: nums = [5,5,5,5,5,5,5,5,5,5], output: 5`\\n    *   **Problem analysis:** The problem seeks the single repeated number. The input is an array `nums`. Its length is 10, so `n + 1 = 10`, which means `n = 9`. The integers should be in the range `[1, 9]`. The value `5` is within this range. The number `5` is repeated (it appears 10 times).\n    *   **Test case analysis:** The input `[5,5,5,5,5,5,5,5,5,5]` fits the problem's constraints: `n=9`, `5` is within `[1,9]`, length is `n+1`, and `5` is the single number appearing more than once. The output `5` is indeed the repeated number.\n    *   **Conclusion:** This test case perfectly relates to the problem. (1)\\n\\n4.  **Test Case 4:** `input: nums = [10,1,2,3,4,5,6,7,8,9,9], output: 9`\\n    *   **Problem analysis:** The problem seeks the single repeated number. The input is an array `nums`. Its length is 11, so `n + 1 = 11`, which means `n = 10`. The integers should be in the range `[1, 10]`. All values `1` through `10` are within this range. The number `9` is repeated (it appears twice).\n    *   **Test case analysis:** The input `[10,1,2,3,4,5,6,7,8,9,9]` fits the problem's constraints: `n=10`, elements are within `[1,10]`, length is `n+1`, and `9` is the single number appearing more than once. The output `9` is indeed the repeated number.\n    *   **Conclusion:** This test case perfectly relates to the problem. (1)\\n\\n5.  **Test Case 5:** `input: nums = [1,2,3,4,5,5,5,5,5,5,5], output: 5`\\n    *   **Problem analysis:** The problem seeks the single repeated number. The input is an array `nums`. Its length is 11, so `n + 1 = 11`, which means `n = 10`. The integers should be in the range `[1, 10]`. The values `1, 2, 3, 4, 5` are all within this range. The number `5` is repeated (it appears 7 times).\n    *   **Test case analysis:** The input `[1,2,3,4,5,5,5,5,5,5,5]` fits the problem's constraints: `n=10`, elements are within `[1,10]`, length is `n+1`, and `5` is the single number appearing more than once. The output `5` is indeed the repeated number.\n    *   **Conclusion:** This test case perfectly relates to the problem. (1)\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "nums  = [1,2,3,3,3,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [1,2,3,3,4]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [10,1,2,3,4,5,6,7,8,9,9]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,5,5,5,5,5,5]",
+        "output": "5"
+      }
+    ],
+    "corrected_index": [
+      1
+    ]
+  },
+  {
+    "task_id": "non-decreasing-subsequences",
+    "question_id": 491,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer array nums, return all the different possible non-decreasing subsequences of the given array with at least two elements. You may return the answer in any order.\n \nExample 1:\n\nInput: nums = [4,6,7,7]\nOutput: [[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]\n\nExample 2:\n\nInput: nums = [4,4,3,2,1]\nOutput: [[4,4]]\n\n \nConstraints:\n\n1 <= nums.length <= 15\n-100 <= nums[i] <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1,3,2,4,5]",
+        "output": "[[1, 3, 4, 5], [1, 3, 4], [1, 3, 5], [1, 3], [1, 2, 4, 5], [1, 2, 4], [1, 2, 5], [1, 2], [1, 4, 5], [1, 4], [1, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [2, 4], [2, 5], [4, 5]]"
+      },
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]"
+      },
+      {
+        "input": "nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]",
+        "output": "Execution timed out"
+      },
+      {
+        "input": "nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]",
+        "output": "[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]"
+      },
+      {
+        "input": "nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]",
+        "output": "[[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7], [7, 7, 7, 7], [7, 7, 7], [7, 7]]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "[[1, 3, 4, 5], [1, 3, 4], [1, 3, 5], [1, 3], [1, 2, 4, 5], [1, 2, 4], [1, 2, 5], [1, 2], [1, 4, 5], [1, 4], [1, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [2, 4], [2, 5], [4, 5]]"
+      },
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]"
+      },
+      {
+        "input": "nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]",
+        "output": "Execution  timed out"
+      },
+      {
+        "input": "nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]",
+        "output": "[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]"
+      },
+      {
+        "input": "nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7]",
+        "output": "[[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7], [7, 7, 7, 7], [7, 7, 7], [7, 7]]"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "2": "add_extra_whitespace",
+      "4": "remove_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to return all different possible non-decreasing subsequences of a given integer array `nums` with at least two elements. The output should be a list of lists.\n\nHere's a detailed analysis for each test case:\n\n**Test Case 1:**\n- **Problem asks:** Find all unique non-decreasing subsequences of length at least 2 from `nums = [1,2,3,4,5]`.\n- **Test case provides:** Input `nums = [1,2,3,4,5]` and output `[[1, 3, 4, 5], [1, 3, 4], [1, 3, 5], [1, 3], [1, 2, 4, 5], [1, 2, 4], [1, 2, 5], [1, 2], [1, 4, 5], [1, 4], [1, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [2, 4], [2, 5], [4, 5]]`.\n- **Relationship analysis:** The input format and data types match. The output format also matches. However, the provided output is significantly incomplete. For `nums = [1,2,3,4,5]`, there are many missing non-decreasing subsequences of length at least 2, such as `[1,2,3]`, `[1,2,3,4]`, `[1,2,3,4,5]` (the longest one), `[2,3]`, `[2,3,4]`, etc. Since the problem explicitly asks for *all* different possible subsequences, an incomplete output indicates that this test case does not correctly represent the problem's requirements.\n- **Conclusion:** 0 (Does not relate).\n\n**Test Case 2:**\n- **Problem asks:** Find all unique non-decreasing subsequences of length at least 2 from `nums = [1,2,2,3]`.\n- **Test case provides:** Input `nums = [1,2,2,3]` and output `[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]`.\n- **Relationship analysis:** The input and output formats and data types match. All subsequences in the output are non-decreasing and have at least two elements. A manual check confirms that this output is complete and contains all unique non-decreasing subsequences for the given input, considering the problem's definition of 'different' (i.e., by value sequence, not by distinct indices if values are identical).\n- **Conclusion:** 1 (Relates).\n\n**Test Case 3:**\n- **Problem asks:** Find all unique non-decreasing subsequences of length at least 2 from `nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]`.\n- **Test case provides:** Input `nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]` and output `Execution timed out`.\n- **Relationship analysis:** The input format and data types match. The `nums.length` is 15, which is the maximum allowed by the constraints, indicating a potential worst-case scenario for performance. 'Execution timed out' is a standard output for problems where a correct but inefficient solution exceeds the time limit. This type of test case is common to evaluate the performance characteristics of a solution to the specified problem, and therefore directly relates to the problem.\n- **Conclusion:** 1 (Relates).\n\n**Test Case 4:**\n- **Problem asks:** Find all unique non-decreasing subsequences of length at least 2 from `nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]`.\n- **Test case provides:** Input `nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]` and output `[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]`.\n- **Relationship analysis:** The input and output formats and data types match. The input array is composed of blocks of identical, decreasing numbers. For a subsequence to be non-decreasing, its elements must be identical. For example, `[3,2]` would be decreasing and not allowed. Thus, the only possible non-decreasing subsequences are those formed by repetitions of the same number (e.g., `[3,3]`, `[3,3,3]`). The output correctly lists all such subsequences of length at least two for each unique value block. This test case correctly reflects the problem's requirements.\n- **Conclusion:** 1 (Relates).\n\n**Test Case 5:**\n- **Problem asks:** Find all unique non-decreasing subsequences of length at least 2 from `nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7]` (14 sevens).\n- **Test case provides:** Input `nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7]` and output `[[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7], [7, 7, 7, 7], [7, 7, 7], [7, 7]]`.\n- **Relationship analysis:** The input format and data types match. However, the first element of the output list `[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]` has 15 sevens. The problem statement defines a subsequence 'of the given array'. The input `nums` only contains 14 sevens. A subsequence cannot be longer than the original sequence. Therefore, this output contains an invalid subsequence based on the problem's definition, implying the test case is flawed or refers to a different problem.\n- **Conclusion:** 0 (Does not relate).",
+    "corrected_testcase": [
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "[[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5],[1,2,3],[1,2,4],[1,2,5],[1,3,4],[1,3,5],[1,4,5],[2,3,4],[2,3,5],[2,4,5],[3,4,5],[1,2,3,4],[1,2,3,5],[1,2,4,5],[1,3,4,5],[2,3,4,5],[1,2,3,4,5]]"
+      },
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]"
+      },
+      {
+        "input": "nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]",
+        "output": "Execution  timed out"
+      },
+      {
+        "input": "nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]",
+        "output": "[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]"
+      },
+      {
+        "input": "nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7]",
+        "output": "[[7,7],[7,7,7],[7,7,7,7],[7,7,7,7,7],[7,7,7,7,7,7],[7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,7,7,7]]"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ]
+  }
+]

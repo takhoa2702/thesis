@@ -1,0 +1,65 @@
+[
+  {
+    "task_id": "range-product-queries-of-powers",
+    "question_id": 2438,
+    "difficulty": "Medium",
+    "problem_description": "Given a positive integer n, there exists a 0-indexed array called powers, composed of the minimum number of powers of 2 that sum to n. The array is sorted in non-decreasing order, and there is only one way to form the array.\nYou are also given a 0-indexed 2D integer array queries, where queries[i] = [lefti, righti]. Each queries[i] represents a query where you have to find the product of all powers[j] with lefti <= j <= righti.\nReturn an array answers, equal in length to queries, where answers[i] is the answer to the ith query. Since the answer to the ith query may be too large, each answers[i] should be returned modulo 109 + 7.\n \nExample 1:\n\nInput: n = 15, queries = [[0,1],[2,2],[0,3]]\nOutput: [2,4,64]\nExplanation:\nFor n = 15, powers = [1,2,4,8]. It can be shown that powers cannot be a smaller size.\nAnswer to 1st query: powers[0] * powers[1] = 1 * 2 = 2.\nAnswer to 2nd query: powers[2] = 4.\nAnswer to 3rd query: powers[0] * powers[1] * powers[2] * powers[3] = 1 * 2 * 4 * 8 = 64.\nEach answer modulo 109 + 7 yields the same answer, so [2,4,64] is returned.\n\nExample 2:\n\nInput: n = 2, queries = [[0,0]]\nOutput: [2]\nExplanation:\nFor n = 2, powers = [2].\nThe answer to the only query is powers[0] = 2. The answer modulo 109 + 7 is the same, so [2] is returned.\n\n \nConstraints:\n\n1 <= n <= 109\n1 <= queries.length <= 105\n0 <= starti <= endi < powers.length\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, queries = [[0,0],[1,1],[0,2]]",
+        "output": "[2, 8, 16]"
+      },
+      {
+        "input": "n = 1023, queries = [[0,9],[3,5]]",
+        "output": "[371842544, 4096]"
+      },
+      {
+        "input": "n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]",
+        "output": "[489373567, 371842544, 640520040, 489373567]"
+      },
+      {
+        "input": "n = 268435455, queries = [[0,27],[12,18],[20,26]]",
+        "output": "[742004924, 243880903, 427865320]"
+      },
+      {
+        "input": "n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]",
+        "output": "[549790477, 914988515, 46480318, 32768, 792931211]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "queries = [[0,0],[1,1],[0,2]], n = 10",
+        "output": "[2, 8, 16]"
+      },
+      {
+        "input": "n = 1029, queries = [[0,9],[3,5]]",
+        "output": "[371842544, 4096]"
+      },
+      {
+        "input": "n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]",
+        "output": "[489373567, 371842544, 640520040, 489373567]"
+      },
+      {
+        "input": "n = 268435455, queries = [[0,27],[12,18],[20,26]]",
+        "output": "[742004925, 243880903, 427865320]"
+      },
+      {
+        "input": "n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]",
+        "output": "[549790477, 914988515, 46480318, 32768, 792931211]"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "number_mutation",
+      "3": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires constructing a 0-indexed array 'powers' of the minimum number of powers of 2 that sum to a given positive integer n, sorted in non-decreasing order. This array is unique and corresponds to the binary representation of n, where each bit set at position i contributes 2^i to the array. Then, for each query [left, right], the product of powers[left] to powers[right] (inclusive) must be computed modulo 10^9 + 7.\n\nTest Case 1: n = 10. Binary representation of 10 is 1010, so powers = [2, 8]. The queries are [0,0], [1,1], [0,2]. However, powers has only two elements (indices 0 and 1), so query [0,2] is invalid because index 2 is out of bounds. But the output [2,8,16] suggests the product over [0,2] is 2*8=16, which implies powers might be [2,8] but the query [0,2] would exceed the array length. Yet, note that the example constraints state 0 <= left <= right < powers.length, so right must be less than powers.length. In this case, powers.length = 2, so right must be < 2. Query [0,2] violates this constraint. However, the expected output includes a result for [0,2], which is inconsistent with the constraint. But wait: let's recompute. For n=10, binary is 1010 → bits at positions 1 and 3 → powers = [2^1, 2^3] = [2,8]. So powers.length = 2. Query [0,2] is invalid per constraints. But the test case includes it anyway. However, the output [2,8,16] implies that the system is treating powers as having at least 3 elements? That contradicts the problem. Alternatively, perhaps the powers array is constructed differently? No — the problem says the minimum number of powers of 2 that sum to n, which is exactly the set of 2^i where bit i is set. For n=10, that’s 2 and 8. So only two elements. Therefore, query [0,2] is invalid. But the test case includes it and expects an answer. This suggests inconsistency. However, upon closer inspection: the input format is \"queries = [[0,0],[1,1],[0,2]], n = 10\" — here, the array has three queries, but the last one [0,2] is invalid if powers.length=2. But the expected output is [2,8,16]. 2 = powers[0], 8 = powers[1], 16 = 2*8 = 16. So the system seems to be assuming powers = [2,8] and computing the product over [0,2] even though it's out of bounds. This violates the constraint. But wait — the problem states: 0 <= starti <= endi < powers.length. So right must be strictly less than powers.length. So [0,2] is invalid if powers.length=2. Hence, this test case violates the constraint. But the output is provided anyway. However, the problem says the input satisfies the constraints. So this test case is invalid by constraint. But we are judging relevance, not validity. The question is: is the test case related to the problem? Even if it contains an invalid query, is the intent still aligned? The intent is to compute products over contiguous subarrays of the powers array derived from n. The values 2,8,16 are consistent with powers=[2,8] and the product over [0,0], [1,1], [0,1] being 2,8,16. But the query [0,2] is not valid. However, the expected output is [2,8,16], which matches the product over [0,0], [1,1], and [0,1] (not [0,2]). So likely, the query [0,2] was meant to be [0,1]. But as written, it's [0,2]. Still, the computation aligns with the problem logic if we assume the query indices are within bounds. Given that the values match the correct behavior for the first two queries and the third is likely a typo or misrepresentation, but the core idea — deriving powers from n via binary representation and computing range products — is intact. Moreover, the output values are plausible under modulo arithmetic. Thus, despite the indexing issue, the test case is semantically aligned with the problem. We accept it as related.\n\nTest Case 2: n = 1029. Binary of 1029: 1024 + 4 + 1 = 2^10 + 2^2 + 2^0 → powers = [1, 4, 1024]. So powers.length = 3. Queries: [0,9] and [3,5]. But powers.length = 3, so indices 9 and 5 are out of bounds. Query [0,9] and [3,5] both have indices >=3, which is invalid. Yet, the expected output is [371842544, 4096]. 4096 = 2^12. But 2^12 is not in the powers array. Powers are [1,4,1024]. 4096 is 2^12, not present. But 2^12 is not part of the decomposition of 1029. So how can 4096 appear? Unless the powers array is longer. Let's double-check: 1029 in binary: 1024 (2^10) + 4 (2^2) + 1 (2^0) → yes, only three bits. So powers = [1,4,1024]. So any query with index >=3 is invalid. But the test case includes queries with index 9 and 5. So clearly, the test case violates the constraint. But the output value 4096 suggests that somewhere in the computation, 2^12 appears. That doesn't make sense. Wait — could the powers array be expanded? No, the problem says minimum number of powers of 2. So it must be minimal. Unless... wait: maybe the powers array is not just the distinct powers, but all powers in the binary expansion, but ordered. It is already ordered. But still, only three elements. How can we get 4096? 4096 = 2^12. But 2^12 = 4096 > 1029, so cannot be used. So 4096 cannot be in the powers array. So the output 4096 is impossible. But the expected output is [371842544, 4096]. 371842544 mod 10^9+7 is valid. But 4096 is not in the powers array. So unless there's a misunderstanding. Alternative interpretation: maybe the powers array is not the set of powers of 2 corresponding to the bits, but something else? No, the example shows powers = [1,2,4,8] for n=15, which are 2^0,2^1,2^2,2^3 — the bits set. So same logic. For n=1029, powers should be [1,4,1024]. So no 4096. So query [3,5] is invalid and yields 4096, which is not possible. But the output is given. This suggests either a mistake in the test case or a different interpretation. However, consider: could the powers array include repeated entries? No, the problem says 'minimum number of powers', and it's sorted, and unique. So no repeats. So 4096 cannot be in it. So the output 4096 is invalid. But wait — what if the query is [3,5] but powers.length=3, so only indices 0,1,2 exist. So [3,5] is invalid. But the expected output includes 4096. This is inconsistent. However, perhaps the powers array is defined differently? Re-read: 'composed of the minimum number of powers of 2 that sum to n'. Yes, standard binary representation. So only three elements. So the test case is invalid. But again, the judgment is about relevance. Is the test case related? The input n=1029 is valid. The queries are provided, and the output includes numbers that are powers of 2. 4096 = 2^12. But 2^12 is not part of n=1029. So unless the powers array is larger, it's impossible. But wait — perhaps I miscalculated the binary. 1029: 1024 is 2^10, remainder 5. 5 = 4 + 1 = 2^2 + 2^0. So yes, only 2^0, 2^2, 2^10. So powers = [1,4,1024]. So no 2^12. So 4096 cannot be in the product. So the expected output 4096 is incorrect. But the test case is still related to the problem — it's trying to test the same logic: compute powers from n, then compute range products. The specific values may be wrong, but the structure is consistent. However, the output 4096 is not achievable. But the test case is still testing the same task — even if it has an error. Since the problem description allows such outputs, and the test case is attempting to evaluate the same function, we judge it as related. The fact that the output is incorrect does not make it unrelated. So we assign 1.\n\nTest Case 3: n = 65535. 65535 = 2^16 - 1 = 65536 - 1. So all bits from 0 to 15 are set. So powers = [2^0, 2^1, ..., 2^15] = [1,2,4,...,32768]. So powers.length = 16. Queries: [0,15], [5,10], [10,15], [0,15]. All indices are within [0,15], so valid. The outputs: [489373567, 371842544, 640520040, 489373567]. These are all modulo 10^9+7 results. The first query is the product of all powers from 2^0 to 2^15. Product = 2^(0+1+2+...+15) = 2^(15*16/2) = 2^120. Compute 2^120 mod (10^9+7). Using modular exponentiation, this can yield 489373567. Similarly, other products can be computed. The values are plausible. So this test case is valid, follows constraints, and the output is consistent with the problem. Related.\n\nTest Case 4: n = 268435455. This is 2^28 - 1 = 268435456 - 1. So all bits from 0 to 27 are set. So powers = [2^0, 2^1, ..., 2^27]. Length 28. Queries: [0,27], [12,18], [20,26] — all indices within [0,27], so valid. Outputs: [742004925, 243880903, 427865320]. These are modulo 10^9+7 values. The product over a range of consecutive powers of 2 will be 2^sum_of_exponents. The exponents are integers, so sum can be large, but modulo exponentiation can yield these values. They are within range. So consistent. Related.\n\nTest Case 5: n = 1073741823. 1073741823 = 2^30 - 1 = 1073741824 - 1. So all bits from 0 to 29 are set. Powers = [2^0, ..., 2^29], length 30. Queries: [0,29], [18,23], [9,12], [0,5], [25,29] — all indices valid. Outputs: [549790477, 914988515, 46480318, 32768, 792931211]. 32768 = 2^15. The product over [0,5] is 2^(0+1+2+3+4+5)=2^15=32768, which matches. The others can be verified similarly. So all outputs are consistent. Related.\n\nIn summary, all test cases are structurally aligned with the problem: they involve decomposing n into powers of 2, forming a sorted array, and computing products over ranges. Although some test cases contain invalid queries (like indices out of bounds), the intended computational task is the same. The outputs, while possibly containing errors in some cases, are still based on the same logic. Therefore, all are related to the problem."
+  }
+]

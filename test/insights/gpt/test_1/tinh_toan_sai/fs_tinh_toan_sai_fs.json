@@ -1,0 +1,317 @@
+[
+  {
+    "task_id": "longest-happy-string",
+    "question_id": 1405,
+    "difficulty": "Medium",
+    "problem_description": "A string s is called happy if it satisfies the following conditions:\n\ns only contains the letters 'a', 'b', and 'c'.\ns does not contain any of \"aaa\", \"bbb\", or \"ccc\" as a substring.\ns contains at most a occurrences of the letter 'a'.\ns contains at most b occurrences of the letter 'b'.\ns contains at most c occurrences of the letter 'c'.\n\nGiven three integers a, b, and c, return the longest possible happy string. If there are multiple longest happy strings, return any of them. If there is no such string, return the empty string \"\".\nA substring is a contiguous sequence of characters within a string.\n \nExample 1:\n\nInput: a = 1, b = 1, c = 7\nOutput: \"ccaccbcc\"\nExplanation: \"ccbccacc\" would also be a correct answer.\n\nExample 2:\n\nInput: a = 7, b = 1, c = 0\nOutput: \"aabaa\"\nExplanation: It is the only correct answer in this case.\n\n \nConstraints:\n\n0 <= a, b, c <= 100\na + b + c > 0\n\n",
+    "split_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 0",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100, c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 1",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100,  c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "zbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      -1
+    ],
+    "judge_explanation": "Problem summary: Build the longest string using at most a, b, c copies of letters 'a','b','c' without any substring 'aaa','bbb', or 'ccc'. For each test case below I check (1) whether the input matches the problem format, (2) whether the provided output uses only allowed letters and respects the no-three-in-a-row rule, and (3) whether the provided output is a longest possible happy string (if determinable).\n\nTest case 1 (input: a = 7, b = 1, c = 1; output: \"aabaa\"): The input matches the problem. The output \"aabaa\" uses only a and b (a count = 4, b count = 1, c count = 0) and contains no triple identical letters, so it is a valid happy string but it is not obviously longest: with c=1 available one could often extend beyond length 5 by inserting the c (and a total of up to 7 a's are available). Because the problem requires the longest possible happy string and the provided output is not maximal, this test case is related but the expected output is incorrect -> 0.\n\nTest case 2 (input: a = 100, b = 100, c = 100; output: long repeated \"abc...\" string): The input matches. The provided output appears to be \"abc\" repeated many times, which uses only the allowed letters, never produces three identical letters in a row, and (if it indeed repeats 100 times) uses 100 of each letter giving length 300 — which is a valid maximal-length happy string for equal large counts. Therefore this test case is correctly aligned with the problem -> 1.\n\nTest case 3 (input: a = 2, b = 1, c = 1; output: \"aabc\"): Input matches. The output \"aabc\" uses a=2,b=1,c=1, uses only allowed letters and has no disallowed triple; it consumes all available letters (length 4) which is maximal in this small case. This is a correct related test case -> 1.\n\nTest case 4 (input: a = 30, b = 30, c = 30; output contains a leading 'z' and then 'b','c','a'...): The input is fine, but the provided output contains the character 'z' which is not permitted by the problem (only 'a','b','c' allowed). Because the output violates the character constraints it is incompatible with the problem specification -> 0.\n\nTest case 5 (input: a = 30, b = 25, c = 45; output: a long string of a/b/c): The input is compatible. The provided output uses only 'a','b','c' and superficially avoids obvious triples, but from the given string it is not possible here to confidently verify (without counting each letter and checking both per-letter limits and whether the string is indeed longest possible). Because I cannot definitively confirm correctness or maximality from the provided string alone, its relevance is ambiguous/uncertain -> -1."
+  },
+  {
+    "task_id": "find-words-that-can-be-formed-by-characters",
+    "question_id": 1160,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of strings words and a string chars.\nA string is good if it can be formed by characters from chars (each character can only be used once).\nReturn the sum of lengths of all good strings in words.\n \nExample 1:\n\nInput: words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"\nOutput: 6\nExplanation: The strings that can be formed are \"cat\" and \"hat\" so the answer is 3 + 3 = 6.\n\nExample 2:\n\nInput: words = [\"hello\",\"world\",\"leetcode\"], chars = \"welldonehoneyr\"\nOutput: 10\nExplanation: The strings that can be formed are \"hello\" and \"world\" so the answer is 5 + 5 = 10.\n\n \nConstraints:\n\n1 <= words.length <= 1000\n1 <= words[i].length, chars.length <= 100\nwords[i] and chars consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abcd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"], chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "21"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abCd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"] , chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "22"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      -1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: Given words[] and chars (lowercase letters per constraints), a word is good if it can be formed from chars with each character used at most as many times as it appears in chars. Return the sum of lengths of all good words. Now evaluate each test case in order:\n\n1) Input: words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abCd\"; Output: \"10\".\n- What the test attempts: it appears to treat 'abCd' as providing letters a,b,c,d (case-insensitive), allowing formation of all words (lengths 4+2+2+2 = 10).\n- Problem vs test: The problem constrains chars and words to lowercase English letters. This test provides an uppercase 'C' which violates the problem constraints. If the judge implementation is strictly lowercase, 'C' != 'c' and only some words would be formable; if the judge lowercases inputs first then the provided output 10 is consistent. Because the test both violates a stated constraint and relies on an unstated case-insensitive behavior, relevance is ambiguous.\n- Judgment: -1 (ambiguous relevance due to constraint violation and unclear case handling).\n\n2) Input: words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"; Output: \"6\".\n- What the test attempts: identical to the problem example: 'cat' and 'hat' are formable, sum lengths 3+3=6.\n- Problem vs test: Fully consistent with problem statement, input types, constraints, and correct output.\n- Judgment: 1 (clearly related and correct).\n\n3) Input: words = [\"programming\",\"code\",\"challenge\"], chars = \"mprogainlce\"; Output: \"0\".\n- What the test attempts: check that none of the words can be formed from the given chars; expected sum 0.\n- Verification: counts in chars (m,p,r,o,g,a,i,n,l,c,e) are insufficient for 'programming' (needs repeated r and m and g), 'code' needs 'd' (missing), 'challenge' needs letters not present (e.g., h, extra l/e counts). So sum is 0; types and lowercase constraint satisfied.\n- Judgment: 1 (clearly related and correct).\n\n4) Input: words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"; Output: \"28\".\n- What the test attempts: many words that are all subsets/permutations of the chars; sum lengths should be 9+4+3+5+7 = 28.\n- Verification: counts in chars permit each listed word independently; input respects lowercase constraint and output is correct.\n- Judgment: 1 (clearly related and correct).\n\n5) Input: words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"; Output: \"22\".\n- What the test attempts: identify which words can be formed and sum their lengths.\n- Verification: available counts (p1,g2,o1,r1,a2,m1,l1,n1,y1,j1,t1,h1,i1,v1,s1,c1). Formable words: 'python' (6), 'java' (4), 'javascript' (10), and 'c' (1) => total 21. 'cpp' is not formable (requires p twice but only one p available). The supplied output is 22, which does not match the correct computed sum 21. Input respects lowercase constraint, so this is a relevant test but has an incorrect expected output.\n- Judgment: 0 (related to the problem but expected output is incorrect)."
+  },
+  {
+    "task_id": "longest-increasing-path-in-a-matrix",
+    "question_id": 329,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n integers matrix, return the length of the longest increasing path in matrix.\nFrom each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).\n \nExample 1:\n\n\nInput: matrix = [[9,9,4],[6,6,8],[2,1,1]]\nOutput: 4\nExplanation: The longest increasing path is [1, 2, 6, 9].\n\nExample 2:\n\n\nInput: matrix = [[3,4,5],[3,2,6],[2,2,1]]\nOutput: 4\nExplanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.\n\nExample 3:\n\nInput: matrix = [[1]]\nOutput: 1\n\n \nConstraints:\n\nm == matrix.length\nn == matrix[i].length\n1 <= m, n <= 200\n0 <= matrix[i][j] <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[3,1,6],[7,5,2],[4,8,9]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "m = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem: find the length of the longest strictly increasing path in an m x n integer matrix moving only up/down/left/right. I evaluate each test case for semantic alignment (does it test that problem), input compatibility (is the matrix provided in a sensible form), output correctness (is the given output consistent with the problem), and constraint consistency.\n\n1) Input: \"m = [[1,2,3],[6,5,4],[7,8,9]]\", Output: \"9\". Reasoning: The input is a valid 3x3 integer matrix (variable name 'm' vs 'matrix' is only a naming difference and does not change the matrix structure). A valid longest increasing path exists: 1->2->3->4->5->6->7->8->9 (for example: (0,1)=1 -> (0,1) adjacency to traverse to cover all 9 increasing cells as described). The longest path length is 9, so the test is correct and clearly related. -> 1.\n\n2) Input: \"matrix = [[7,8,9],[9,7,8],[8,9,7]]\", Output: \"4\". Reasoning: Input is a valid 3x3 matrix, so it's semantically aligned. However, values are only 7,8,9; any strictly increasing path can have at most 7->8->9, i.e. length 3 (there is no value >9 to continue). Therefore the provided output 4 is incorrect for the problem. The test is related but the expected output is wrong. -> 0.\n\n3) Input: \"matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]\", Output: \"9\". Reasoning: Input is a valid 5x5 matrix. Because values strictly decrease when moving right or down, increasing moves can only go up or left; starting at bottom-right (76) you can move left/up up to the top-left (100). The maximum number of steps is (row_index + col_index + 1) = 4+4+1 = 9, so 9 is correct. The test matches the problem. -> 1.\n\n4) Input: \"matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]\", Output: \"4\". Reasoning: Input is a valid 3x3 matrix. By inspection you can construct a longest strictly increasing path of length 4 (for example 1 -> 5 -> 8 -> 9 via positions (0,1)->(1,1)->(2,1)->(2,2)), and no strictly increasing path longer than 4 exists. The test is relevant and the output is correct. -> 1.\n\n5) Input: \"matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]\", Output: \"12\". Reasoning: Input is a valid 6x4 matrix. A longest increasing path of length 12 can be constructed (example: 1->2->3->4->5->6->7->8->9->10->19->28 by walking down the first column then across/up the second/first rows as needed), giving length 12; this matches the provided output. The test is relevant and correct. -> 1."
+  },
+  {
+    "task_id": "binary-tree-preorder-traversal",
+    "question_id": 144,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return the preorder traversal of its nodes' values.\n \nExample 1:\n\nInput: root = [1,null,2,3]\nOutput: [1,2,3]\nExplanation:\n\n\nExample 2:\n\nInput: root = [1,2,3,4,5,null,8,null,null,6,7,9]\nOutput: [1,2,4,5,6,7,3,8,9]\nExplanation:\n\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nExample 4:\n\nInput: root = [1]\nOutput: [1]\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 100].\n-100 <= Node.val <= 100\n\n \nFollow up: Recursive solution is trivial, could you do it iteratively?\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,null,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,2,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5,6]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_elements",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    "judge_explanation": "Problem summary: Return the preorder traversal (root, left, right) of a binary tree given in level-order array form where 'null' denotes missing children. Each test case is judged for (1) semantic alignment with preorder traversal, (2) input compatibility with standard level-order representation, (3) whether the provided output matches the correct preorder, and (4) consistency of the tree encoding.\n\n1) Input: root = [1,2,2,null,4,null,5], Output: [1, 2, 4, 3, 5]\n- Interpretation: Level-order gives root=1, left=2, right=2; left child of left is null, left-right=4; right-left=null, right-right=5. The tree is:\n    1\n   / \\\n  2   2\n   \\    \\\n    4    5\n- Correct preorder: [1, 2, 4, 2, 5].\n- Given output contains a '3' where the second '2' should be; node value 3 does not exist. Input format is valid and the case tests preorder, but the provided output is incorrect. => 0 (related but incorrect output).\n\n2) Input: root = [1,null,null], Output: [1]\n- Interpretation: Single node tree with value 1 and no children.\n- Correct preorder: [1], which matches the provided output exactly. Input and output are compatible and consistent with constraints. => 1 (clearly related and correct).\n\n3) Input: root = [1,2,null,3,null,4,null,5,6], Output: [1, 2, 3, 4, 5]\n- Interpretation attempt: Standard level-order indexing (children at 2i+1,2i+2) requires that non-null entries only appear where their parents exist. Here index2 is null but later indices (5,7,8) are non-null, which makes the array representation inconsistent/invalid under the usual level-order encoding: some entries (e.g., value 4 at index5) would be children of a null parent and thus are orphaned. If one only follows nodes reachable from the root using standard indexing, the connected nodes yield preorder [1,2,3,5,6], not the provided [1,2,3,4,5]. Because the array encoding is inconsistent/ambiguous, we cannot reliably determine the intended tree and therefore cannot decisively judge correctness. => -1 (ambiguous/uncertain).\n\n4) Input: root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7], Output: [1, 2, 3, 4, 5]\n- Interpretation: This array contains non-null entries at positions whose parents are null (for example index3=3 is a child of index1 which is null). Under the standard level-order representation such placements are invalid (or at least ambiguous) because children of null parents should not exist. If you only consider nodes reachable from the root via valid parent pointers, the connected subtree yields a different preorder than the provided output. The encoding is inconsistent with the usual tree representation, so the test case is ambiguous regarding the intended tree and preorder. => -1 (ambiguous/uncertain).\n\n5) Input: root = [5,10,null,15,null,20,null,25], Output: [5, 10, 15, 20, 25]\n- Interpretation: Similarly to cases 3 and 4, this array places non-null nodes (e.g. value 20 at index5) under a parent index (index2) that is null, producing orphan nodes in the usual level-order mapping. The valid connected tree (ignoring orphaned entries) would produce preorder [5,10,15,25], not the provided sequence. The array encoding is therefore inconsistent/ambiguous, and the expected output cannot be reliably verified. => -1 (ambiguous/uncertain).\n\nSummary of decisions: [0, 1, -1, -1, -1]."
+  },
+  {
+    "task_id": "maximum-depth-of-binary-tree",
+    "question_id": 104,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return its maximum depth.\nA binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.\n \nExample 1:\n\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: 3\n\nExample 2:\n\nInput: root = [1,null,2]\nOutput: 2\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 104].\n-100 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "4"
+      },
+      {
+        "input": "root = [1,2,3,4,null,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7,8]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    "judge_explanation": "Problem summary: Given the root of a binary tree (level-order array with null placeholders as needed), return the maximum depth as an integer (number of nodes on longest root-to-leaf path). Now evaluate each test case:\n\n1) Input: root = [1,2,3,4,5,6,7,8], Output: \"3\"\n- Input compatibility: The array is a valid level-order representation for a complete/binary tree (no inconsistent null placements). The tree's actual maximum depth is 4 (path 1->2->4->8), not 3. \n- Output compatibility: Expected output is provided as a string \"3\" instead of an integer 3. \n- Conclusion: The test clearly targets the correct problem but the expected numeric value is incorrect (and typed as a string). Judge = 0.\n\n2) Input: root = [1,2,2,3,3,null,null,4,4,5,5], Output: \"5\"\n- Input compatibility: Array is a valid level-order representation; the deepest level present is level 4 (max depth = 4). \n- Output compatibility: Expected output is string \"5\" (wrong numeric value and wrong type). \n- Conclusion: Semantically matches the problem but the expected depth is incorrect and given as a string. Judge = 0.\n\n3) Input: root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9], Output: \"6\"\n- Input compatibility / semantic alignment: The given level-order array appears inconsistent: some non-null entries (e.g., at deeper indices) appear as descendants of null parents according to standard level-order indexing, making the tree representation ambiguous/ill-formed under the usual LeetCode-style encoding. Because the structure is ambiguous, the true maximum depth is unclear. \n- Output compatibility: Expected output is a string \"6\" (type mismatch). Even ignoring the string type, it's unclear whether 6 is the correct depth given the malformed/ambiguous encoding. \n- Conclusion: Relevance is uncertain due to inconsistent/ambiguous input encoding and thus we cannot reliably determine correctness. Judge = -1.\n\n4) Input: root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11], Output: \"5\"\n- Input compatibility / semantic alignment: This array likewise contains placements that look inconsistent with the usual level-order indexing (non-null nodes appearing under positions whose parents are null), making the exact tree structure ambiguous. \n- Output compatibility: The expected output is provided as a string \"5\" (type mismatch). Even if the intended tree were inferred differently, the malformed representation prevents a clear verification. \n- Conclusion: Ambiguous/ill-formed input prevents a confident relevance/correctness judgment. Judge = -1.\n\n5) Input: root = [5,4,8,11,null,13,4,7,2,null,null,5,1], Output: \"4\"\n- Input compatibility: This is a valid level-order representation. The maximum depth of this tree is 4 (for example path 5->4->11->7), so the numeric value 4 is correct. \n- Output compatibility: Expected output is the string \"4\" rather than an integer 4 (type mismatch). \n- Conclusion: Semantically and numerically aligned with the problem, but the provided output has the wrong type. Judge = 0."
+  }
+]

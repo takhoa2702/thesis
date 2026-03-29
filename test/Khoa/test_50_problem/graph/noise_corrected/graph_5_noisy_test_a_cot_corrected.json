@@ -1,0 +1,895 @@
+[
+  {
+    "task_id": "course-schedule",
+    "question_id": 207,
+    "difficulty": "Medium",
+    "problem_description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nFor example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.\n\nReturn true if you can finish all courses. Otherwise, return false.\n \nExample 1:\n\nInput: numCourses = 2, prerequisites = [[1,0]]\nOutput: true\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0. So it is possible.\n\nExample 2:\n\nInput: numCourses = 2, prerequisites = [[1,0],[0,1]]\nOutput: false\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0, and to take course 0 you should also have finished course 1. So it is impossible.\n\n \nConstraints:\n\n1 <= numCourses <= 2000\n0 <= prerequisites.length <= 5000\nprerequisites[i].length == 2\n0 <= ai, bi < numCourses\nAll the pairs prerequisites[i] are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "numCourses = 3, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]] ",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks to determine if it's possible to finish all `numCourses` courses given a list of `prerequisites`. A prerequisite `[ai, bi]` means `bi` must be taken before `ai`. This is a classic graph problem where courses are nodes and prerequisites are directed edges `bi -> ai`. The task is to return `true` if a valid course order exists (i.e., the graph is a Directed Acyclic Graph - DAG), and `false` if there's a cycle in the graph, making it impossible to complete all courses. Constraints include `1 <= numCourses <= 2000` and `0 <= ai, bi < numCourses`.\n\nHere's the evaluation of each test case:\n\n**Test Case 1:** `input: numCourses = 3, prerequisites = [[1,0],[0,1]], output: False`\n*   **Semantic Alignment**: The input describes a cycle: course 0 depends on course 1, and course 1 depends on course 0. This makes it impossible to complete these courses, and thus impossible to finish all 3 courses (even if course 2 is independent). The expected output `False` correctly reflects this. This aligns perfectly with the problem's goal of detecting cycles.\n*   **Input/Output Compatibility**: The input format (`numCourses` as integer, `prerequisites` as a list of lists) and output format (`False` as a boolean) are correct.\n*   **Constraint Consistency**: `numCourses = 3` is within `[1, 2000]`. Prerequisites `[1,0]` and `[0,1]` have `ai, bi` values (0 and 1) that are all less than `numCourses = 3`. All constraints are met.\n*   **Conclusion**: **1** (Related). This test case correctly targets the problem's core logic of detecting a cycle.\n\n**Test Case 2:** `input: numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]], output: True`\n*   **Semantic Alignment**: The prerequisites describe a directed acyclic graph (DAG): 4 -> 1, 4 -> 2, 1 -> 3, 2 -> 3. Course 0 is independent. No cycles are present, so it is possible to complete all courses (e.g., take 4, then 1 and 2, then 3, and 0 any time). The expected output `True` is consistent with this. This aligns with the problem's goal of identifying a possible schedule.\n*   **Input/Output Compatibility**: The input and output formats are correct.\n*   **Constraint Consistency**: `numCourses = 5` is within `[1, 2000]`. All `ai, bi` values (1, 4, 2, 3) are less than `numCourses = 5`. All constraints are met.\n*   **Conclusion**: **1** (Related). This test case correctly represents a scenario where all courses can be finished.\n\n**Test Case 3:** `input: numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]], output: True`\n*   **Semantic Alignment**: The problem is about scheduling courses. If we interpret `[ai, bi]` as `bi` must be taken before `ai`, the graph edges are `0->1, 1->2, 1->3, 2->4, 3->4, 2->5, 3->5, 4->6, 5->6, 6->7, 8->7`. This forms a DAG, and `True` would be the correct output if valid. However, semantic alignment is secondary to constraint consistency.\n*   **Input/Output Compatibility**: The input and output formats are correct.\n*   **Constraint Consistency**: The problem states `0 <= ai, bi < numCourses`. Here, `numCourses = 8`. This means valid course labels are from 0 to 7. However, the prerequisite `[7,8]` contains `bi = 8`. Since `8` is not less than `numCourses = 8`, this violates the constraint `0 <= bi < numCourses`. This makes the test case invalid according to the problem's rules.\n*   **Conclusion**: **0** (Not Related). The test case violates a fundamental input constraint regarding course numbering.\n\n**Test Case 4:** `input: numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]], output: True`\n*   **Semantic Alignment**: This test case presents a complex, multi-path directed acyclic graph (DAG) structure with many dependencies, but no cycles. The courses form a hierarchical structure where multiple courses might eventually lead to course 14. Since no cycles exist, all courses can be completed. The expected output `True` is correct. This tests the problem's logic for larger, more intricate DAGs.\n*   **Input/Output Compatibility**: The input and output formats are correct.\n*   **Constraint Consistency**: `numCourses = 15` is within `[1, 2000]`. All `ai, bi` values (ranging from 0 to 14) are less than `numCourses = 15`. All constraints are met.\n*   **Conclusion**: **1** (Related). This is a valid and robust test for a non-cyclic complex dependency graph.\n\n**Test Case 5:** `input: numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]], output: False`\n*   **Semantic Alignment**: The prerequisites describe a large cycle involving all courses from 0 to 6: 1 -> 0, 2 -> 1, 3 -> 2, 4 -> 3, 5 -> 4, 6 -> 5, 0 -> 6. This forms a complete cycle (0 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 0), making it impossible to complete any of these courses, and thus impossible to finish all 7 courses. The expected output `False` is consistent with this. This directly tests the problem's cycle detection requirement.\n*   **Input/Output Compatibility**: The input and output formats are correct.\n*   **Constraint Consistency**: `numCourses = 7` is within `[1, 2000]`. All `ai, bi` values (ranging from 0 to 6) are less than `numCourses = 7`. All constraints are met.\n*   **Conclusion**: **1** (Related). This test case effectively checks the detection of a large cycle.",
+    "corrected_testcase": [
+      {
+        "input": "numCourses = 3, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,0]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]] ",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      2
+    ]
+  },
+  {
+    "task_id": "course-schedule-ii",
+    "question_id": 210,
+    "difficulty": "Medium",
+    "problem_description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nFor example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.\n\nReturn the ordering of courses you should take to finish all courses. If there are many valid answers, return any of them. If it is impossible to finish all courses, return an empty array.\n \nExample 1:\n\nInput: numCourses = 2, prerequisites = [[1,0]]\nOutput: [0,1]\nExplanation: There are a total of 2 courses to take. To take course 1 you should have finished course 0. So the correct course order is [0,1].\n\nExample 2:\n\nInput: numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\nOutput: [0,2,1,3]\nExplanation: There are a total of 4 courses to take. To take course 3 you should have finished both courses 1 and 2. Both courses 1 and 2 should be taken after you finished course 0.\nSo one correct course order is [0,1,2,3]. Another correct ordering is [0,2,1,3].\n\nExample 3:\n\nInput: numCourses = 1, prerequisites = []\nOutput: [0]\n\n \nConstraints:\n\n1 <= numCourses <= 2000\n0 <= prerequisites.length <= numCourses * (numCourses - 1)\nprerequisites[i].length == 2\n0 <= ai, bi < numCourses\nai != bi\nAll the pairs [ai, bi] are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1]]",
+        "output": "[0, 1, 2, 3]"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6]"
+      },
+      {
+        "input": "numCourses = 12, prerequisites = [[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,6],[8,7],[9,8],[10,9],[11,10],[0,11]]",
+        "output": "[]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,0],[4,1],[5,1],[6,2],[7,2],[8,3],[9,3],[4,6],[5,7],[8,4],[8,5],[9,8]]",
+        "output": "[0, 1, 2, 3, 6, 7, 4, 5, 8, 9]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2],[7,3],[8,4],[9,5],[9,6]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "numCourses = 5, prerequisites = [[1,0],[2,0],[3,1]]",
+        "output": "[0, 1, 2, 3]"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6]"
+      },
+      {
+        "input": "numCourses = 12,  prerequisites = [[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,6],[8,7],[9,8],[10,9],[11,10],[0,11]]",
+        "output": "[]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,0],[4,1],[5,1],[6,2],[7,2],[8,3],[9,3],[4,6],[5,7],[8,4],[8,5],[9,8]]",
+        "output": "[0, 1, 2, 3, 6, 7, 4, 5, 8, 9]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2],[7,3],[8,4],[9,5]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks for a valid course order to complete `numCourses` courses, given an array of `prerequisites`. Each prerequisite `[ai, bi]` means course `bi` must be taken before `ai`. If multiple valid orders exist, any is acceptable. If it's impossible to finish all courses (due to a cycle), an empty array `[]` should be returned. This is a classic topological sort problem.\n\nHere's the evaluation for each test case:\n\n1.  **Test Case 1:**\n    *   **Input**: `numCourses = 5, prerequisites = [[1,0],[2,0],[3,1]]`\n    *   **Output**: `[0, 1, 2, 3]`\n    *   **Analysis**: The input specifies 5 courses (0, 1, 2, 3, 4). The prerequisites are `0 -> 1`, `0 -> 2`, `1 -> 3`. Course 4 has no prerequisites and is not a prerequisite for any other course. A valid topological sort would include all 5 courses, for example, `[0, 1, 3, 2, 4]` or `[0, 2, 1, 3, 4]`. The provided output `[0, 1, 2, 3]` is missing course 4. The problem statement explicitly says \"Return the ordering of courses you should take to finish all courses.\" An output that omits a course (when it could be included) does not satisfy this requirement. Thus, the output is incompatible with the problem's requirements regarding completeness.\n    *   **Judgment**: `0` (Not related, due to an incomplete and therefore invalid output for the given problem context).\n\n2.  **Test Case 2:**\n    *   **Input**: `numCourses = 7, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2]]`\n    *   **Output**: `[0, 1, 2, 3, 4, 5, 6]`\n    *   **Analysis**: This test case presents 7 courses and a set of prerequisites that form a directed acyclic graph (DAG). The input is compatible with the problem's format and constraints. The output `[0, 1, 2, 3, 4, 5, 6]` lists all 7 courses. Verifying the order: `0` is before `1` and `2`; `1` is before `3` and `4`; `2` is before `5` and `6`. All prerequisites are satisfied by this order. This is a valid topological sort.\n    *   **Judgment**: `1` (Related).\n\n3.  **Test Case 3:**\n    *   **Input**: `numCourses = 12, prerequisites = [[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,6],[8,7],[9,8],[10,9],[11,10],[0,11]]`\n    *   **Output**: `[]`\n    *   **Analysis**: This test case provides 12 courses and prerequisites that form a cycle: `0 -> 1 -> 2 -> ... -> 11 -> 0`. The input is compatible with the problem's format and constraints. The problem statement specifies that if it's impossible to finish all courses (i.e., there's a cycle), an empty array `[]` should be returned. The expected output `[]` correctly reflects the impossibility of completing all courses due to the detected cycle.\n    *   **Judgment**: `1` (Related).\n\n4.  **Test Case 4:**\n    *   **Input**: `numCourses = 10, prerequisites = [[1,0],[2,0],[3,0],[4,1],[5,1],[6,2],[7,2],[8,3],[9,3],[4,6],[5,7],[8,4],[8,5],[9,8]]`\n    *   **Output**: `[0, 1, 2, 3, 6, 7, 4, 5, 8, 9]`\n    *   **Analysis**: This test case involves 10 courses and a more complex set of prerequisites. The input adheres to all constraints. The output `[0, 1, 2, 3, 6, 7, 4, 5, 8, 9]` contains all 10 courses. After tracing the dependencies (e.g., `0` before `1,2,3`; `1` before `4,5`; `6` before `4`; `7` before `5`; etc.), it's confirmed that all prerequisites are satisfied by this specific order. This represents a valid topological sort for the given graph.\n    *   **Judgment**: `1` (Related).\n\n5.  **Test Case 5:**\n    *   **Input**: `numCourses = 10, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2],[7,3],[8,4],[9,5]]`\n    *   **Output**: `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`\n    *   **Analysis**: This test case has 10 courses and a set of prerequisites forming a linear-like dependency chain (e.g., `0` to `1,2`; `1` to `3,4`; `2` to `5,6`, etc.). The input is well-formed and respects constraints. The output `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]` lists all courses in numerical order. Checking the prerequisites against this order shows that all dependencies are satisfied (e.g., `0` comes before `1` and `2`, `1` comes before `3` and `4`, and so on). This is a valid topological sort.\n    *   **Judgment**: `1` (Related).",
+    "corrected_testcase": [
+      {
+        "input": "numCourses = 5, prerequisites = [[1,0],[2,0],[3,1]]",
+        "output": "[0, 1, 2, 3, 4]"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6]"
+      },
+      {
+        "input": "numCourses = 12,  prerequisites = [[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,6],[8,7],[9,8],[10,9],[11,10],[0,11]]",
+        "output": "[]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,0],[4,1],[5,1],[6,2],[7,2],[8,3],[9,3],[4,6],[5,7],[8,4],[8,5],[9,8]]",
+        "output": "[0, 1, 2, 3, 6, 7, 4, 5, 8, 9]"
+      },
+      {
+        "input": "numCourses = 10, prerequisites = [[1,0],[2,0],[3,1],[4,1],[5,2],[6,2],[7,3],[8,4],[9,5]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "graph-valid-tree",
+    "question_id": 261,
+    "difficulty": "Medium",
+    "problem_description": "You have a graph of n nodes labeled from 0 to n - 1. You are given an integer n and a list of edges where edges[i] = [ai, bi] indicates that there is an undirected edge between nodes ai and bi in the graph.\nReturn true if the edges of the given graph make up a valid tree, and false otherwise.\n \nExample 1:\n\n\nInput: n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]\nOutput: true\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]\nOutput: false\n\n \nConstraints:\n\n1 <= n <= 2000\n0 <= edges.length <= 5000\nedges[i].length == 2\n0 <= ai, bi < n\nai != bi\nThere are no self-loops or repeated edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 2, edges = [[0,1]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[0,2],[1,3],[2,4]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[1,3],[2,4]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]",
+        "output": "True"
+      },
+      {
+        "input": "n  =  20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given undirected graph with 'n' nodes and a list of 'edges' constitutes a valid tree. A valid tree with 'n' nodes must satisfy two primary conditions: 1) it must be connected, meaning there is a path between any two nodes, and 2) it must contain no cycles. An equivalent and often simpler way to check this is that a graph with 'n' nodes is a tree if and only if it is connected and has exactly 'n-1' edges.\n\nLet's evaluate each test case:\n\n**Test Case 1:** `n = 3, edges = [[0,1]]`, `output = True`\n*   **Problem Interpretation**: The graph has 3 nodes (0, 1, 2) and 1 edge (0-1). For a graph with 3 nodes to be a tree, it must have `n-1 = 2` edges and be connected. This graph only has 1 edge, and node 2 is isolated, meaning the graph is not connected across all 'n' nodes. Therefore, it is not a valid tree.\n*   **Test Case Intent**: It seems to test a scenario where the graph has fewer than `n-1` edges.\n*   **Relevance Check**: The input format and constraints are compatible. However, the expected output `True` is incorrect. A graph with `n=3` and only one edge `[[0,1]]` is not connected (node 2 is isolated) and does not have `n-1` (2) edges. Thus, it is not a valid tree according to the problem definition, and the output should be `False`. Because the expected output is fundamentally incorrect, this test case fails **Output Compatibility** and **Semantic Alignment** with the problem's definition of a valid tree.\n*   **Conclusion**: `0` (Not related due to incorrect expected output).\n\n**Test Case 2:** `n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]`, `output = True`\n*   **Problem Interpretation**: The graph has 5 nodes (0-4) and 4 edges. This satisfies the `n-1` edges condition (4 = 5-1). Upon inspection, all nodes are connected (e.g., node 0 connects to 1,2,3; node 1 connects to 4). Since it has `n-1` edges and is connected, it has no cycles and is a valid tree.\n*   **Test Case Intent**: This is an example of a valid tree, identical to Example 1 in the problem description.\n*   **Relevance Check**: All criteria (Semantic Alignment, Input/Output Compatibility, Constraint Consistency) are met.\n*   **Conclusion**: `1` (Related).\n\n**Test Case 3:** `n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[1,3],[2,4]]`, `output = False`\n*   **Problem Interpretation**: The graph has 5 nodes and 6 edges. For a graph with 5 nodes to be a tree, it must have `n-1 = 4` edges. This graph has 6 edges (`> n-1`), which immediately implies the presence of cycles (e.g., 1-2-3-1, 1-3-4-2-1). Therefore, it is not a valid tree.\n*   **Test Case Intent**: This tests a graph with too many edges and cycles, which should result in `False`.\n*   **Relevance Check**: All criteria are met. The expected output `False` is correct.\n*   **Conclusion**: `1` (Related).\n\n**Test Case 4:** `n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]`, `output = True`\n*   **Problem Interpretation**: The graph has 7 nodes (0-6) and 6 edges. This satisfies the `n-1` edges condition (6 = 7-1). A quick check for connectivity shows that all nodes are reachable (e.g., 0 connects to 1,2,3; 1 to 4,5; 2 to 6). Since it has `n-1` edges and is connected, it has no cycles and is a valid tree.\n*   **Test Case Intent**: This is another example of a valid tree, slightly larger.\n*   **Relevance Check**: All criteria are met. The expected output `True` is correct.\n*   **Conclusion**: `1` (Related).\n\n**Test Case 5:** `n = 20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]`, `output = True`\n*   **Problem Interpretation**: The graph has 20 nodes (0-19) and 19 edges. This satisfies the `n-1` edges condition (19 = 20-1). The edge structure suggests a connected graph (e.g., 0 connects to 1,2; 1 to 3,4; and so on, covering all nodes). Since it has `n-1` edges and appears connected, it forms a valid tree.\n*   **Test Case Intent**: This tests a larger-scale valid tree, potentially probing performance or depth-first/breadth-first search capabilities.\n*   **Relevance Check**: All criteria are met. The expected output `True` is correct.\n*   **Conclusion**: `1` (Related).",
+    "corrected_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[1,3],[2,4]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6]]",
+        "output": "True"
+      },
+      {
+        "input": "n  =  20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "True"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "alien-dictionary",
+    "question_id": 269,
+    "difficulty": "Hard",
+    "problem_description": "There is a new alien language that uses the English alphabet. However, the order of the letters is unknown to you.\nYou are given a list of strings words from the alien language's dictionary. Now it is claimed that the strings in words are sorted lexicographically by the rules of this new language.\nIf this claim is incorrect, and the given arrangement of string in words cannot correspond to any order of letters, return \"\".\nOtherwise, return a string of the unique letters in the new alien language sorted in lexicographically increasing order by the new language's rules. If there are multiple solutions, return any of them.\n \nExample 1:\n\nInput: words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]\nOutput: \"wertf\"\n\nExample 2:\n\nInput: words = [\"z\",\"x\"]\nOutput: \"zx\"\n\nExample 3:\n\nInput: words = [\"z\",\"x\",\"z\"]\nOutput: \"\"\nExplanation: The order is invalid, so return \"\".\n\n \nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 100\nwords[i] consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+        "output": "wertf"
+      },
+      {
+        "input": "words = [\"abc\",\"ab\"]",
+        "output": ""
+      },
+      {
+        "input": "words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"]",
+        "output": "xyzabcde"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\",\"bird\"]",
+        "output": "adgiortcb"
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"]",
+        "output": "abcdef"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"wxt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+        "output": "wertf"
+      },
+      {
+        "input": "words = [ \"abc\", \"ab\" ]",
+        "output": ""
+      },
+      {
+        "input": "words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"]",
+        "output": "xyzabcde"
+      },
+      {
+        "input": "my_words = [\"dog\",\"cat\",\"bird\"]",
+        "output": "adgiortcb"
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"]",
+        "output": "abcdef"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "add_extra_whitespace",
+      "3": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "```json\n{\n  \"output\": [0, 1, 1, 0, 1],\n  \"explanation\": \"The problem asks us to determine a valid lexicographical order of an alien language's alphabet based on a given sorted list of words. If the words cannot be sorted by any such order, we return an empty string. Otherwise, we return a string containing all unique letters in their inferred sorted order. This typically involves building a directed graph of character dependencies (e.g., if 'a' comes before 'b', an edge a -> b exists) and then performing a topological sort.\\n\\nHere's an analysis of each test case:\\n\\n1. **Test Case 1: `\\\"input\\\": \\\"words = [\\\\\\\"wxt\\\\\\\",\\\\\\\"wrf\\\\\\\",\\\\\\\"er\\\\\\\",\\\\\\\"ett\\\\\\\",\\\\\\\"rftt\\\\\\\"]\\\", \\\"output\\\": \\\"wertf\\\"`**\\n   - **Semantic Alignment**: The input format and the type of problem (inferring alien alphabet order) align perfectly with the problem description.\\n   - **Input Compatibility**: The input `words = [...]` adheres to the expected format.\\n   - **Output Compatibility**: The problem states: \\\"return a string of the unique letters in the new alien language sorted\\\". The input words `[\\\"wxt\\\",\\\"wrf\\\",\\\"er\\\",\\\"ett\\\",\\\"rftt\\\"]` contain the unique characters `w, x, t, r, f, e`. The provided output `wertf` is missing the character `x`. Because the output must contain *all* unique letters from the input, `wertf` is an invalid output according to the problem's requirements for this specific input. An output that does not contain all unique letters is not a 'valid' output under the problem's stated requirements.\\n   - **Constraint Consistency**: The input respects all stated constraints.\\n   - **Conclusion**: While the test case's intent is relevant, its `output` is not compatible with the problem's requirements to include all unique letters. Therefore, it is marked as `0`.\\n\\n2. **Test Case 2: `\\\"input\\\": \\\"words = [ \\\\\\\"abc\\\\\\\", \\\\\\\"ab\\\\\\\" ]\\\", \\\"output\\\": \\\"\\\"`**\\n   - **Semantic Alignment**: This test case targets a critical edge case for lexicographical sorting. When a longer word (like `abc`) appears before its shorter prefix (like `ab`), it represents an invalid ordering in any standard or alien lexicographical system. The problem explicitly states, \\\"If this claim is incorrect, ... return `\\\"\\\"`.\\\"\\n   - **Input Compatibility**: The input `words = [...]` adheres to the expected format.\\n   - **Output Compatibility**: The empty string `\\\"\\\"` is a valid output if the order is incorrect.\\n   - **Constraint Consistency**: The input respects all stated constraints.\\n   - **Conclusion**: This test case correctly identifies and tests an invalid input sequence that should result in an empty string, making it highly related. Marked as `1`.\\n\\n3. **Test Case 3: `\\\"input\\\": \\\"words = [\\\\\\\"xyz\\\\\\\",\\\\\\\"xya\\\\\\\",\\\\\\\"xyb\\\\\\\",\\\\\\\"xyc\\\\\\\",\\\\\\\"xyd\\\\\\\",\\\\\\\"xye\\\\\\\"]\\\", \\\"output\\\": \\\"xyzabcde\\\"`**\\n   - **Semantic Alignment**: The test case involves deriving character orderings from a list of words. It implies the relationships `z < a`, `a < b`, `b < c`, `c < d`, `d < e`. The characters `x` and `y` are common prefixes and do not impose an explicit order relative to `z, a, b, c, d, e` from these specific comparisons. The output `xyzabcde` is a valid topological sort that includes all unique characters (`x, y, z, a, b, c, d, e`) and respects the derived constraints (e.g., `z < a`, `a < b`, etc.). If multiple solutions are possible, any is valid.\\n   - **Input Compatibility**: The input format is correct.\\n   - **Output Compatibility**: The output is a string of unique characters sorted according to one possible valid order, which is compliant with the problem.\\n   - **Constraint Consistency**: The input respects all stated constraints.\\n   - **Conclusion**: This is a valid test case that correctly tests the inference of a chain of dependencies. Marked as `1`.\\n\\n4. **Test Case 4: `\\\"input\\\": \\\"my_words = [\\\\\\\"dog\\\\\\\",\\\\\\\"cat\\\\\\\",\\\\\\\"bird\\\\\\\"]\\\", \\\"output\\\": \\\"adgiortcb\\\"`**\\n   - **Semantic Alignment**: The underlying task of determining alien alphabet order is consistent with the problem.\\n   - **Input Compatibility**: The problem description specifies `Input: words = [...]`. This test case uses `my_words = [...]`. This is a strict mismatch in the input variable name. According to the criteria, \"Input Compatibility: The test case input matches the expected format and data types of the problem.\" A differing variable name, while often tolerated by some programming language interpreters, constitutes a format mismatch in a strict judging context.\\n   - **Output Compatibility**: The output format is a string of characters.\\n   - **Constraint Consistency**: The words themselves are valid.\\n   - **Conclusion**: Due to the explicit mismatch in the input variable name, this test case fails the Input Compatibility criterion. Marked as `0`.\\n\\n5. **Test Case 5: `\\\"input\\\": \\\"words = [\\\\\\\"a\\\\\\\",\\\\\\\"ab\\\\\\\",\\\\\\\"abc\\\\\\\",\\\\\\\"abcd\\\\\\\",\\\\\\\"abcde\\\\\\\",\\\\\\\"abcdef\\\\\\\"]\\\", \\\"output\\\": \\\"abcdef\\\"`**\\n   - **Semantic Alignment**: This test case presents a sequence where each word is a prefix of the next longer word. This scenario is always valid in lexicographical sorting (e.g., `a` comes before `ab`, `ab` before `abc`). These comparisons do not introduce any direct character-to-character ordering constraints between `a`, `b`, `c`, `d`, `e`, `f` (e.g., we don't infer `a < b` directly from `a` vs `ab`). However, all characters `a` through `f` are present. Since no conflicting constraints are derived, any valid ordering of these unique characters is acceptable as per the problem's 'multiple solutions' clause. `abcdef` is one such valid sorted string of unique characters.\\n   - **Input Compatibility**: The input format is correct.\\n   - **Output Compatibility**: The output `abcdef` contains all unique characters from the input words in a valid sorted order, which is compliant with the problem.\\n   - **Constraint Consistency**: The input respects all stated constraints.\\n   - **Conclusion**: This is a valid test case that checks a simple, non-constraining sequence of words. Marked as `1`.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+        "output": "wertf"
+      },
+      {
+        "input": "words = [ \"abc\", \"ab\" ]",
+        "output": ""
+      },
+      {
+        "input": "words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"]",
+        "output": "xyzabcde"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\",\"bird\"]",
+        "output": "adgiortcb"
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"]",
+        "output": "abcdef"
+      }
+    ],
+    "corrected_index": [
+      0,
+      3
+    ]
+  },
+  {
+    "task_id": "minimum-height-trees",
+    "question_id": 310,
+    "difficulty": "Medium",
+    "problem_description": "A tree is an undirected graph in which any two vertices are connected by exactly one path. In other words, any connected graph without simple cycles is a tree.\nGiven a tree of n nodes labelled from 0 to n - 1, and an array of n - 1 edges where edges[i] = [ai, bi] indicates that there is an undirected edge between the two nodes ai and bi in the tree, you can choose any node of the tree as the root. When you select a node x as the root, the result tree has height h. Among all possible rooted trees, those with minimum height (i.e. min(h))  are called minimum height trees (MHTs).\nReturn a list of all MHTs' root labels. You can return the answer in any order.\nThe height of a rooted tree is the number of edges on the longest downward path between the root and a leaf.\n \nExample 1:\n\n\nInput: n = 4, edges = [[1,0],[1,2],[1,3]]\nOutput: [1]\nExplanation: As shown, the height of the tree is 1 when the root is the node with label 1 which is the only MHT.\n\nExample 2:\n\n\nInput: n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]\nOutput: [3,4]\n\n \nConstraints:\n\n1 <= n <= 2 * 104\nedges.length == n - 1\n0 <= ai, bi < n\nai != bi\nAll the pairs (ai, bi) are distinct.\nThe given input is guaranteed to be a tree and there will be no repeated edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 2, edges = [[0,1]]",
+        "output": "[0, 1]"
+      },
+      {
+        "input": "n = 10, edges = [[0,3],[1,3],[2,3],[4,3],[5,4],[5,6],[5,7],[8,5],[8,9]]",
+        "output": "[4, 5]"
+      },
+      {
+        "input": "n = 11, edges = [[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[6,8],[6,9],[9,10]]",
+        "output": "[3]"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,11]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 14, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]]",
+        "output": "[6, 7]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1]]",
+        "output": "[0, 1]"
+      },
+      {
+        "input": "n = 10, edges = [[0,3],[1,3],[2,3],[4,3],[5,4],[5,6],[5,7],[8,5]]",
+        "output": "[4, 5]"
+      },
+      {
+        "input": "n = 11, edges = [[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[6,8],[6,9],[9,10]]",
+        "output": "[3]"
+      },
+      {
+        "input": "n = 12, edges = [ [0,1], [1,2], [2,3], [3,4], [4,5], [5,6], [6,7], [7,8], [8,9], [9,10], [10,11], [0,11] ]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 14, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]]",
+        "output": "[6, 7]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "remove_elements",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires identifying all roots of Minimum Height Trees (MHTs) in a given undirected tree. A Minimum Height Tree is a rooted tree that achieves the smallest possible height among all choices of root nodes. The height of a rooted tree is defined as the number of edges on the longest downward path from the root to any leaf. Key constraints include `1 <= n <= 2 * 10^4`, and importantly, `edges.length == n - 1`, which explicitly guarantees that the input graph is a tree. The problem statement also explicitly guarantees that 'The given input is guaranteed to be a tree and there will be no repeated edges.' This means any test case violating the `edges.length == n - 1` constraint, or implying a non-tree structure, is fundamentally invalid.\n\nHere's an analysis of each test case:\n\n*   **Test Case 1 (`n = 3, edges = [[0,1]]`):**\n    *   **Problem Context:** For a tree with `n = 3` nodes, the problem's constraints dictate that there must be `n - 1 = 2` edges. The provided input, however, lists only 1 edge `[[0,1]]`. A graph with 3 nodes and 1 edge is not a connected tree (e.g., node 2 would be isolated). This violates the `edges.length == n - 1` constraint and the guarantee that the input is a tree.\n    *   **Relevance Judgment:** `0`. This test case is not related because its input fails to meet the fundamental structural constraints and guarantees of the problem description.\n\n*   **Test Case 2 (`n = 10, edges = [[0,3],[1,3],[2,3],[4,3],[5,4],[5,6],[5,7],[8,5]]`):**\n    *   **Problem Context:** For `n = 10` nodes, a valid tree must have `n - 1 = 9` edges. The provided input contains 8 edges. This violates the `edges.length == n - 1` constraint, implying that the graph is not a connected tree, which contradicts the problem's guarantee.\n    *   **Relevance Judgment:** `0`. This test case is not related due to a direct violation of the `edges.length == n - 1` constraint and the problem's implicit guarantee of a connected tree.\n\n*   **Test Case 3 (`n = 11, edges = [[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[6,8],[6,9],[9,10]]`):**\n    *   **Problem Context:** With `n = 11` nodes and `edges.length = 10`, this input correctly satisfies the `n - 1` edge constraint for a tree. The task is to find the MHT roots for this specific tree topology.\n    *   **Test Case Analysis:** This is a valid tree structure. Through examination of path lengths from various potential roots, it can be determined that node `3` serves as a root that yields a minimum height (e.g., path `3-1-2-4` has length 3, and path `3-6-9-10` has length 3, with no path from root 3 exceeding this length). Roots such as `1` or `2` would lead to greater heights. The output `[3]` is consistent with the problem's objective for this valid tree.\n    *   **Relevance Judgment:** `1`. This test case is clearly related as it provides a valid tree structure adhering to all constraints and correctly tests the problem's core logic.\n\n*   **Test Case 4 (`n = 12, edges = [ [0,1], [1,2], [2,3], [3,4], [4,5], [5,6], [6,7], [7,8], [8,9], [9,10], [10,11], [0,11] ]`):**\n    *   **Problem Context:** For `n = 12` nodes, a tree must have `n - 1 = 11` edges. The provided input, however, contains 12 edges. This immediately violates the `edges.length == n - 1` constraint. Furthermore, having 12 edges for 12 nodes implies the presence of a cycle (specifically, `0-1-2-...-11-0` forms a cycle), meaning the graph is not a tree. This contradicts the problem's guarantee.\n    *   **Relevance Judgment:** `0`. This test case is not related due to a fundamental violation of the tree definition and the problem's constraints. An empty output `[]` is also generally incorrect for MHTs when `n > 0`, as there will always be at least one MHT root.\n\n*   **Test Case 5 (`n = 14, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]]`):**\n    *   **Problem Context:** With `n = 14` nodes and `edges.length = 13`, this input correctly satisfies the `n - 1` edge constraint. This specific configuration describes a path graph (a linear chain of nodes).\n    *   **Test Case Analysis:** For a path graph with an even number of nodes (like 14 nodes, 0-13), the MHT roots are the two central nodes. In this case, nodes `6` and `7` are the centers. If `6` is the root, the longest path is to `13` (length 7). If `7` is the root, the longest path is to `0` (length 7). Any other node as a root would result in a greater height. The output `[6, 7]` is correct for this common tree topology.\n    *   **Relevance Judgment:** `1`. This test case is clearly related, adhering to all constraints and effectively testing the MHT finding algorithm on a path graph.",
+    "corrected_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1]]",
+        "output": "[1]"
+      },
+      {
+        "input": "n = 10, edges = [[0,3],[1,3],[2,3],[4,3],[5,4],[5,6],[5,7],[8,5]]",
+        "output": "[4]"
+      },
+      {
+        "input": "n = 11, edges = [[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[6,8],[6,9],[9,10]]",
+        "output": "[3]"
+      },
+      {
+        "input": "n = 12, edges = [ [0,1], [1,2], [2,3], [3,4], [4,5], [5,6], [6,7], [7,8], [8,9], [9,10], [10,11], [0,11] ]",
+        "output": "[5, 6]"
+      },
+      {
+        "input": "n = 14, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]]",
+        "output": "[6, 7]"
+      }
+    ],
+    "corrected_index": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "task_id": "number-of-connected-components-in-an-undirected-graph",
+    "question_id": 323,
+    "difficulty": "Medium",
+    "problem_description": "You have a graph of n nodes. You are given an integer n and an array edges where edges[i] = [ai, bi] indicates that there is an edge between ai and bi in the graph.\nReturn the number of connected components in the graph.\n \nExample 1:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[3,4]]\nOutput: 2\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]\nOutput: 1\n\n \nConstraints:\n\n1 <= n <= 2000\n1 <= edges.length <= 5000\nedges[i].length == 2\n0 <= ai <= bi < n\nai != bi\nThere are no repeated edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1],[1,2],[3,4],[4,5]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[9,10],[10,11],[11,9]]",
+        "output": "4"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]",
+        "output": "15"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "N = 6, edges = [[0,1],[1,2],[3,4],[4,5]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[9,10],[10,11],[11,9],[0,1]]",
+        "output": "4"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]",
+        "output": "15"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_elements"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "```json\n{\n  \"output\": [1, 0, 0, 0, 1],\n  \"explanation\": \"The problem asks to count the number of connected components in an undirected graph given `n` nodes and an `edges` array. Key constraints include `1 <= n <= 2000`, `1 <= edges.length <= 5000`, no repeated edges, and importantly, for each edge `[ai, bi]`, it must satisfy `0 <= ai <= bi < n` and `ai != bi`. Combining these, it strictly means `0 <= ai < bi < n` for every edge in the input.\\n\\nHere's the evaluation for each test case:\\n\\n**Test Case 1:**\\n- **Input:** `N = 6, edges = [[0,1],[1,2],[3,4],[4,5]]`\\n- **Output:** `2`\\n- **Analysis:**\\n    - **Semantic Alignment:** The test case clearly aims to count connected components in a graph with 6 nodes and 4 edges.\\n    - **Input Compatibility:** The input format generally matches. While the problem uses `n` (lowercase), the test case uses `N` (uppercase). This is a minor case difference that typically doesn't affect parsing or problem understanding in programming contexts. The `edges` array format is correct.\\n    - **Output Compatibility:** The expected output `2` is an integer, representing a count. The graph has two components: (0-1-2) and (3-4-5). Thus, the output is correct.\\n    - **Constraint Consistency:**\\n        - `n = 6` is within `1 <= n <= 2000`.\\n        - `edges.length = 4` is within `1 <= edges.length <= 5000`.\\n        - All edges `[0,1], [1,2], [3,4], [4,5]` satisfy `0 <= ai < bi < n` (e.g., `0 < 1 < 6`, `4 < 5 < 6`).\\n        - There are no repeated edges.\\n- **Conclusion:** Related (1). Despite the minor case difference in `n`, the test case fully aligns with all semantic and constraint requirements.\\n\\n**Test Case 2:**\\n- **Input:** `n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]`\\n- **Output:** `2`\\n- **Analysis:**\\n    - **Semantic Alignment:** Aims to count connected components.\\n    - **Input Compatibility:** `n` and `edges` format are correct.\\n    - **Output Compatibility:** The graph `0-1-2-3-4-5-6` with `n=7` means all 7 nodes (0 through 6) are connected in a single path. Therefore, there should only be 1 connected component. The expected output `2` is incorrect.\\n    - **Constraint Consistency:** All constraints on `n`, `edges.length`, `0 <= ai < bi < n`, and no repeated edges are met.\\n- **Conclusion:** Not related (0). The provided output is incorrect for the problem's stated goal.\\n\\n**Test Case 3:**\\n- **Input:** `n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]`\\n- **Output:** `1`\\n- **Analysis:**\\n    - **Semantic Alignment:** Aims to count connected components.\\n    - **Input Compatibility:** `n` and `edges` format are correct.\\n    - **Output Compatibility:** If the graph were valid, it would form a single cycle `0-1-2-3-4-5-6-7-0`, resulting in 1 component, so the output `1` would be correct.\\n    - **Constraint Consistency:**\\n        - All constraints on `n` and `edges.length` are met.\\n        - However, the edge `[7,0]` violates the `0 <= ai < bi < n` constraint because `ai=7` and `bi=0`, so `ai` is not less than `bi`. This is a strict violation of the problem's input edge format.\\n- **Conclusion:** Not related (0). It violates a strict constraint on edge formatting.\\n\\n**Test Case 4:**\\n- **Input:** `n = 12, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[9,10],[10,11],[11,9],[0,1]]`\\n- **Output:** `4`\\n- **Analysis:**\\n    - **Semantic Alignment:** Aims to count connected components.\\n    - **Input Compatibility:** `n` and `edges` format are mostly correct, but there are issues within the `edges` array.\\n    - **Output Compatibility:** The provided output `4` might be correct if the input edges were valid and interpreted correctly as undirected, forming four separate cycles. However, the input itself is flawed.\\n    - **Constraint Consistency:**\\n        - All constraints on `n` and `edges.length` are met.\\n        - Multiple edges violate the `0 <= ai < bi < n` constraint (e.g., `[2,0]`, `[5,3]`, `[8,6]`, `[11,9]`).\\n        - The edge `[0,1]` is repeated at the beginning and end of the `edges` array. The problem explicitly states: \"There are no repeated edges.\" This is a direct violation of a constraint.\\n- **Conclusion:** Not related (0). It violates multiple critical constraints regarding edge formatting and uniqueness.\\n\\n**Test Case 5:**\\n- **Input:** `n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]`\\n- **Output:** `15`\\n- **Analysis:**\\n    - **Semantic Alignment:** Aims to count connected components.\\n    - **Input Compatibility:** `n` and `edges` format are correct.\\n    - **Output Compatibility:** The graph consists of 15 disjoint edges, each connecting two nodes (e.g., 0-1, 2-3, etc.). Since `n=30`, all nodes are covered, and each edge forms a separate connected component. Thus, there are 15 connected components. The output `15` is correct.\\n    - **Constraint Consistency:**\\n        - `n = 30` is within `1 <= n <= 2000`.\\n        - `edges.length = 15` is within `1 <= edges.length <= 5000`.\\n        - All edges `[ai, bi]` satisfy `0 <= ai < bi < n` (e.g., `0 < 1 < 30`, `28 < 29 < 30`).\\n        - There are no repeated edges.\\n- **Conclusion:** Related (1). The test case fully adheres to all problem requirements and constraints.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1],[1,2],[3,4],[4,5]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[0,7]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[0,2],[3,4],[4,5],[3,5],[6,7],[7,8],[6,8],[9,10],[10,11],[9,11]]",
+        "output": "4"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]",
+        "output": "15"
+      }
+    ],
+    "corrected_index": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "task_id": "longest-increasing-path-in-a-matrix",
+    "question_id": 329,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n integers matrix, return the length of the longest increasing path in matrix.\nFrom each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).\n \nExample 1:\n\n\nInput: matrix = [[9,9,4],[6,6,8],[2,1,1]]\nOutput: 4\nExplanation: The longest increasing path is [1, 2, 6, 9].\n\nExample 2:\n\n\nInput: matrix = [[3,4,5],[3,2,6],[2,2,1]]\nOutput: 4\nExplanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.\n\nExample 3:\n\nInput: matrix = [[1]]\nOutput: 1\n\n \nConstraints:\n\nm == matrix.length\nn == matrix[i].length\n1 <= m, n <= 200\n0 <= matrix[i][j] <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[3,1,6],[7,5,2],[4,8,9]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "m = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks for the length of the longest increasing path in a given m x n integer matrix. Movement is restricted to four directions (left, right, up, down), no diagonals, and within boundaries. An increasing path means each subsequent cell must have a strictly greater value. \n\nLet's evaluate each test case:\n\n**Test Case 1:**\n- **Input**: `m = [[1,2,3],[6,5,4],[7,8,9]]`\n- **Output**: `9`\n- **Analysis**: The input provides a 3x3 matrix. The problem expects the variable name `matrix`, not `m`, though this is often a minor syntax detail for input parsing. Analyzing the matrix: `[[1,2,3],[6,5,4],[7,8,9]]`. A longest increasing path could be `1 -> 6 -> 7 -> 8 -> 9`, which has a length of 5. Another example: `2 -> 5 -> 8 -> 9` (length 4). `4 -> 5 -> 8 -> 9` (length 4). The actual longest increasing path appears to be 5 or 6 (if `4->5->6` and then connect `6` to `7` or `9`, which is not possible directly as 6,7,9 are not neighbors correctly). Based on valid moves, `1 -> 6 -> 7 -> 8 -> 9` is length 5. The expected output is `9`. This output does not correspond to the length of the longest increasing path in this matrix, but rather the total number of cells or the count of unique values from 1 to 9. This indicates a strong semantic misalignment with the problem's objective. Therefore, it is not related.\n- **Judgment**: `0`\n\n**Test Case 2:**\n- **Input**: `matrix = [[7,8,9],[9,7,8],[8,9,7]]`\n- **Output**: `4`\n- **Analysis**: The input provides a 3x3 matrix. Analyzing the matrix: `[[7,8,9],[9,7,8],[8,9,7]]`. Let's trace possible longest increasing paths:\n  - `7(0,0) -> 8(0,1) -> 9(0,2)` (length 3)\n  - `7(0,0) -> 9(1,0)` (length 2)\n  - `7(1,1) -> 8(1,2)` (length 2)\n  - `7(1,1) -> 9(2,1)` (length 2)\n  - `7(2,2) -> 8(1,2)` (length 2)\n  - `7(2,2) -> 8(2,0) -> 9(1,0)` (length 3)\nThe longest increasing path found through exhaustive checking appears to be 3. The expected output `4` is inconsistent with the problem definition for this input. This indicates a strong semantic misalignment. Input format and constraints are compatible.\n- **Judgment**: `0`\n\n**Test Case 3:**\n- **Input**: `matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]`\n- **Output**: `9`\n- **Analysis**: The input provides a 5x5 matrix where values are generally decreasing from top-left to bottom-right. For an increasing path, one must move from a smaller number to a larger number. In this matrix, the only moves that result in an increasing path are typically up or left (towards larger numbers). For example, starting from the smallest numbers:\n  - `76` (bottom-right) has no increasing neighbors. Path length 1.\n  - `80` (bottom-left) can go `80 -> 85 -> 90 -> 95 -> 100`. This path has a length of 5. This appears to be one of the longest paths (e.g., `79 -> 84 -> 89 -> 94 -> 99`, also length 5). The maximum path length is 5. The expected output `9` is significantly higher than the actual longest increasing path length. This indicates a strong semantic misalignment. Input format and constraints are compatible.\n- **Judgment**: `0`\n\n**Test Case 4:**\n- **Input**: `matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]`\n- **Output**: `4`\n- **Analysis**: The input provides a 3x3 matrix. Let's find the longest increasing path:\n  - `1(0,1) -> 5(1,1)` (down)\n  - `5(1,1) -> 8(2,1)` (down)\n  - `8(2,1) -> 9(2,2)` (right)\n  This path `1 -> 5 -> 8 -> 9` has a length of 4. This matches the expected output. The input format is slightly varied with extra spaces and newlines but correctly parses as a 2D array. All criteria are met.\n- **Judgment**: `1`\n\n**Test Case 5:**\n- **Input**: `matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]`\n- **Output**: `12`\n- **Analysis**: The input provides a 6x4 matrix. Let's find the longest increasing path:\n  - Start at `1(0,0)`.\n  - `1(0,0) -> 2(1,0) -> 3(2,0) -> 4(3,0) -> 5(4,0)` (length 5)\n  - From `5(4,0) -> 6(4,1)` (right) (length 6)\n  - From `6(4,1) -> 7(3,1)` (up) (length 7)\n  - From `7(3,1) -> 8(2,1)` (up) (length 8)\n  - From `8(2,1) -> 9(1,1)` (up) (length 9)\n  - From `9(1,1) -> 10(0,1)` (up) (length 10)\n  - From `10(0,1) -> 19(0,2)` (right) (length 11)\n  - From `19(0,2) -> 28(0,3)` (right) (length 12)\n  The path `1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 19 -> 28` has a length of 12. This perfectly matches the expected output. Input format and constraints are compatible.\n- **Judgment**: `1`",
+    "corrected_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "7"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "corrected_index": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "task_id": "reconstruct-itinerary",
+    "question_id": 332,
+    "difficulty": "Hard",
+    "problem_description": "You are given a list of airline tickets where tickets[i] = [fromi, toi] represent the departure and the arrival airports of one flight. Reconstruct the itinerary in order and return it.\nAll of the tickets belong to a man who departs from \"JFK\", thus, the itinerary must begin with \"JFK\". If there are multiple valid itineraries, you should return the itinerary that has the smallest lexical order when read as a single string.\n\nFor example, the itinerary [\"JFK\", \"LGA\"] has a smaller lexical order than [\"JFK\", \"LGB\"].\n\nYou may assume all tickets form at least one valid itinerary. You must use all the tickets once and only once.\n \nExample 1:\n\n\nInput: tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]\nOutput: [\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]\n\nExample 2:\n\n\nInput: tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]\nOutput: [\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]\nExplanation: Another possible reconstruction is [\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] but it is larger in lexical order.\n\n \nConstraints:\n\n1 <= tickets.length <= 300\ntickets[i].length == 2\nfromi.length == 3\ntoi.length == 3\nfromi and toi consist of uppercase English letters.\nfromi != toi\n\n",
+    "split_testcase": [
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\"],[\"NRT\",\"JFK\"]]",
+        "output": "['JFK', 'NRT', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]]",
+        "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"XYZ\",\"JFK\"],[\"JFK\",\"MNO\"]]",
+        "output": "['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]]",
+        "output": "['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]\"",
+        "output": "Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\",\"LAX\"],[\"NRT\",\"JFK\"]]",
+        "output": "['JFK', 'NRT', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]]",
+        "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"JFK\",\"MNO\"]]",
+        "output": "['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]]",
+        "output": "['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"NRS\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]\"",
+        "output": "Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "remove_elements",
+      "4": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output\": [\n    0,\n    1,\n    1,\n    1,\n    0\n  ],\n  \"explanation\": \"The problem asks to reconstruct an itinerary from a list of airline tickets, starting from 'JFK', using all tickets exactly once, and returning the itinerary with the smallest lexical order if multiple valid ones exist. The input format is a list of pairs `[['from', 'to']]`, where airport codes are 3 uppercase English letters.\\n\\nHere's the detailed reasoning for each test case:\\n\\n*   **Test Case 1:**\\n    *   **Input:** `tickets = [[\\\"JFK\\\",\\\"NRT\\\",\\\"LAX\\\"],[\\\"NRT\\\",\\\"JFK\\\"]]`\\n    *   **Output:** `['JFK', 'NRT', 'JFK']`\\n    *   **Reasoning:** The problem explicitly states that `tickets[i].length == 2`, meaning each ticket must consist of exactly two airport codes (departure and arrival). In this test case, the first ticket `[\\\"JFK\\\",\\\"NRT\\\",\\\"LAX\\\"]` has a length of 3, violating this fundamental input constraint. Therefore, the input is incompatible with the problem's defined structure.\\n    *   **Judgment:** `0` (Not related due to input incompatibility).\\n\\n*   **Test Case 2:**\\n    *   **Input:** `tickets = [[\\\"JFK\\\",\\\"MUC\\\"],[\\\"MUC\\\",\\\"LHR\\\"],[\\\"LHR\\\",\\\"SFO\\\"],[\\\"SFO\\\",\\\"SJC\\\"]]`\\n    *   **Output:** `['JFK', 'MUC', 'LHR', 'SFO', 'SJC']`\\n    *   **Reasoning:** This test case perfectly aligns with all problem requirements. The input format is correct (`tickets[i].length == 2`, 3-letter uppercase airport codes, `fromi != toi`). The itinerary starts with 'JFK', all tickets are used, and the output is a valid sequence. It's a straightforward test of itinerary reconstruction.\\n    *   **Judgment:** `1` (Clearly related).\\n\\n*   **Test Case 3:**\\n    *   **Input:** `tickets = [[\\\"JFK\\\",\\\"XYZ\\\"],[\\\"XYZ\\\",\\\"ABC\\\"],[\\\"ABC\\\",\\\"JKL\\\"],[\\\"JKL\\\",\\\"MNO\\\"],[\\\"MNO\\\",\\\"PQR\\\"],[\\\"PQR\\\",\\\"JKL\\\"],[\\\"JKL\\\",\\\"ABC\\\"],[\\\"ABC\\\",\\\"XYZ\\\"],[\\\"JFK\\\",\\\"MNO\\\"]]`\\n    *   **Output:** `['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']`\\n    *   **Reasoning:** This is a more complex scenario involving multiple potential paths, cycles, and the necessity of applying the lexical order rule to find the correct itinerary. The input format is perfectly compatible with the problem constraints, and the output format is correct. It effectively tests the problem's core logic, especially the lexical ordering requirement for complex graphs.\\n    *   **Judgment:** `1` (Clearly related).\\n\\n*   **Test Case 4:**\\n    *   **Input:** `tickets = [[\\\"JFK\\\",\\\"AUA\\\"],[\\\"AUA\\\",\\\"SFO\\\"],[\\\"SFO\\\",\\\"HOU\\\"],[\\\"HOU\\\",\\\"JFK\\\"],[\\\"JFK\\\",\\\"AUA\\\"],[\\\"AUA\\\",\\\"HOU\\\"],[\\\"HOU\\\",\\\"SFO\\\"],[\\\"SFO\\\",\\\"JFK\\\"],[\\\"JFK\\\",\\\"AUA\\\"],[\\\"AUA\\\",\\\"SFO\\\"],[\\\"SFO\\\",\\\"HOU\\\"],[\\\"HOU\\\",\\\"JFK\\\"]]`\\n    *   **Output:** `['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']`\\n    *   **Reasoning:** Similar to Test Case 3, this test case presents a complex graph structure with multiple tickets between the same airports, cycles, and numerous choices, making the lexical ordering rule crucial for finding the unique correct answer. The input and output formats are entirely compatible with the problem's definition and constraints.\\n    *   **Judgment:** `1` (Clearly related).\\n\\n*   **Test Case 5:**\\n    *   **Input:** `tickets = [[\\\"JFK\\\",\\\"NRS\\\"],[\\\"JFK\\\",\\\"KUL\\\"],[\\\"NRT\\\",\\\"JFK\\\"],[\\\"KUL\\\",\\\"JFK\\\"],[\\\"JFK\\\",\\\"NRT\\\"],[\\\"NRT\\\",\\\"KUL\\\"],[\\\"KUL\\\",\\\"NRT\\\"]]\\\"`\\n    *   **Output:** `Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'`\\n    *   **Reasoning:** The input string has a trailing double quote `\"]]\\\"` instead of `\"]]`. This constitutes a syntax error in the test case's input string itself, preventing it from being parsed correctly into the `tickets` variable. The output `Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'` indicates that the solution function was not even called with the intended `tickets` argument, likely due to a parsing failure before execution. A valid test case must provide syntactically correct input that can be processed by a functional solution, even if the solution then logically fails. This test case fails at the input parsing stage, making it unrelated to testing the problem's algorithmic logic.\\n    *   **Judgment:** `0` (Not related due to malformed input preventing proper evaluation of the problem's logic).\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\"],[\"NRT\",\"JFK\"]]",
+        "output": "['JFK', 'NRT', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]]",
+        "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"JFK\",\"MNO\"]]",
+        "output": "['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]]",
+        "output": "['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"NRS\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]",
+        "output": "['JFK', 'KUL', 'JFK', 'NRT', 'KUL', 'NRT', 'JFK', 'NRS']"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ]
+  },
+  {
+    "task_id": "evaluate-division",
+    "question_id": 399,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of variable pairs equations and an array of real numbers values, where equations[i] = [Ai, Bi] and values[i] represent the equation Ai / Bi = values[i]. Each Ai or Bi is a string that represents a single variable.\nYou are also given some queries, where queries[j] = [Cj, Dj] represents the jth query where you must find the answer for Cj / Dj = ?.\nReturn the answers to all queries. If a single answer cannot be determined, return -1.0.\nNote: The input is always valid. You may assume that evaluating the queries will not result in division by zero and that there is no contradiction.\nNote: The variables that do not occur in the list of equations are undefined, so the answer cannot be determined for them.\n \nExample 1:\n\nInput: equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]\nOutput: [6.00000,0.50000,-1.00000,1.00000,-1.00000]\nExplanation: \nGiven: a / b = 2.0, b / c = 3.0\nqueries are: a / c = ?, b / a = ?, a / e = ?, a / a = ?, x / x = ? \nreturn: [6.0, 0.5, -1.0, 1.0, -1.0 ]\nnote: x is undefined => -1.0\nExample 2:\n\nInput: equations = [[\"a\",\"b\"],[\"b\",\"c\"],[\"bc\",\"cd\"]], values = [1.5,2.5,5.0], queries = [[\"a\",\"c\"],[\"c\",\"b\"],[\"bc\",\"cd\"],[\"cd\",\"bc\"]]\nOutput: [3.75000,0.40000,5.00000,0.20000]\n\nExample 3:\n\nInput: equations = [[\"a\",\"b\"]], values = [0.5], queries = [[\"a\",\"b\"],[\"b\",\"a\"],[\"a\",\"c\"],[\"x\",\"y\"]]\nOutput: [0.50000,2.00000,-1.00000,-1.00000]\n\n \nConstraints:\n\n1 <= equations.length <= 20\nequations[i].length == 2\n1 <= Ai.length, Bi.length <= 5\nvalues.length == equations.length\n0.0 < values[i] <= 20.0\n1 <= queries.length <= 20\nqueries[i].length == 2\n1 <= Cj.length, Dj.length <= 5\nAi, Bi, Cj, Dj consist of lower case English letters and digits.\n\n",
+    "split_testcase": [
+      {
+        "input": "equations = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"]], values = [1.1,2.2,3.3], queries = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"],[\"b1\",\"a1\"]]",
+        "output": "[1.1, 2.2, 3.3, 0.9090909090909091]"
+      },
+      {
+        "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+        "output": "[6.0, 0.5, -1, 1.0, -1]"
+      },
+      {
+        "input": "equations = [[\"m1\",\"n1\"],[\"n1\",\"o1\"],[\"o1\",\"p1\"],[\"p1\",\"q1\"]], values = [2.5,3.5,4.5,5.5], queries = [[\"m1\",\"q1\"],[\"q1\",\"m1\"],[\"n1\",\"p1\"],[\"p1\",\"n1\"],[\"m1\",\"x1\"],[\"x1\",\"m1\"]]",
+        "output": "[216.5625, 0.004617604617604618, 15.75, 0.06349206349206349, -1, -1]"
+      },
+      {
+        "input": "equations = [[\"x\",\"y\"],[\"y\",\"z\"],[\"z\",\"w\"],[\"w\",\"v\"],[\"v\",\"u\"]], values = [0.5, 1.5, 2.5, 3.5, 4.5], queries = [[\"x\",\"u\"],[\"u\",\"x\"],[\"x\",\"v\"],[\"v\",\"x\"],[\"y\",\"z\"],[\"z\",\"y\"],[\"a\",\"b\"],[\"b\",\"a\"]]\"",
+        "output": "Error: Solution.calcEquation() missing 1 required positional argument: 'queries'"
+      },
+      {
+        "input": "equations = [[\"node1\",\"node2\"],[\"node2\",\"node3\"],[\"node3\",\"node4\"],[\"node4\",\"node5\"],[\"node5\",\"node6\"],[\"node6\",\"node7\"],[\"node7\",\"node8\"],[\"node8\",\"node9\"]], values = [1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8], queries = [[\"node1\",\"node9\"],[\"node9\",\"node1\"],[\"node2\",\"node8\"],[\"node8\",\"node2\"],[\"node3\",\"node7\"],[\"node7\",\"node3\"],[\"node4\",\"node6\"],[\"node6\",\"node4\"],[\"node1\",\"node10\"]] ",
+        "output": "[17.6432256, 0.0566789782476057, 8.91072, 0.11222437693025929, 4.368, 0.2289377289377289, 2.0999999999999996, 0.4761904761904762, -1]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "equations = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"]], values = [1.1,2.2,3.3,4.4], queries = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"],[\"b1\",\"a1\"]]",
+        "output": "[1.1, 2.2, 3.3, 0.9090909090909091]"
+      },
+      {
+        "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"f\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+        "output": "[6.0, 0.5, -1, 1.0, -1]"
+      },
+      {
+        "input": "equations = [[\"m1\",\"n1\"],[\"n1\",\"o1\"],[\"o1\",\"p1\"],[\"p1\",\"q1\"]], values = [2.5,3.5,4.5,5.5], queries = [[\"m1\",\"q1\"],[\"q1\",\"m1\"],[\"n1\",\"p1\"],[\"p1\",\"n1\"],[\"m1\",\"x1\"],[\"x1\",\"m1\"]]",
+        "output": "[216.5625, 0.004617604617604618, 15.75, 0.06349206349206349, -1, -1]"
+      },
+      {
+        "input": "equations = [[\"x\",\"y\"],[\"y\",\"z\"],[\"z\",\"w\"],[\"w\",\"v\"]], values = [0.5, 1.5, 2.5, 3.5, 4.5], queries = [[\"x\",\"u\"],[\"u\",\"x\"],[\"x\",\"v\"],[\"v\",\"x\"],[\"y\",\"z\"],[\"z\",\"y\"],[\"a\",\"b\"],[\"b\",\"a\"]]\"",
+        "output": "Error: Solution.calcEquation() missing 1 required positional argument: 'queries'"
+      },
+      {
+        "input": "equations = [[\"node1\",\"node2\"],[\"node2\",\"node3\"],[\"node3\",\"node4\"],[\"node4\",\"node5\"],[\"node5\",\"node6\"],[\"node6\",\"node7\"],[\"node7\",\"node8\"],[\"node8\",\"node9\"]], values = [1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8], queries = [[\"node1\",\"node9\"],[\"node9\",\"node1\"],[\"node2\",\"node8\"],[\"node8\",\"node2\"],[\"node3\",\"node7\"],[\"node7\",\"node3\"],[\"node4\",\"node6\"],[\"node6\",\"node4\"],[\"node1\",\"node10\"]] ",
+        "output": "[17.6432256, 0.0566789782476057, 8.91072, 0.11222437693025929, 4.368, 0.2289377289377289, 2.0999999999999996, 0.4761904761904762, -1]"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "string_mutation",
+      "3": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to evaluate division queries (Cj / Dj = ?) given an array of variable pair equations (Ai / Bi = values[i]). The solution should return an array of real numbers. Key requirements include returning -1.0 for queries involving undefined variables (those not in the equations list) or when an answer cannot be determined, and 1.0 for queries like A/A. Constraints specify the lengths of arrays and strings, and the range of values.\n\nHere's the evaluation for each test case:\n\nTest Case 1:\n- What the problem asks: Evaluate division queries based on given equations and values.\n- What the test case tests: This test case appears to intend to test direct and reciprocal queries for simple, independent equations. However, it fails on input validity.\n- Comparison and Judgment: This test case is **not related (0)** due to a violation of the problem's input constraints. The problem statement explicitly requires `values.length == equations.length`. In this test case, `equations` has a length of 3, while `values` has a length of 4. This input incompatibility means the test case does not conform to the problem's specifications.\n\nTest Case 2:\n- What the problem asks: Evaluate division queries as described above, including handling undefined variables and self-division.\n- What the test case tests: This test case directly mirrors Example 1 from the problem description. It tests chained divisions (`a/c`), reciprocals (`b/a`), queries involving an undefined variable (`a/f`), and the special case of a variable divided by itself (`a/a`, `x/x`).\n- Comparison and Judgment: This test case is **related (1)**. It perfectly aligns with the semantic requirements, input format, output format, and all stated constraints. It effectively covers several edge cases mentioned in the problem description, such as undefined variables and `A/A` queries, and matches the expected output behavior.\n\nTest Case 3:\n- What the problem asks: Evaluate division queries, potentially involving longer chains of variables.\n- What the test case tests: This test case explores a longer sequence of connected equations, requiring a solution to traverse multiple steps to find answers (e.g., `m1` to `q1`). It also tests reciprocals of multi-step divisions and queries involving an undefined variable (`x1`).\n- Comparison and Judgment: This test case is **related (1)**. It adheres to all semantic requirements, input/output compatibility, and constraint consistency. The variable names (`m1`, `n1`, etc.) correctly use digits as allowed, and the calculated output values (including a complex product, its reciprocal, and -1 for undefined queries) are consistent with the problem's logic.\n\nTest Case 4:\n- What the problem asks: Evaluate division queries, returning an array of real numbers.\n- What the test case tests: This test case attempts to provide input for division queries but fails to meet fundamental problem requirements.\n- Comparison and Judgment: This test case is **not related (0)** due to multiple severe issues. Firstly, it violates the constraint `values.length == equations.length` (5 vs 4). Secondly, the input string itself contains an extraneous double quote `]]\"` at the very end, indicating a syntax error in the test case's representation rather than a valid input according to the problem's format. Thirdly, the expected `output` is an error message (`\"Error: Solution.calcEquation() missing 1 required positional argument: 'queries'\"`) rather than an array of floating-point numbers as specified by the problem. This indicates an issue with the test runner's invocation or parsing, not the functional output of the `calcEquation` method. These deviations make it fundamentally incompatible with the problem's definition.\n\nTest Case 5:\n- What the problem asks: Evaluate division queries, including long chains of calculations and variable names with digits.\n- What the test case tests: This test case challenges the solution with a long chain of equations (8 steps), requiring a robust graph traversal or similar algorithm. It uses variable names with digits (e.g., \"node1\", \"node9\"), which is allowed by constraints. It also includes queries for long forward paths, reverse paths, and an undefined variable (`node10`).\n- Comparison and Judgment: This test case is **related (1)**. It fully satisfies all criteria: semantic alignment, input compatibility, output compatibility, and constraint consistency. It represents a more complex scenario with a longer chain of calculations, testing the robustness of the solution within the specified limits.",
+    "corrected_testcase": [
+      {
+        "input": "equations = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"]], values = [1.1,2.2,3.3], queries = [[\"a1\",\"b1\"],[\"a2\",\"b2\"],[\"a3\",\"b3\"],[\"b1\",\"a1\"]]",
+        "output": "[1.1, 2.2, 3.3, 0.9090909090909091]"
+      },
+      {
+        "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"f\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+        "output": "[6.0, 0.5, -1, 1.0, -1]"
+      },
+      {
+        "input": "equations = [[\"m1\",\"n1\"],[\"n1\",\"o1\"],[\"o1\",\"p1\"],[\"p1\",\"q1\"]], values = [2.5,3.5,4.5,5.5], queries = [[\"m1\",\"q1\"],[\"q1\",\"m1\"],[\"n1\",\"p1\"],[\"p1\",\"n1\"],[\"m1\",\"x1\"],[\"x1\",\"m1\"]]",
+        "output": "[216.5625, 0.004617604617604618, 15.75, 0.06349206349206349, -1, -1]"
+      },
+      {
+        "input": "equations = [[\"x\",\"y\"],[\"y\",\"z\"],[\"z\",\"w\"],[\"w\",\"v\"]], values = [0.5, 1.5, 2.5, 3.5], queries = [[\"x\",\"u\"],[\"u\",\"x\"],[\"x\",\"v\"],[\"v\",\"x\"],[\"y\",\"z\"],[\"z\",\"y\"],[\"a\",\"b\"],[\"b\",\"a\"]]",
+        "output": "[-1.0, -1.0, 6.5625, 0.15238095238095238, 1.5, 0.6666666666666666, -1.0, -1.0]"
+      },
+      {
+        "input": "equations = [[\"node1\",\"node2\"],[\"node2\",\"node3\"],[\"node3\",\"node4\"],[\"node4\",\"node5\"],[\"node5\",\"node6\"],[\"node6\",\"node7\"],[\"node7\",\"node8\"],[\"node8\",\"node9\"]], values = [1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8], queries = [[\"node1\",\"node9\"],[\"node9\",\"node1\"],[\"node2\",\"node8\"],[\"node8\",\"node2\"],[\"node3\",\"node7\"],[\"node7\",\"node3\"],[\"node4\",\"node6\"],[\"node6\",\"node4\"],[\"node1\",\"node10\"]] ",
+        "output": "[17.6432256, 0.0566789782476057, 8.91072, 0.11222437693025929, 4.368, 0.2289377289377289, 2.0999999999999996, 0.4761904761904762, -1]"
+      }
+    ],
+    "corrected_index": [
+      0,
+      3
+    ]
+  },
+  {
+    "task_id": "sequence-reconstruction",
+    "question_id": 444,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer array nums of length n where nums is a permutation of the integers in the range [1, n]. You are also given a 2D integer array sequences where sequences[i] is a subsequence of nums.\nCheck if nums is the shortest possible and the only supersequence. The shortest supersequence is a sequence with the shortest length and has all sequences[i] as subsequences. There could be multiple valid supersequences for the given array sequences.\n\nFor example, for sequences = [[1,2],[1,3]], there are two shortest supersequences, [1,2,3] and [1,3,2].\nWhile for sequences = [[1,2],[1,3],[1,2,3]], the only shortest supersequence possible is [1,2,3]. [1,2,3,4] is a possible supersequence but not the shortest.\n\nReturn true if nums is the only shortest supersequence for sequences, or false otherwise.\nA subsequence is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.\n \nExample 1:\n\nInput: nums = [1,2,3], sequences = [[1,2],[1,3]]\nOutput: false\nExplanation: There are two possible supersequences: [1,2,3] and [1,3,2].\nThe sequence [1,2] is a subsequence of both: [1,2,3] and [1,3,2].\nThe sequence [1,3] is a subsequence of both: [1,2,3] and [1,3,2].\nSince nums is not the only shortest supersequence, we return false.\n\nExample 2:\n\nInput: nums = [1,2,3], sequences = [[1,2]]\nOutput: false\nExplanation: The shortest possible supersequence is [1,2].\nThe sequence [1,2] is a subsequence of it: [1,2].\nSince nums is not the shortest supersequence, we return false.\n\nExample 3:\n\nInput: nums = [1,2,3], sequences = [[1,2],[1,3],[2,3]]\nOutput: true\nExplanation: The shortest possible supersequence is [1,2,3].\nThe sequence [1,2] is a subsequence of it: [1,2,3].\nThe sequence [1,3] is a subsequence of it: [1,2,3].\nThe sequence [2,3] is a subsequence of it: [1,2,3].\nSince nums is the only shortest supersequence, we return true.\n\n \nConstraints:\n\nn == nums.length\n1 <= n <= 104\nnums is a permutation of all the integers in the range [1, n].\n1 <= sequences.length <= 104\n1 <= sequences[i].length <= 104\n1 <= sum(sequences[i].length) <= 105\n1 <= sequences[i][j] <= n\nAll the arrays of sequences are unique.\nsequences[i] is a subsequence of nums.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,2,6,3,4,1], sequences = [[5,2,6,3],[4,1,5,2]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [1,2,3], sequences = [[1,2],[1,3]]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [1,2,3,4,5], sequences = [[1,2],[2,3],[3,4],[4,5]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [6,1,3,4,2,5], sequences = [[6,1],[1,3],[3,4],[4,2],[2,5],[6,3],[3,2],[2,4],[4,5]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [10,7,3,1,8,5,9,2,6,4], sequences = [[10,7],[7,3],[3,1],[8,5],[5,9],[9,2],[2,6],[6,4],[1,3],[3,5],[5,6],[6,4],[2,4],[10,8]]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [6,2,6,3,4,1], sequences = [[5,2,6,3],[4,1,5,2]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [1,2,3], sequences = [[1,2],[1,3]]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,6], sequences = [[1,2],[2,3],[3,4],[4,5]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [6,1,3,4,2,5], sequences = [[6,1],[1,3],[3,4],[4,2],[2,5],[6,3],[3,2],[2,4],[4,5]]",
+        "output": "True"
+      },
+      {
+        "input": "numbers = [10,7,3,1,8,5,9,2,6,4], sequences = [[10,7],[7,3],[3,1],[8,5],[5,9],[9,2],[2,6],[6,4],[1,3],[3,5],[5,6],[6,4],[2,4],[10,8]]",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The programming problem asks to determine if a given integer array `nums` is the shortest possible and the *only* shortest supersequence for a given list of `sequences`. Key constraints include:\n1. `nums` is a permutation of integers in the range `[1, n]`.\n2. Each `sequences[i]` is a subsequence of `nums`.\n3. The definition of 'shortest possible supersequence' implies finding a supersequence with the minimum length.\n\nLet's evaluate each test case:\n\n**Test Case 1:**\n`input: \"nums = [6,2,6,3,4,1], sequences = [[5,2,6,3],[4,1,5,2]]\", output: \"True\"`\n- **Semantic Alignment**: Appears to target the problem's core task.\n- **Input Compatibility**: The input format is structurally correct.\n- **Output Compatibility**: `True` is a valid boolean output.\n- **Constraint Consistency**: This test case violates multiple critical constraints:\n    - **`nums` is a permutation of integers in the range `[1, n]`**: `n` is `6` (length of `nums`). However, `nums` is `[6,2,6,3,4,1]`. It contains `6` twice and is missing `5`. This violates the permutation constraint.\n    - **`sequences[i]` is a subsequence of `nums`**: Since `5` is not present in `nums` (as identified above), `sequences[0]` which is `[5,2,6,3]` cannot be a subsequence of `nums`.\n- **Conclusion**: The test case's input violates fundamental constraints described in the problem statement. Thus, it is not related to the problem as defined.\n- **Judgment**: `0`\n\n**Test Case 2:**\n`input: \"nums = [1,2,3], sequences = [[1,2],[1,3]]\", output: \"False\"`\n- **Semantic Alignment**: This test case is identical to Example 1 provided in the problem description, directly testing the core logic.\n- **Input Compatibility**: The input format and data types perfectly match the problem's requirements.\n- **Output Compatibility**: The expected output `False` matches the output given in Example 1, which is a valid boolean value.\n- **Constraint Consistency**: `nums = [1,2,3]` is a permutation of `[1,3]`. Both `[1,2]` and `[1,3]` are subsequences of `[1,2,3]`. All other constraints are met.\n- **Conclusion**: This test case is perfectly aligned with the problem description and its examples.\n- **Judgment**: `1`\n\n**Test Case 3:**\n`input: \"nums = [1,2,3,4,5,6], sequences = [[1,2],[2,3],[3,4],[4,5]]\", output: \"True\"`\n- **Semantic Alignment**: This test case appears to target the problem's core task, but there's a discrepancy in its expected output based on the problem's definition of 'shortest'.\n- **Input Compatibility**: The input format is correct.\n- **Output Compatibility**: `True` is a valid boolean output.\n- **Constraint Consistency**: `nums = [1,2,3,4,5,6]` is a permutation of `[1,6]`. All `sequences[i]` (e.g., `[1,2]`, `[2,3]`, etc.) are indeed subsequences of `nums`. All constraints are met.\n- **Analysis of 'Shortest Supersequence'**: For `sequences = [[1,2],[2,3],[3,4],[4,5]]`, the common elements that must maintain their order are `1,2,3,4,5`. The shortest supersequence would therefore be `[1,2,3,4,5]`, which has a length of 5. The given `nums` is `[1,2,3,4,5,6]`, which has a length of 6. According to the problem's definition of 'shortest possible supersequence' (and illustrated by Example 2 where `nums = [1,2,3]` and `sequences = [[1,2]]` yields `False` because `[1,2]` is shorter), `nums` is not the shortest possible supersequence. Therefore, the expected output should be `False`.\n- **Conclusion**: The provided output `True` contradicts the problem's definition of 'shortest possible supersequence' as demonstrated by its own examples. This indicates a significant semantic misalignment.\n- **Judgment**: `0`\n\n**Test Case 4:**\n`input: \"nums = [6,1,3,4,2,5], sequences = [[6,1],[1,3],[3,4],[4,2],[2,5],[6,3],[3,2],[2,4],[4,5]]\", output: \"True\"`\n- **Semantic Alignment**: Appears to target the problem's core task.\n- **Input Compatibility**: The input format is correct.\n- **Output Compatibility**: `True` is a valid boolean output.\n- **Constraint Consistency**: This test case violates a critical constraint:\n    - **`sequences[i]` is a subsequence of `nums`**: Consider `sequences[7]` which is `[2,4]`. In `nums = [6,1,3,4,2,5]`, the element `4` appears before `2` (index 3 vs index 4). Therefore, `[2,4]` cannot be a subsequence of `nums`.\n- **Conclusion**: The test case's input violates a fundamental constraint described in the problem statement. Thus, it is not related to the problem as defined.\n- **Judgment**: `0`\n\n**Test Case 5:**\n`input: \"numbers = [10,7,3,1,8,5,9,2,6,4], sequences = [[10,7],[7,3],[3,1],[8,5],[5,9],[9,2],[2,6],[6,4],[1,3],[3,5],[5,6],[6,4],[2,4],[10,8]]\", output: \"False\"`\n- **Semantic Alignment**: Appears to target the problem's core task.\n- **Input Compatibility**: The variable name `numbers` is used instead of `nums`. While minor, it's an inconsistency. However, it's clear `numbers` is intended to be `nums`.\n- **Output Compatibility**: `False` is a valid boolean output.\n- **Constraint Consistency**: This test case violates a critical constraint:\n    - **`sequences[i]` is a subsequence of `nums`**: Consider `sequences[8]` which is `[1,3]`. In `numbers = [10,7,3,1,8,5,9,2,6,4]`, the element `3` appears before `1` (index 2 vs index 3). Therefore, `[1,3]` cannot be a subsequence of `numbers`.\n- **Conclusion**: The test case's input violates a fundamental constraint described in the problem statement. Thus, it is not related to the problem as defined.\n- **Judgment**: `0`",
+    "corrected_testcase": [
+      {
+        "input": "nums = [4,1,5,2,6,3], sequences = [[5,2,6,3],[4,1,5,2]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [1,2,3], sequences = [[1,2],[1,3]]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,6], sequences = [[1,2],[2,3],[3,4],[4,5]]",
+        "output": "False"
+      },
+      {
+        "input": "nums = [6,1,3,4,2,5], sequences = [[6,1],[1,3],[3,4],[4,2],[2,5],[6,3],[3,2],[4,5]]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [10,7,3,1,8,5,9,2,6,4], sequences = [[10,7],[7,3],[3,1],[8,5],[5,9],[9,2],[2,6],[6,4],[3,5],[5,6],[6,4],[2,4],[10,8]]",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3,
+      4
+    ]
+  }
+]

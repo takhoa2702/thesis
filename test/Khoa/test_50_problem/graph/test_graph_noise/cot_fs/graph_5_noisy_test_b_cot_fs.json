@@ -1,0 +1,568 @@
+[
+  {
+    "task_id": "the-maze-ii",
+    "question_id": 505,
+    "difficulty": "Medium",
+    "problem_description": "There is a ball in a maze with empty spaces (represented as 0) and walls (represented as 1). The ball can go through the empty spaces by rolling up, down, left or right, but it won't stop rolling until hitting a wall. When the ball stops, it could choose the next direction.\nGiven the m x n maze, the ball's start position and the destination, where start = [startrow, startcol] and destination = [destinationrow, destinationcol], return the shortest distance for the ball to stop at the destination. If the ball cannot stop at destination, return -1.\nThe distance is the number of empty spaces traveled by the ball from the start position (excluded) to the destination (included).\nYou may assume that the borders of the maze are all walls (see examples).\n \nExample 1:\n\n\nInput: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,4]\nOutput: 12\nExplanation: One possible way is : left -> down -> left -> down -> right -> down -> right.\nThe length of the path is 1 + 1 + 3 + 1 + 2 + 2 + 2 = 12.\n\nExample 2:\n\n\nInput: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [3,2]\nOutput: -1\nExplanation: There is no way for the ball to stop at the destination. Notice that you can pass through the destination but you cannot stop there.\n\nExample 3:\n\nInput: maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]\nOutput: -1\n\n \nConstraints:\n\nm == maze.length\nn == maze[i].length\n1 <= m, n <= 100\nmaze[i][j] is 0 or 1.\nstart.length == 2\ndestination.length == 2\n0 <= startrow, destinationrow < m\n0 <= startcol, destinationcol < n\nBoth the ball and the destination exist in an empty space, and they will not be in the same position initially.\nThe maze contains at least 2 empty spaces.\n\n",
+    "split_testcase": [
+      {
+        "input": "maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,4]",
+        "output": "12"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,1,0],[0,1,1,0,1,0],[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,0,0,1,0,0]], start = [5,1], destination = [2,3]",
+        "output": "11"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,1,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0]], start = [5,6], destination = [0,0]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,0,0,0,0]], start = [4,0], destination = [0,6]",
+        "output": "10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,3]",
+        "output": "12"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,1,0],[0,1,1,0,1,0],[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,0,0,1,0,0]], start = [5, 1], destination = [2,3]",
+        "output": "11"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,1,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0]], start = [5,6], destination = [0,0]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,0,0,0,0]], start = [4,0], destination = [0,6]",
+        "output": "10"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "replace_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The problem requires finding the shortest distance to a destination where the ball *stops*. The ball stops rolling only when it hits a wall. For the destination `[4,3]` in the given maze, `maze[4][3]` is an empty space (0). To stop at `[4,3]`, the adjacent cell in the direction of travel must be a wall. Checking the neighbors of `[4,3]`: `maze[4][2]` (left) is `0`, `maze[4][4]` (right) is `0`. So, it cannot stop horizontally. `maze[1][3]` (up) is `0`, `maze[2][3]` (up) is `0`, but `maze[3][3]` (up) is `1` (a wall). If the ball were rolling down from `[2,3]` towards `[4,3]`, it would hit the wall at `[3,3]` and stop at `[2,3]`, not `[4,3]`. `maze[5][3]` (down, boundary) is a wall. If the ball were rolling up from `[5,3]` towards `[4,3]`, it would stop at `[4,3]`. However, all rolls must originate from an empty space within the maze. Thus, `[4,3]` cannot be a valid stopping point. Therefore, the expected output should be `-1` (as per Example 2's explanation). Since the provided output is `12`, it is fundamentally incorrect based on the problem's stopping rules, violating the 'Output Compatibility' criterion.",
+      "This test case is identical to Example 3 provided in the problem description. It correctly matches the input format, output format, and represents a valid scenario where the ball cannot stop at the destination, thus returning -1. All criteria are met.",
+      "The problem asks for the *shortest* distance. For the given maze, start `[5,1]`, and destination `[2,3]`: `maze[2][3]` is an empty space (0). `maze[3][3]` (down from `[2,3]`) is a wall (1). This means the ball can stop at `[2,3]` if rolling downwards (e.g., from `[1,3]`). A possible path exists: `[5,1]` -> (Up, 1 unit) `[4,1]` -> (Right, 2 units) `[4,3]` -> (Up, 4 units) `[0,3]` -> (Down, 3 units) `[2,3]`. The total distance for this path is `1 + 2 + 4 + 3 = 10`. Since a path of length `10` is achievable, `11` is not the shortest distance. The expected output `11` is therefore not 'valid under the problem’s requirements' (specifically, the 'shortest' aspect), violating the 'Output Compatibility' criterion.",
+      "This test case provides a larger maze with valid start and destination positions. The expected output `-1` indicates that the destination is unreachable or cannot be stopped at, which is a plausible outcome for a complex maze. The input format, data types, and constraints are consistent with the problem description. All criteria are met.",
+      "This test case presents a new maze configuration with valid start and destination positions. The expected output `10` is an integer, consistent with the distance requirement. The maze, start, and destination adhere to all specified constraints. The destination `[0,6]` is a valid stopping point as `maze[0][7]` (boundary) is a wall to its right, and `maze[-1][6]` (boundary) is a wall above. All criteria are met."
+    ]
+  },
+  {
+    "task_id": "number-of-provinces",
+    "question_id": 547,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities. Some of them are connected, while some are not. If city a is connected directly with city b, and city b is connected directly with city c, then city a is connected indirectly with city c.\nA province is a group of directly or indirectly connected cities and no other cities outside of the group.\nYou are given an n x n matrix isConnected where isConnected[i][j] = 1 if the ith city and the jth city are directly connected, and isConnected[i][j] = 0 otherwise.\nReturn the total number of provinces.\n \nExample 1:\n\n\nInput: isConnected = [[1,1,0],[1,1,0],[0,0,1]]\nOutput: 2\n\nExample 2:\n\n\nInput: isConnected = [[1,0,0],[0,1,0],[0,0,1]]\nOutput: 3\n\n \nConstraints:\n\n1 <= n <= 200\nn == isConnected.length\nn == isConnected[i].length\nisConnected[i][j] is 1 or 0.\nisConnected[i][i] == 1\nisConnected[i][j] == isConnected[j][i]\n\n",
+    "split_testcase": [
+      {
+        "input": "isConnected = [[1,0,0,1],[0,1,1,0],[0,1,1,1],[1,0,1,1]]",
+        "output": "1"
+      },
+      {
+        "input": "isConnected = [[1,0,0],[0,1,0],[0,0,1]]",
+        "output": "3"
+      },
+      {
+        "input": "isConnected = [[1,0,0,0,0,0],[0,1,0,1,0,1],[0,0,1,0,1,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,1,0,0,0,1]]",
+        "output": "3"
+      },
+      {
+        "input": "isConnected = [[1,1,0,0,0,0,0,0],[1,1,1,0,0,0,0,0],[0,1,1,1,0,0,0,0],[0,0,1,1,1,0,0,0],[0,0,0,1,1,1,0,0],[0,0,0,0,1,1,1,0],[0,0,0,0,0,1,1,1],[0,0,0,0,0,0,1,1]]",
+        "output": "1"
+      },
+      {
+        "input": "isConnected = [[1,1,0,0,1,0,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,1,1,0,1,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,0,0,0,0,1]]",
+        "output": "3"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "isConnected = [[1,0,0,1],[0,1,1,0],[0,1,1,1],[1,0,1,1]]",
+        "output": "2"
+      },
+      {
+        "input": "isConnected = [[1,0,0],[0,1,0],[0,0,1]]",
+        "output": "3"
+      },
+      {
+        "input": "isConnected  = [[1,0,0,0,0,0],[0,1,0,1,0,1],[0,0,1,0,1,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,1,0,0,0,1]]",
+        "output": "3"
+      },
+      {
+        "input": "isConnected = [[1,1,0,0,0,0,0,0],[1,1,1,0,0,0,0,0],[0,1,1,1,0,0,0,0],[0,0,1,1,1,0,0,0],[0,0,0,1,1,1,0,0],[0,0,0,0,1,1,1,0],[0,0,0,0,0,1,1,1],[0,0,0,0,0,0,1,1]]",
+        "output": "1"
+      },
+      {
+        "input": "isConnected = [[1,1,1,0,1,0,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,1,1,0,1,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,0,0,0,0,1]]",
+        "output": "3"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "replace_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to count the number of provinces (connected components) in an undirected graph represented by an `n x n` adjacency matrix `isConnected`. Key constraints include `n` between 1 and 200, `isConnected[i][j]` being 0 or 1, `isConnected[i][i] == 1`, and `isConnected[i][j] == isConnected[j][i]` (matrix must be symmetric).\n\n1. **Test Case 1:** The input `isConnected = [[1,0,0,1],[0,1,1,0],[0,1,1,1],[1,0,1,1]]` represents a 4x4 matrix. All input compatibility and constraint consistency checks pass (n=4, diagonal 1s, 0/1 values, symmetric). Analyzing the connections: City 0 is connected to 3. City 1 is connected to 2. City 2 is connected to 1 and 3. City 3 is connected to 0 and 2. This means cities 0, 1, 2, and 3 are all interconnected (e.g., 0-3-2-1), forming a single province. The expected output is `2`, which is incorrect. Thus, it's not related due to output incompatibility.\n\n2. **Test Case 2:** The input `isConnected = [[1,0,0],[0,1,0],[0,0,1]]` represents a 3x3 matrix. This is an exact example from the problem description. All input compatibility and constraint consistency checks pass (n=3, diagonal 1s, 0/1 values, symmetric). Each city is only connected to itself, meaning there are no direct or indirect connections between distinct cities. This results in 3 separate provinces: {0}, {1}, {2}. The expected output `3` is correct. Thus, it is related.\n\n3. **Test Case 3:** The input `isConnected = [[1,0,0,0,0,0],[0,1,0,1,0,1],[0,0,1,0,1,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,1,0,0,0,1]]` represents a 6x6 matrix. All input compatibility and constraint consistency checks pass (n=6, diagonal 1s, 0/1 values, symmetric). Analyzing the connections: City 0 is isolated. Cities 1, 3, and 5 are interconnected (1-3, 1-5). Cities 2 and 4 are interconnected (2-4). This forms three provinces: {0}, {1,3,5}, and {2,4}. The expected output `3` is correct. Thus, it is related.\n\n4. **Test Case 4:** The input `isConnected = [[1,1,0,0,0,0,0,0],[1,1,1,0,0,0,0,0],[0,1,1,1,0,0,0,0],[0,0,1,1,1,0,0,0],[0,0,0,1,1,1,0,0],[0,0,0,0,1,1,1,0],[0,0,0,0,0,1,1,1],[0,0,0,0,0,0,1,1]]` represents an 8x8 matrix. All input compatibility and constraint consistency checks pass (n=8, diagonal 1s, 0/1 values, symmetric). This matrix describes a chain of connections (0-1-2-3-4-5-6-7), meaning all 8 cities are part of a single connected component. The expected output `1` is correct. Thus, it is related.\n\n5. **Test Case 5:** The input `isConnected = [[1,1,1,0,1,0,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,1,1,0,1,0],[1,1,0,0,1,0,0],[0,0,1,1,0,1,0],[0,0,0,0,0,0,1]]` represents a 7x7 matrix. While the input format, `n` range, diagonal 1s, and 0/1 values are compatible, a crucial constraint is violated: `isConnected[i][j] == isConnected[j][i]`. Specifically, `isConnected[0][2]` is `1` but `isConnected[2][0]` is `0`. This makes the graph asymmetric (directed in this specific instance), which contradicts the problem's implicit requirement for an undirected graph (via the symmetric matrix constraint). Thus, it's not related due to constraint inconsistency."
+  },
+  {
+    "task_id": "redundant-connection",
+    "question_id": 684,
+    "difficulty": "Medium",
+    "problem_description": "In this problem, a tree is an undirected graph that is connected and has no cycles.\nYou are given a graph that started as a tree with n nodes labeled from 1 to n, with one additional edge added. The added edge has two different vertices chosen from 1 to n, and was not an edge that already existed. The graph is represented as an array edges of length n where edges[i] = [ai, bi] indicates that there is an edge between nodes ai and bi in the graph.\nReturn an edge that can be removed so that the resulting graph is a tree of n nodes. If there are multiple answers, return the answer that occurs last in the input.\n \nExample 1:\n\n\nInput: edges = [[1,2],[1,3],[2,3]]\nOutput: [2,3]\n\nExample 2:\n\n\nInput: edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]\nOutput: [1,4]\n\n \nConstraints:\n\nn == edges.length\n3 <= n <= 1000\nedges[i].length == 2\n1 <= ai < bi <= edges.length\nai != bi\nThere are no repeated edges.\nThe given graph is connected.\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[1,4],[4,5],[5,1]]",
+        "output": "[1, 4]"
+      },
+      {
+        "input": "edges = [[3,4],[1,2],[2,4],[3,5],[2,5]]",
+        "output": "[2, 5]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,5],[3,6],[4,7],[1,8],[2,9]]",
+        "output": "[10, 5]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,1],[1,4]]",
+        "output": "[13, 1]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,1],[1,6],[6,7],[7,8],[8,9],[9,10],[10,6],[1,7],[2,8],[3,9],[4,10],[5,6],[7,9],[8,10]]",
+        "output": "[5, 1]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[1,4],[4,5],[5,1],[1,3]]",
+        "output": "[1, 4]"
+      },
+      {
+        "input": "edges = [[3,4],[1,2],[2,4],[3,5],[2,6]]",
+        "output": "[2, 5]"
+      },
+      {
+        "input": "edges = [[2,3],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,5],[3,6],[4,7],[1,8],[2,9]]",
+        "output": "[10, 5]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,1],[1,4]]",
+        "output": "[13, 1]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,1],[1,6],[6,7],[7,8],[8,9],[9,10],[10,6],[1,7],[2,8],[3,9],[4,10],[5,6],[7,9],[8,10]]",
+        "output": "[5, 1]"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks us to find an edge that, when removed, transforms a given graph into a tree of `n` nodes. The crucial information is how the graph is formed: it starts as a tree with `n` nodes (labeled 1 to `n`) and then \"one additional edge\" is added. This implies that the initial graph has `n` nodes and exactly `n` edges. Such a graph, if connected (which is stated), contains exactly one cycle. The goal is to identify an edge from this single cycle that occurs last in the input `edges` array.\n\nKey constraints and properties:\n1.  `n == edges.length`: The number of nodes `n` is equal to the number of edges provided.\n2.  The graph is expected to have `n` nodes, labeled 1 to `n`.\n3.  `1 <= ai < bi <= edges.length`: Node labels must be within the range [1, `edges.length`].\n4.  The graph must have exactly one cycle (since it's `n` nodes and `n` edges, derived from a tree + one edge). This means if there are `N_distinct_nodes` distinct nodes in the input, and `L_edges = edges.length`, then `L_edges - (N_distinct_nodes - 1)` should equal 1. Furthermore, `N_distinct_nodes` should equal `n` (which is `L_edges`).\n\nLet's evaluate each test case against these criteria:\n\n**Test Case 1:** `edges = [[1,2],[2,3],[3,4],[1,4],[4,5],[5,1],[1,3]]`, `output = [1, 4]`\n*   `edges.length` is 7. According to `n == edges.length`, `n` should be 7. This means we expect 7 nodes (labeled 1 to 7) and 7 edges.\n*   However, the distinct nodes present in the input are {1, 2, 3, 4, 5}. The highest node label is 5.\n*   This violates the expectation that there are `n` nodes (i.e., 7 nodes). There are only 5 distinct nodes.\n*   If `N_distinct_nodes = 5` and `L_edges = 7`, then the number of extra edges (cycles) is `L_edges - (N_distinct_nodes - 1) = 7 - (5 - 1) = 7 - 4 = 3`. The problem specifies \"one additional edge added\", implying exactly one cycle. This graph has multiple cycles (3 cycles).\n*   **Conclusion:** Not related. Violates semantic alignment (multiple cycles instead of one) and constraint consistency (`n` nodes vs. `N_distinct_nodes`).\n\n**Test Case 2:** `edges = [[3,4],[1,2],[2,4],[3,5],[2,6]]`, `output = [2, 5]`\n*   `edges.length` is 5. According to `n == edges.length`, `n` should be 5. This means we expect 5 nodes (labeled 1 to 5) and 5 edges.\n*   The distinct nodes present are {1, 2, 3, 4, 5, 6}. The highest node label is 6.\n*   This violates the constraint `1 <= ai < bi <= edges.length` because `bi` (6) is not less than or equal to `edges.length` (5).\n*   Also, there are `N_distinct_nodes = 6` distinct nodes and `L_edges = 5` edges. A connected graph with 6 nodes and 5 edges is a tree, meaning it has 0 cycles. The problem requires exactly one cycle.\n*   **Conclusion:** Not related. Violates constraint consistency (node label out of range) and semantic alignment (zero cycles instead of one).\n\n**Test Case 3:** `edges = [[2,3],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,5],[3,6],[4,7],[1,8],[2,9]]`, `output = [10, 5]`\n*   `edges.length` is 14. According to `n == edges.length`, `n` should be 14. We expect 14 nodes (labeled 1 to 14) and 14 edges.\n*   The distinct nodes present are {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}. The highest node label is 10.\n*   This violates the expectation that there are `n` nodes (i.e., 14 nodes). There are only 10 distinct nodes.\n*   If `N_distinct_nodes = 10` and `L_edges = 14`, the number of extra edges (cycles) is `L_edges - (N_distinct_nodes - 1) = 14 - (10 - 1) = 14 - 9 = 5`. The problem specifies \"one additional edge added\", implying exactly one cycle. This graph has multiple cycles (5 cycles).\n*   **Conclusion:** Not related. Violates semantic alignment (multiple cycles instead of one) and constraint consistency (`n` nodes vs. `N_distinct_nodes`).\n\n**Test Case 4:** `edges = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,1],[1,4]]`, `output = [13, 1]`\n*   `edges.length` is 14. According to `n == edges.length`, `n` should be 14. We expect 14 nodes (labeled 1 to 14) and 14 edges.\n*   The distinct nodes present are {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}. The highest node label is 13.\n*   This violates the expectation that there are `n` nodes (i.e., 14 nodes). There are only 13 distinct nodes.\n*   If `N_distinct_nodes = 13` and `L_edges = 14`, the number of extra edges (cycles) is `L_edges - (N_distinct_nodes - 1) = 14 - (13 - 1) = 14 - 12 = 2`. The problem specifies \"one additional edge added\", implying exactly one cycle. This graph has multiple cycles (2 cycles).\n*   **Conclusion:** Not related. Violates semantic alignment (multiple cycles instead of one) and constraint consistency (`n` nodes vs. `N_distinct_nodes`).\n\n**Test Case 5:** `edges = [[1,2],[2,3],[3,4],[4,5],[5,1],[1,6],[6,7],[7,8],[8,9],[9,10],[10,6],[1,7],[2,8],[3,9],[4,10],[5,6],[7,9],[8,10]]`, `output = [5, 1]`\n*   `edges.length` is 18. According to `n == edges.length`, `n` should be 18. We expect 18 nodes (labeled 1 to 18) and 18 edges.\n*   The distinct nodes present are {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}. The highest node label is 10.\n*   This violates the expectation that there are `n` nodes (i.e., 18 nodes). There are only 10 distinct nodes.\n*   If `N_distinct_nodes = 10` and `L_edges = 18`, the number of extra edges (cycles) is `L_edges - (N_distinct_nodes - 1) = 18 - (10 - 1) = 18 - 9 = 9`. The problem specifies \"one additional edge added\", implying exactly one cycle. This graph has multiple cycles (9 cycles).\n*   **Conclusion:** Not related. Violates semantic alignment (multiple cycles instead of one) and constraint consistency (`n` nodes vs. `N_distinct_nodes`).\n\nAll provided test cases violate fundamental structural properties or constraints defined in the problem description, primarily by having either zero or multiple cycles instead of the exactly one cycle expected.\n\n```json\n{\n  \"output\": [0, 0, 0, 0, 0],\n  \"explanation\": \"The problem describes a graph that started as a tree with 'n' nodes (labeled 1 to n) and had one additional edge added. This means the graph should have 'n' nodes and exactly 'n' edges, resulting in exactly one cycle. The constraint 'n == edges.length' reinforces this, implying the number of distinct nodes in the graph should be equal to 'edges.length', and all node labels should be within [1, edges.length].\\n\\n- Test Case 1: 'edges.length' is 7, so 'n' should be 7. However, there are only 5 distinct nodes {1,2,3,4,5}. A graph with 5 nodes and 7 edges has 7 - (5-1) = 3 extra edges, meaning 3 cycles. This violates the problem's premise of exactly one additional edge (one cycle).\\n\\n- Test Case 2: 'edges.length' is 5, so 'n' should be 5. However, the nodes include '6' (e.g., [2,6]), which violates the constraint '1 <= ai < bi <= edges.length' (as 6 > 5). Furthermore, there are 6 distinct nodes and 5 edges. A connected graph with N nodes and N-1 edges is a tree, meaning it has 0 cycles. This violates the problem's premise of exactly one cycle.\\n\\n- Test Case 3: 'edges.length' is 14, so 'n' should be 14. However, there are only 10 distinct nodes {1..10}. A graph with 10 nodes and 14 edges has 14 - (10-1) = 5 extra edges, meaning 5 cycles. This violates the problem's premise of exactly one cycle.\\n\\n- Test Case 4: 'edges.length' is 14, so 'n' should be 14. However, there are only 13 distinct nodes {1..13}. A graph with 13 nodes and 14 edges has 14 - (13-1) = 2 extra edges, meaning 2 cycles. This violates the problem's premise of exactly one cycle.\\n\\n- Test Case 5: 'edges.length' is 18, so 'n' should be 18. However, there are only 10 distinct nodes {1..10}. A graph with 10 nodes and 18 edges has 18 - (10-1) = 9 extra edges, meaning 9 cycles. This violates the problem's premise of exactly one cycle.\\n\\nAll test cases fail to meet the core semantic requirements and/or explicit constraints of the problem, primarily due to not having the specified structure of 'n' nodes and 'n' edges (resulting in exactly one cycle).\"\n}\n```"
+  },
+  {
+    "task_id": "redundant-connection-ii",
+    "question_id": 685,
+    "difficulty": "Hard",
+    "problem_description": "In this problem, a rooted tree is a directed graph such that, there is exactly one node (the root) for which all other nodes are descendants of this node, plus every node has exactly one parent, except for the root node which has no parents.\nThe given input is a directed graph that started as a rooted tree with n nodes (with distinct values from 1 to n), with one additional directed edge added. The added edge has two different vertices chosen from 1 to n, and was not an edge that already existed.\nThe resulting graph is given as a 2D-array of edges. Each element of edges is a pair [ui, vi] that represents a directed edge connecting nodes ui and vi, where ui is a parent of child vi.\nReturn an edge that can be removed so that the resulting graph is a rooted tree of n nodes. If there are multiple answers, return the answer that occurs last in the given 2D-array.\n \nExample 1:\n\n\nInput: edges = [[1,2],[1,3],[2,3]]\nOutput: [2,3]\n\nExample 2:\n\n\nInput: edges = [[1,2],[2,3],[3,4],[4,1],[1,5]]\nOutput: [4,1]\n\n \nConstraints:\n\nn == edges.length\n3 <= n <= 1000\nedges[i].length == 2\n1 <= ui, vi <= n\nui != vi\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[1,2],[2,3],[3,1],[4,5]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "edges = [[3,1],[4,1],[5,2],[3,2],[3,5]]",
+        "output": "[3, 1]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,3]]",
+        "output": "[11, 3]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,3],[6,4]]",
+        "output": "[3, 4]"
+      },
+      {
+        "input": "edges = [[1,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[9,5]]",
+        "output": "[9, 5]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "graph_connections = [[1,2],[2,3],[3,1],[4,5]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "edges = [[3,1],[4,1],[5,2],[3,2],[3,5]]",
+        "output": "[3, 1]"
+      },
+      {
+        "input": "edges = [[2,3],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,3]]",
+        "output": "[11, 3]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,5],[5,3],[6,4]]",
+        "output": "[3, 4]"
+      },
+      {
+        "input": "edges = [[1,2,0],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[9,5]]",
+        "output": "[9, 5]"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "swap_array_elements",
+      "4": "add_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output\": [0, 0, 1, 0, 0],\n  \"explanation\": \"The problem asks to find an edge in a given directed graph that, when removed, transforms the graph into a rooted tree of n nodes. The input graph is described as having originated from a rooted tree with n nodes, with one additional directed edge added. This implies the input graph will have n nodes and n edges, and will contain either exactly one node with an in-degree of 2 (while all other non-root nodes have an in-degree of 1, and the root has 0) or contain exactly one cycle with all nodes having an in-degree of 1. If multiple edges could be removed, the one occurring last in the input array should be returned.\\n\\nLet's analyze each test case:\\n\\n**Test Case 1:**\\n- **Input**: `graph_connections = [[1,2],[2,3],[3,1],[4,5]]`\\n- **Output**: `Error: list index out of range`\\n- **Evaluation**: The problem description and examples consistently use `edges = [...]` for the input variable name, while this test case uses `graph_connections`. More critically, the input constraint `n == edges.length` is violated. There are 4 edges, implying `n=4`. However, nodes `1, 2, 3, 4, 5` are mentioned, meaning the total number of nodes is 5. If `n=4`, then node `5` is out of the `1..n` range. If `n=5`, then `edges.length` (4) does not equal `n`. This is a clear violation of problem constraints. Furthermore, the expected output is an error message, not an edge `[u,v]`, which indicates it's testing for error handling rather than the problem's core logic. Therefore, this test case is not related.\\n\\n**Test Case 2:**\\n- **Input**: `edges = [[3,1],[4,1],[5,2],[3,2],[3,5]]`\\n- **Output**: `[3, 1]`\\n- **Evaluation**: The input format is syntactically correct and adheres to `n == edges.length` (5 nodes, 5 edges) and `1 <= ui, vi <= n`. However, examining the graph structure, we find that node 1 has two parents (3 and 4), node 2 has two parents (5 and 3), and there are two nodes with an in-degree of 0 (nodes 3 and 4). A graph that \"started as a rooted tree with n nodes, with one additional directed edge added\" should have only one structural deviation from a rooted tree (e.g., one node with two parents, or one cycle where all nodes have one parent). This graph has multiple such deviations (multiple nodes with two parents, and multiple potential roots), making it impossible to transform into a *single* rooted tree by removing *only one* edge. This fundamentally violates the semantic premise of the problem. Therefore, this test case is not related.\\n\\n**Test Case 3:**\\n- **Input**: `edges = [[2,3],[1,2],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,3]]`\\n- **Output**: `[11, 3]`\\n- **Evaluation**: The input format is correct and adheres to all constraints (`n=11`, `edges.length=11`, node values are within `1..11`). Analyzing the graph, we observe the following parent relationships: Node 1 is a parent of 2, 2 is parent of 3, 3 is parent of 4, ..., 10 is parent of 11. Then, edge `(11,3)` exists, making node 3 have two parents (2 and 11). This scenario perfectly matches the problem description (a rooted tree (1->2->...->11) with one additional edge (11->3) creating a duplicate parent for node 3). The two edges pointing to node 3 are `[2,3]` and `[11,3]`. According to the rule \"return the answer that occurs last in the given 2D-array\", `[11,3]` is the correct edge to remove. Removing `[11,3]` indeed restores the tree structure where 1 is the root and all other nodes have a single parent. Therefore, this test case is clearly related.\\n\\n**Test Case 4:**\\n- **Input**: `edges = [[1,2],[2,3],[3,4],[4,5],[5,3],[6,4]]`\\n- **Output**: `[3, 4]`\\n- **Evaluation**: The input format is correct and adheres to `n == edges.length` (6 nodes, 6 edges) and `1 <= ui, vi <= n`. However, like Test Case 2, this graph fundamentally violates the problem's premise. Node 3 has two parents (2 and 5), and node 4 has two parents (3 and 6). Additionally, there are two nodes with an in-degree of 0 (nodes 1 and 6), which implies two separate components or multiple roots. It is impossible to form a single rooted tree by removing just one edge from this configuration. This violates the semantic constraint that the graph can be made into a rooted tree by removing *one* edge. Therefore, this test case is not related.\\n\\n**Test Case 5:**\\n- **Input**: `edges = [[1,2,0],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[9,5]]`\\n- **Output**: `[9, 5]`\\n- **Evaluation**: The first edge in the input, `[1,2,0]`, has three elements. The problem constraints explicitly state `edges[i].length == 2`. This is a direct violation of the input format constraint. Therefore, this test case is not related.\"\n}\n```"
+  },
+  {
+    "task_id": "network-delay-time",
+    "question_id": 743,
+    "difficulty": "Medium",
+    "problem_description": "You are given a network of n nodes, labeled from 1 to n. You are also given times, a list of travel times as directed edges times[i] = (ui, vi, wi), where ui is the source node, vi is the target node, and wi is the time it takes for a signal to travel from source to target.\nWe will send a signal from a given node k. Return the minimum time it takes for all the n nodes to receive the signal. If it is impossible for all the n nodes to receive the signal, return -1.\n \nExample 1:\n\n\nInput: times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2\nOutput: 2\n\nExample 2:\n\nInput: times = [[1,2,1]], n = 2, k = 1\nOutput: 1\n\nExample 3:\n\nInput: times = [[1,2,1]], n = 2, k = 2\nOutput: -1\n\n \nConstraints:\n\n1 <= k <= n <= 100\n1 <= times.length <= 6000\ntimes[i].length == 3\n1 <= ui, vi <= n\nui != vi\n0 <= wi <= 100\nAll the pairs (ui, vi) are unique. (i.e., no multiple edges.)\n\n",
+    "split_testcase": [
+      {
+        "input": "times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 1",
+        "output": "10"
+      },
+      {
+        "input": "times = [[1,2,1]], n = 2, k = 1",
+        "output": "1"
+      },
+      {
+        "input": "times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1",
+        "output": "90"
+      },
+      {
+        "input": "times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1",
+        "output": "9"
+      },
+      {
+        "input": "times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, k = 1",
+        "output": "15"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 2",
+        "output": "10"
+      },
+      {
+        "input": "times = [[1,2,1],[2,1,5]], n = 2, k = 1",
+        "output": "1"
+      },
+      {
+        "input": "times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1",
+        "output": "90"
+      },
+      {
+        "input": "times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1",
+        "output": "9"
+      },
+      {
+        "input": "times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, start_node = 1",
+        "output": "15"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the minimum time it takes for all 'n' nodes to receive a signal sent from a given node 'k', returning -1 if not all nodes can be reached. This is a classic shortest path problem (e.g., Dijkstra's algorithm) where we need to find the maximum shortest path from 'k' to any other node.\n\nTest Case 1: The input `times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 2` is syntactically valid and adheres to constraints. From starting node `k=2`:\n- Node 2 receives at time 0.\n- Node 3 receives from 2->3 at time 10.\n- Node 1 is not reachable from node 2 (there's no path like 2->...->1). Since not all `n=3` nodes (specifically node 1) can receive the signal, the expected output according to the problem statement should be -1. The provided output '10' is incorrect. Therefore, this test case is not related due to incorrect expected output.\n\nTest Case 2: The input `times = [[1,2,1],[2,1,5]], n = 2, k = 1` is syntactically valid and adheres to constraints. From starting node `k=1`:\n- Node 1 receives at time 0.\n- Node 2 receives from 1->2 at time 1.\nAll `n=2` nodes have received the signal. The maximum time taken for any node to receive it is 1. The provided output '1' is correct. Therefore, this test case is related.\n\nTest Case 3: The input `times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1` is syntactically valid and adheres to constraints. This forms a cyclic graph where all nodes are reachable from `k=1`.\n- Node 1: time 0\n- Node 2 (1->2): time 2\n- Node 3 (1->2->3): time 2+4 = 6\n- ...\n- Node 10 (1->...->10): time 2+4+6+8+10+12+14+16+18 = 90.\nAll nodes are reachable, and the maximum time to reach any node is 90. The provided output '90' is correct. Therefore, this test case is related.\n\nTest Case 4: The input `times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1` is syntactically valid and adheres to constraints. Similar to Test Case 3, this forms a cyclic graph with unit weights.\n- Node 1: time 0\n- Node 2 (1->2): time 1\n- Node 3 (1->2->3): time 1+1 = 2\n- ...\n- Node 10 (1->...->10): time 1*9 = 9.\nAll nodes are reachable, and the maximum time to reach any node is 9. The provided output '9' is correct. Therefore, this test case is related.\n\nTest Case 5: The input `times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, start_node = 1` contains an input parameter named `start_node` instead of the expected `k` as specified in the problem description. While `start_node` semantically aligns with `k`, the difference in parameter naming constitutes an 'Input Compatibility' violation (Criterion 2). A system expecting `k` would not correctly process an input with `start_node`. Therefore, this test case is not related due to inconsistent input parameter naming."
+  },
+  {
+    "task_id": "cracking-the-safe",
+    "question_id": 753,
+    "difficulty": "Hard",
+    "problem_description": "There is a safe protected by a password. The password is a sequence of n digits where each digit can be in the range [0, k - 1].\nThe safe has a peculiar way of checking the password. When you enter in a sequence, it checks the most recent n digits that were entered each time you type a digit.\n\nFor example, the correct password is \"345\" and you enter in \"012345\":\n\n\t\nAfter typing 0, the most recent 3 digits is \"0\", which is incorrect.\nAfter typing 1, the most recent 3 digits is \"01\", which is incorrect.\nAfter typing 2, the most recent 3 digits is \"012\", which is incorrect.\nAfter typing 3, the most recent 3 digits is \"123\", which is incorrect.\nAfter typing 4, the most recent 3 digits is \"234\", which is incorrect.\nAfter typing 5, the most recent 3 digits is \"345\", which is correct and the safe unlocks.\n\n\n\nReturn any string of minimum length that will unlock the safe at some point of entering it.\n \nExample 1:\n\nInput: n = 1, k = 2\nOutput: \"10\"\nExplanation: The password is a single digit, so enter each digit. \"01\" would also unlock the safe.\n\nExample 2:\n\nInput: n = 2, k = 2\nOutput: \"01100\"\nExplanation: For each possible password:\n- \"00\" is typed in starting from the 4th digit.\n- \"01\" is typed in starting from the 1st digit.\n- \"10\" is typed in starting from the 3rd digit.\n- \"11\" is typed in starting from the 2nd digit.\nThus \"01100\" will unlock the safe. \"10011\", and \"11001\" would also unlock the safe.\n\n \nConstraints:\n\n1 <= n <= 4\n1 <= k <= 10\n1 <= kn <= 4096\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 1, k = 2",
+        "output": "10"
+      },
+      {
+        "input": "n = 1, k = 4",
+        "output": "3210"
+      },
+      {
+        "input": "n = 4, k = 10",
+        "output": "Error: maximum recursion depth exceeded"
+      },
+      {
+        "input": "n = 4, k = 5",
+        "output": "0004444343443343333444234424342334242443234324332333242323244223422432233224222322224441344124414341334123414241324122414144313431243143313331233142313231223141313144213421242143213321232142213221222141213121214411341124114311331123114211321122114111311121111444034402440144043403340234013404240324022401240414031402140114040443034302430143043303330233013304230323022301230413031302130113040303044203420242014204320332023201320422032202220122041203120212011204020302020441034102410141043103310231013104210321022101210411031102110111040103010201010440034002400140043003300230013004200320022001200410031002100110040003000200010000"
+      },
+      {
+        "input": "n = 3, k = 6",
+        "output": "00555454445534535434435334333552452352542442342532432332522422322255145135125154144134124153143133123152142132122151141131121115504503502501505404403402401405304303302301305204203202201205104103102101105004003002001000"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 1, k = 2",
+        "output": "10"
+      },
+      {
+        "input": "n = 1, k = 4",
+        "output": "3210"
+      },
+      {
+        "input": "n = 4, k = 10",
+        "output": "Error: maxinum recursion depth exceeded"
+      },
+      {
+        "input": "n = 3, k = 6",
+        "output": "00555454445534535434435334333552452352542442342532432332522422322255145135125154144134124153143133123152142132122151141131121115504503502501505404403402401405304303302301305204203202201205104103102101105004003002001000"
+      }
+    ],
+    "noise_label": {
+      "2": "string_mutation"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks for any string of minimum length that acts as a De Bruijn sequence for a given `n` and `k`, containing all `k^n` possible passwords of length `n` as substrings. The digits must be in the range `[0, k-1]`. The minimum length of such a string is `k^n + n - 1`.\n\n1.  **Test Case 1 (`n = 1, k = 2`, output: `\"10\"`)**: This test case directly matches Example 1 from the problem description. For `n=1, k=2`, the possible passwords are '0' and '1'. The minimum length string is `2^1 + 1 - 1 = 2`. The output `\"10\"` (or `\"01\"`) contains both '0' and '1'. This test case perfectly aligns with all criteria.\n\n2.  **Test Case 2 (`n = 1, k = 4`, output: `\"3210\"`)**: For `n=1, k=4`, the possible passwords are '0', '1', '2', '3'. The minimum length string is `4^1 + 1 - 1 = 4`. The output `\"3210\"` contains all these single-digit passwords. The input values `n=1, k=4` are within the specified constraints, and the output matches the expected format and properties. This test case is related.\n\n3.  **Test Case 3 (`n = 4, k = 10`, output: `\"Error: maxinum recursion depth exceeded\"`)**: The input `n = 4, k = 10` for this problem results in `k^n = 10^4 = 10000`. This value exceeds the problem's explicit constraint `1 <= k^n <= 4096`. Therefore, this input is invalid according to the problem constraints. Furthermore, the output provided (`\"Error: maxinum recursion depth exceeded\"`) is an error message, not a valid solution string as required by the problem's output specification. A test case should provide a valid expected output for a valid input, or explicitly test an error condition if the problem statement specifies how to handle invalid inputs. Since the input violates a constraint and the output is an error message rather than a solution, this test case is not related to evaluating a correct solution for the problem.\n\n4.  **Test Case 4 (`n = 3, k = 6`, output: `\"00555...000\"`)**: For `n=3, k=6`, the number of possible passwords is `k^n = 6^3 = 216`. The minimum length string should be `k^n + n - 1 = 216 + 3 - 1 = 218`. The provided output string has a length of 218 characters. The digits used are '0' through '5', which is `[0, k-1]` for `k=6`. The input values `n=3, k=6` are within the specified constraints. While verifying the full De Bruijn property of such a long string is complex, its length and digit range are consistent with the problem's requirements for a valid output. This test case is related."
+  },
+  {
+    "task_id": "couples-holding-hands",
+    "question_id": 765,
+    "difficulty": "Hard",
+    "problem_description": "There are n couples sitting in 2n seats arranged in a row and want to hold hands.\nThe people and seats are represented by an integer array row where row[i] is the ID of the person sitting in the ith seat. The couples are numbered in order, the first couple being (0, 1), the second couple being (2, 3), and so on with the last couple being (2n - 2, 2n - 1).\nReturn the minimum number of swaps so that every couple is sitting side by side. A swap consists of choosing any two people, then they stand up and switch seats.\n \nExample 1:\n\nInput: row = [0,2,1,3]\nOutput: 1\nExplanation: We only need to swap the second (row[1]) and third (row[2]) person.\n\nExample 2:\n\nInput: row = [3,2,0,1]\nOutput: 0\nExplanation: All couples are already seated side by side.\n\n \nConstraints:\n\n2n == row.length\n2 <= n <= 30\nn is even.\n0 <= row[i] < 2n\nAll the elements of row are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "row = [2,0,5,4,3,1]",
+        "output": "1"
+      },
+      {
+        "input": "row = [0,1,2,3]",
+        "output": "0"
+      },
+      {
+        "input": "row = [0,2,1,4,3,6,5,8,7,10,9,12,11,14,13,16,15,18,17,20,19,22,21,24,23,26,25,28,29,27]",
+        "output": "14"
+      },
+      {
+        "input": "row = [2,3,0,1,6,7,4,5,10,11,8,9]",
+        "output": "0"
+      },
+      {
+        "input": "row = [28,29,26,27,24,25,22,23,20,21,18,19,16,17,14,15,12,13,10,11,8,9,6,7,4,5,2,3,0,1]",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "row = [2,0,5,4,3,1]",
+        "output": "2"
+      },
+      {
+        "input": "row = [0,1,2,3]",
+        "output": "0"
+      },
+      {
+        "input": "row = [0,2,1,4,3,6,5,8,7,10,9,12,11,14,13,16,15,18,17,20,19,22,21,24,23,26,25,29,28,27]",
+        "output": "14"
+      },
+      {
+        "input": "row = [2,3,0,1,6,7,4,5,10,11,8,9]",
+        "output": "0"
+      },
+      {
+        "input": "row = [28,29,26,27,24,25,22,23,20,21,18,19,16,17,14,15,12,13,10,11,8,9,6,7,4,5,2,3,0,1,99]",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "swap_array_elements",
+      "4": "add_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the minimum number of swaps to make all couples sit side-by-side in a row. Key constraints include `2n == row.length`, `2 <= n <= 30`, and importantly, `n is even`. Also, `0 <= row[i] < 2n` and all elements of `row` are unique.\n\n- **Test Case 1**: The input `row = [2,0,5,4,3,1]` has a length of 6. This implies `2n = 6`, so `n = 3`. However, the problem explicitly states that `n` must be an even number. Since `n=3` is odd, this test case violates a critical constraint. Thus, it is not related.\n\n- **Test Case 2**: The input `row = [0,1,2,3]` has a length of 4. This implies `2n = 4`, so `n = 2`. This satisfies the `n is even` constraint. The elements are within range and unique. The arrangement `[0,1,2,3]` already has couples (0,1) and (2,3) side-by-side, so 0 swaps are needed. The expected output `0` is correct. This test case is fully related.\n\n- **Test Case 3**: The input `row = [0,2,1,4,3,6,5,8,7,10,9,12,11,14,13,16,15,18,17,20,19,22,21,24,23,26,25,29,28,27]` has a length of 30. This implies `2n = 30`, so `n = 15`. Similar to Test Case 1, `n=15` is an odd number, which violates the `n is even` constraint specified in the problem description. Thus, it is not related.\n\n- **Test Case 4**: The input `row = [2,3,0,1,6,7,4,5,10,11,8,9]` has a length of 12. This implies `2n = 12`, so `n = 6`. This satisfies the `n is even` constraint. All elements are unique and within the range `0` to `11`. The arrangement `[2,3,0,1,6,7,4,5,10,11,8,9]` shows that couples (2,3), (0,1), (6,7), (4,5), (10,11), and (8,9) are all seated side-by-side. Therefore, 0 swaps are needed. The expected output `0` is correct. This test case is fully related.\n\n- **Test Case 5**: The input `row = [28,29,26,27,24,25,22,23,20,21,18,19,16,17,14,15,12,13,10,11,8,9,6,7,4,5,2,3,0,1,99]` has a length of 31. The problem states `2n == row.length`, meaning the length must be an even number. 31 is odd, violating this constraint. Additionally, the constraint `0 <= row[i] < 2n` implies `0 <= row[i] < 31`. However, `row[30]` is `99`, which clearly violates this range constraint. Due to multiple constraint violations, this test case is not related."
+  },
+  {
+    "task_id": "is-graph-bipartite",
+    "question_id": 785,
+    "difficulty": "Medium",
+    "problem_description": "There is an undirected graph with n nodes, where each node is numbered between 0 and n - 1. You are given a 2D array graph, where graph[u] is an array of nodes that node u is adjacent to. More formally, for each v in graph[u], there is an undirected edge between node u and node v. The graph has the following properties:\n\nThere are no self-edges (graph[u] does not contain u).\nThere are no parallel edges (graph[u] does not contain duplicate values).\nIf v is in graph[u], then u is in graph[v] (the graph is undirected).\nThe graph may not be connected, meaning there may be two nodes u and v such that there is no path between them.\n\nA graph is bipartite if the nodes can be partitioned into two independent sets A and B such that every edge in the graph connects a node in set A and a node in set B.\nReturn true if and only if it is bipartite.\n \nExample 1:\n\n\nInput: graph = [[1,2,3],[0,2],[0,1,3],[0,2]]\nOutput: false\nExplanation: There is no way to partition the nodes into two independent sets such that every edge connects a node in one and a node in the other.\nExample 2:\n\n\nInput: graph = [[1,3],[0,2],[1,3],[0,2]]\nOutput: true\nExplanation: We can partition the nodes into two sets: {0, 2} and {1, 3}.\n \nConstraints:\n\ngraph.length == n\n1 <= n <= 100\n0 <= graph[u].length < n\n0 <= graph[u][i] <= n - 1\ngraph[u] does not contain u.\nAll the values of graph[u] are unique.\nIf graph[u] contains v, then graph[v] contains u.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[],[3],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[],[2,4,6],[1,4,8,9],[7,8],[1,2,8,9],[6,9],[1,5,7,8,9],[3,6,9],[2,3,4,6,9],[2,4,5,6,7,8]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[1,2,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "graph = [[],[2],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given undirected graph, represented as an adjacency list, is bipartite. The graph is guaranteed to have specific properties, including being undirected (if node 'v' is in `graph[u]`, then node 'u' must be in `graph[v]`).\n\nTest Case 1: `input: graph = [[],[2],[],[1]]`, `output: True`.\n- Semantic Alignment: The task is about graph bipartiteness, which aligns with the problem.\n- Input Compatibility & Constraint Consistency: The input defines `n=4` nodes. `graph[1]` contains `2`, meaning there's an edge (1,2). However, `graph[2]` is `[]`, which means node `2` does not have `1` as an adjacent node. This violates the explicit constraint that \"If graph[u] contains v, then graph[v] contains u\". Therefore, this input does not represent a valid undirected graph according to the problem's constraints. As a result, the test case is not related because its input violates a fundamental structural property required by the problem description.\n- Judgment: 0\n\nTest Case 2: `input: graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]`, `output: False`.\n- Semantic Alignment: The task is to check for bipartiteness. Aligned.\n- Input Compatibility & Constraint Consistency: `n = 10`. The input format is correct. A quick check confirms that the undirected property holds (e.g., if `graph[u]` contains `v`, `graph[v]` contains `u`), there are no self-edges, no parallel edges, and node indices are within bounds. The graph is well-formed according to the problem's constraints. The output `False` is a valid boolean value.\n- Judgment: 1\n\nTest Case 3: `input: graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]`, `output: True`.\n- Semantic Alignment: The task is to check for bipartiteness. Aligned.\n- Input Compatibility & Constraint Consistency: `n = 11`. The input format is correct. The graph properties, including undirectedness, absence of self-edges/parallel edges, and valid node indices, are all satisfied. This graph appears to be bipartite, with nodes {0, 2, 4, 6, 8, 10} forming one set and {1, 3, 5, 7, 9} forming the other. The output `True` is a valid boolean value.\n- Judgment: 1\n\nTest Case 4: `input: graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]`, `output: False`.\n- Semantic Alignment: The task is to check for bipartiteness. Aligned.\n- Input Compatibility & Constraint Consistency: `n = 7`. The input format is correct. All graph properties are satisfied. This graph contains odd cycles (e.g., 0-1-2-0 is a 3-cycle), making it non-bipartite. The output `False` is a valid boolean value.\n- Judgment: 1\n\nTest Case 5: `input: graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]`, `output: True`.\n- Semantic Alignment: The task is to check for bipartiteness. Aligned.\n- Input Compatibility & Constraint Consistency: `n = 11`. The input format is correct. All graph properties are satisfied. This graph consists of two disconnected components: one involving nodes 0-8, and another involving nodes 9-10. Both components are individually bipartite, making the entire graph bipartite. The output `True` is a valid boolean value.\n- Judgment: 1"
+  },
+  {
+    "task_id": "cheapest-flights-within-k-stops",
+    "question_id": 787,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities connected by some number of flights. You are given an array flights where flights[i] = [fromi, toi, pricei] indicates that there is a flight from city fromi to city toi with cost pricei.\nYou are also given three integers src, dst, and k, return the cheapest price from src to dst with at most k stops. If there is no such route, return -1.\n \nExample 1:\n\n\nInput: n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1\nOutput: 700\nExplanation:\nThe graph is shown above.\nThe optimal path with at most 1 stop from city 0 to 3 is marked in red and has cost 100 + 600 = 700.\nNote that the path through cities [0,1,2,3] is cheaper but is invalid because it uses 2 stops.\n\nExample 2:\n\n\nInput: n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 1\nOutput: 200\nExplanation:\nThe graph is shown above.\nThe optimal path with at most 1 stop from city 0 to 2 is marked in red and has cost 100 + 100 = 200.\n\nExample 3:\n\n\nInput: n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0\nOutput: 500\nExplanation:\nThe graph is shown above.\nThe optimal path with no stops from city 0 to 2 is marked in red and has cost 500.\n\n \nConstraints:\n\n1 <= n <= 100\n0 <= flights.length <= (n * (n - 1) / 2)\nflights[i].length == 3\n0 <= fromi, toi < n\nfromi != toi\n1 <= pricei <= 104\nThere will not be any multiple flights between two cities.\n0 <= src, dst, k < n\nsrc != dst\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, flights = [[0,1,10],[0,2,15],[1,2,5],[1,3,20],[2,3,10],[3,4,10],[4,5,10]], src = 0, dst = 5, k = 2",
+        "output": "-1"
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100]], src = 0, dst = 2, k = 2",
+        "output": "200"
+      },
+      {
+        "input": "n = 9, flights = [[0,1,10],[0,2,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[0,8,80]], src = 0, dst = 8, k = 2",
+        "output": "80"
+      },
+      {
+        "input": "n = 8, flights = [[0,1,10],[0,2,10],[1,3,10],[2,4,10],[3,5,10],[4,6,10],[5,7,10],[6,7,10],[1,4,5],[2,5,5],[3,6,5],[4,7,5]], src = 0, dst = 7, k = 3",
+        "output": "20"
+      },
+      {
+        "input": "n = 9, flights = [[0,1,100],[0,2,150],[1,3,50],[1,4,200],[2,5,100],[3,6,50],[4,7,200],[5,8,100],[6,8,100],[7,8,50]], src = 0, dst = 8, k = 4",
+        "output": "300"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, flights = [[0,1,10],[0,2,15],[1,2,5],[1,3,20],[2,3,10],[3,4,10],[4,5,10]], src = 0, dst = 5, k = 3",
+        "output": "-1"
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100]], src = 0, dst = 2, k = 2",
+        "output": "200"
+      },
+      {
+        "input": "n =  9, flights = [[0,1,10],[0,2,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[0,8,80]], src = 0, dst = 8, k = 2",
+        "output": "80"
+      },
+      {
+        "input": "n = 8, flights = [[0,1,10],[0,2,10],[1,3,10],[2,4,10],[3,5,10],[4,6,10],[5,7,10],[6,7,10],[1,4,5],[2,5,5],[3,6,5],[4,7,5]], src = 0, dst = 7, k = 3",
+        "output": "20"
+      },
+      {
+        "input": "n = 9, flights = [[0,1,100],[0,2,150],[1,3,50],[1,4,200],[2,5,100],[3,6,50],[4,7,200],[5,8,100],[6,8,100],[7,8,50]], src = 5, dst = 8, k = 4",
+        "output": "300"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "number_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the cheapest price from a source city (`src`) to a destination city (`dst`) with at most `k` stops. A 'stop' refers to an intermediate city visited. For example, `src -> A -> B -> dst` involves 2 stops (at A and B) and 3 flights. If no such route exists, -1 should be returned.\n\n1. **Test Case 1**: The input is `n = 6, flights = [[0,1,10],[0,2,15],[1,2,5],[1,3,20],[2,3,10],[3,4,10],[4,5,10]], src = 0, dst = 5, k = 3`. The expected output is `-1`. Analyzing paths from `src=0` to `dst=5` with at most `k=3` stops (meaning at most 4 flights):\n   - Path `0 -> 1 -> 3 -> 4 -> 5`: Cost `10 + 20 + 10 + 10 = 50`. This path has 3 stops (1, 3, 4), which is `at most k=3`. Valid.\n   - Path `0 -> 2 -> 3 -> 4 -> 5`: Cost `15 + 10 + 10 + 10 = 45`. This path also has 3 stops (2, 3, 4), which is `at most k=3`. Valid.\n   Since valid routes exist with costs 50 and 45 (minimum 45), the expected output should be 45, not -1. Thus, the expected output is incompatible with the problem's requirements. Judgment: 0.\n\n2. **Test Case 2**: The input is `n = 3, flights = [[0,1,100],[1,2,100]], src = 0, dst = 2, k = 2`. The expected output is `200`. From `src=0` to `dst=2` with at most `k=2` stops:\n   - Path `0 -> 1 -> 2`: Cost `100 + 100 = 200`. This path has 1 stop (at city 1), which is `at most k=2`. This is the only possible path. The cost 200 is correct. The test case is related. Judgment: 1.\n\n3. **Test Case 3**: The input is `n = 9, flights = [[0,1,10],[0,2,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[0,8,80]], src = 0, dst = 8, k = 2`. The expected output is `80`. From `src=0` to `dst=8` with at most `k=2` stops:\n   - Direct path `0 -> 8`: Cost `80`. This path has 0 stops, which is `at most k=2`. Valid.\n   - Paths with 1 stop (e.g., `0 -> X -> 8`): There are no direct flights `X -> 8` other than from 0, or paths `0 -> X` where `X -> 8` exists. For example, no `1 -> 8` or `2 -> 8` flights.\n   - Paths with 2 stops (e.g., `0 -> X -> Y -> 8`): Any path with 2 stops that leads to 8 (e.g., `0 -> 1 -> 2 -> ...`) would require more than 2 stops to reach 8 from 2 through the chain of flights. For instance, `0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8` has 7 stops, which exceeds `k=2`.\n   The cheapest path found is `0 -> 8` with cost 80, which satisfies the `k` constraint. The output 80 is correct. The test case is related. Judgment: 1.\n\n4. **Test Case 4**: The input is `n = 8, flights = [[0,1,10],[0,2,10],[1,3,10],[2,4,10],[3,5,10],[4,6,10],[5,7,10],[6,7,10],[1,4,5],[2,5,5],[3,6,5],[4,7,5]], src = 0, dst = 7, k = 3`. The expected output is `20`. From `src=0` to `dst=7` with at most `k=3` stops (at most 4 flights):\n   - Path `0 -> 1 -> 4 -> 7`: Cost `10 + 5 + 5 = 20`. This path has 2 stops (at cities 1 and 4), which is `at most k=3`. This is a valid path.\n   - Other paths:\n     - `0 -> 2 -> 5 -> 7`: Cost `10 + 5 + 10 = 25`. (2 stops, valid).\n     - `0 -> 1 -> 3 -> 6 -> 7`: Cost `10 + 10 + 5 + 10 = 35`. (3 stops, valid).\n   The minimum cost path found is 20, which matches the expected output. The test case is related. Judgment: 1.\n\n5. **Test Case 5**: The input is `n = 9, flights = [[0,1,100],[0,2,150],[1,3,50],[1,4,200],[2,5,100],[3,6,50],[4,7,200],[5,8,100],[6,8,100],[7,8,50]], src = 5, dst = 8, k = 4`. The expected output is `300`. From `src=5` to `dst=8` with at most `k=4` stops:\n   - Inspecting the `flights` array for flights starting from `src=5`, only `[5,8,100]` exists. This means the only possible route from city 5 is a direct flight to city 8.\n   - Path `5 -> 8`: Cost `100`. This path has 0 stops, which is `at most k=4`. Valid.\n   Since the only route found has a cost of 100, the expected output of 300 is incorrect. Thus, the expected output is incompatible with the problem's requirements. Judgment: 0."
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "task_id": "find-eventual-safe-states",
+    "question_id": 802,
+    "difficulty": "Medium",
+    "problem_description": "There is a directed graph of n nodes with each node labeled from 0 to n - 1. The graph is represented by a 0-indexed 2D integer array graph where graph[i] is an integer array of nodes adjacent to node i, meaning there is an edge from node i to each node in graph[i].\nA node is a terminal node if there are no outgoing edges. A node is a safe node if every possible path starting from that node leads to a terminal node (or another safe node).\nReturn an array containing all the safe nodes of the graph. The answer should be sorted in ascending order.\n \nExample 1:\n\n\nInput: graph = [[1,2],[2,3],[5],[0],[5],[],[]]\nOutput: [2,4,5,6]\nExplanation: The given graph is shown above.\nNodes 5 and 6 are terminal nodes as there are no outgoing edges from either of them.\nEvery path starting at nodes 2, 4, 5, and 6 all lead to either node 5 or 6.\nExample 2:\n\nInput: graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]\nOutput: [4]\nExplanation:\nOnly node 4 is a terminal node, and every path starting at node 4 leads to node 4.\n\n \nConstraints:\n\nn == graph.length\n1 <= n <= 104\n0 <= graph[i].length <= n\n0 <= graph[i][j] <= n - 1\ngraph[i] is sorted in a strictly increasing order.\nThe graph may contain self-loops.\nThe number of edges in the graph will be in the range [1, 4 * 104].\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]",
+        "output": "[4]"
+      },
+      {
+        "input": "graph = [[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[]]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+      },
+      {
+        "input": "graph = [[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[0],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,21],[20,22],[21,23],[22,24],[23,25],[24,26],[25,27],[26,28],[27,29],[28,30],[29,31],[30,32],[31,33],[32,34],[33,35],[34,36],[35,37],[36,38],[37,39],[38,40],[39,0]]",
+        "output": "[]"
+      },
+      {
+        "input": "graph = [[1,2],[0,3],[4,5],[6],[5],[6,7],[7],[8,9],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[10]]",
+        "output": "[]"
+      },
+      {
+        "input": "graph = [[],[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],[]]",
+        "output": "[0, 21]"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for 'safe nodes' in a directed graph. A node is safe if all paths starting from it lead to a terminal node or another safe node. This implies that safe nodes cannot lead to any cycle or any path that eventually leads to an unsafe node. The output should be a sorted array of safe nodes.\n\n1. **Test Case 1**: `graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]`, `output = [4]`. This is Example 2 from the problem description. Node 4 is a terminal node and thus safe. Nodes 0, 1, 2, 3 all participate in or lead to cycles or non-terminal paths that do not end in safe nodes. For instance, node 1 leads to itself (1->1 cycle). Node 0 leads to 1 (unsafe). Node 3 leads to 0 (unsafe). Node 2 leads to 3 (unsafe). Only node 4 is safe. The input format, node values, and output match the problem requirements. This test case is related.\n\n2. **Test Case 2**: `graph = [[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[]]`, `output = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]`. This describes a linear graph chain: 0 -> 1 -> ... -> 18 -> 19. Node 19 is a terminal node (no outgoing edges), so it is safe. Since 18 only leads to 19 (safe), 18 is safe. Following this logic backwards, all nodes from 0 to 19 are safe. The input structure, node values, and the sorted output array are consistent with the problem. This test case is related.\n\n3. **Test Case 3**: A large graph input with `n=60` nodes. The output is `[]`. The graph explicitly creates a cycle `0 -> 1 -> ... -> 19 -> 0`. All nodes involved in this cycle (0-19) are unsafe. Furthermore, all other nodes (20-59) have outgoing edges that eventually lead to nodes within this cycle. For example, `graph[20]` points to `1` and `3`, which are part of the cycle. By transitivity, all nodes eventually lead to an unsafe cycle, meaning no nodes are safe. The input format, node values, and empty sorted output are consistent with the problem. This test case is related.\n\n4. **Test Case 4**: `graph = [[1,2],[0,3],[4,5],[6],[5],[6,7],[7],[8,9],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[10]]`, `output = []`. This graph has `n=20` nodes. It contains two main cyclic structures: `0 <-> 1` and `10 -> 11 -> ... -> 19 -> 10`. Any node that can reach these cycles is unsafe. Tracing back from these cycles, it can be determined that all nodes (0-19) eventually lead to one of these cycles. Therefore, no node is safe, and the empty output array is correct. The input and output formats are correct and adhere to constraints. This test case is related.\n\n5. **Test Case 5**: A large graph input with `n=22` nodes. The output is `[0, 21]`. Nodes 0 and 21 are terminal nodes (`graph[0]=[]`, `graph[21]=[]`), making them safe. For nodes 1 to 20, the adjacency lists are designed such that `graph[i]` points to almost all other nodes `j` in `[0, 20]` except `i` itself (and excluding 21). Specifically, any node `i` in the range `1 <= i <= 20` points to all other `j` in `[1, 20]` except `i`, and also to `0`. For example, `graph[1]` points to `2` and `graph[2]` points to `1`, forming a cycle `1 <-> 2`. Since all nodes `i` in `[1, 20]` (except `i` itself) point to `1` and `2`, they all eventually lead to this cycle. Therefore, nodes 1 through 20 are unsafe. Only the terminal nodes 0 and 21 are safe. The input and output formats are correct and respect the constraints. This test case is related."
+  },
+  {
+    "task_id": "sum-of-distances-in-tree",
+    "question_id": 834,
+    "difficulty": "Hard",
+    "problem_description": "There is an undirected connected tree with n nodes labeled from 0 to n - 1 and n - 1 edges.\nYou are given the integer n and the array edges where edges[i] = [ai, bi] indicates that there is an edge between nodes ai and bi in the tree.\nReturn an array answer of length n where answer[i] is the sum of the distances between the ith node in the tree and all other nodes.\n \nExample 1:\n\n\nInput: n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]\nOutput: [8,12,6,10,10,10]\nExplanation: The tree is shown above.\nWe can see that dist(0,1) + dist(0,2) + dist(0,3) + dist(0,4) + dist(0,5)\nequals 1 + 1 + 2 + 2 + 2 = 8.\nHence, answer[0] = 8, and so on.\n\nExample 2:\n\n\nInput: n = 1, edges = []\nOutput: [0]\n\nExample 3:\n\n\nInput: n = 2, edges = [[1,0]]\nOutput: [1,1]\n\n \nConstraints:\n\n1 <= n <= 3 * 104\nedges.length == n - 1\nedges[i].length == 2\n0 <= ai, bi < n\nai != bi\nThe given input represents a valid tree.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9]]",
+        "output": "[15, 19, 19, 19, 27, 27, 27, 27, 27, 27]"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]]",
+        "output": "[10, 11, 11, 16, 16, 16, 16]"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[0,2],[1,3],[1,4],[1,5],[2,6],[2,7],[2,8],[3,9],[3,10],[3,11],[4,12],[4,13],[4,14],[5,15],[5,16],[5,17],[6,18],[6,19],[6,20],[7,21],[7,22],[7,23],[8,24],[8,25],[8,26],[9,27],[9,28],[9,29]]",
+        "output": "[80, 78, 84, 94, 100, 100, 106, 106, 106, 116, 122, 122, 128, 128, 128, 128, 128, 128, 134, 134, 134, 134, 134, 134, 134, 134, 134, 144, 144, 144]"
+      },
+      {
+        "input": "n = 20, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19]]",
+        "output": "[54, 50, 60, 56, 62, 74, 74, 70, 70, 78, 80, 92, 92, 92, 92, 88, 88, 88, 88, 96]"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14],[7,15],[7,16],[8,17],[8,18],[9,19],[9,20],[10,21],[10,22],[11,23],[11,24],[12,25],[12,26],[13,27],[13,28],[14,29]]",
+        "output": "[94, 94, 96, 110, 110, 112, 114, 134, 134, 134, 134, 136, 136, 138, 140, 162, 162, 162, 162, 162, 162, 162, 162, 164, 164, 164, 164, 166, 166, 168]"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to calculate, for each node in a given undirected connected tree, the sum of distances to all other nodes. The input consists of the number of nodes `n` and an array of `edges` defining the tree. The output should be an array of length `n` containing these sums. All test cases provided adhere to these requirements.\n\nFor each test case:\n1.  **Semantic Alignment**: All test cases clearly target the computational task of finding the sum of distances for all nodes in a tree.\n2.  **Input Compatibility**: The input format `n = ..., edges = [...]` is consistent with the problem description. `n` is an integer, `edges` is an array of 2-element arrays, and node labels `ai, bi` are within the `0` to `n-1` range.\n3.  **Output Compatibility**: The expected output for each test case is an array of integers, and its length matches `n`, as required by the problem.\n4.  **Constraint Consistency**: For all test cases, `n` is within the specified range `1 <= n <= 3 * 10^4`, and `edges.length` is `n - 1`, confirming a valid tree structure. The individual edge constraints (`edges[i].length == 2`, `0 <= ai, bi < n`, `ai != bi`) are also met by visual inspection.\n\nSpecifically:\n- Test Case 1: `n=10`, `edges.length=9`. This is a valid tree input. The output is an array of 10 integers.\n- Test Case 2: `n=7`, `edges.length=6`. This is a valid tree input. The output is an array of 7 integers.\n- Test Case 3: `n=30`, `edges.length=29`. This is a valid tree input, testing a larger `n`. The output is an array of 30 integers.\n- Test Case 4: `n=20`, `edges.length=19`. This is a valid tree input. The output is an array of 20 integers.\n- Test Case 5: `n=30`, `edges.length=29`. This is another valid tree input with `n=30`, providing a different tree structure for the same size as Test Case 3. The output is an array of 30 integers.\n\nAll test cases are well-formed and relevant to the problem."
+  },
+  {
+    "task_id": "keys-and-rooms",
+    "question_id": 841,
+    "difficulty": "Medium",
+    "problem_description": "There are n rooms labeled from 0 to n - 1 and all the rooms are locked except for room 0. Your goal is to visit all the rooms. However, you cannot enter a locked room without having its key.\nWhen you visit a room, you may find a set of distinct keys in it. Each key has a number on it, denoting which room it unlocks, and you can take all of them with you to unlock the other rooms.\nGiven an array rooms where rooms[i] is the set of keys that you can obtain if you visited room i, return true if you can visit all the rooms, or false otherwise.\n \nExample 1:\n\nInput: rooms = [[1],[2],[3],[]]\nOutput: true\nExplanation: \nWe visit room 0 and pick up key 1.\nWe then visit room 1 and pick up key 2.\nWe then visit room 2 and pick up key 3.\nWe then visit room 3.\nSince we were able to visit every room, we return true.\n\nExample 2:\n\nInput: rooms = [[1,3],[3,0,1],[2],[0]]\nOutput: false\nExplanation: We can not enter room number 2 since the only key that unlocks it is in that room.\n\n \nConstraints:\n\nn == rooms.length\n2 <= n <= 1000\n0 <= rooms[i].length <= 1000\n1 <= sum(rooms[i].length) <= 3000\n0 <= rooms[i][j] < n\nAll the values of rooms[i] are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "rooms = [[1],[2],[],[3]]",
+        "output": "False"
+      },
+      {
+        "input": "rooms = [[1],[1,2],[2],[]]",
+        "output": "False"
+      },
+      {
+        "input": "rooms = [[1,2,3,4,5,6,7,8,9],[2,4,6,8,10],[3,5,7,9,11],[4,6,8,10,12],[5,7,9,11,13],[6,8,10,12,14],[7,9,11,13,15],[8,10,12,14,16],[9,11,13,15,17],[10,12,14,16],[11,13,15],[12,14,16],[13,15],[14,16],[15],[16]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "rooms = [[1,2,3,4],[2,3],[1,3,4],[0,2,4],[0,1,3]]",
+        "output": "True"
+      },
+      {
+        "input": "rooms = [[1,2,3,4,5,6,7,8,9,10],[0,2,3,4,5,6,7,8,9,10],[0,1,3,4,5,6,7,8,9,10],[0,1,2,4,5,6,7,8,9,10],[0,1,2,3,5,6,7,8,9,10],[0,1,2,3,4,6,7,8,9,10],[0,1,2,3,4,5,7,8,9,10],[0,1,2,3,4,5,6,8,9,10],[0,1,2,3,4,5,6,7,9,10],[0,1,2,3,4,5,6,7,8,10],[0,1,2,3,4,5,6,7,8,9]]",
+        "output": "True"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if all rooms (0 to n-1) can be visited, starting from room 0, given the keys found in each room. The output should be a boolean (true/false).\n\n1. **Test Case 1:** Input `rooms = [[1],[2],[],[3]]`, Output `False`. There are 4 rooms. Starting at room 0, we get key 1. Visiting room 1, we get key 2. Visiting room 2, we get no new keys. We currently have keys for rooms 1 and 2. Room 3 is locked, and the only key to room 3 is found inside room 3 itself. Thus, room 3 is unreachable, and not all rooms can be visited. The expected output `False` is correct. This test case aligns semantically, input/output are compatible, and constraints are respected. Judgment: 1.\n\n2. **Test Case 2:** Input `rooms = [[1],[1,2],[2],[]]`, Output `False`. There are 4 rooms. Starting at room 0, we get key 1. Visiting room 1, we get keys 1 and 2. Visiting room 2, we get key 2 again. We have keys for rooms 1 and 2. Room 3 is locked, and no key to room 3 is found in any reachable room. Thus, room 3 is unreachable, and not all rooms can be visited. The expected output `False` is correct. This test case aligns semantically, input/output are compatible, and constraints are respected. Judgment: 1.\n\n3. **Test Case 3:** Input `rooms = [[...],[...],...,[16]]` (truncated for brevity, but containing keys like 16 and 17), Output `Error: list index out of range`. The input describes `n = 16` rooms (0 to 15). The problem constraints explicitly state `0 <= rooms[i][j] < n`. However, the input contains keys such as `16` and `17`. These keys violate the constraint `rooms[i][j] < n` because `16` is not less than `16`, and `17` is not less than `16`. A test case with an input that violates explicit problem constraints is not considered related, especially when the expected output is an error message rather than the boolean value (`true`/`false`) specified by the problem. Judgment: 0.\n\n4. **Test Case 4:** Input `rooms = [[1,2,3,4],[2,3],[1,3,4],[0,2,4],[0,1,3]]`, Output `True`. There are 5 rooms. Starting at room 0, we immediately obtain keys for rooms 1, 2, 3, and 4. Since we have keys to all other rooms, all rooms can be visited. The expected output `True` is correct. This test case aligns semantically, input/output are compatible, and constraints are respected. Judgment: 1.\n\n5. **Test Case 5:** Input `rooms = [[1,2,3,4,5,6,7,8,9,10],[0,2,3,4,5,6,7,8,9,10],...]`, Output `True`. There are 11 rooms (0 to 10). Room 0 contains keys to all other rooms (1 through 10). Therefore, after visiting room 0, all other rooms become accessible, meaning all rooms can be visited. The expected output `True` is correct. This test case aligns semantically, input/output are compatible, and constraints are respected. Judgment: 1."
+  },
+  {
+    "task_id": "shortest-path-visiting-all-nodes",
+    "question_id": 847,
+    "difficulty": "Hard",
+    "problem_description": "You have an undirected, connected graph of n nodes labeled from 0 to n - 1. You are given an array graph where graph[i] is a list of all the nodes connected with node i by an edge.\nReturn the length of the shortest path that visits every node. You may start and stop at any node, you may revisit nodes multiple times, and you may reuse edges.\n \nExample 1:\n\n\nInput: graph = [[1,2,3],[0],[0],[0]]\nOutput: 4\nExplanation: One possible path is [1,0,2,0,3]\n\nExample 2:\n\n\nInput: graph = [[1],[0,2,4],[1,3,4],[2],[1,2]]\nOutput: 4\nExplanation: One possible path is [0,1,4,2,3]\n\n \nConstraints:\n\nn == graph.length\n1 <= n <= 12\n0 <= graph[i].length < n\ngraph[i] does not contain i.\nIf graph[a] contains b, then graph[b] contains a.\nThe input graph is always connected.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[1,2],[0,2,3],[0,1],[1]]",
+        "output": "3"
+      },
+      {
+        "input": "graph = [[2,3,4,5],[3,4,5,6],[0,3,4,5],[0,1,2,5],[0,1,2],[0,1,2,3],[1]]",
+        "output": "6"
+      },
+      {
+        "input": "graph = [[1,5],[0,2,6],[1,3],[2,4],[3,5],[0,4,6],[1,5]]",
+        "output": "6"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5],[0,2,3,6,7],[0,1,4,7,8],[0,1,4,7,9],[0,2,3,8,9,10],[0,6,7,11],[1,5,8,11],[1,5,6,10,11],[2,4,6,10],[3,4,7,10,11],[4,6,7,8,9,11],[5,6,7,8,9,10]]",
+        "output": "11"
+      },
+      {
+        "input": "graph = [[1,2],[0,3,4],[0,5,6],[1],[1,6],[2],[2,4,3]]",
+        "output": "6"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the length of the shortest path that visits every node in a given undirected, connected graph. The graph is represented as an adjacency list where `graph[i]` lists nodes connected to node `i`. Key constraints include `1 <= n <= 12`, graph is undirected, connected, and no self-loops. The output should be an integer representing the path length.\n\nAll provided test cases adhere perfectly to these requirements:\n\n1.  **Test Case 1**: The input `graph = [[1,2],[0,2,3],[0,1],[1]]` describes a graph with `n=4` nodes (0 to 3). This `n` value is within the `1 <= n <= 12` constraint. The graph structure is a valid adjacency list for an undirected, connected graph with no self-loops. The expected output `'3'` is an integer representing a path length. Thus, this test case is semantically aligned, input compatible, output compatible, and consistent with all constraints.\n\n2.  **Test Case 2**: The input `graph = [[2,3,4,5],[3,4,5,6],[0,3,4,5],[0,1,2,5],[0,1,2],[0,1,2,3],[1]]` describes a graph with `n=7` nodes (0 to 6). This `n` value is within the allowed range. The graph is correctly represented as an adjacency list for an undirected, connected graph. The expected output `'6'` is an integer path length. This test case fully aligns with the problem.\n\n3.  **Test Case 3**: The input `graph = [[1,5],[0,2,6],[1,3],[2,4],[3,5],[0,4,6],[1,5]]` describes a graph with `n=7` nodes (0 to 6), which is within constraints. The input format is correct for an undirected, connected graph. The expected output `'6'` is an integer path length. This test case is fully relevant.\n\n4.  **Test Case 4**: The input describes a graph with `n=12` nodes (0 to 11). This is the maximum allowed `n` value, making it a good edge case for constraint testing. The `graph` array follows the specified format for an undirected, connected graph. The expected output `'11'` is an integer path length. This test case is perfectly related and tests the upper bound of the `n` constraint.\n\n5.  **Test Case 5**: The input `graph = [[1,2],[0,3,4],[0,5,6],[1],[1,6],[2],[2,4,3]]` describes a graph with `n=7` nodes (0 to 6), within the specified range. The input adheres to the adjacency list format for an undirected, connected graph. The expected output `'6'` is an integer path length. This test case is entirely relevant."
+  },
+  {
+    "task_id": "loud-and-rich",
+    "question_id": 851,
+    "difficulty": "Medium",
+    "problem_description": "There is a group of n people labeled from 0 to n - 1 where each person has a different amount of money and a different level of quietness.\nYou are given an array richer where richer[i] = [ai, bi] indicates that ai has more money than bi and an integer array quiet where quiet[i] is the quietness of the ith person. All the given data in richer are logically correct (i.e., the data will not lead you to a situation where x is richer than y and y is richer than x at the same time).\nReturn an integer array answer where answer[x] = y if y is the least quiet person (that is, the person y with the smallest value of quiet[y]) among all people who definitely have equal to or more money than the person x.\n \nExample 1:\n\nInput: richer = [[1,0],[2,1],[3,1],[3,7],[4,3],[5,3],[6,3]], quiet = [3,2,5,4,6,1,7,0]\nOutput: [5,5,2,5,4,5,6,7]\nExplanation: \nanswer[0] = 5.\nPerson 5 has more money than 3, which has more money than 1, which has more money than 0.\nThe only person who is quieter (has lower quiet[x]) is person 7, but it is not clear if they have more money than person 0.\nanswer[7] = 7.\nAmong all people that definitely have equal to or more money than person 7 (which could be persons 3, 4, 5, 6, or 7), the person who is the quietest (has lower quiet[x]) is person 7.\nThe other answers can be filled out with similar reasoning.\n\nExample 2:\n\nInput: richer = [], quiet = [0]\nOutput: [0]\n\n \nConstraints:\n\nn == quiet.length\n1 <= n <= 500\n0 <= quiet[i] < n\nAll the values of quiet are unique.\n0 <= richer.length <= n * (n - 1) / 2\n0 <= ai, bi < n\nai != bi\nAll the pairs of richer are unique.\nThe observations in richer are all logically consistent.\n\n",
+    "split_testcase": [
+      {
+        "input": "richer = [], quiet = [0]",
+        "output": "[0]"
+      },
+      {
+        "input": "richer = [[1,0],[0,2],[2,3],[1,3]], quiet = [5,0,2,4]",
+        "output": "[1, 1, 1, 1]"
+      },
+      {
+        "input": "richer = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], quiet = [9,3,4,5,6,2,7,1,8,0,11]",
+        "output": "[0, 1, 2, 1, 1, 5, 2, 7, 1, 9, 1]"
+      },
+      {
+        "input": "richer = [[3,0],[3,1],[3,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9],[6,10],[6,11],[7,12],[7,13],[7,14]], quiet = [14,13,12,11,10,9,8,7,6,5,4,3,2,1,0]",
+        "output": "[3, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+      },
+      {
+        "input": "richer = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[4,10],[5,10],[6,11],[7,11],[8,12],[9,12],[10,13],[11,13],[12,14],[13,15],[14,16]], quiet = [15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,16]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 14]"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks us to find, for each person `x`, the least quiet person `y` among all people who are definitely richer than or equal in money to `x`. This involves identifying a directed acyclic graph (DAG) of 'richer than' relationships and, for each node `x`, performing a reverse traversal (finding all ancestors including `x` itself) to collect the set of relevant people. Then, from this set, the person with the minimum `quiet` value is chosen. The constraints include `1 <= n <= 500` and `0 <= quiet[i] < n`, with all `quiet` values being unique.\n\nTest Case 1: `richer = [], quiet = [0]`. This is the base case with `n=1`. For person 0, the set of people with equal or more money is just {0}. `quiet[0]=0`. The least quiet person is 0. The input format, output format, and constraints (`n=1`, `quiet[0]=0 < 1`) are all satisfied. This test case aligns perfectly with the problem, serving as Example 2 from the description.\n\nTest Case 2: `richer = [[1,0],[0,2],[2,3],[1,3]], quiet = [5,0,2,4]`. Here `n=4`. The `richer` relationships form a valid DAG, and the `quiet` values are unique and within the `0 <= quiet[i] < n` constraint. A detailed trace confirms that for each person `x`, the determined set of richer-or-equal people and the subsequent minimum quiet person match the expected output. For instance, `answer[3]` requires considering {3, 2, 0, 1} and finding the minimum quiet value among `quiet[3]=4`, `quiet[2]=2`, `quiet[0]=5`, `quiet[1]=0`, which is `quiet[1]=0`, leading to `answer[3]=1`. This test case is correctly related.\n\nTest Case 3: `richer = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], quiet = [9,3,4,5,6,2,7,1,8,0,11]`. Here `n=11`. The `richer` structure and `quiet` uniqueness are fine. However, the constraint `0 <= quiet[i] < n` is violated. Specifically, `quiet[10]` is `11`, which is not less than `n=11`. Due to this constraint violation, the test case is not related to the problem as described.\n\nTest Case 4: `richer = [[3,0],[3,1],[3,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9],[6,10],[6,11],[7,12],[7,13],[7,14]], quiet = [14,13,12,11,10,9,8,7,6,5,4,3,2,1,0]`. Here `n=15`. The input and output formats are correct. The `quiet` array values `[14,..,0]` are unique and all `quiet[i] < n`. The `richer` graph is a valid DAG. This test case features a larger and deeper hierarchy, with a specific `quiet` value distribution that makes `person 14` the quietest overall. Tracing individual answers like `answer[0]=3` and `answer[14]=14` confirms consistency with the problem logic. This test case is correctly related.\n\nTest Case 5: `richer = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[4,10],[5,10],[6,11],[7,11],[8,12],[9,12],[10,13],[11,13],[12,14],[13,15],[14,16]], quiet = [15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,16]`. Here `n=17`. The input and output formats are correct. The `quiet` array values are unique and all `quiet[i] < n` (e.g., `quiet[16]=16 < 17`). The `richer` graph represents a complex, multi-branching hierarchy. Tracing `answer[16]=14` and `answer[15]=15` verifies the logic. This test case explores a more intricate graph structure and specific `quiet` ordering, making it a relevant and valuable test."
+  },
+  {
+    "task_id": "reachable-nodes-in-subdivided-graph",
+    "question_id": 882,
+    "difficulty": "Hard",
+    "problem_description": "You are given an undirected graph (the \"original graph\") with n nodes labeled from 0 to n - 1. You decide to subdivide each edge in the graph into a chain of nodes, with the number of new nodes varying between each edge.\nThe graph is given as a 2D array of edges where edges[i] = [ui, vi, cnti] indicates that there is an edge between nodes ui and vi in the original graph, and cnti is the total number of new nodes that you will subdivide the edge into. Note that cnti == 0 means you will not subdivide the edge.\nTo subdivide the edge [ui, vi], replace it with (cnti + 1) new edges and cnti new nodes. The new nodes are x1, x2, ..., xcnti, and the new edges are [ui, x1], [x1, x2], [x2, x3], ..., [xcnti-1, xcnti], [xcnti, vi].\nIn this new graph, you want to know how many nodes are reachable from the node 0, where a node is reachable if the distance is maxMoves or less.\nGiven the original graph and maxMoves, return the number of nodes that are reachable from node 0 in the new graph.\n \nExample 1:\n\n\nInput: edges = [[0,1,10],[0,2,1],[1,2,2]], maxMoves = 6, n = 3\nOutput: 13\nExplanation: The edge subdivisions are shown in the image above.\nThe nodes that are reachable are highlighted in yellow.\n\nExample 2:\n\nInput: edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4\nOutput: 23\n\nExample 3:\n\nInput: edges = [[1,2,4],[1,4,5],[1,3,1],[2,3,4],[3,4,5]], maxMoves = 17, n = 5\nOutput: 1\nExplanation: Node 0 is disconnected from the rest of the graph, so only node 0 is reachable.\n\n \nConstraints:\n\n0 <= edges.length <= min(n * (n - 1) / 2, 104)\nedges[i].length == 3\n0 <= ui < vi < n\nThere are no multiple edges in the graph.\n0 <= cnti <= 104\n0 <= maxMoves <= 109\n1 <= n <= 3000\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,0],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 15, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9",
+        "output": "17"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires calculating the total number of nodes reachable from node 0 in a subdivided graph, where the distance must be `maxMoves` or less. Edge subdivision transforms an original edge `[ui, vi, cnti]` into `cnti + 1` new edges and `cnti` new nodes, making the path length `cnti + 1`. We need to count both original and newly created nodes that are reachable.\n\n1. **Test Case 1**: `edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4`. This test case is an exact duplicate of Example 2 provided in the problem description. It is a valid and representative test case that directly aligns with the problem's intent, input/output formats, and constraints. Therefore, it is clearly related.\n\n2. **Test Case 2**: `edges = [[0,1,0],[1,2,0]], maxMoves = 3, n = 3`. This test case specifically checks the condition where `cnti = 0` for all edges. According to the problem, `cnti == 0` means no new nodes are subdivided, and the original edge simply represents a path of length 1. The graph is a simple line `0-1-2`. With `maxMoves = 3`, nodes 0 (distance 0), 1 (distance 1), and 2 (distance 2) are all reachable. The expected output `3` is correct. This test case is semantically aligned, respects all constraints, and uses compatible input/output formats. Therefore, it is clearly related.\n\n3. **Test Case 3**: `edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8`. This test case violates a crucial input constraint specified in the problem description: `0 <= ui < vi < n`. This constraint dictates that for every edge `[ui, vi, cnti]`, the first node `ui` must be strictly less than the second node `vi`. In this test case, edges like `[4,0,2]` and `[7,0,2]` do not satisfy `ui < vi` (since `4` is not less than `0`, and `7` is not less than `0`). Although in an undirected graph, `[u,v]` is the same as `[v,u]`, the problem explicitly defines the input format for `edges[i]`. Thus, this test case has an input compatibility and constraint consistency violation. Therefore, it is not related.\n\n4. **Test Case 4**: `edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 15, n = 5`. This test case represents a more complex graph structure with various subdivision counts (`cnti`) and tests the general functionality of finding reachable nodes within `maxMoves`. All `ui < vi` constraints are satisfied, and all values (`n`, `maxMoves`, `cnti`) are within their respective ranges. The input and output formats are correct. Therefore, it is clearly related.\n\n5. **Test Case 5**: `edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9`. This test case describes a cyclic graph where all `cnti` values are 1, meaning each original edge creates one new node and has a path length of 2. It tests the reachability in a uniform cyclic subdivision scenario. All input constraints are met (e.g., `0 <= ui < vi < n` is satisfied for all edges as they are given in increasing order or `[0,8,1]` implies `[0,8,1]` as `0 < 8`), and the input/output formats are correct. Therefore, it is clearly related."
+  },
+  {
+    "task_id": "possible-bipartition",
+    "question_id": 886,
+    "difficulty": "Medium",
+    "problem_description": "We want to split a group of n people (labeled from 1 to n) into two groups of any size. Each person may dislike some other people, and they should not go into the same group.\nGiven the integer n and the array dislikes where dislikes[i] = [ai, bi] indicates that the person labeled ai does not like the person labeled bi, return true if it is possible to split everyone into two groups in this way.\n \nExample 1:\n\nInput: n = 4, dislikes = [[1,2],[1,3],[2,4]]\nOutput: true\nExplanation: The first group has [1,4], and the second group has [2,3].\n\nExample 2:\n\nInput: n = 3, dislikes = [[1,2],[1,3],[2,3]]\nOutput: false\nExplanation: We need at least 3 groups to divide them. We cannot put them in two groups.\n\n \nConstraints:\n\n1 <= n <= 2000\n0 <= dislikes.length <= 104\ndislikes[i].length == 2\n1 <= ai < bi <= n\nAll the pairs of dislikes are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, dislikes = [[1,2],[1,3],[2,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 5, dislikes = [[1,2],[2,3],[3,4],[4,5],[1,5]]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[9,2],[10,4]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 8, dislikes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,1],[8,2]]",
+        "output": "True"
+      },
+      {
+        "input": "n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[7,9],[8,10]]",
+        "output": "True"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a group of `n` people, with specified `dislikes` pairs, can be divided into two groups such that no two disliked individuals are in the same group. This is a classic graph bipartition problem, where people are nodes and dislikes are edges; the goal is to check if the graph is bipartite. All test cases are evaluated against this understanding:\n\nTest Case 1: `n = 4, dislikes = [[1,2],[1,3],[2,4]]`, Output: `True`. This test case aligns perfectly with the problem. The input `n` and `dislikes` array adhere to all specified constraints regarding format, data types, and ranges. The problem's example solution confirms this configuration is bipartite (e.g., Group 1: [1,4], Group 2: [2,3]), thus the expected output `True` is correct and consistent with the problem's requirements.\n\nTest Case 2: `n = 5, dislikes = [[1,2],[2,3],[3,4],[4,5],[1,5]]`, Output: `False`. This test case is semantically aligned, and its inputs are compatible with the problem's constraints. The dislikes form an odd-length cycle (1-2-3-4-5-1), which makes the graph non-bipartite. Therefore, it's impossible to split these people into two groups satisfying the conditions, and the expected output `False` is correct and consistent.\n\nTest Case 3: `n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[9,2],[10,4]]`, Output: `True`. This test case presents a more complex graph structure, but it remains fully semantically aligned and compatible with all input/output constraints. A detailed analysis (e.g., using a 2-coloring approach) shows that the graph is indeed bipartite (e.g., Group A: [1,4,9,5,8], Group B: [2,3,10,6,7]), so the expected output `True` is consistent.\n\nTest Case 4: `n = 8, dislikes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,1],[8,2]]`, Output: `True`. This test case is highly relevant, conforming to all problem specifications and constraints. It describes a graph where a valid 2-coloring is possible (e.g., Group A: [1,5,2,6], Group B: [3,7,4,8]), indicating it's bipartite. Thus, the expected output `True` is accurate and compatible with the problem.\n\nTest Case 5: `n = 10, dislikes = [[1,2],[3,4],[5,6],[7,8],[9,10],[1,3],[2,4],[5,7],[6,8],[7,9],[8,10]]`, Output: `True`. Similar to the previous complex cases, this test case is fully related. The inputs `n` and `dislikes` are well within the defined ranges and formats. The graph represented by these dislikes is bipartite (e.g., Group A: [1,4,5,8,9], Group B: [2,3,6,7,10]), meaning a valid split into two groups is possible. The expected output `True` is therefore correct and consistent with the problem's requirements."
+  },
+  {
+    "task_id": "cat-and-mouse",
+    "question_id": 913,
+    "difficulty": "Hard",
+    "problem_description": "A game on an undirected graph is played by two players, Mouse and Cat, who alternate turns.\nThe graph is given as follows: graph[a] is a list of all nodes b such that ab is an edge of the graph.\nThe mouse starts at node 1 and goes first, the cat starts at node 2 and goes second, and there is a hole at node 0.\nDuring each player's turn, they must travel along one edge of the graph that meets where they are.  For example, if the Mouse is at node 1, it must travel to any node in graph[1].\nAdditionally, it is not allowed for the Cat to travel to the Hole (node 0).\nThen, the game can end in three ways:\n\nIf ever the Cat occupies the same node as the Mouse, the Cat wins.\nIf ever the Mouse reaches the Hole, the Mouse wins.\nIf ever a position is repeated (i.e., the players are in the same position as a previous turn, and it is the same player's turn to move), the game is a draw.\n\nGiven a graph, and assuming both players play optimally, return\n\n1 if the mouse wins the game,\n2 if the cat wins the game, or\n0 if the game is a draw.\n\n \nExample 1:\n\n\nInput: graph = [[2,5],[3],[0,4,5],[1,4,5],[2,3],[0,2,3]]\nOutput: 0\n\nExample 2:\n\n\nInput: graph = [[1,3],[0],[3],[0,2]]\nOutput: 1\n\n \nConstraints:\n\n3 <= graph.length <= 50\n1 <= graph[i].length < graph.length\n0 <= graph[i][j] < graph.length\ngraph[i][j] != i\ngraph[i] is unique.\nThe mouse and the cat can always move. \n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[3,4],[3,5],[3],[0,1,2],[0],[1]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[2,3,4],[3,4],[0,3,4],[0,1,2],[0,1,2]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[1,3,4,5,6,7,8,9,10],[0,2,3,4,5,6,7,8,9,10],[1],[0,1,4,5,6,7,8,9,10],[0,1,3,5,6,7,8,9,10],[0,1,3,4,6,7,8,9,10],[0,1,3,4,5,7,8,9,10],[0,1,3,4,5,6,8,9,10],[0,1,3,4,5,6,7,9,10],[0,1,3,4,5,6,7,8,10],[0,1,3,4,5,6,7,8,9]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5,6,7,8,9,10],[0,2,11,12,13,14,15,16,17,18],[0,1,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[5,6,7],[2,3],[1,3,6,5,8],[1,2,4],[3,5,7],[0,1,2,4,6,7],[0,2,5],[0,4,5],[2]]",
+        "output": "2"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The test case provides a graph input that adheres to all specified constraints (graph length, edge counts, node indices, no self-loops, unique neighbors). The output format is also consistent with the problem's requirement (an integer string '0', '1', or '2'). Semantically, it targets the core problem of determining the game outcome.",
+      "Similar to the first test case, this input graph satisfies all structural constraints outlined in the problem description, including graph size, edge properties, and node validity. The expected output is one of the valid game outcomes. It is a relevant test case for evaluating the game logic.",
+      "This test case presents a larger graph, still well within the `graph.length <= 50` constraint. All internal constraints such as valid node indices, non-self-looping edges, and unique neighbors are met. The output type is correct. It is semantically aligned with the problem task and suitable for testing performance or complex scenarios.",
+      "This test case provides an even larger graph, with `graph.length = 22`, which is within the specified constraints. All individual edge lists respect the `1 <= graph[i].length < graph.length` constraint, and node indices are valid. It is a valid and relevant test case for the graph game problem, likely testing efficiency on denser graphs or specific game patterns.",
+      "This test case presents another valid graph input that fully complies with all constraints regarding graph structure, node indices, and edge properties. The expected output is one of the three specified outcomes. It serves as a relevant test for the problem's game mechanics and optimal play determination."
+    ]
+  },
+  {
+    "task_id": "minimize-malware-spread",
+    "question_id": 924,
+    "difficulty": "Hard",
+    "problem_description": "You are given a network of n nodes represented as an n x n adjacency matrix graph, where the ith node is directly connected to the jth node if graph[i][j] == 1.\nSome nodes initial are initially infected by malware. Whenever two nodes are directly connected, and at least one of those two nodes is infected by malware, both nodes will be infected by malware. This spread of malware will continue until no more nodes can be infected in this manner.\nSuppose M(initial) is the final number of nodes infected with malware in the entire network after the spread of malware stops. We will remove exactly one node from initial.\nReturn the node that, if removed, would minimize M(initial). If multiple nodes could be removed to minimize M(initial), return such a node with the smallest index.\nNote that if a node was removed from the initial list of infected nodes, it might still be infected later due to the malware spread.\n \nExample 1:\nInput: graph = [[1,1,0],[1,1,0],[0,0,1]], initial = [0,1]\nOutput: 0\nExample 2:\nInput: graph = [[1,0,0],[0,1,0],[0,0,1]], initial = [0,2]\nOutput: 0\nExample 3:\nInput: graph = [[1,1,1],[1,1,1],[1,1,1]], initial = [1,2]\nOutput: 1\n\n \nConstraints:\n\nn == graph.length\nn == graph[i].length\n2 <= n <= 300\ngraph[i][j] is 0 or 1.\ngraph[i][j] == graph[j][i]\ngraph[i][i] == 1\n1 <= initial.length <= n\n0 <= initial[i] <= n - 1\nAll the integers in initial are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[1,1,1,1],[1,1,0,0],[1,0,1,1],[1,0,1,1]], initial = [0,1,2,3]",
+        "output": "0"
+      },
+      {
+        "input": "graph = [[1,1,0,0],[1,1,1,0],[0,1,1,1],[0,0,1,1]], initial = [0,1]",
+        "output": "0"
+      },
+      {
+        "input": "graph = [[1,1,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,0,0,0],[0,1,1,1,0,0,0,0,0,0],[0,0,1,1,1,0,0,0,0,0],[0,0,0,1,1,1,0,0,0,0],[0,0,0,0,1,1,1,0,0,0],[0,0,0,0,0,1,1,1,0,0],[0,0,0,0,0,0,1,1,1,0],[0,0,0,0,0,0,0,1,1,1],[0,0,0,0,0,0,0,0,1,1]], initial = [1,3,5,8]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[1,1,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,0,0],[0,1,1,1,1,0,0,0,0],[0,0,1,1,1,1,1,0,0],[0,0,1,1,1,1,1,0,0],[0,0,0,1,1,1,1,1,0],[0,0,0,1,1,1,1,0,0],[0,0,0,0,0,1,0,1,1],[0,0,0,0,0,0,0,1,1]], initial = [0,3,5,8]",
+        "output": "0"
+      },
+      {
+        "input": "graph = [[1,1,1,0,0,0,0,0,0],[1,1,1,0,0,0,0,0,0],[1,1,1,1,0,0,0,0,0],[0,0,1,1,1,0,0,0,0],[0,0,0,1,1,1,0,0,0],[0,0,0,0,1,1,1,0,0],[0,0,0,0,0,1,1,1,0],[0,0,0,0,0,0,1,1,1],[0,0,0,0,0,0,0,1,1]], initial = [0,4,7,8]",
+        "output": "0"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem requires identifying a node from the `initial` set whose removal minimizes the final count of infected nodes (`M`) after malware propagation. If multiple nodes lead to the same minimum `M`, the node with the smallest index should be returned. Malware spreads through connected components; if a component contains at least one initially infected node, all nodes in that component eventually become infected. \n\nIn all five provided test cases, the given `graph` structure consistently forms a single, fully connected component. The `initial` set always contains at least one node. Consequently, for any node removed from `initial`, the remaining `initial` set still contains at least one node, and since the entire network is a single connected component, the malware will inevitably spread to infect all `n` nodes. Therefore, the total number of infected nodes `M` will always be `n` (the total number of nodes in the graph) for any choice of node removal. \n\nGiven that `M` remains constant at `n` for all removal options, the tie-breaking rule applies: 'return such a node with the smallest index' from the original `initial` list. Each test case correctly demonstrates this scenario and the expected output corresponds to the smallest index in its respective `initial` array. All inputs adhere to the specified constraints (e.g., `n` size, graph properties, initial array content). Thus, all test cases are semantically aligned, have compatible inputs and outputs, and respect all constraints, making them clearly related to the problem."
+  }
+]

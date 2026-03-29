@@ -1,0 +1,128 @@
+[
+  {
+    "task_id": "course-schedule",
+    "question_id": 207,
+    "difficulty": "Medium",
+    "problem_description": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.\n\nFor example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.\n\nReturn true if you can finish all courses. Otherwise, return false.\n \nExample 1:\n\nInput: numCourses = 2, prerequisites = [[1,0]]\nOutput: true\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0. So it is possible.\n\nExample 2:\n\nInput: numCourses = 2, prerequisites = [[1,0],[0,1]]\nOutput: false\nExplanation: There are a total of 2 courses to take. \nTo take course 1 you should have finished course 0, and to take course 0 you should also have finished course 1. So it is impossible.\n\n \nConstraints:\n\n1 <= numCourses <= 2000\n0 <= prerequisites.length <= 5000\nprerequisites[i].length == 2\n0 <= ai, bi < numCourses\nAll the pairs prerequisites[i] are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "numCourses = 3, prerequisites = [[1,0],[0,1]]",
+        "output": "False"
+      },
+      {
+        "input": "numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]]",
+        "output": "True"
+      },
+      {
+        "input": "numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]] ",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if all courses can be completed given prerequisite constraints. This is fundamentally a cycle detection problem in a directed graph—if there's a cycle, courses cannot be completed; otherwise, they can be. Let me analyze each test case:\n\nTest case 1: numCourses = 3, prerequisites = [[1,0],[0,1]], output = False. This represents a cycle: course 1 requires course 0, and course 0 requires course 1. The expected output of False is correct—courses cannot be completed. Input format matches (valid course labels 0-2, valid prerequisite pairs), and the output is semantically aligned with the problem intent.\n\nTest case 2: numCourses = 5, prerequisites = [[1,4],[2,4],[3,1],[3,2]], output = True. The prerequisite graph is: 1←4, 2←4, 3←1, 3←2. No cycles exist (topological ordering is possible: 4→1→3, 4→2→3, 0 is independent). The expected output True is correct. Input format matches (course labels 0-4, valid pairs), output aligns with problem semantics.\n\nTest case 3: numCourses = 8, prerequisites = [[1,0],[2,1],[3,1],[4,2],[4,3],[5,2],[5,3],[6,4],[6,5],[7,6],[7,8]], output = True. This test case has a CONSTRAINT VIOLATION: the prerequisite pair [7,8] references course 8, but numCourses = 8 means valid course labels are only 0-7. Course 8 is out of bounds. The problem states \"0 <= ai, bi < numCourses\", which this violates. Although the semantic intent (detecting cycles) is correct, the input violates stated constraints.\n\nTest case 4: numCourses = 15, prerequisites = [[1,0],[2,1],[3,0],[4,1],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[11,8],[12,9],[13,10],[14,11],[14,12]], output = True. This represents a valid DAG with no cycles (a branching tree structure leading to course 14). All course labels are within 0-14, prerequisite pairs are valid, and the expected output True correctly identifies that all courses can be completed. Input format and output compatibility are satisfied.\n\nTest case 5: numCourses = 7, prerequisites = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]], output = False. This represents a cycle: 0→1→2→3→4→5→6→0 (forming a complete loop). The expected output False is correct—courses cannot be completed due to the cycle. Input format matches (labels 0-6 are valid), output aligns with problem semantics.\n\nSummary: Test cases 1, 2, 4, and 5 are clearly related with valid inputs and correct outputs. Test case 3 violates the problem's explicit constraint that course indices must be < numCourses."
+  },
+  {
+    "task_id": "satisfiability-of-equality-equations",
+    "question_id": 990,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings equations that represent relationships between variables where each string equations[i] is of length 4 and takes one of two different forms: \"xi==yi\" or \"xi!=yi\".Here, xi and yi are lowercase letters (not necessarily different) that represent one-letter variable names.\nReturn true if it is possible to assign integers to variable names so as to satisfy all the given equations, or false otherwise.\n \nExample 1:\n\nInput: equations = [\"a==b\",\"b!=a\"]\nOutput: false\nExplanation: If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.\n\nExample 2:\n\nInput: equations = [\"b==a\",\"a==b\"]\nOutput: true\nExplanation: We could assign a = 1 and b = 1 to satisfy both equations.\n\n \nConstraints:\n\n1 <= equations.length <= 500\nequations[i].length == 4\nequations[i][0] is a lowercase letter.\nequations[i][1] is either '=' or '!'.\nequations[i][2] is '='.\nequations[i][3] is a lowercase letter.\n\n",
+    "split_testcase": [
+      {
+        "input": "equations = [\"a!=a\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"a==b\", \"b==c\", \"c!=d\", \"d==e\", \"e==f\", \"f!=a\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "equations = [\"a==a\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"a==b\", \"b==c\", \"c!=x\", \"d==e\", \"e==f\", \"f!=a\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"n==o\",\"m==n\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "2": "string_mutation",
+      "4": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if it is possible to assign integers to variable names to satisfy all given equations with '==' (equality) and '!=' (inequality) constraints. This is a classic Union-Find (Disjoint Set Union) problem combined with constraint satisfaction.\n\nTest case 1: Input: equations = [\"a==a\"], Output: False. This test case is INCORRECT and NOT RELATED to the problem's expected behavior. The equation \"a==a\" is a self-equality constraint which should always be satisfiable (assign a=1). The expected output of False contradicts the problem logic. The correct output should be True. This violates output compatibility and suggests the test case is erroneous.\n\nTest case 2: Input: equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"], Output: True. This is RELATED. All constraints are equality constraints with no conflicts. We can assign a=b=1, c=d=2, e=f=3, g=h=4, satisfying all equations. The output True is correct. Semantically aligned, input compatible, output valid, and respects constraints.\n\nTest case 3: Input: equations = [\"a==b\", \"b==c\", \"c!=x\", \"d==e\", \"e==f\", \"f!=a\"], Output: True. This is RELATED. The problem requires checking if a valid assignment exists. We can assign a=b=c=1 (forming one group), x=2 (different from the first group), d=e=f=3 (another separate group). The inequality constraints c!=x and f!=a are satisfied since their groups are different. Output True is correct.\n\nTest case 4: Input: equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"], Output: False. This is RELATED. The first 14 equations form a cycle where all variables must be equal (m=n=o=...=z). However, the last constraint m!=n directly contradicts this requirement, making it impossible to satisfy all equations. Output False is correct.\n\nTest case 5: Input: equations = [\"n==o\",\"m==n\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"], Output: False. This is RELATED. The equations form a cycle: n==o, m==n, o==p, p==q, q==r, r==s, s==t, t==m. This implies n=o=m=p=q=r=s=t. However, the constraint m!=o contradicts the equality established by the cycle. Output False is correctly identifies this impossibility."
+  }
+]

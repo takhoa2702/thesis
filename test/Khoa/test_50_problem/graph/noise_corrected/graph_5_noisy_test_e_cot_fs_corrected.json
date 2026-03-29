@@ -1,0 +1,778 @@
+[
+  {
+    "task_id": "sort-items-by-groups-respecting-dependencies",
+    "question_id": 1203,
+    "difficulty": "Hard",
+    "problem_description": "There are n items each belonging to zero or one of m groups where group[i] is the group that the i-th item belongs to and it's equal to -1 if the i-th item belongs to no group. The items and the groups are zero indexed. A group can have no item belonging to it.\nReturn a sorted list of the items such that:\n\nThe items that belong to the same group are next to each other in the sorted list.\nThere are some relations between these items where beforeItems[i] is a list containing all the items that should come before the i-th item in the sorted array (to the left of the i-th item).\n\nReturn any solution if there is more than one solution and return an empty list if there is no solution.\n \nExample 1:\n\n\nInput: n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]\nOutput: [6,3,4,1,5,2,0,7]\n\nExample 2:\n\nInput: n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]\nOutput: []\nExplanation: This is the same as example 1 except that 4 needs to be before 6 in the sorted list.\n\n \nConstraints:\n\n1 <= m <= n <= 3 * 104\ngroup.length == beforeItems.length == n\n-1 <= group[i] <= m - 1\n0 <= beforeItems[i].length <= n - 1\n0 <= beforeItems[i][j] <= n - 1\ni != beforeItems[i][j]\nbeforeItems[i] does not contain duplicates elements.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, m = 2, group = [-1,-1,-1,-1], beforeItems = [[],[2,3],[3],[3]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+        "output": "[6, 3, 4, 5, 2, 0, 7, 1]"
+      },
+      {
+        "input": "n = 10, m = 2, group = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[],[2,3,4],[1,3,5],[2,4,6],[1,5,7],[2,6,8],[3,5,9],[4,6],[5,7],[6,8]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 30, m = 6, group = [0,0,0,1,1,1,2,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[1,5,6],[2,9,10],[3,4,11],[7,12,13,14],[15,16,17,18,19],[20,21,22],[23,24],[25,26],[27,28,29],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "n = 16, m = 5, group = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, -1, -1, -1, -1, -1, -1], beforeItems = [[],[2,3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[],[]]",
+        "output": "[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 5, m = 2, group = [-1,-1,-1,-1], beforeItems = [[],[2,3],[3],[3]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+        "output": "[6, 3, 4, 5, 2, 0, 7, 1]"
+      },
+      {
+        "input": "n = 10, m = 2, item_group = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[],[2,3,4],[1,3,5],[2,4,6],[1,5,7],[2,6,8],[3,5,9],[4,6],[5,7],[6,8]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 30, m = 6, group = [0,0,0,1,1,1,2,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[1,5,6],[2,9,10],[3,4,11],[7,12,13,14],[15,16,17,18,19],[20,21,22],[23,24],[25,26],[27,28,29],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "n = 16, m = 5, group = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, -1, -1, -1, -1, -1, -1], beforeItems = [[],[2],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[],[]]",
+        "output": "[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "rename_variable",
+      "4": "structure_perturb"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": [
+      "The problem states that `group.length == n`. In this test case, `n` is 5, but `group` has a length of 4, violating this crucial input constraint. Therefore, the input is incompatible with the problem's requirements.",
+      "This test case uses the exact same input as Example 1 provided in the problem description. While the expected output `[6, 3, 4, 5, 2, 0, 7, 1]` differs from the example's output `[6,3,4,1,5,2,0,7]`, the problem explicitly states: 'Return any solution if there is more than one solution'. Upon verification, the provided output `[6, 3, 4, 5, 2, 0, 7, 1]` satisfies both conditions: items in the same group are adjacent (`[6,3,4]` for group 0, `[5,2]` for group 1, `[0,7,1]` for group -1), and all `beforeItems` dependencies are respected. Thus, it is a semantically aligned, compatible, and valid test case.",
+      "The problem description explicitly defines an input parameter named `group` for the array holding item group assignments. This test case uses `item_group` instead of `group` as the parameter name. This constitutes an input incompatibility, as the parameter name does not match the problem's specification.",
+      "This test case violates multiple critical constraints. The problem states `group.length == n` and `beforeItems.length == n`. Here, `n` is 30, but both `group` and `beforeItems` arrays have a length of 33. Additionally, the expected output `Error: list index out of range` is not a valid output format as per the problem statement (which requires either a sorted list or an empty list `[]`), further indicating an invalid test case that would likely cause a runtime error in a typical implementation due to malformed input.",
+      "This test case is fully compliant with the problem description. The `n` and `m` values are within constraints. The `group` array has the correct length (`n=16`) and its values are within `[-1, m-1]`. The `beforeItems` array also has the correct length (`n=16`) and contains valid item indices. The provided output `[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]` respects both the 'items in the same group are next to each other' condition (e.g., `[0,1]` for group 0, `[2,3]` for group 1, etc.) and all specified `beforeItems` dependencies. Therefore, this is a related and valid test case."
+    ],
+    "corrected_testcase": [
+      {
+        "input": "n = 5, m = 2, group = [-1,-1,-1,-1,-1], beforeItems = [[],[2,3],[3],[],[]]",
+        "output": "[0,1,2,3,4]"
+      },
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+        "output": "[6, 3, 4, 5, 2, 0, 7, 1]"
+      },
+      {
+        "input": "n = 10, m = 2, group = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[],[2,3,4],[1,3,5],[2,4,6],[1,5,7],[2,6,8],[3,5,9],[4,6],[5,7],[6,8]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 33, m = 6, group = [0,0,0,1,1,1,2,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[1,5,6],[2,9,10],[3,4,11],[7,12,13,14],[15,16,17,18,19],[20,21,22],[23,24],[25,26],[27,28,29],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+        "output": "[30,31,32,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,6,7,8,3,4,5,2,1,0]"
+      },
+      {
+        "input": "n = 16, m = 5, group = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, -1, -1, -1, -1, -1, -1], beforeItems = [[],[2],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[],[]]",
+        "output": "[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "task_id": "tree-diameter",
+    "question_id": 1245,
+    "difficulty": "Medium",
+    "problem_description": "The diameter of a tree is the number of edges in the longest path in that tree.\nThere is an undirected tree of n nodes labeled from 0 to n - 1. You are given a 2D array edges where edges.length == n - 1 and edges[i] = [ai, bi] indicates that there is an undirected edge between nodes ai and bi in the tree.\nReturn the diameter of the tree.\n \nExample 1:\n\n\nInput: edges = [[0,1],[0,2]]\nOutput: 2\nExplanation: The longest path of the tree is the path 1 - 0 - 2.\n\nExample 2:\n\n\nInput: edges = [[0,1],[1,2],[2,3],[1,4],[4,5]]\nOutput: 4\nExplanation: The longest path of the tree is the path 3 - 2 - 1 - 4 - 5.\n\n \nConstraints:\n\nn == edges.length + 1\n1 <= n <= 104\n0 <= ai, bi < n\nai != bi\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1],[1,2],[1,3],[3,4]]",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1],[0,2]]",
+        "output": "2"
+      },
+      {
+        "input": "edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29]]",
+        "output": "29"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]",
+        "output": "5"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[1,6],[2,7],[2,8],[2,9],[3,10],[3,11],[3,12],[4,13],[4,14],[4,15],[5,16],[5,17],[5,18],[6,19],[6,20],[6,21],[7,22],[7,23],[7,24],[8,25],[8,26],[8,27],[9,28],[9,29],[9,30],[10,31],[10,32],[10,33],[11,34],[11,35],[11,36],[12,37],[12,38],[12,39],[13,40],[13,41],[13,42],[14,43],[14,44],[14,45],[15,46],[15,47],[15,48]]",
+        "output": "7"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "edges = [[0,1],[1,2],[1,3],[3,4]]",
+        "output": "4"
+      },
+      {
+        "input": "edges = [[0,1],[0,2]]",
+        "output": "2"
+      },
+      {
+        "input": "edges =  [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29]]",
+        "output": "29"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]",
+        "output": "5"
+      },
+      {
+        "input": "edges = [[0,2],[0,1],[0,3],[1,4],[1,5],[1,6],[2,7],[2,8],[2,9],[3,10],[3,11],[3,12],[4,13],[4,14],[4,15],[5,16],[5,17],[5,18],[6,19],[6,20],[6,21],[7,22],[7,23],[7,24],[8,25],[8,26],[8,27],[9,28],[9,29],[9,30],[10,31],[10,32],[10,33],[11,34],[11,35],[11,36],[12,37],[12,38],[12,39],[13,40],[13,41],[13,42],[14,43],[14,44],[14,45],[15,46],[15,47],[15,48]]",
+        "output": "7"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to calculate the diameter of an undirected tree, defined as the number of edges in the longest path. The input is a list of edges, and the output should be a single integer representing the diameter.\n\nTest Case 1: The input `edges = [[0,1],[1,2],[1,3],[3,4]]` describes a tree with 5 nodes (0-4) and 4 edges. This satisfies input format and constraints. Visualizing the tree shows paths like 2-1-3-4 or 0-1-3-4, both of which have 3 edges. Therefore, the diameter of this tree is 3. The provided output is '4', which is incorrect. Thus, this test case is not related due to incorrect output.\n\nTest Case 2: The input `edges = [[0,1],[0,2]]` describes a tree with 3 nodes (0-2) and 2 edges. This matches the problem's first example. The longest path is 1-0-2, which has 2 edges. The provided output '2' is correct. This test case is fully compatible with the problem.\n\nTest Case 3: The input describes a linear tree (a path graph) connecting nodes from 0 to 29. There are 30 nodes and 29 edges, satisfying constraints. The longest path in a path graph is the path itself, which in this case has 29 edges (0-1-...-29). The provided output '29' is correct. This test case is fully compatible with the problem.\n\nTest Case 4: The input `edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]` describes a branching tree with 12 nodes (0-11) and 11 edges. This satisfies input format and constraints. Tracing paths, a longest path could be 10-5-1-0-2-6 (or similar paths like 10-5-1-0-3-8). This path has 5 edges. The provided output '5' is correct. This test case is fully compatible with the problem.\n\nTest Case 5: The input describes a large, highly branching tree with 49 nodes (0-48) and 48 edges. This satisfies input format and constraints. The tree structure involves node 0 as a central hub, branching out, with further branching at subsequent levels. The longest path would typically go from a deepest leaf on one side, through node 0, to a deepest leaf on another side. For example, a path like 40-13-4-1-0-2-7-22 consists of 7 edges. The provided output '7' is correct. This test case is fully compatible with the problem.",
+    "corrected_testcase": [
+      {
+        "input": "edges = [[0,1],[1,2],[1,3],[3,4]]",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1],[0,2]]",
+        "output": "2"
+      },
+      {
+        "input": "edges =  [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29]]",
+        "output": "29"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]",
+        "output": "5"
+      },
+      {
+        "input": "edges = [[0,2],[0,1],[0,3],[1,4],[1,5],[1,6],[2,7],[2,8],[2,9],[3,10],[3,11],[3,12],[4,13],[4,14],[4,15],[5,16],[5,17],[5,18],[6,19],[6,20],[6,21],[7,22],[7,23],[7,24],[8,25],[8,26],[8,27],[9,28],[9,29],[9,30],[10,31],[10,32],[10,33],[11,34],[11,35],[11,36],[12,37],[12,38],[12,39],[13,40],[13,41],[13,42],[14,43],[14,44],[14,45],[15,46],[15,47],[15,48]]",
+        "output": "7"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "maximum-candies-you-can-get-from-boxes",
+    "question_id": 1298,
+    "difficulty": "Hard",
+    "problem_description": "You have n boxes labeled from 0 to n - 1. You are given four arrays: status, candies, keys, and containedBoxes where:\n\nstatus[i] is 1 if the ith box is open and 0 if the ith box is closed,\ncandies[i] is the number of candies in the ith box,\nkeys[i] is a list of the labels of the boxes you can open after opening the ith box.\ncontainedBoxes[i] is a list of the boxes you found inside the ith box.\n\nYou are given an integer array initialBoxes that contains the labels of the boxes you initially have. You can take all the candies in any open box and you can use the keys in it to open new boxes and you also can use the boxes you find in it.\nReturn the maximum number of candies you can get following the rules above.\n \nExample 1:\n\nInput: status = [1,0,1,0], candies = [7,5,4,100], keys = [[],[],[1],[]], containedBoxes = [[1,2],[3],[],[]], initialBoxes = [0]\nOutput: 16\nExplanation: You will be initially given box 0. You will find 7 candies in it and boxes 1 and 2.\nBox 1 is closed and you do not have a key for it so you will open box 2. You will find 4 candies and a key to box 1 in box 2.\nIn box 1, you will find 5 candies and box 3 but you will not find a key to box 3 so box 3 will remain closed.\nTotal number of candies collected = 7 + 4 + 5 = 16 candy.\n\nExample 2:\n\nInput: status = [1,0,0,0,0,0], candies = [1,1,1,1,1,1], keys = [[1,2,3,4,5],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5],[],[],[],[],[]], initialBoxes = [0]\nOutput: 6\nExplanation: You have initially box 0. Opening it you can find boxes 1,2,3,4 and 5 and their keys.\nThe total number of candies will be 6.\n\n \nConstraints:\n\nn == status.length == candies.length == keys.length == containedBoxes.length\n1 <= n <= 1000\nstatus[i] is either 0 or 1.\n1 <= candies[i] <= 1000\n0 <= keys[i].length <= n\n0 <= keys[i][j] < n\nAll values of keys[i] are unique.\n0 <= containedBoxes[i].length <= n\n0 <= containedBoxes[i][j] < n\nAll values of containedBoxes[i] are unique.\nEach box is contained in one box at most.\n0 <= initialBoxes.length <= n\n0 <= initialBoxes[i] < n\n\n",
+    "split_testcase": [
+      {
+        "input": "status = [0,0,0], candies = [100,200,300], keys = [[1,2],[0,2],[0,1]], containedBoxes = [[1,2],[0,2],[0,1]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0], candies = [10,20,30], keys = [[1],[2],[]], containedBoxes = [[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80,90,100,110,120], keys = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,1,0,1,0,1,0,1], candies = [10,20,30,40,50,60,70,80], keys = [[2],[3],[4],[5],[6],[7],[],[1]], containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]], initialBoxes = [0,1]",
+        "output": "20"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80], keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]], containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]], initialBoxes = [0]",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "status = [0,0,0], candies = [100,200,300], keys = [[1,2],[0,2],[0,1]], containedBoxes = [[1,2],[0,2],[0,1]], initialBoxes = [0]",
+        "output": "1"
+      },
+      {
+        "input": "status = [0,0,0], candies = [10,20,30], keys = [[1],[2],[]], containedBoxes = [[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80,90,100,110,120], keys = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,1,0,1,0,1,0,1], candies = [10,20,30,40,50,60,70,80], keys = [[2],[3],[4],[5],[6],[7],[],[1]], containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]], initialBoxes = [0]",
+        "output": "20"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0],  candies = [10,20,30,40,50,60,70,80], keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]], containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]], initialBoxes = [0]",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "3": "remove_elements",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks for the maximum number of candies obtainable by strategically opening boxes. A box can only be opened if its `status` is 1 (initially open) or if a key for it is possessed. Candies, keys, and contained boxes are collected upon opening a box. This process is iterative.\n\nFor each test case, we apply the logic derived from the problem description and its examples:\n\n1.  **Test Case 1**: Input: `status = [0,0,0], candies = [100,200,300], keys = [[1,2],[0,2],[0,1]], containedBoxes = [[1,2],[0,2],[0,1]], initialBoxes = [0]`. Initially, only box 0 is available. Its `status[0]` is 0, meaning it's closed. No keys are initially possessed. Therefore, box 0 cannot be opened, and no other boxes can be discovered or keys obtained. The maximum candies obtainable is 0. The provided expected output is `1`, which is incorrect according to the problem rules. Thus, it is not related (0).\n\n2.  **Test Case 2**: Input: `status = [0,0,0], candies = [10,20,30], keys = [[1],[2],[]], containedBoxes = [[],[],[]], initialBoxes = [0]`. Similar to test case 1, box 0 is initially available but is closed (`status[0]=0`) and no keys are available. No boxes can be opened. The maximum candies obtainable is 0. The provided expected output is `0`, which is correct. This test case is related (1).\n\n3.  **Test Case 3**: Input: `status = [0,...], candies = [10,...], keys = [[1,...],...], containedBoxes = [[1,...],...], initialBoxes = [0]`. This is a larger version of test cases 1 and 2. Box 0 is initially available but is closed (`status[0]=0`) and no keys are available. No boxes can be opened. The maximum candies obtainable is 0. The provided expected output is `0`, which is correct. This test case is related (1).\n\n4.  **Test Case 4**: Input: `status = [0,1,0,1,0,1,0,1], candies = [10,20,30,40,50,60,70,80], keys = [[2],[3],[4],[5],[6],[7],[],[1]], containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]], initialBoxes = [0]`. Initially, only box 0 is available. Its `status[0]` is 0, and no keys are initially possessed. Therefore, box 0 cannot be opened, and no other boxes can be discovered or keys obtained. The maximum candies obtainable is 0. The provided expected output is `20`, which is incorrect according to the problem rules and consistent interpretation of the examples. Thus, it is not related (0).\n\n5.  **Test Case 5**: Input: `status = [0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80], keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]], containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]], initialBoxes = [0]`. Similar to test cases 1, 2, and 3, box 0 is initially available but is closed (`status[0]=0`) and no keys are available. No boxes can be opened. The maximum candies obtainable is 0. The provided expected output is `0`, which is correct. This test case is related (1).",
+    "corrected_testcase": [
+      {
+        "input": "status = [0,0,0], candies = [100,200,300], keys = [[1,2],[0,2],[0,1]], containedBoxes = [[1,2],[0,2],[0,1]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0], candies = [10,20,30], keys = [[1],[2],[]], containedBoxes = [[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80,90,100,110,120], keys = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,1,0,1,0,1,0,1], candies = [10,20,30,40,50,60,70,80], keys = [[2],[3],[4],[5],[6],[7],[],[1]], containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0],  candies = [10,20,30,40,50,60,70,80], keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]], containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]], initialBoxes = [0]",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      0,
+      3
+    ]
+  },
+  {
+    "task_id": "get-watched-videos-by-your-friends",
+    "question_id": 1311,
+    "difficulty": "Medium",
+    "problem_description": "There are n people, each person has a unique id between 0 and n-1. Given the arrays watchedVideos and friends, where watchedVideos[i] and friends[i] contain the list of watched videos and the list of friends respectively for the person with id = i.\nLevel 1 of videos are all watched videos by your friends, level 2 of videos are all watched videos by the friends of your friends and so on. In general, the level k of videos are all watched videos by people with the shortest path exactly equal to k with you. Given your id and the level of videos, return the list of videos ordered by their frequencies (increasing). For videos with the same frequency order them alphabetically from least to greatest. \n \nExample 1:\n\n\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 1\nOutput: [\"B\",\"C\"] \nExplanation: \nYou have id = 0 (green color in the figure) and your friends are (yellow color in the figure):\nPerson with id = 1 -> watchedVideos = [\"C\"] \nPerson with id = 2 -> watchedVideos = [\"B\",\"C\"] \nThe frequencies of watchedVideos by your friends are: \nB -> 1 \nC -> 2\n\nExample 2:\n\n\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 2\nOutput: [\"D\"]\nExplanation: \nYou have id = 0 (green color in the figure) and the only friend of your friends is the person with id = 3 (yellow color in the figure).\n\n \nConstraints:\n\nn == watchedVideos.length == friends.length\n2 <= n <= 100\n1 <= watchedVideos[i].length <= 100\n1 <= watchedVideos[i][j].length <= 8\n0 <= friends[i].length < n\n0 <= friends[i][j] < n\n0 <= id < n\n1 <= level < n\nif friends[i] contains j, then friends[j] contains i\n\n",
+    "split_testcase": [
+      {
+        "input": "watchedVideos = [[\"Action\",\"Comedy\"],[\"Action\"],[\"Comedy\",\"Drama\"],[\"Drama\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 3, level = 1",
+        "output": "['Action', 'Comedy', 'Drama']"
+      },
+      {
+        "input": "watchedVideos = [[\"X\",\"Y\"],[\"Y\",\"Z\"],[\"Z\",\"X\"],[\"X\",\"Y\",\"Z\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 1, level = 1",
+        "output": "['Z', 'X', 'Y']"
+      },
+      {
+        "input": "watchedVideos = [[\"Anime\",\"Cartoon\"],[\"Cartoon\",\"Action\"],[\"Action\",\"Adventure\"],[\"Adventure\",\"Comedy\"],[\"Comedy\",\"Anime\"]], friends = [[1,2],[0,3],[0,4],[1,4],[2,3]], id = 1, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Romance\"],[\"Romance\",\"Comedy\"],[\"Romance\"],[\"Comedy\"],[\"Romance\",\"Action\"],[\"Action\",\"Drama\"],[\"Drama\",\"Action\"],[\"Drama\"],[\"Comedy\",\"Romance\"],[\"Romance\",\"Drama\"]], friends = [[1,2,3,4],[0,5,6,7,8,9],[0,9,8],[0,5,7],[0,5,8,9],[1,3,4,6,9],[1,5,9],[1,3,9],[2,4,9],[2,3,4,5,6,7]], id = 5, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Action\",\"Adventure\"],[\"Sci-Fi\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Thriller\"],[\"Action\",\"Sci-Fi\"],[\"Adventure\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Adventure\"],[\"Action\",\"Thriller\"],[\"Sci-Fi\",\"Adventure\"]], friends = [[1,2,3],[0,4,5],[0,6,7],[0,8,9],[1],[1,2],[2],[2],[3],[3,4]], id = 2, level = 2",
+        "output": "['Action', 'Sci-Fi', 'Thriller']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "watchedVideos = [[\"Action\",\"Comedy\"],[\"Action\"],[\"Comedy\",\"Drama\"],[\"Drama\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 2, level = 1",
+        "output": "['Action', 'Comedy', 'Drama']"
+      },
+      {
+        "input": "watchedVideos = [[\"X\",\"Y\"],[\"Y\",\"Z\"],[\"Z\",\"X\"],[\"X\",\"Y\",\"Z\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 1, level = 1",
+        "output": "['Z', 'X', 'Y']"
+      },
+      {
+        "input": "watchedVideos = [[\"Anime\",\"Cartoon\"],[\"Cartoon\",\"Action\"],[\"Action\",\"Adventure\"],[\"Adventure\",\"Comedy\"],[\"Comedy\",\"Anime\"]],  friends = [[1,2],[0,3],[0,4],[1,4],[2,3]], id = 1, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Romance\"],[\"Romance\",\"Comedy\"],[\"Romance\"],[\"Comedy\"],[\"Romance\",\"Action\"],[\"Action\",\"Drama\"],[\"Drama\",\"Action\"],[\"Drama\"],[\"Comedy\",\"Romance\"],[\"Romance\",\"Drama\"]], friends = [[1,2,3,4],[0,5,6,7,8,9],[0,9,8],[0,5,7],[0,5,8,9],[1,3,4,6,9],[1,5,9],[1,3,9],[2,4,9],[2,3,4,5,6,7]], id = 5, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Action\",\"Adventure\"],[\"Sci-Fi\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Thriller\"],[\"Action\",\"Sci-Fi\"],[\"Adventure\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Adventure\"],[\"Action\",\"Thriller\"],[\"Sci-Fi\",\"Adventure\"]], friends = [[1,2],[0,4,5],[0,6,7],[0,8,9],[1],[1,2],[2],[2],[3],[3,4]], id = 2, level = 2",
+        "output": "['Action', 'Sci-Fi', 'Thriller']"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks us to find all videos watched by people who are at an **exact** friendship distance `k` (level `k`) from a given `id`. This requires performing a Breadth-First Search (BFS) starting from the given `id` to determine the shortest path distance for each person. Only those people whose shortest path distance is exactly `k` should be considered. After collecting all videos from these individuals, we need to count their frequencies and then sort them first by frequency (increasing) and then alphabetically (increasing) for ties.\n\nLet's evaluate each test case against these requirements:\n\n**Test Case 1:**\n*   **Input**: `watchedVideos = [[\"Action\",\"Comedy\"],[\"Action\"],[\"Comedy\",\"Drama\"],[\"Drama\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 2, level = 1`\n*   **Expected Output**: `['Action', 'Comedy', 'Drama']`\n*   **Analysis**:\n    1.  **Semantic Alignment**: The test case targets finding videos at level 1, which aligns with the problem.\n    2.  **Input Compatibility**: The input format and data types are correct. `n=4`, all values are within constraints.\n    3.  **Output Compatibility**:\n        *   Starting from `id = 2`.\n        *   Friends of `id = 2` (people at level 1) are `friends[2] = [0, 3]`.\n        *   Videos watched by person `0`: `[\"Action\", \"Comedy\"]`.\n        *   Videos watched by person `3`: `[\"Drama\"]`.\n        *   Combined videos: `[\"Action\", \"Comedy\", \"Drama\"]`.\n        *   Frequencies: `Action: 1`, `Comedy: 1`, `Drama: 1`.\n        *   Sorting alphabetically for same frequencies: `['Action', 'Comedy', 'Drama']`.\n        *   The expected output matches the calculated result.\n    4.  **Constraint Consistency**: All constraints are met.\n*   **Conclusion**: This test case is clearly related to the problem.\n\n**Test Case 2:**\n*   **Input**: `watchedVideos = [[\"X\",\"Y\"],[\"Y\",\"Z\"],[\"Z\",\"X\"],[\"X\",\"Y\",\"Z\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 1, level = 1`\n*   **Expected Output**: `['Z', 'X', 'Y']`\n*   **Analysis**:\n    1.  **Semantic Alignment**: The test case targets finding videos at level 1, which aligns with the problem.\n    2.  **Input Compatibility**: The input format and data types are correct. `n=4`, all values are within constraints.\n    3.  **Output Compatibility**:\n        *   Starting from `id = 1`.\n        *   Friends of `id = 1` (people at level 1) are `friends[1] = [0, 3]`.\n        *   Videos watched by person `0`: `[\"X\", \"Y\"]`.\n        *   Videos watched by person `3`: `[\"X\", \"Y\", \"Z\"]`.\n        *   Combined videos: `[\"X\", \"Y\", \"X\", \"Y\", \"Z\"]`.\n        *   Frequencies: `X: 2`, `Y: 2`, `Z: 1`.\n        *   Sorting by frequency (increasing): `Z` comes first (frequency 1).\n        *   `X` and `Y` both have frequency 2. Sorting alphabetically: `X` then `Y`.\n        *   Final sorted list: `['Z', 'X', 'Y']`.\n        *   The expected output matches the calculated result.\n    4.  **Constraint Consistency**: All constraints are met.\n*   **Conclusion**: This test case is clearly related to the problem.\n\n**Test Case 3:**\n*   **Input**: `watchedVideos = [[\"Anime\",\"Cartoon\"],[\"Cartoon\",\"Action\"],[\"Action\",\"Adventure\"],[\"Adventure\",\"Comedy\"],[\"Comedy\",\"Anime\"]], friends = [[1,2],[0,3],[0,4],[1,4],[2,3]], id = 1, level = 3`\n*   **Expected Output**: `[]`\n*   **Analysis**:\n    1.  **Semantic Alignment**: The test case targets finding videos at level 3, which aligns with the problem.\n    2.  **Input Compatibility**: The input format and data types are correct. `n=5`, all values are within constraints.\n    3.  **Output Compatibility**:\n        *   Starting from `id = 1`.\n        *   Perform BFS to find people at `level = 3`:\n            *   Level 0: `[1]`\n            *   Level 1: `friends[1] = [0, 3]`\n            *   Level 2: `friends[0] = [1, 2]` (excluding 1, so `2`); `friends[3] = [1, 4]` (excluding 1, so `4`). People at level 2: `[2, 4]`.\n            *   Level 3: `friends[2] = [0, 4]` (0 is level 1, 4 is level 2); `friends[4] = [2, 3]` (2 is level 2, 3 is level 1). No new people at level 3.\n        *   Since there are no people at `level = 3`, the list of watched videos should be empty.\n        *   The expected output `[]` matches the calculated result.\n    4.  **Constraint Consistency**: All constraints are met.\n*   **Conclusion**: This test case is clearly related to the problem.\n\n**Test Case 4:**\n*   **Input**: `watchedVideos = [[\"Romance\"],[\"Romance\",\"Comedy\"],[\"Romance\"],[\"Comedy\"],[\"Romance\",\"Action\"],[\"Action\",\"Drama\"],[\"Drama\",\"Action\"],[\"Drama\"],[\"Comedy\",\"Romance\"],[\"Romance\",\"Drama\"]], friends = [[1,2,3,4],[0,5,6,7,8,9],[0,9,8],[0,5,7],[0,5,8,9],[1,3,4,6,9],[1,5,9],[1,3,9],[2,4,9],[2,3,4,5,6,7]], id = 5, level = 3`\n*   **Expected Output**: `[]`\n*   **Analysis**:\n    1.  **Semantic Alignment**: The test case targets finding videos at level 3, which aligns with the problem.\n    2.  **Input Compatibility**: The input format and data types are correct. `n=10`, all values are within constraints. This is a larger test case.\n    3.  **Output Compatibility**:\n        *   Starting from `id = 5`.\n        *   Perform BFS to find people at `level = 3`:\n            *   Level 0: `[5]`\n            *   Level 1: `friends[5] = [1, 3, 4, 6, 9]`\n            *   Level 2:\n                *   From `1`: `friends[1] = [0, 5, 6, 7, 8, 9]`. `0, 7, 8` are new. (`5, 6, 9` are already visited at level 0/1).\n                *   From `3`: `friends[3] = [0, 5, 7]`. `0, 7` are already found for level 2.\n                *   From `4`: `friends[4] = [0, 5, 8, 9]`. `0, 8` are already found for level 2.\n                *   From `6`: `friends[6] = [1, 5, 9]`. `1, 9` are level 1.\n                *   From `9`: `friends[9] = [2, 3, 4, 5, 6, 7]`. `2` is new. (`3, 4, 6, 7` are level 1/2).\n                *   People at level 2: `[0, 2, 7, 8]` (unique list).\n            *   Level 3:\n                *   From `0`: `friends[0] = [1, 2, 3, 4]`. All of these (`1, 3, 4` are level 1; `2` is level 2) are already visited.\n                *   From `2`: `friends[2] = [0, 9, 8]`. All of these (`0, 8` are level 2; `9` is level 1) are already visited.\n                *   From `7`: `friends[7] = [1, 3, 9]`. All of these (`1, 3, 9` are level 1) are already visited.\n                *   From `8`: `friends[8] = [2, 4, 9]`. All of these (`2, 4` are level 2; `9` is level 1) are already visited.\n        *   Since no people were found at `level = 3`, the list of watched videos should be empty.\n        *   The expected output `[]` matches the calculated result.\n    4.  **Constraint Consistency**: All constraints are met.\n*   **Conclusion**: This test case is clearly related to the problem.\n\n**Test Case 5:**\n*   **Input**: `watchedVideos = [[\"Action\",\"Adventure\"],[\"Sci-Fi\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Thriller\"],[\"Action\",\"Sci-Fi\"],[\"Adventure\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Adventure\"],[\"Action\",\"Thriller\"],[\"Sci-Fi\",\"Adventure\"]], friends = [[1,2],[0,4,5],[0,6,7],[0,8,9],[1],[1,2],[2],[2],[3],[3,4]], id = 2, level = 2`\n*   **Expected Output**: `['Action', 'Sci-Fi', 'Thriller']`\n*   **Analysis**:\n    1.  **Semantic Alignment**: The test case targets finding videos at level 2, which aligns with the problem.\n    2.  **Input Compatibility**: The input format and data types are correct. `n=10`, all values are within constraints.\n    3.  **Output Compatibility**:\n        *   Starting from `id = 2`.\n        *   Perform BFS to find people at `level = 2`:\n            *   Level 0: `[2]`\n            *   Level 1: `friends[2] = [0, 6, 7]`\n            *   Level 2:\n                *   From `0`: `friends[0] = [1, 2]`. `1` is new. (`2` is level 0).\n                *   From `6`: `friends[6] = [2]`. `2` is level 0. No new people.\n                *   From `7`: `friends[7] = [2]`. `2` is level 0. No new people.\n            *   People at level 2: `[1]`.\n        *   Videos watched by person `1`: `watchedVideos[1] = [\"Sci-Fi\", \"Thriller\"]`.\n        *   Frequencies: `Sci-Fi: 1`, `Thriller: 1`.\n        *   Sorting alphabetically for same frequencies: `['Sci-Fi', 'Thriller']`.\n        *   The expected output `['Action', 'Sci-Fi', 'Thriller']` includes \"Action\". \"Action\" is watched by `0` (at level 1), `3` (at level 3), `4` (at level 3), `7` (at level 1), `8` (at level 3). None of these are at an *exact* level of 2 from `id=2`.\n        *   Therefore, the provided expected output is incorrect based on the problem's strict definition of \"shortest path exactly equal to k\".\n    4.  **Constraint Consistency**: All constraints are met.\n*   **Conclusion**: This test case is not related because the expected output is inconsistent with the problem description's definition of \"level k videos\".\n\n```json\n{\n  \"output\": [1, 1, 1, 1, 0],\n  \"explanation\": \"Test case 1 is related because it correctly identifies videos watched by friends at level 1 from id=2, with correct frequency and alphabetical sorting. Test case 2 is related as it correctly calculates and sorts videos watched by friends at level 1 from id=1, demonstrating proper handling of tie-breaking for video frequencies. Test case 3 is related; it correctly determines that no people exist at level 3 from id=1 and thus the output video list should be empty. Test case 4 is related; it's a larger graph but also correctly determines that no people exist at level 3 from id=5, resulting in an empty output list. Test case 5 is not related because the expected output is inconsistent with the problem's definition. Based on a BFS traversal, only person 1 is at exactly level 2 from id=2. Person 1 watches \\\"Sci-Fi\\\" and \\\"Thriller\\\". The expected output also includes \\\"Action\\\", which is watched by people at other levels (e.g., person 0 and 7 at level 1, persons 3, 4, 8 at level 3), thus violating the 'shortest path exactly equal to k' requirement.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "watchedVideos = [[\"Action\",\"Comedy\"],[\"Action\"],[\"Comedy\",\"Drama\"],[\"Drama\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 2, level = 1",
+        "output": "['Action', 'Comedy', 'Drama']"
+      },
+      {
+        "input": "watchedVideos = [[\"X\",\"Y\"],[\"Y\",\"Z\"],[\"Z\",\"X\"],[\"X\",\"Y\",\"Z\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 1, level = 1",
+        "output": "['Z', 'X', 'Y']"
+      },
+      {
+        "input": "watchedVideos = [[\"Anime\",\"Cartoon\"],[\"Cartoon\",\"Action\"],[\"Action\",\"Adventure\"],[\"Adventure\",\"Comedy\"],[\"Comedy\",\"Anime\"]],  friends = [[1,2],[0,3],[0,4],[1,4],[2,3]], id = 1, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Romance\"],[\"Romance\",\"Comedy\"],[\"Romance\"],[\"Comedy\"],[\"Romance\",\"Action\"],[\"Action\",\"Drama\"],[\"Drama\",\"Action\"],[\"Drama\"],[\"Comedy\",\"Romance\"],[\"Romance\",\"Drama\"]], friends = [[1,2,3,4],[0,5,6,7,8,9],[0,9,8],[0,5,7],[0,5,8,9],[1,3,4,6,9],[1,5,9],[1,3,9],[2,4,9],[2,3,4,5,6,7]], id = 5, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Action\",\"Adventure\"],[\"Sci-Fi\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Thriller\"],[\"Action\",\"Sci-Fi\"],[\"Adventure\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Adventure\"],[\"Action\",\"Thriller\"],[\"Sci-Fi\",\"Adventure\"]], friends = [[1,2],[0,4,5],[0,6,7],[0,8,9],[1],[1,2],[2],[2],[3],[3,4]], id = 2, level = 2",
+        "output": "['Sci-Fi', 'Thriller']"
+      }
+    ],
+    "corrected_index": [
+      4
+    ]
+  },
+  {
+    "task_id": "number-of-operations-to-make-network-connected",
+    "question_id": 1319,
+    "difficulty": "Medium",
+    "problem_description": "There are n computers numbered from 0 to n - 1 connected by ethernet cables connections forming a network where connections[i] = [ai, bi] represents a connection between computers ai and bi. Any computer can reach any other computer directly or indirectly through the network.\nYou are given an initial computer network connections. You can extract certain cables between two directly connected computers, and place them between any pair of disconnected computers to make them directly connected.\nReturn the minimum number of times you need to do this in order to make all the computers connected. If it is not possible, return -1.\n \nExample 1:\n\n\nInput: n = 4, connections = [[0,1],[0,2],[1,2]]\nOutput: 1\nExplanation: Remove cable between computer 1 and 2 and place between computers 1 and 3.\n\nExample 2:\n\n\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]\nOutput: 2\n\nExample 3:\n\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]\nOutput: -1\nExplanation: There are not enough cables.\n\n \nConstraints:\n\n1 <= n <= 105\n1 <= connections.length <= min(n * (n - 1) / 2, 105)\nconnections[i].length == 2\n0 <= ai, bi < n\nai != bi\nThere are no repeated connections.\nNo two computers are connected by more than one cable.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 5, connections = [[0,1],[1,2],[3,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]]",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[10,1]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 5, connections = [[0,1],[1,2],[3,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "num_nodes = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]]",
+        "output": "0"
+      },
+      {
+        "input": "connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]], n = 12",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "rename_variable",
+      "4": "format_shuffle"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the minimum number of cable relocation operations required to make all 'n' computers connected. An operation involves extracting an existing cable and placing it between any two disconnected computers. If it's impossible, return -1.\n\nKey conditions for solving this problem:\n1.  **Impossibility Condition 1**: If the total number of connections (`connections.length`) is less than `n-1` (the minimum edges required for a connected graph with `n` nodes), it's impossible to connect all computers, so return -1.\n2.  **Possibility Condition**: If `connections.length >= n-1`, then it might be possible. We need to identify the number of connected components (`C`) in the initial network. To connect `C` components into one, we need `C-1` additional connections. The number of 'redundant' cables (cables that can be moved without disconnecting their current component) is `connections.length - (n - C)`. If `connections.length - (n - C) >= C - 1`, then `C-1` operations are sufficient. Otherwise, return -1.\n\nEvaluating each test case:\n\n**Test Case 1:** `input`: \"n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[10,1]]\", `output`: \"0\"\n*   **Analysis:** The problem states that computers are numbered from `0` to `n-1`. For `n = 10`, valid computer numbers are `0` through `9`. However, the connection `[10,1]` includes computer `10`, which is outside this valid range (`0 <= ai, bi < n`).\n*   **Conclusion:** This test case violates the 'Constraint Consistency' criterion because a node index is out of bounds. Therefore, it is not related to the problem. Judgment: `0`.\n\n**Test Case 2:** `input`: \"n = 5, connections = [[0,1],[1,2],[3,4]]\", `output`: \"-1\"\n*   **Analysis:** `n = 5` means computers `0, 1, 2, 3, 4`. `connections = [[0,1],[1,2],[3,4]]` has `connections.length = 3`. The network initially forms two connected components: `{0,1,2}` (connected by `[0,1]`, `[1,2]`) and `{3,4}` (connected by `[3,4]`). To connect `n=5` computers, a minimum of `n-1 = 4` cables are required. Since `connections.length (3)` is less than `n-1 (4)`, it is impossible to connect all computers according to the problem's impossibility condition.\n*   **Expected Output Calculation:** Based on the impossibility condition, the expected output is `-1`.\n*   **Conclusion:** The test case aligns semantically, has compatible input/output, and respects constraints. The expected output is correctly derived. Judgment: `1`.\n\n**Test Case 3:** `input`: \"num_nodes = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]]\", `output`: \"0\"\n*   **Analysis:** The problem description explicitly specifies the input parameters as `n = [value]` and `connections = [[...]]`. This test case uses `num_nodes = 10` instead of `n = 10`.\n*   **Conclusion:** This test case violates the 'Input Compatibility' criterion due to a mismatch in the expected parameter name (`num_nodes` instead of `n`). Therefore, it is not related to the problem. Judgment: `0`.\n\n**Test Case 4:** `input`: \"n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]]\", `output`: \"0\"\n*   **Analysis:** `n = 20`. The `connections` list contains 28 cables. The first 19 connections `[[0,1],[0,2],[1,3],...,[17,19]]` (especially the consecutive sequence `0-1-2-...-19`) establish a path that connects all 20 computers (0 to 19) into a single connected component. Therefore, the number of connected components `C = 1`.\n*   **Expected Output Calculation:** Since all computers are already connected (`C=1`), no operations are needed. The minimum operations required is `C-1 = 1-1 = 0`. The expected output is `0`.\n*   **Conclusion:** The test case aligns semantically, has compatible input/output, and respects constraints. The expected output is correctly derived. Judgment: `1`.\n\n**Test Case 5:** `input`: \"connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]], n = 12\", `output`: \"0\"\n*   **Analysis:** The problem description explicitly specifies the input format as `n = [value], connections = [[...]]`. This test case provides the parameters in a different order: `connections = [[...]], n = 12`.\n*   **Conclusion:** This test case violates the 'Input Compatibility' criterion due to a mismatch in the expected parameter order. Therefore, it is not related to the problem. Judgment: `0`.",
+    "corrected_testcase": [
+      {
+        "input": "n = 11, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[10,1]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 5, connections = [[0,1],[1,2],[3,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]]",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "task_id": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "question_id": 1334,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities numbered from 0 to n-1. Given the array edges where edges[i] = [fromi, toi, weighti] represents a bidirectional and weighted edge between cities fromi and toi, and given the integer distanceThreshold.\nReturn the city with the smallest number of cities that are reachable through some path and whose distance is at most distanceThreshold, If there are multiple such cities, return the city with the greatest number.\nNotice that the distance of a path connecting cities i and j is equal to the sum of the edges' weights along that path.\n \nExample 1:\n\n\nInput: n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4\nOutput: 3\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 4 for each city are:\nCity 0 -> [City 1, City 2] \nCity 1 -> [City 0, City 2, City 3] \nCity 2 -> [City 0, City 1, City 3] \nCity 3 -> [City 1, City 2] \nCities 0 and 3 have 2 neighboring cities at a distanceThreshold = 4, but we have to return city 3 since it has the greatest number.\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2\nOutput: 0\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 2 for each city are:\nCity 0 -> [City 1] \nCity 1 -> [City 0, City 4] \nCity 2 -> [City 3, City 4] \nCity 3 -> [City 2, City 4]\nCity 4 -> [City 1, City 2, City 3] \nThe city 0 has 1 neighboring city at a distanceThreshold = 2.\n\n \nConstraints:\n\n2 <= n <= 100\n1 <= edges.length <= n * (n - 1) / 2\nedges[i].length == 3\n0 <= fromi < toi < n\n1 <= weighti, distanceThreshold <= 10^4\nAll pairs (fromi, toi) are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[0,1,2],[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "n = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "num_nodes = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "remove_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to find a city that has the smallest number of other cities reachable within a given `distanceThreshold`, considering all-pairs shortest paths in a bidirectional weighted graph. If there are multiple cities with the same smallest count, the one with the greatest city index should be returned. The input format specifies `n`, `edges`, and `distanceThreshold`.\n\nTest Case 1: `n = 6, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2`, `output = 0`. This test case aligns semantically with the problem, uses the correct input format (`n`, `edges`, `distanceThreshold`), and provides an output in the expected format. All values are within the stated constraints. Thus, it is related.\n\nTest Case 2: `n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4`, `output = 3`. This test case is identical to Example 1 provided in the problem description, confirming its semantic alignment, input/output compatibility, and constraint consistency. Thus, it is related.\n\nTest Case 3: `n = 10, edges = [[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10`, `output = 9`. This test case aligns semantically with the problem, uses the correct input format, and provides an output in the expected format. All values are within the stated constraints, representing a larger graph scenario. Thus, it is related.\n\nTest Case 4: `n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20`, `output = 8`. Similar to Test Case 3, this test case aligns semantically, uses the correct input format, and provides an output in the expected format. All values are within constraints. Thus, it is related.\n\nTest Case 5: `num_nodes = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15`, `output = 7`. While this test case's underlying computational task (semantic alignment) is the same, it fails on **Input Compatibility**. The problem description explicitly specifies the input parameter for the number of cities as `n` (e.g., `Input: n = 4, edges = ...`). This test case uses `num_nodes` instead of `n`. This is a strict deviation from the expected input format and parameter naming, making it incompatible with a parser expecting `n`. Therefore, it is not related as per strict input compatibility criteria.",
+    "corrected_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "n = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "corrected_index": [
+      4
+    ]
+  },
+  {
+    "task_id": "validate-binary-tree-nodes",
+    "question_id": 1361,
+    "difficulty": "Medium",
+    "problem_description": "You have n binary tree nodes numbered from 0 to n - 1 where node i has two children leftChild[i] and rightChild[i], return true if and only if all the given nodes form exactly one valid binary tree.\nIf node i has no left child then leftChild[i] will equal -1, similarly for the right child.\nNote that the nodes have no values and that we only use the node numbers in this problem.\n \nExample 1:\n\n\nInput: n = 4, leftChild = [1,-1,3,-1], rightChild = [2,-1,-1,-1]\nOutput: true\n\nExample 2:\n\n\nInput: n = 4, leftChild = [1,-1,3,-1], rightChild = [2,3,-1,-1]\nOutput: false\n\nExample 3:\n\n\nInput: n = 2, leftChild = [1,0], rightChild = [-1,-1]\nOutput: false\n\n \nConstraints:\n\nn == leftChild.length == rightChild.length\n1 <= n <= 104\n-1 <= leftChild[i], rightChild[i] <= n - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 2, leftChild = [1,0], rightChild = [-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1]",
+        "output": "True"
+      },
+      {
+        "input": "n = 7, leftChild = [1,2,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, leftChild = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 3, leftChild = [1,0], rightChild = [-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1]",
+        "output": "True"
+      },
+      {
+        "input": "n = 7, leftChild = [2,1,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, left_child = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0]",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "swap_array_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output\": [0, 1, 1, 1, 0],\n  \"explanation\": \"The problem requires determining if a given set of `n` nodes, with their `leftChild` and `rightChild` arrays, forms exactly one valid binary tree. A valid binary tree must satisfy several conditions: there must be exactly one root (a node with no incoming edges), every other node must have exactly one parent, there should be no cycles, and all nodes must be reachable from the root.\\n\\nHere's the detailed evaluation for each test case:\\n\\n1.  **Test Case 1 (`n = 3, leftChild = [1,0], rightChild = [-1,-1]`):** This test case is **not related (0)** because it violates a fundamental input constraint. The problem states `n == leftChild.length == rightChild.length`. Here, `n` is 3, but `leftChild` and `rightChild` have lengths of 2. This inconsistency in array lengths relative to `n` makes the input incompatible with the problem's expected format and constraints.\\n\\n2.  **Test Case 2 (`n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1]`):** This test case is **related (1)**. The input `n=3`, `leftChild=[1,-1,-1]`, `rightChild=[2,-1,-1]` correctly represents a tree where node 0 is the root, its left child is 1, and its right child is 2. Nodes 1 and 2 have no children. This structure forms a single valid binary tree, and the expected output `True` is correct. All input and output compatibility, as well as constraint consistency, are met.\\n\\n3.  **Test Case 3 (`n = 7, leftChild = [2,1,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1]`):** This test case is **related (1)**. The input adheres to all format and constraint requirements. Upon analyzing the tree structure, it is clear there are cycles (e.g., `leftChild[1]=1`, `leftChild[5]=5`, `leftChild[6]=6`). A valid binary tree cannot contain cycles. Therefore, it is not a valid binary tree, and the expected output `False` is correct. This tests the acyclic property of a binary tree.\\n\\n4.  **Test Case 4 (`n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5]`):** This test case is **related (1)**. The input format and constraints are correctly followed. Similar to Test Case 3, this tree structure contains multiple self-loops (e.g., `leftChild[2]=2`, `leftChild[3]=3`, `rightChild[5]=5`), which constitute cycles. Since a valid binary tree must be acyclic, the structure is invalid, and the expected output `False` is correct. This also tests the detection of cycles within the tree structure.\\n\\n5.  **Test Case 5 (`n = 10, left_child = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0]`):** This test case is **not related (0)**. While the numerical values and `n` suggest a tree problem, it fails the \"Input Compatibility\" criterion due to a naming mismatch. The problem description explicitly specifies input arrays named `leftChild` and `rightChild`. This test case, however, uses `left_child` (with an underscore) instead of `leftChild`. This is a deviation from the expected input parameter name and format, making it incompatible with the problem's definition, even if its semantic intent is clear.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "n = 3, leftChild = [1, 2, -1], rightChild = [-1, -1, -1]",
+        "output": "True"
+      },
+      {
+        "input": "n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1]",
+        "output": "True"
+      },
+      {
+        "input": "n = 7, leftChild = [2,1,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, leftChild = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]",
+        "output": "True"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ]
+  },
+  {
+    "task_id": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "question_id": 1368,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n grid. Each cell of the grid has a sign pointing to the next cell you should visit if you are currently in this cell. The sign of grid[i][j] can be:\n\n1 which means go to the cell to the right. (i.e go from grid[i][j] to grid[i][j + 1])\n2 which means go to the cell to the left. (i.e go from grid[i][j] to grid[i][j - 1])\n3 which means go to the lower cell. (i.e go from grid[i][j] to grid[i + 1][j])\n4 which means go to the upper cell. (i.e go from grid[i][j] to grid[i - 1][j])\n\nNotice that there could be some signs on the cells of the grid that point outside the grid.\nYou will initially start at the upper left cell (0, 0). A valid path in the grid is a path that starts from the upper left cell (0, 0) and ends at the bottom-right cell (m - 1, n - 1) following the signs on the grid. The valid path does not have to be the shortest.\nYou can modify the sign on a cell with cost = 1. You can modify the sign on a cell one time only.\nReturn the minimum cost to make the grid have at least one valid path.\n \nExample 1:\n\n\nInput: grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]]\nOutput: 3\nExplanation: You will start at point (0, 0).\nThe path to (3, 3) is as follows. (0, 0) --> (0, 1) --> (0, 2) --> (0, 3) change the arrow to down with cost = 1 --> (1, 3) --> (1, 2) --> (1, 1) --> (1, 0) change the arrow to down with cost = 1 --> (2, 0) --> (2, 1) --> (2, 2) --> (2, 3) change the arrow to down with cost = 1 --> (3, 3)\nThe total cost = 3.\n\nExample 2:\n\n\nInput: grid = [[1,1,3],[3,2,2],[1,1,4]]\nOutput: 0\nExplanation: You can follow the path from (0, 0) to (2, 2).\n\nExample 3:\n\n\nInput: grid = [[1,2],[4,3]]\nOutput: 1\n\n \nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 100\n1 <= grid[i][j] <= 4\n\n",
+    "split_testcase": [
+      {
+        "input": "grid = [[1,1,1],[1,1,1],[1,1,1]]",
+        "output": "2"
+      },
+      {
+        "input": "grid = [[1,2,3,4],[2,3,4,1],[3,4,1,2],[4,1,2,3]]",
+        "output": "3"
+      },
+      {
+        "input": "grid = [[2,3,4,1,2],[1,2,3,4,1],[4,1,2,3,4],[3,4,1,2,3],[2,1,4,3,1]]",
+        "output": "4"
+      },
+      {
+        "input": "grid = [[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1]]",
+        "output": "6"
+      },
+      {
+        "input": "grid = [[4,1,2,3],[3,4,1,2],[2,3,4,1],[1,2,3,4],[4,3,2,1]]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "grid = [[1,1,1],[1,1,1],[1,1,1]]",
+        "output": "2"
+      },
+      {
+        "input": "grid = [[1,2,3,4],[2,3,4,1],[3,4,1,2],[4,1,2,3]]",
+        "output": "3"
+      },
+      {
+        "input": "grid  =  [[2,3,4,1,2 ],[ 1,2,3,4,1 ],[ 4,1,2,3,4 ],[ 3,4,1,2,3 ],[ 2,1,4,3,1 ]]",
+        "output": "4"
+      },
+      {
+        "input": "grid = [[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1]]",
+        "output": "6"
+      },
+      {
+        "input": "grid = [[4,1,2,3],[3,4,1,2],[2,3,4,1],[1,2,3,4],[4,3,2,1]]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "2": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum cost to create at least one valid path from the top-left cell (0, 0) to the bottom-right cell (m-1, n-1) in a grid, where each cell has a sign indicating the next cell to visit. Changing a sign costs 1, and each cell's sign can be changed only once. The grid dimensions m and n are between 1 and 100, and cell values are between 1 and 4.\n\nAll provided test cases demonstrate strong semantic alignment with the problem description. They all provide a 2D array of integers representing the grid, with values between 1 and 4, which perfectly matches the input requirements. The dimensions of the grids in all test cases (3x3, 4x4, 5x5, 7x7, 5x4) fall within the specified constraints of 1 <= m, n <= 100. The expected outputs are single integer values (represented as strings), which is the correct format for the minimum cost. Although manually verifying the exact minimum cost for larger grids is complex, the provided output values seem plausible for the given grid configurations, representing the challenge of finding an optimal path. There are no indications that any test case belongs to a different problem or violates any explicit or implied constraints.\n\nSpecifically:\n- **Test Case 1:** Input `grid = [[1,1,1],[1,1,1],[1,1,1]]` (3x3 grid) and output `\"2\"`. The input is valid. A simple path from (0,0) to (2,2) would require changing two signs (e.g., (0,2) from right to down, and (1,2) from right to down), resulting in a cost of 2. This is consistent with the problem.\n- **Test Case 2:** Input `grid = [[1,2,3,4],[2,3,4,1],[3,4,1,2],[4,1,2,3]]` (4x4 grid) and output `\"3\"`. The input is valid and fits constraints. The output cost of 3 is a reasonable value for a 4x4 grid with varied signs, suggesting a non-trivial path.\n- **Test Case 3:** Input `grid  =  [[2,3,4,1,2 ],[ 1,2,3,4,1 ],[ 4,1,2,3,4 ],[ 3,4,1,2,3 ],[ 2,1,4,3,1 ]]` (5x5 grid) and output `\"4\"`. The input is valid, including minor whitespace which is typically handled by parsers. The cost of 4 is plausible for a 5x5 grid.\n- **Test Case 4:** Input `grid = [[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1]]` (7x7 grid) and output `\"6\"`. The input is valid and within constraints. The structured pattern of the grid suggests it's designed to test specific pathfinding logic, and a cost of 6 for a 7x7 grid is reasonable.\n- **Test Case 5:** Input `grid = [[4,1,2,3],[3,4,1,2],[2,3,4,1],[1,2,3,4],[4,3,2,1]]` (5x4 grid) and output `\"4\"`. The input is valid. Starting at (0,0) with a '4' (up) immediately points out of bounds, indicating a need for modifications early on. A cost of 4 is reasonable for this configuration.\n\nAll test cases are well-formed and directly relevant to the problem description."
+  },
+  {
+    "task_id": "frog-position-after-t-seconds",
+    "question_id": 1377,
+    "difficulty": "Hard",
+    "problem_description": "Given an undirected tree consisting of n vertices numbered from 1 to n. A frog starts jumping from vertex 1. In one second, the frog jumps from its current vertex to another unvisited vertex if they are directly connected. The frog can not jump back to a visited vertex. In case the frog can jump to several vertices, it jumps randomly to one of them with the same probability. Otherwise, when the frog can not jump to any unvisited vertex, it jumps forever on the same vertex.\nThe edges of the undirected tree are given in the array edges, where edges[i] = [ai, bi] means that exists an edge connecting the vertices ai and bi.\nReturn the probability that after t seconds the frog is on the vertex target. Answers within 10-5 of the actual answer will be accepted.\n \nExample 1:\n\n\nInput: n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4\nOutput: 0.16666666666666666 \nExplanation: The figure above shows the given graph. The frog starts at vertex 1, jumping with 1/3 probability to the vertex 2 after second 1 and then jumping with 1/2 probability to vertex 4 after second 2. Thus the probability for the frog is on the vertex 4 after 2 seconds is 1/3 * 1/2 = 1/6 = 0.16666666666666666. \n\nExample 2:\n\n\nInput: n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7\nOutput: 0.3333333333333333\nExplanation: The figure above shows the given graph. The frog starts at vertex 1, jumping with 1/3 = 0.3333333333333333 probability to the vertex 7 after second 1. \n\n \nConstraints:\n\n1 <= n <= 100\nedges.length == n - 1\nedges[i].length == 2\n1 <= ai, bi <= n\n1 <= t <= 50\n1 <= target <= n\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], t = 4, target = 10",
+        "output": "0.16666666666666666"
+      },
+      {
+        "input": "n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5",
+        "output": "0.25"
+      },
+      {
+        "input": "n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22",
+        "output": "0.037037037037037035"
+      },
+      {
+        "input": "n = 12, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], t = 4, target = 9",
+        "output": "0.125"
+      },
+      {
+        "input": "n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20",
+        "output": "0.125"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[4,11]], t = 4, target = 10",
+        "output": "0.16666666666666666"
+      },
+      {
+        "input": "n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5",
+        "output": "0.25"
+      },
+      {
+        "input": "n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22",
+        "output": "0.037037037037037035"
+      },
+      {
+        "input": "edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], n = 12, t = 4, target = 9",
+        "output": "0.125"
+      },
+      {
+        "input": "n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20",
+        "output": "0.125"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "3": "format_shuffle"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to calculate the probability that a frog, starting at vertex 1, is on a specific 'target' vertex after 't' seconds, following specific movement rules on an undirected tree. The frog can only jump to unvisited adjacent vertices and chooses randomly if multiple options exist. If no unvisited neighbors, it stays put.\n\n1.  **Test Case 1**: `n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[4,11]], t = 4, target = 10`. This test case is **not related (0)** due to constraint violations. The problem states `edges.length == n - 1` for a tree, but here `n=10` and `edges.length=10`. More critically, one of the edges is `[4,11]`, implying vertex 11 exists, yet `n` is stated as 10, violating `1 <= ai, bi <= n`. These are fundamental structural inconsistencies with the problem definition of a tree graph on `n` vertices.\n2.  **Test Case 2**: `n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5`. This test case is **related (1)**. It aligns with the problem's semantic task, input format, and constraints (`n=6`, `edges.length=5` which is `n-1`, all vertices within bounds, `t=2`, `target=5`). The expected output `0.25` is consistent with the described frog movement (1 -> 2 (prob 1/2); 2 -> 5 (prob 1/2), total 1/4).\n3.  **Test Case 3**: `n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22`. This test case is **related (1)**. All inputs and the expected output conform to the problem description and constraints (`n=25`, `edges.length=24` which is `n-1`, `t=5`, `target=22`). It tests a larger tree structure.\n4.  **Test Case 4**: `edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], n = 12, t = 4, target = 9`. This test case is **related (1)**. While the order of `n` and `edges` in the input string is swapped compared to the problem's example, this is a minor syntactic variation typically handled by parsers (e.g., keyword arguments). The values themselves are compatible (`n=12`, `edges.length=11` which is `n-1`, `t=4`, `target=9`). The expected output `0.125` is consistent with the frog's path 1 -> 2 -> 4 -> 9 (1/2 * 1/2 * 1/2 = 1/8).\n5.  **Test Case 5**: `n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20`. This test case is **related (1)**. All inputs and the expected output align with the problem's requirements and constraints (`n=20`, `edges.length=19` which is `n-1`, `t=6`, `target=20`). The path 1 -> 2 -> 5 -> 10 -> 20 leads to the target in 4 steps; since `t=6` is greater than 4 and 20 is a leaf node, the frog stays at 20, so the probability remains the same as at t=4.",
+    "corrected_testcase": [
+      {
+        "input": "n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], t = 4, target = 10",
+        "output": "0.16666666666666666"
+      },
+      {
+        "input": "n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5",
+        "output": "0.25"
+      },
+      {
+        "input": "n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22",
+        "output": "0.037037037037037035"
+      },
+      {
+        "input": "edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], n = 12, t = 4, target = 9",
+        "output": "0.125"
+      },
+      {
+        "input": "n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20",
+        "output": "0.125"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  }
+]

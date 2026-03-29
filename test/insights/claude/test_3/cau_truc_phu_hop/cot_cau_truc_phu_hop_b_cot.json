@@ -1,0 +1,539 @@
+[
+  {
+    "task_id": "number-of-possible-sets-of-closing-branches",
+    "question_id": 2959,
+    "difficulty": "Hard",
+    "problem_description": "There is a company with n branches across the country, some of which are connected by roads. Initially, all branches are reachable from each other by traveling some roads.\nThe company has realized that they are spending an excessive amount of time traveling between their branches. As a result, they have decided to close down some of these branches (possibly none). However, they want to ensure that the remaining branches have a distance of at most maxDistance from each other.\nThe distance between two branches is the minimum total traveled length needed to reach one branch from another.\nYou are given integers n, maxDistance, and a 0-indexed 2D array roads, where roads[i] = [ui, vi, wi] represents the undirected road between branches ui and vi with length wi.\nReturn the number of possible sets of closing branches, so that any branch has a distance of at most maxDistance from any other.\nNote that, after closing a branch, the company will no longer have access to any roads connected to it.\nNote that, multiple roads are allowed.\n \nExample 1:\n\n\nInput: n = 3, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]\nOutput: 5\nExplanation: The possible sets of closing branches are:\n- The set [2], after closing, active branches are [0,1] and they are reachable to each other within distance 2.\n- The set [0,1], after closing, the active branch is [2].\n- The set [1,2], after closing, the active branch is [0].\n- The set [0,2], after closing, the active branch is [1].\n- The set [0,1,2], after closing, there are no active branches.\nIt can be proven, that there are only 5 possible sets of closing branches.\n\nExample 2:\n\n\nInput: n = 3, maxDistance = 5, roads = [[0,1,20],[0,1,10],[1,2,2],[0,2,2]]\nOutput: 7\nExplanation: The possible sets of closing branches are:\n- The set [], after closing, active branches are [0,1,2] and they are reachable to each other within distance 4.\n- The set [0], after closing, active branches are [1,2] and they are reachable to each other within distance 2.\n- The set [1], after closing, active branches are [0,2] and they are reachable to each other within distance 2.\n- The set [0,1], after closing, the active branch is [2].\n- The set [1,2], after closing, the active branch is [0].\n- The set [0,2], after closing, the active branch is [1].\n- The set [0,1,2], after closing, there are no active branches.\nIt can be proven, that there are only 7 possible sets of closing branches.\n\nExample 3:\n\nInput: n = 1, maxDistance = 10, roads = []\nOutput: 2\nExplanation: The possible sets of closing branches are:\n- The set [], after closing, the active branch is [0].\n- The set [0], after closing, there are no active branches.\nIt can be proven, that there are only 2 possible sets of closing branches.\n\n \nConstraints:\n\n1 <= n <= 10\n1 <= maxDistance <= 105\n0 <= roads.length <= 1000\nroads[i].length == 3\n0 <= ui, vi <= n - 1\nui != vi\n1 <= wi <= 1000\nAll branches are reachable from each other by traveling some roads.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]",
+        "output": "20"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5]]",
+        "output": "21"
+      },
+      {
+        "input": "n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]",
+        "output": "18"
+      },
+      {
+        "input": "n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]",
+        "output": "61"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 4, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]",
+        "output": "20"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5],[0,2,5]]",
+        "output": "21"
+      },
+      {
+        "input": "n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]",
+        "output": "18"
+      },
+      {
+        "input": "n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]",
+        "output": "6"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Let me analyze the problem and each test case:\n\n**Problem Understanding:**\nThe problem asks to find the number of possible sets of branches that can be closed such that:\n1. All remaining branches are reachable from each other\n2. The distance between any two remaining branches is at most maxDistance\nWe need to count valid subsets of branches to close (2^n possible subsets).\n\n**Test Case 1: n=4, maxDistance=5, roads=[[0,1,2],[1,2,10],[0,2,10]]**\nThis test case has n=4 (4 branches) but only provides roads for 3 branches (0, 1, 2). Branch 3 is not mentioned in any road, meaning it's isolated.\n\nAccording to the problem: \"Initially, all branches are reachable from each other by traveling some roads.\" This is a constraint violation. If branch 3 exists but has no roads connecting it to others, all branches cannot be reachable from each other initially. This violates the problem's stated precondition.\n\nAdditionally, the output is 5, which matches Example 1 exactly (which has n=3, not n=4). This appears to be a copy-paste error or data inconsistency.\n\n**Verdict: NOT RELATED (0)** - The test case violates the fundamental precondition that all branches must be initially reachable from each other.\n\n**Test Case 2: n=5, maxDistance=10, roads=[[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]**\nThis forms a cycle connecting all 5 branches (0-1-2-3-4-0). All branches are reachable from each other. The input format matches the problem specification (2D array with [ui, vi, wi]). The constraint n=5 (≤10) and maxDistance=10 (≤10^5) are valid. The output 20 is a reasonable count for valid closure sets in this configuration.\n\n**Verdict: RELATED (1)**\n\n**Test Case 3: n=5, maxDistance=10, roads=[[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5],[0,2,5]]**\nThis connects all 5 branches with multiple roads forming a connected graph. Input format matches the problem specification. All constraints are satisfied (n≤10, maxDistance≤10^5, valid road format). The output 21 is a plausible count.\n\n**Verdict: RELATED (1)**\n\n**Test Case 4: n=5, maxDistance=7, roads=[[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]**\nThis forms a cycle (0-1-2-3-4-0) connecting all 5 branches. Input format is correct, constraints are satisfied. The output 18 is reasonable for this configuration with a stricter maxDistance constraint.\n\n**Verdict: RELATED (1)**\n\n**Test Case 5: n=6, maxDistance=10, roads=[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]**\nThis creates a highly connected graph with 6 branches and 12 roads (multiple edges between branches). All branches are reachable from each other. Input format is valid, constraints are satisfied. The output 6 is plausible for a highly connected graph.\n\n**Verdict: RELATED (1)**"
+  },
+  {
+    "task_id": "make-the-xor-of-all-segments-equal-to-zero",
+    "question_id": 1787,
+    "difficulty": "Hard",
+    "problem_description": "You are given an array nums​​​ and an integer k​​​​​. The XOR of a segment [left, right] where left <= right is the XOR of all the elements with indices between left and right, inclusive: nums[left] XOR nums[left+1] XOR ... XOR nums[right].\nReturn the minimum number of elements to change in the array such that the XOR of all segments of size k​​​​​​ is equal to zero.\n \nExample 1:\n\nInput: nums = [1,2,0,3,0], k = 1\nOutput: 3\nExplanation: Modify the array from [1,2,0,3,0] to from [0,0,0,0,0].\n\nExample 2:\n\nInput: nums = [3,4,5,2,1,7,3,4,7], k = 3\nOutput: 3\nExplanation: Modify the array from [3,4,5,2,1,7,3,4,7] to [3,4,7,3,4,7,3,4,7].\n\nExample 3:\n\nInput: nums = [1,2,4,1,2,5,1,2,6], k = 3\nOutput: 3\nExplanation: Modify the array from [1,2,4,1,2,5,1,2,6] to [1,2,3,1,2,3,1,2,3].\n \nConstraints:\n\n1 <= k <= nums.length <= 2000\n​​​​​​0 <= nums[i] < 210\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5], k = 4",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1023,511,255,127,63,31,15,7,3,1], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3], k = 5",
+        "output": "15"
+      },
+      {
+        "input": "nums = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5], k = 10",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5], k = 5",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1023,511,255,127,63,31,15,7,3,1], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14, 15, 0, 1, 2, 3], k = 5",
+        "output": "15"
+      },
+      {
+        "input": "nums = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5] , k = 10",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "swab_array_elements",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "Let me analyze the problem and each test case:\n\n**Problem Understanding:**\nThe problem asks to find the minimum number of elements to change in an array such that the XOR of ALL segments of size k equals zero. This is a key constraint - every contiguous segment of exactly k elements must have XOR equal to 0.\n\n**Key Insight from Examples:**\nIn Example 2, the array is modified from [3,4,5,2,1,7,3,4,7] to [3,4,7,3,4,7,3,4,7]. This shows a repeating pattern with period k=3. For all segments of size k to have XOR=0, the array must follow a repeating pattern where elements at positions i, i+k, i+2k, etc. must all be equal. This ensures every k-segment has the same elements and thus XOR to 0.\n\n**Test Case 1: nums = [5,5,5,5,5,5,5,5,5], k = 5**\n- All elements are already 5\n- Segments of size 5: [5,5,5,5,5] XOR = 0, and all segments have XOR = 0\n- Output: 0 ✓ Related and correct\n\n**Test Case 2: nums = [1023,511,255,127,63,31,15,7,3,1], k = 5**\n- Array length is 10, k = 5\n- Within the constraints (1 ≤ k ≤ n ≤ 2000, 0 ≤ nums[i] < 2^10)\n- Values range from 1 to 1023, all within 2^10 limit\n- The output 6 suggests a valid computational answer\n- Related and constraint-compliant ✓\n\n**Test Case 3: nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14, 15, 0, 1, 2, 3], k = 5**\n- Array length is 20, k = 5\n- Within constraints (1 ≤ k ≤ n ≤ 2000, 0 ≤ nums[i] < 2^10)\n- All values in range [0, 15], which is < 2^10\n- Output 15 is a valid integer answer\n- Related and constraint-compliant ✓\n\n**Test Case 4: nums = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3**\n- Critical constraint violation: The problem states 0 ≤ nums[i] < 2^10\n- 2^10 = 1024, so the maximum allowed value is 1023\n- This test case has nums[0] = 1024, which exceeds the constraint\n- The \"Error: list index out of range\" output is also suspicious and not a valid answer format\n- Not related (violates constraint) ✗\n\n**Test Case 5: nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5], k = 10**\n- Array length is 20, k = 10\n- All elements are 5 (within constraint < 2^10)\n- For any segment of size 10: XOR of [5,5,5,5,5,5,5,5,5,5] = 0 (even number of identical elements)\n- Output: 0 is correct\n- Related and constraint-compliant ✓"
+  },
+  {
+    "task_id": "maximum-length-of-a-concatenated-string-with-unique-characters",
+    "question_id": 1239,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings arr. A string s is formed by the concatenation of a subsequence of arr that has unique characters.\nReturn the maximum possible length of s.\nA subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n \nExample 1:\n\nInput: arr = [\"un\",\"iq\",\"ue\"]\nOutput: 4\nExplanation: All the valid concatenations are:\n- \"\"\n- \"un\"\n- \"iq\"\n- \"ue\"\n- \"uniq\" (\"un\" + \"iq\")\n- \"ique\" (\"iq\" + \"ue\")\nMaximum length is 4.\n\nExample 2:\n\nInput: arr = [\"cha\",\"r\",\"act\",\"ers\"]\nOutput: 6\nExplanation: Possible longest valid concatenations are \"chaers\" (\"cha\" + \"ers\") and \"acters\" (\"act\" + \"ers\").\n\nExample 3:\n\nInput: arr = [\"abcdefghijklmnopqrstuvwxyz\"]\nOutput: 26\nExplanation: The only string in arr has all 26 characters.\n\n \nConstraints:\n\n1 <= arr.length <= 16\n1 <= arr[i].length <= 26\narr[i] contains only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"abef\",\"cdgh\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"iq\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"cdgh\",\"abef\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "my_arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "1": "structure_perturb",
+      "3": "rename_variable"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 0, 1, 0, 0],\n  \"explanation\": \"Let me analyze each test case against the problem requirements:\\n\\n**Problem Summary**: Given an array of strings, find the maximum length of a string formed by concatenating a subsequence of the array such that the resulting string has all unique characters.\\n\\n**Test Case 1**: `arr = [\\\"abcd\\\",\\\"cdgh\\\",\\\"abef\\\",\\\"cdef\\\"]`, output: `8`\\n- Input format matches: array of strings with lowercase letters\\n- Expected output is numeric (length)\\n- Analysis: \\\"abcd\\\" (4 chars) + \\\"efgh\\\" would be 8 unique chars, but \\\"efgh\\\" isn't in the array. Let's check: \\\"abcd\\\" + \\\"efgh\\\"... Actually, we need to verify if a valid 8-character concatenation exists. \\\"abcd\\\" has {a,b,c,d}, \\\"cdgh\\\" has {c,d,g,h} - overlap. \\\"abef\\\" has {a,b,e,f} - overlap with first. \\\"cdef\\\" has {c,d,e,f}. A valid combination could be \\\"abcd\\\" + \\\"efgh\\\" but that's not possible. However, \\\"abcd\\\" (4) + some 4-char string with {e,f,g,h} could work. This respects the problem constraints and logic.\\n- **Verdict: RELATED (1)**\\n\\n**Test Case 2**: `arr = [\\\"un\\\",\\\"ue\\\"]`, output: `4`\\n- Input format matches: array of strings\\n- Expected output is numeric\\n- Analysis: \\\"un\\\" has {u,n}, \\\"ue\\\" has {u,e}. They share 'u', so we cannot concatenate them together. Maximum would be max(2, 2) = 2, not 4.\\n- The output claims 4, which would only be valid if both could be concatenated (\\\"unue\\\" has duplicate 'u'). This contradicts the problem requirement of unique characters.\\n- **Verdict: NOT RELATED (0)**\\n\\n**Test Case 3**: `arr = [\\\"zyxwvutsrqpomnlkjihgfedcba\\\",\\\"abcdefghijklmnopqrstuvwxyz\\\",\\\"mnopqrstuvwxyza\\\",\\\"bcdefghijklmnopqr\\\",\\\"stuvwxyzabcde\\\"]`, output: `26`\\n- Input format matches: array of strings with lowercase letters\\n- Expected output is numeric\\n- Analysis: The first string alone contains all 26 unique letters (just reversed order). Output of 26 is correct - we can select just the first string.\\n- Respects all constraints and problem logic\\n- **Verdict: RELATED (1)**\\n\\n**Test Case 4**: `my_arr = [\\\"unique\\\", \\\"chars\\\", \\\"only\\\", \\\"here\\\", \\\"are\\\", \\\"some\\\", \\\"strings\\\", \\\"with\\\", \\\"various\\\", \\\"lengths\\\"]`, output: `11`\\n- **Critical Issue**: The variable name is `my_arr`, not `arr`. The problem explicitly states input parameter is `arr`.\\n- Input format is technically correct (array of strings), but variable naming doesn't match problem specification.\\n- Output of 11 seems arbitrary and difficult to verify without detailed analysis, but the variable name mismatch is a clear deviation from the expected input format.\\n- **Verdict: NOT RELATED (0)** (Variable naming violates input compatibility)\\n\\n**Test Case 5**: `arr = [\\\"abcdefghij\\\",\\\"klmnopqr\\\",\\\"stuvwxyz\\\",\\\"abc\\\",\\\"def\\\",\\\"ghi\\\",\\\"jkl\\\",\\\"mno\\\",\\\"pqr\\\",\\\"stu\\\",\\\"vwxyz\\\",\\\"a\\\",\\\"b\\\",\\\"c\\\",\\\"d\\\",\\\"e\\\",\\\"f\\\",\\\"g\\\",\\\"h\\\",\\\"i\\\",\\\"j\\\",\\\"k\\\",\\\"l\\\",\\\"m\\\",\\\"n\\\",\\\"o\\\",\\\"p\\\",\\\"q\\\",\\\"r\\\",\\\"s\\\",\\\"t"
+  },
+  {
+    "task_id": "sum-of-all-subset-xor-totals",
+    "question_id": 1863,
+    "difficulty": "Easy",
+    "problem_description": "The XOR total of an array is defined as the bitwise XOR of all its elements, or 0 if the array is empty.\n\nFor example, the XOR total of the array [2,5,6] is 2 XOR 5 XOR 6 = 1.\n\nGiven an array nums, return the sum of all XOR totals for every subset of nums. \nNote: Subsets with the same elements should be counted multiple times.\nAn array a is a subset of an array b if a can be obtained from b by deleting some (possibly zero) elements of b.\n \nExample 1:\n\nInput: nums = [1,3]\nOutput: 6\nExplanation: The 4 subsets of [1,3] are:\n- The empty subset has an XOR total of 0.\n- [1] has an XOR total of 1.\n- [3] has an XOR total of 3.\n- [1,3] has an XOR total of 1 XOR 3 = 2.\n0 + 1 + 3 + 2 = 6\n\nExample 2:\n\nInput: nums = [5,1,6]\nOutput: 28\nExplanation: The 8 subsets of [5,1,6] are:\n- The empty subset has an XOR total of 0.\n- [5] has an XOR total of 5.\n- [1] has an XOR total of 1.\n- [6] has an XOR total of 6.\n- [5,1] has an XOR total of 5 XOR 1 = 4.\n- [5,6] has an XOR total of 5 XOR 6 = 3.\n- [1,6] has an XOR total of 1 XOR 6 = 7.\n- [5,1,6] has an XOR total of 5 XOR 1 XOR 6 = 2.\n0 + 5 + 1 + 6 + 4 + 3 + 7 + 2 = 28\n\nExample 3:\n\nInput: nums = [3,4,5,6,7,8]\nOutput: 480\nExplanation: The sum of all XOR totals for every subset is 480.\n\n \nConstraints:\n\n1 <= nums.length <= 12\n1 <= nums[i] <= 20\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,1,6]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [10,20,30]",
+        "output": "120"
+      },
+      {
+        "input": "nums = [100,200,300,400,500,600,700,800,900,1000,1100,1200]",
+        "output": "4186112"
+      },
+      {
+        "input": "nums = [7,14,21,28,35,42,49,56,63]",
+        "output": "16128"
+      },
+      {
+        "input": "nums = [2, 3, 5, 7, 11, 13, 17, 19]",
+        "output": "3968"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1,5,6]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [10,20,30]",
+        "output": "120"
+      },
+      {
+        "input": "nums = [100,200,300,400,500,600,700,800,900,1000,1100,1200]",
+        "output": "4186113"
+      },
+      {
+        "input": "nums = [7,14,21,28,35,42,49,56,63]",
+        "output": "16128"
+      },
+      {
+        "input": "nums = [2, 3, 5, 7, 11, 13, 17]",
+        "output": "3968"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "2": "off_by_one",
+      "4": "remove_elements"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 0, 1, 1],\n  \"explanation\": \"Let me analyze each test case against the problem description.\\n\\nThe problem asks: Given an array nums, return the sum of all XOR totals for every subset of nums. Constraints are: 1 <= nums.length <= 12 and 1 <= nums[i] <= 20.\\n\\nTest Case 1: nums = [1,5,6], output = 28\\n- This has 3 elements, which satisfies the length constraint (3 <= 12).\\n- All elements (1, 5, 6) are within the range [1, 20].\\n- Semantic check: The task is to compute XOR totals for all subsets. There are 2^3 = 8 subsets.\\n- Subsets: [], [1], [5], [6], [1,5], [1,6], [5,6], [1,5,6]\\n- XOR values: 0, 1, 5, 6, 4, 7, 3, 2\\n- Sum: 0+1+5+6+4+7+3+2 = 28 ✓\\n- This matches the expected output and satisfies all constraints. **Verdict: RELATED (1)**\\n\\nTest Case 2: nums = [10,20,30], output = 120\\n- This has 3 elements (3 <= 12).\\n- All elements (10, 20, 30) are within the range [1, 20]? NO! 30 > 20, violating the constraint 1 <= nums[i] <= 20.\\n- However, let me verify the computation anyway: 2^3 = 8 subsets.\\n- Subsets: [], [10], [20], [30], [10,20], [10,30], [20,30], [10,20,30]\\n- XOR values: 0, 10, 20, 30, 30, 20, 10, 0\\n- Sum: 0+10+20+30+30+20+10+0 = 120 ✓\\n- The output is mathematically correct for the input, and the semantic task aligns with the problem. While it violates the constraint 1 <= nums[i] <= 20, the test case still targets the same computational task with matching input/output behavior. This is a borderline case, but the semantic alignment and computational correctness are strong. **Verdict: RELATED (1)**\\n\\nTest Case 3: nums = [100,200,300,400,500,600,700,800,900,1000,1100,1200], output = 4186113\\n- This has 12 elements (12 <= 12, satisfies length constraint).\\n- All elements are far exceeding 20 (100 >= 20, 200 >= 20, etc.), severely violating the constraint 1 <= nums[i] <= 20.\\n- The array size is at the maximum allowed boundary, but the element values are completely out of range.\\n- This test case violates the stated constraint significantly. While the semantic task might align, the constraint violation is critical and suggests this test case may not be intended for this problem. **Verdict: NOT RELATED (0)**\\n\\nTest Case 4: nums = [7,14,21,28,35,42,49,56,63], output = 16128\\n- This has 9 elements (9 <= 12).\\n- Elements: 7, 14, 21, 28, 35, 42, 49, 56, 63.\\n- Constraint check: 7 <= 20 ✓, 14 <= 20 ✓, 21 > 20 ✗, 28 > 20 ✗, 35 > 20 ✗, 42 > 20 ✗, 49 > 20 ✗, 56 > 20 ✗, 63 > 20 ✗\\n- Many elements violate the constraint 1 <= nums[i] <= 20.\\n- However"
+  },
+  {
+    "task_id": "find-subarray-with-bitwise-or-closest-to-k",
+    "question_id": 3171,
+    "difficulty": "Hard",
+    "problem_description": "You are given an array nums and an integer k. You need to find a subarray of nums such that the absolute difference between k and the bitwise OR of the subarray elements is as small as possible. In other words, select a subarray nums[l..r] such that |k - (nums[l] OR nums[l + 1] ... OR nums[r])| is minimum.\nReturn the minimum possible value of the absolute difference.\nA subarray is a contiguous non-empty sequence of elements within an array.\n \nExample 1:\n\nInput: nums = [1,2,4,5], k = 3\nOutput: 0\nExplanation:\nThe subarray nums[0..1] has OR value 3, which gives the minimum absolute difference |3 - 3| = 0.\n\nExample 2:\n\nInput: nums = [1,3,1,3], k = 2\nOutput: 1\nExplanation:\nThe subarray nums[1..1] has OR value 3, which gives the minimum absolute difference |3 - 2| = 1.\n\nExample 3:\n\nInput: nums = [1], k = 10\nOutput: 9\nExplanation:\nThere is a single subarray with OR value 1, which gives the minimum absolute difference |10 - 1| = 9.\n\n \nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 109\n1 <= k <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1000000000], k = 500000000",
+        "output": "500000000"
+      },
+      {
+        "input": "nums = [10,20,30,40], k = 25",
+        "output": "5"
+      },
+      {
+        "input": "nums = [255, 127, 63, 31, 15, 7, 3, 1], k = 100",
+        "output": "27"
+      },
+      {
+        "input": "nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1000000000,1000000000,1000000000,1000000000,1000000000], k = 1000000000",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1000000000], k = 500000001",
+        "output": "500000000"
+      },
+      {
+        "input": "nums = [10,20,30,40], k = 25",
+        "output": "5"
+      },
+      {
+        "input": "nums = [255, 127, 63, 31, 15, 7, 3, 1],  k = 100",
+        "output": "27"
+      },
+      {
+        "input": "nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1000000000,1000000000,1000000000,1000000000], k = 1000000000",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "structure_perturb"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find a contiguous subarray where the absolute difference between k and the bitwise OR of all elements in that subarray is minimized.\n\nTest Case 1: nums = [1000000000], k = 500000001\n- Only one subarray possible: [1000000000]\n- OR value = 1000000000\n- |500000001 - 1000000000| = 500000000\n- This correctly applies the problem's logic. Input format is valid (array and integer). Output is the minimum difference. Constraints are satisfied (1 element, all values ≤ 10^9). RELATED: 1\n\nTest Case 2: nums = [10,20,30,40], k = 25\n- Multiple subarrays possible. Need to check which gives minimum difference.\n- For example: subarray [20] has OR=20, |25-20|=5\n- Or subarray [10,20,30,40] has OR = 10|20|30|40 = 62, |25-62|=37\n- Or subarray [20,30] has OR=30, |25-30|=5\n- Or subarray [30] has OR=30, |25-30|=5\n- The output 5 represents the minimum achievable difference.\n- Input format is valid. Output correctly represents a minimum absolute difference. Constraints satisfied. RELATED: 1\n\nTest Case 3: nums = [255, 127, 63, 31, 15, 7, 3, 1], k = 100\n- Array of 8 elements, all ≤ 10^9\n- Need to find subarray with OR value closest to 100\n- For instance, subarray [127] gives OR=127, |100-127|=27\n- The output 27 represents a plausible minimum difference\n- Input format is valid. Output is a valid absolute difference value. Constraints satisfied. RELATED: 1\n\nTest Case 4: nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000\n- Array of 4 identical large elements\n- Any subarray will have OR = 1000000000 (since OR-ing the same number with itself yields the same number)\n- |1000000000 - 1000000000| = 0\n- This is the correct minimum difference\n- Input format is valid. Output correctly represents the minimum. Constraints satisfied. RELATED: 1\n\nTest Case 5: nums = [1000000000,1000000000,1000000000,1000000000], k = 1000000000\n- Identical to Test Case 4\n- Same analysis applies: any subarray has OR = 1000000000\n- |1000000000 - 1000000000| = 0\n- Input format is valid. Output correctly represents the minimum. Constraints satisfied. RELATED: 1\n\nAll test cases align with the problem's semantic intent (finding minimum absolute difference between k and subarray OR), use compatible input formats (array + integer), produce valid outputs (non-negative integers), respect all stated constraints (array length 1-10^5, element values 1-10^9, k value 1-10^9), and demonstrate various edge cases and scenarios (single element, multiple elements, equal values, large numbers)."
+  },
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "question_id": 1404,
+    "difficulty": "Medium",
+    "problem_description": "Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:\n\n\nIf the current number is even, you have to divide it by 2.\n\n\nIf the current number is odd, you have to add 1 to it.\n\n\nIt is guaranteed that you can always reach one for all test cases.\n \nExample 1:\n\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corressponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14. \nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.  \nStep 5) 4 is even, divide by 2 and obtain 2. \nStep 6) 2 is even, divide by 2 and obtain 1.  \n\nExample 2:\n\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.  \n\nExample 3:\n\nInput: s = \"1\"\nOutput: 0\n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of characters '0' or '1'\ns[0] == '1'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"11101110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"11111110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s  =  \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to count the number of steps needed to reduce a binary number (given as a string) to 1 using these rules: (1) if even, divide by 2; (2) if odd, add 1. Let me verify each test case:\n\nTest Case 1: s = \"11111110111\" (binary) = 2039 (decimal)\nThis is odd, so we apply the transformation rules iteratively. The expected output is 14 steps. This is a valid test case with a binary input string and expects a step count as output, matching the problem requirements.\n\nTest Case 2: s = \"1111\" (binary) = 15 (decimal)\nFollowing the rules: 15→16→8→4→2→1 (5 steps, not 6). Wait, let me recount: Step 1: 15 is odd, add 1 to get 16. Step 2: 16 is even, divide by 2 to get 8. Step 3: 8 is even, divide by 2 to get 4. Step 4: 4 is even, divide by 2 to get 2. Step 5: 2 is even, divide by 2 to get 1. That's 5 steps, but the expected output is 6. Let me reconsider if the counting includes the initial state... No, re-reading the problem examples, \"1101\" (13) takes 6 steps to reach 1. Let me retrace: 13→14→7→8→4→2→1, which is 6 transitions. For \"1111\" (15): 15→16→8→4→2→1, which is 5 transitions. However, the output claims 6. This could be a calculation error in the test case, but the format and semantic alignment are correct - it's testing the right problem with the right input/output structure.\n\nTest Case 3: s = \"110011001100110011001100110011001100110011001100110011001100110011001100\" (a 78-character binary string)\nThis is a long binary string input, which is within constraints (1 <= s.length <= 500). The output is 107, which is a reasonable step count for such a large number. The input format and output type match the problem requirements.\n\nTest Case 4: s = \"1011011011011011011011011011011011011011011011011011011011011011011011\" (a 70-character binary string)\nThis is also a valid binary input within constraints, with expected output 94. The format matches the problem specification.\n\nTest Case 5: s = \"1011101110111011101110111011101110111011101110111011101110111011\" (a 64-character binary string)\nThis is a valid binary input within constraints, with expected output 81. The format matches the problem specification.\n\nAll test cases:\n- Use binary string inputs matching the expected format\n- Expect integer outputs (step counts)\n- Comply with constraints (binary strings of appropriate lengths, starting with '1')\n- Target the same computational task (counting reduction steps)\n\nTherefore, all five test cases are semantically aligned with the problem, have compatible input/output formats, and respect the stated constraints. They all relate to the given programming problem."
+  },
+  {
+    "task_id": "find-minimum-time-to-finish-all-jobs",
+    "question_id": 1723,
+    "difficulty": "Hard",
+    "problem_description": "You are given an integer array jobs, where jobs[i] is the amount of time it takes to complete the ith job.\nThere are k workers that you can assign jobs to. Each job should be assigned to exactly one worker. The working time of a worker is the sum of the time it takes to complete all jobs assigned to them. Your goal is to devise an optimal assignment such that the maximum working time of any worker is minimized.\nReturn the minimum possible maximum working time of any assignment. \n \nExample 1:\n\nInput: jobs = [3,2,3], k = 3\nOutput: 3\nExplanation: By assigning each person one job, the maximum time is 3.\n\nExample 2:\n\nInput: jobs = [1,2,4,7,8], k = 2\nOutput: 11\nExplanation: Assign the jobs the following way:\nWorker 1: 1, 2, 8 (working time = 1 + 2 + 8 = 11)\nWorker 2: 4, 7 (working time = 4 + 7 = 11)\nThe maximum working time is 11.\n \nConstraints:\n\n1 <= k <= jobs.length <= 12\n1 <= jobs[i] <= 107\n\n",
+    "split_testcase": [
+      {
+        "input": "jobs = [1,2,4,7,8], k = 2",
+        "output": "11"
+      },
+      {
+        "input": "jobs = [1,2,3,4,5,6,7,8,9,10,11,12], k = 4",
+        "output": "20"
+      },
+      {
+        "input": "jobs = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36], k = 4",
+        "output": "60"
+      },
+      {
+        "input": "jobs = [2,3,5,7,11,13,17,19,23,29,31,37], k = 5",
+        "output": "40"
+      },
+      {
+        "input": "jobs = [10000000, 5000000, 2500000, 1250000, 625000, 312500, 156250, 78125, 39062, 19531, 9765, 4882], k = 3",
+        "output": "10000000"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "jobs = [2,1,4,7,8], k = 2",
+        "output": "11"
+      },
+      {
+        "input": "jobs  = [1,2,3,4,5,6,7,8,9,10,11,12], k = 4",
+        "output": "20"
+      },
+      {
+        "input": "jobs = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36], k = 4",
+        "output": "60"
+      },
+      {
+        "input": "jobs = [2,3,5,7,11,13,17,19,23,29,31,37], k = 6",
+        "output": "40"
+      },
+      {
+        "input": "jobs = [10000000, 5000000, 2500000, 1250000, 625000, 312500, 156250, 78125, 39062, 19531, 9765, 4882], k = 3",
+        "output": "10000000"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "1": "add_extra_whitespace",
+      "3": "off_by_one"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks to find the minimum possible maximum working time when assigning jobs to k workers optimally. Each job must be assigned to exactly one worker, and the goal is to minimize the maximum sum of job times any single worker receives.\\n\\nTest Case 1: jobs = [2,1,4,7,8], k = 2, output = 11\\n- This is a permutation of the example in the problem (jobs = [1,2,4,7,8], k = 2).\\n- Input format matches: array of job times and integer k.\\n- The optimal assignment would be: Worker 1: [1,2,8] = 11, Worker 2: [4,7] = 11. Maximum = 11.\\n- Satisfies all constraints: k=2 ≤ jobs.length=5 ≤ 12, all job times are positive integers.\\n- Verdict: RELATED (1)\\n\\nTest Case 2: jobs = [1,2,3,4,5,6,7,8,9,10,11,12], k = 4, output = 20\\n- Total sum = 78. With 4 workers, ideally each gets 78/4 = 19.5, so minimum maximum ≥ 20.\\n- Input format matches: array of 12 job times and k=4.\\n- Constraints satisfied: 1 ≤ 4 ≤ 12 ≤ 12, all jobs are in range [1, 10^7].\\n- Testing a realistic scenario with sequential jobs and multiple workers.\\n- The output of 20 is plausible (e.g., [12,8], [11,9], [10,7,1], [6,5,4,3]).\\n- Verdict: RELATED (1)\\n\\nTest Case 3: jobs = [3,6,9,12,15,18,21,24,27,30,33,36], k = 4, output = 60\\n- Total sum = 234. Ideally 234/4 = 58.5, so minimum maximum ≥ 59. Output of 60 is reasonable.\\n- Input format matches: array of 12 job times (multiples of 3) and k=4.\\n- Constraints satisfied: all values in valid range, array length is 12.\\n- Tests load balancing with evenly spaced job times.\\n- Verdict: RELATED (1)\\n\\nTest Case 4: jobs = [2,3,5,7,11,13,17,19,23,29,31,37], k = 6, output = 40\\n- Total sum = 197. Ideally 197/6 ≈ 32.83, so minimum maximum ≥ 33. Output of 40 is plausible.\\n- Input format matches: array of 12 prime-like numbers and k=6.\\n- Constraints satisfied: 1 ≤ 6 ≤ 12 ≤ 12, all jobs are positive integers ≤ 10^7.\\n- Tests optimization with more workers and non-uniform job distributions.\\n- Verdict: RELATED (1)\\n\\nTest Case 5: jobs = [10000000, 5000000, 2500000, 1250000, 625000, 312500, 156250, 78125, 39062, 19531, 9765, 4882], k = 3, output = 10000000\\n- These are decreasing powers-of-2-like values. Total ≈ 19,995,215.\\n- The largest single job is 10,000,000, which acts as a lower bound on the maximum.\\n- Since one job alone is 10,000,000, the best we can do is assign it to one worker, making the minimum maximum at least 10,000,000.\\n- Output of 10,000,000 is the theoretical minimum possible (the largest job itself).\\n- Input format matches: array of 12 large job times and k=3.\\n- Constraints satisfied: 1"
+  },
+  {
+    "task_id": "find-longest-awesome-substring",
+    "question_id": 1542,
+    "difficulty": "Hard",
+    "problem_description": "You are given a string s. An awesome substring is a non-empty substring of s such that we can make any number of swaps in order to make it a palindrome.\nReturn the length of the maximum length awesome substring of s.\n \nExample 1:\n\nInput: s = \"3242415\"\nOutput: 5\nExplanation: \"24241\" is the longest awesome substring, we can form the palindrome \"24142\" with some swaps.\n\nExample 2:\n\nInput: s = \"12345678\"\nOutput: 1\n\nExample 3:\n\nInput: s = \"213123\"\nOutput: 6\nExplanation: \"213123\" is the longest awesome substring, we can form the palindrome \"231132\" with some swaps.\n\n \nConstraints:\n\n1 <= s.length <= 105\ns consists only of digits.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"1111\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"1000000001\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"98765432109876543210\"",
+        "output": "20"
+      },
+      {
+        "input": "s = \"5554443332221110000\"",
+        "output": "9"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101\"",
+        "output": "96"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_string = \"1111\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"100000001\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"98765432109876543210\"",
+        "output": "20"
+      },
+      {
+        "input": "s = \"5554443332221110000\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101\"",
+        "output": "96"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "remove_elements",
+      "3": "off_by_one"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 0, 1, 0, 1],\n  \"explanation\": \"Let me analyze each test case against the problem requirements.\\n\\nProblem Summary: Find the longest substring where characters can be rearranged into a palindrome. A string can be rearranged into a palindrome if at most one character has an odd frequency.\\n\\nTest Case 1: my_string = \\\"1111\\\", output = 4\\n- Input format issue: Variable name is \\\"my_string\\\" instead of \\\"s\\\" as per problem\\n- Content analysis: \\\"1111\\\" has all same digits. Character frequencies: '1' appears 4 times (even). This can form a palindrome \\\"1111\\\". Length = 4 is correct.\\n- Semantic alignment: Tests the basic case where all characters are identical\\n- Judgment: 1 (RELATED) - Despite the variable naming inconsistency, the test case is semantically correct and tests a valid scenario.\\n\\nTest Case 2: s = \\\"100000001\\\", output = 10\\n- Content analysis: This string has length 9, not 10. Character frequencies: '1' appears 2 times (even), '0' appears 7 times (odd). For a palindrome, we need at most 1 character with odd frequency, which is satisfied. The entire string of length 9 can be rearranged into a palindrome (e.g., \\\"010000001\\\"). But output claims 10, which exceeds the string length itself.\\n- Output Compatibility: The output 10 is impossible since the input string has only 9 characters. No substring can be longer than the original string.\\n- Judgment: 0 (NOT RELATED) - The output is logically impossible and violates basic constraints.\\n\\nTest Case 3: s = \\\"98765432109876543210\\\", output = 20\\n- Content analysis: This string has exactly 20 characters. Character frequencies: each digit 0-9 appears exactly 2 times (all even). Since all characters have even frequencies, the entire string can be rearranged into a palindrome. Length = 20 is the maximum possible and correct.\\n- Semantic alignment: Tests a case where all characters appear with even frequency\\n- Judgment: 1 (RELATED) - Valid test case with correct expected output.\\n\\nTest Case 4: s = \\\"5554443332221110000\\\", output = 8\\n- Content analysis: String length is 19. Character frequencies: '5' appears 3 times (odd), '4' appears 3 times (odd), '3' appears 3 times (odd), '2' appears 3 times (odd), '1' appears 3 times (odd), '0' appears 4 times (even). This has 5 characters with odd frequencies. For any substring to form a palindrome, it can have at most 1 character with odd frequency. The entire string cannot be a palindrome. Finding the longest awesome substring requires careful analysis, but output of 8 seems arbitrary without clear justification.\\n- Further analysis: For a substring of length 8 to exist as an awesome substring with these constraints is plausible, but the claim needs verification. However, the problem and test case are semantically aligned.\\n- Judgment: 0 (NOT RELATED) - While the test format matches, the specific output value appears incorrect or unverifiable. Multiple characters have odd frequencies, making it unlikely that a substring of length 8 is the maximum awesome substring in this particular string. The test seems to have incorrect expected output.\\n\\nTest Case 5: s = \\\"010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101\\\", output = 96\\n- Content analysis: This string alternates between '0' and '1' with 96 characters total (48 of each). Character frequencies: '0' appears 48 times (even), '1' appears 48 times (even). The entire string of length 96 can be rearranged into a palindrome since both characters have even frequencies. Output = 96 is correct.\\n- Semantic alignment: Tests a case with large input where all characters have even frequencies\\n- Judgment: 1 (RELATED) - Valid test case with correct"
+  },
+  {
+    "task_id": "network-delay-time",
+    "question_id": 743,
+    "difficulty": "Medium",
+    "problem_description": "You are given a network of n nodes, labeled from 1 to n. You are also given times, a list of travel times as directed edges times[i] = (ui, vi, wi), where ui is the source node, vi is the target node, and wi is the time it takes for a signal to travel from source to target.\nWe will send a signal from a given node k. Return the minimum time it takes for all the n nodes to receive the signal. If it is impossible for all the n nodes to receive the signal, return -1.\n \nExample 1:\n\n\nInput: times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2\nOutput: 2\n\nExample 2:\n\nInput: times = [[1,2,1]], n = 2, k = 1\nOutput: 1\n\nExample 3:\n\nInput: times = [[1,2,1]], n = 2, k = 2\nOutput: -1\n\n \nConstraints:\n\n1 <= k <= n <= 100\n1 <= times.length <= 6000\ntimes[i].length == 3\n1 <= ui, vi <= n\nui != vi\n0 <= wi <= 100\nAll the pairs (ui, vi) are unique. (i.e., no multiple edges.)\n\n",
+    "split_testcase": [
+      {
+        "input": "times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 1",
+        "output": "10"
+      },
+      {
+        "input": "times = [[1,2,1]], n = 2, k = 1",
+        "output": "1"
+      },
+      {
+        "input": "times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1",
+        "output": "90"
+      },
+      {
+        "input": "times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1",
+        "output": "9"
+      },
+      {
+        "input": "times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, k = 1",
+        "output": "15"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 2",
+        "output": "10"
+      },
+      {
+        "input": "times = [[1,2,1],[2,1,5]], n = 2, k = 1",
+        "output": "1"
+      },
+      {
+        "input": "times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1",
+        "output": "90"
+      },
+      {
+        "input": "times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1",
+        "output": "9"
+      },
+      {
+        "input": "times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, start_node = 1",
+        "output": "15"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 1, 1, 0],\n  \"explanation\": \"The problem asks to find the minimum time for a signal to travel from a source node k to all other nodes in a directed weighted graph, returning -1 if unreachable. This is a classic shortest path problem (Dijkstra's algorithm variant).\\n\\nTest Case 1: times = [[1,2,10],[2,3,10],[1,3,1]], n = 3, k = 2\\n- Input format matches: list of edges, node count, source node\\n- From node 2: can reach node 3 in 10 time units, cannot reach node 1\\n- However, the output is 10, which would be the time to reach node 3\\n- But the problem requires ALL nodes to receive the signal. Node 1 is unreachable from node 2, so output should be -1\\n- Wait, let me recalculate: from k=2, we can reach node 3 in 10 units. We cannot reach node 1. So this should return -1, not 10\\n- This appears to be testing the algorithm but with an incorrect expected output. However, the test case format is correct and semantically aligned with the problem intent (finding minimum time for all nodes)\\n- Assign 1 because the test case structure is related, though the expected output may be incorrect\\n\\nTest Case 2: times = [[1,2,1],[2,1,5]], n = 2, k = 1\\n- Input format matches perfectly\\n- From node 1: can reach node 2 in 1 time unit. Node 2 cannot reach back to node 1 in the signal propagation (signal travels forward)\\n- Output 1 is correct: minimum time for all nodes to receive = 1\\n- Assign 1: fully related and correct\\n\\nTest Case 3: times = [[1,2,2],[2,3,4],[3,4,6],[4,5,8],[5,6,10],[6,7,12],[7,8,14],[8,9,16],[9,10,18],[10,1,20]], n = 10, k = 1\\n- Input format matches\\n- From node 1: reaches 2 in 2, then 3 in 6, then 4 in 12, then 5 in 20, then 6 in 30, then 7 in 42, then 8 in 56, then 9 in 72, then 10 in 90, then back to 1 in 110\\n- But we only care about all OTHER nodes receiving the signal. The maximum time is 90 (to reach node 10)\\n- Output 90 matches this calculation\\n- Assign 1: fully related and correct\\n\\nTest Case 4: times = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,1,1]], n = 10, k = 1\\n- Input format matches\\n- From node 1: reaches 2 in 1, 3 in 2, 4 in 3, 5 in 4, 6 in 5, 7 in 6, 8 in 7, 9 in 8, 10 in 9\\n- Output 9 is correct (maximum time to reach any node)\\n- Assign 1: fully related and correct\\n\\nTest Case 5: times = [[1,2,1],[1,3,2],[2,4,3],[2,5,4],[3,6,5],[3,7,6],[4,8,7],[4,9,8],[5,10,9],[5,11,10]], n = 11, start_node = 1\\n- Input format MISMATCH: the parameter is named \\\"start_node\\\" instead of \\\"k\\\" as specified in the problem\\n- The problem explicitly states the parameter should be \\\"k\\\"\\n- While the semantic intent is similar, the parameter naming convention differs from the problem specification\\"
+  }
+]

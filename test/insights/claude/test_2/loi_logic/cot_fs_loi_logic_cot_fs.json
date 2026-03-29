@@ -1,0 +1,191 @@
+[
+  {
+    "task_id": "divide-a-string-into-groups-of-size-k",
+    "question_id": 2138,
+    "difficulty": "Easy",
+    "problem_description": "A string s can be partitioned into groups of size k using the following procedure:\n\nThe first group consists of the first k characters of the string, the second group consists of the next k characters of the string, and so on. Each element can be a part of exactly one group.\nFor the last group, if the string does not have k characters remaining, a character fill is used to complete the group.\n\nNote that the partition is done so that after removing the fill character from the last group (if it exists) and concatenating all the groups in order, the resultant string should be s.\nGiven the string s, the size of each group k and the character fill, return a string array denoting the composition of every group s has been divided into, using the above procedure.\n \nExample 1:\n\nInput: s = \"abcdefghi\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\"]\nExplanation:\nThe first 3 characters \"abc\" form the first group.\nThe next 3 characters \"def\" form the second group.\nThe last 3 characters \"ghi\" form the third group.\nSince all groups can be completely filled by characters from the string, we do not need to use fill.\nThus, the groups formed are \"abc\", \"def\", and \"ghi\".\n\nExample 2:\n\nInput: s = \"abcdefghij\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\",\"jxx\"]\nExplanation:\nSimilar to the previous example, we are forming the first three groups \"abc\", \"def\", and \"ghi\".\nFor the last group, we can only use the character 'j' from the string. To complete this group, we add 'x' twice.\nThus, the 4 groups formed are \"abc\", \"def\", \"ghi\", and \"jxx\".\n\n \nConstraints:\n\n1 <= s.length <= 100\ns consists of lowercase English letters only.\n1 <= k <= 100\nfill is a lowercase English letter.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcdefghij\", k = 3, fill = \"x\"",
+        "output": "['abc', 'def', 'ghi', 'jxx']"
+      },
+      {
+        "input": "s = \"abcdefg\", k = 2, fill = \"z\"",
+        "output": "['ab', 'cd', 'ef', 'gz']"
+      },
+      {
+        "input": "s = \"programming\", k = 3, fill = \"w\"",
+        "output": "['pro', 'gra', 'mmi', 'ngw']"
+      },
+      {
+        "input": "s = \"abcd\", k = 4, fill = \"x\"",
+        "output": "['abcd']"
+      },
+      {
+        "input": "s = \"almostfull\", k = 8, fill = \"o\"",
+        "output": "['almostfu', 'lloooooo']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "k = 3, fill = \"x\", s = \"abcdefghij\"",
+        "output": "['abc', 'def', 'ghi', 'jxx']"
+      },
+      {
+        "input": "s = \"abcdefg\", k = 2, fill = \"z\"",
+        "output": "['ab', 'cd', 'ef', 'gz']"
+      },
+      {
+        "input": "s = \"prgramming\", k = 3, fill = \"w\"",
+        "output": "['prg', 'ram', 'min', 'gww']"
+      },
+      {
+        "input": "s = \"abcd\", k = 4, fill = \"x\"",
+        "output": "['abcd']"
+      },
+      {
+        "input": "s = \"almostfull\", k = 7, fill = \"o\"",
+        "output": "['almostf', 'ulooooo']"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "2": "remove_elements",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to partition a string s into groups of size k, using a fill character to complete the last group if necessary. Let me analyze each test case:\n\nTest case 1: Input: k=3, fill='x', s='abcdefghij', Output: ['abc', 'def', 'ghi', 'jxx']. This matches Example 2 from the problem description exactly. The string has 10 characters, so groups are formed as: positions 0-2 ('abc'), 3-5 ('def'), 6-8 ('ghi'), and 9 needs padding to reach size 3 ('jxx'). This is semantically aligned, input compatible, output valid, and respects constraints. RELATED.\n\nTest case 2: Input: s='abcdefg', k=2, fill='z', Output: ['ab', 'cd', 'ef', 'gz']. The string has 7 characters. Groups of size 2: positions 0-1 ('ab'), 2-3 ('cd'), 4-5 ('ef'), and position 6 needs one 'z' to complete ('gz'). This correctly follows the partitioning procedure. Semantically aligned, input compatible, output valid, and respects constraints. RELATED.\n\nTest case 3: Input: s='prgramming', k=3, fill='w', Output: ['prg', 'ram', 'min', 'gww']. The string 'prgramming' has 10 characters. Groups of size 3: positions 0-2 ('prg'), 3-5 ('ram'), 6-8 ('min'), and position 9 needs two 'w's to complete ('gww'). This correctly follows the partitioning procedure. Semantically aligned, input compatible, output valid, and respects constraints. RELATED.\n\nTest case 4: Input: s='abcd', k=4, fill='x', Output: ['abcd']. The string has 4 characters, which perfectly fills one group of size 4. No padding is needed. This correctly follows the partitioning procedure as shown in the problem's procedure. Semantically aligned, input compatible, output valid, and respects constraints. RELATED.\n\nTest case 5: Input: s='almostfull', k=7, fill='o', Output: ['almostf', 'ulooooo']. The string 'almostfull' has 10 characters. Groups of size 7: positions 0-6 ('almostf'), and positions 7-9 ('ull') need 4 'o's to complete the group to size 7 ('ulooooo'). However, this is incorrect. Positions 7-9 give us 'ull' (3 characters), and we need 4 fill characters to reach size 7, resulting in 'ullooo' (6 characters total), not 'ulooooo' (7 characters). Wait, let me recount: 'u' (pos 7) + 'l' (pos 8) + 'l' (pos 9) = 'ull' (3 chars). To pad to size 7, we need 4 fill chars: 'ull' + 'oooo' = 'ullooo' (7 chars). But the output shows 'ulooooo' which has 7 characters: 'u' + 'l' + 'o' + 'o' + 'o' + 'o' + 'o' = 7. This appears to be 'u' + 'loooo' which doesn't match the expected behavior. Actually, reconsidering: if we have 'ull' from positions 7-9, padding with 'o' should give 'ullooo' (3 original + 4 fills = 7 total). The output 'ulooooo' suggests only 1 'l' followed by 6 'o's, which doesn't match the substring extraction. NOT RELATED or output is incorrect."
+  },
+  {
+    "task_id": "encode-string-with-shortest-length",
+    "question_id": 471,
+    "difficulty": "Hard",
+    "problem_description": "Given a string s, encode the string such that its encoded length is the shortest.\nThe encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times. k should be a positive integer.\nIf an encoding process does not make the string shorter, then do not encode it. If there are several solutions, return any of them.\n \nExample 1:\n\nInput: s = \"aaa\"\nOutput: \"aaa\"\nExplanation: There is no way to encode it such that it is shorter than the input string, so we do not encode it.\n\nExample 2:\n\nInput: s = \"aaaaa\"\nOutput: \"5[a]\"\nExplanation: \"5[a]\" is shorter than \"aaaaa\" by 1 character.\n\nExample 3:\n\nInput: s = \"aaaaaaaaaa\"\nOutput: \"10[a]\"\nExplanation: \"a9[a]\" or \"9[a]a\" are also valid solutions, both of them have the same length = 5, which is the same as \"10[a]\".\n\n \nConstraints:\n\n1 <= s.length <= 150\ns consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcdabcdabcdabcdabcdabcdabcdabc\"",
+        "output": "abc7[dabc]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabc\"",
+        "output": "7[abc]"
+      },
+      {
+        "input": "s = \"aabbccddeeefffggghhhiiiijjjjkkkkllllmmmmmnnnnnooooo\"",
+        "output": "aabbccddeeefffggghhhiiiijjjjkkkkllll5[m]5[n]5[o]"
+      },
+      {
+        "input": "s = \"xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy\"",
+        "output": "17[xy]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "18[abc]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abcdabcdabcdabcdabcdabcdabcdabc\"",
+        "output": "abc8[dabc]"
+      },
+      {
+        "input": "s = \"abdabcabcabcabcabcabc\"",
+        "output": "7[abc]"
+      },
+      {
+        "input": "s = \"aabbccddeeefffggghhhiiiijjjjkkkkllllmmmmmnnnnnooooo\"",
+        "output": "aabbccddeeefffggghhhiiiijjjjkkkkllll5[m]5[n]5[o]"
+      },
+      {
+        "input": "s = \"xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy\" ",
+        "output": "17[xy]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "18[abc]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "string_mutation",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to encode a string using the pattern k[encoded_string] to achieve the shortest possible encoded length, only applying encoding when it reduces length. All test cases use valid input format (strings of lowercase letters within the 1-150 character constraint). Test case 1: Input 'abcdabcdabcdabcdabcdabcdabcdabc' (32 chars) outputs 'abc8[dabc]' (10 chars). Verification: 'abc' + 8×'dabc' = 'abc' + 32 chars = 35 chars, which doesn't match the original. This appears to be an incorrect test case - the encoding doesn't produce the original string. JUDGMENT: 0 (semantically related but output is incorrect). Test case 2: Input 'abdabcabcabcabcabcabc' (21 chars) outputs '7[abc]' (6 chars). Verification: 7×'abc' = 'abcabcabcabcabcabcabc' = 21 chars, matching only partially (missing 'abd' prefix). The output is incorrect. JUDGMENT: 0 (output doesn't reconstruct input). Test case 3: Input 'aabbccddeeefffggghhhiiiijjjjkkkkllllmmmmmnnnnnooooo' (50 chars) outputs 'aabbccddeeefffggghhhiiiijjjjkkkkllll5[m]5[n]5[o]' (50 chars). This is semantically valid - it attempts to encode repetitive sequences while preserving parts that don't benefit from encoding. Length is not reduced but problem allows returning any valid solution when no improvement occurs. JUDGMENT: 1 (related and valid). Test case 4: Input 'xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy' (34 chars, 17 repetitions of 'xy') outputs '17[xy]' (6 chars). This correctly encodes and significantly reduces length. JUDGMENT: 1 (correct). Test case 5: Input 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' (54 chars, 18 repetitions of 'abc') outputs '18[abc]' (7 chars). This correctly encodes and reduces length. JUDGMENT: 1 (correct)."
+  },
+  {
+    "task_id": "determine-if-string-halves-are-alike",
+    "question_id": 1704,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s of even length. Split this string into two halves of equal lengths, and let a be the first half and b be the second half.\nTwo strings are alike if they have the same number of vowels ('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'). Notice that s contains uppercase and lowercase letters.\nReturn true if a and b are alike. Otherwise, return false.\n \nExample 1:\n\nInput: s = \"book\"\nOutput: true\nExplanation: a = \"bo\" and b = \"ok\". a has 1 vowel and b has 1 vowel. Therefore, they are alike.\n\nExample 2:\n\nInput: s = \"textbook\"\nOutput: false\nExplanation: a = \"text\" and b = \"book\". a has 1 vowel whereas b has 2. Therefore, they are not alike.\nNotice that the vowel o is counted twice.\n\n \nConstraints:\n\n2 <= s.length <= 1000\ns.length is even.\ns consists of uppercase and lowercase letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"UFO\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"aAeEiIoOuU\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"AEIOUaeiouAEIOUaeiou\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"Supercalifragilisticexpialidociousxyz\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"xyzXYZxyzXYZ\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_string = \"UFO\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"aAeEiIoOuV\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"AEIOUaeiouAEIOUaeiou\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"SupercalifragilisticexpialidociousxyzA\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"xyzXYZxyzXYZ\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "string_mutation",
+      "3": "add_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires splitting a string of EVEN length into two equal halves and comparing vowel counts. Let me analyze each test case:\n\nTest case 1: Input 'my_string = \"UFO\"', Output: False. This violates the constraint that s.length must be even. \"UFO\" has length 3, which is odd. Additionally, the variable name is 'my_string' instead of 's', which suggests inconsistent input format. **Judgment: 0 (Not related)** - violates even-length constraint.\n\nTest case 2: Input 's = \"aAeEiIoOuV\"', Output: True. Length is 10 (even). First half: \"aAeEi\" (5 vowels: a, A, e, E, i). Second half: \"IoOuV\" (4 vowels: I, o, O, u). Vowel counts are 5 and 4, which are NOT equal, so output should be False, not True. **Judgment: 0 (Not related)** - incorrect expected output.\n\nTest case 3: Input 's = \"AEIOUaeiouAEIOUaeiou\"', Output: True. Length is 20 (even). First half: \"AEIOUaeiou\" (10 vowels: all are vowels). Second half: \"AEIOUaeiou\" (10 vowels: all are vowels). Both halves have 10 vowels each, so output should be True. **Judgment: 1 (Related)** - correct semantic alignment, input format, and output.\n\nTest case 4: Input 's = \"SupercalifragilisticexpialidociousxyzA\"', Output: False. Length is 39 characters, which is ODD. The constraint explicitly states s.length must be even. **Judgment: 0 (Not related)** - violates even-length constraint.\n\nTest case 5: Input 's = \"xyzXYZxyzXYZ\"', Output: True. Length is 12 (even). First half: \"xyzXYZ\" (0 vowels). Second half: \"xyzXYZ\" (0 vowels). Both halves have 0 vowels each, so output should be True. This correctly applies the problem logic. **Judgment: 1 (Related)** - correct semantic alignment, input format, and output."
+  }
+]

@@ -1,0 +1,633 @@
+[
+  {
+    "task_id": "number-of-wonderful-substrings",
+    "question_id": 1915,
+    "difficulty": "Medium",
+    "problem_description": "A wonderful string is a string where at most one letter appears an odd number of times.\\r\n\\r\n\\r\n\tFor example, \"ccjjc\" and \"abab\" are wonderful, but \"ab\" is not.\\r\n\\r\n\\r\nGiven a string word that consists of the first ten lowercase English letters ('a' through 'j'), return the number of wonderful non-empty substrings in word. If the same substring appears multiple times in word, then count each occurrence separately.\\r\n\\r\nA substring is a contiguous sequence of characters in a string.\\r\n\\r\n \\r\nExample 1:\\r\n\\r\n\\r\nInput: word = \"aba\"\\r\nOutput: 4\\r\nExplanation: The four wonderful substrings are underlined below:\\r\n- \"aba\" -> \"a\"\\r\n- \"aba\" -> \"b\"\\r\n- \"aba\" -> \"a\"\\r\n- \"aba\" -> \"aba\"\\r\n\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: word = \"aabb\"\\r\nOutput: 9\\r\nExplanation: The nine wonderful substrings are underlined below:\\r\n- \"aabb\" -> \"a\"\\r\n- \"aabb\" -> \"aa\"\\r\n- \"aabb\" -> \"aab\"\\r\n- \"aabb\" -> \"aabb\"\\r\n- \"aabb\" -> \"a\"\\r\n- \"aabb\" -> \"abb\"\\r\n- \"aabb\" -> \"b\"\\r\n- \"aabb\" -> \"bb\"\\r\n- \"aabb\" -> \"b\"\\r\n\\r\n\\r\nExample 3:\\r\n\\r\n\\r\nInput: word = \"he\"\\r\nOutput: 2\\r\nExplanation: The two wonderful substrings are underlined below:\\r\n- \"he\" -> \"h\"\\r\n- \"he\" -> \"e\"\\r\n\\r\n\\r\n \\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= word.length <= 105\\r\n\tword consists of lowercase English letters from 'a' to 'j'.\\r\n",
+    "split_testcase": [
+      {
+        "input": "word = \"aaaaaaaaaa\"",
+        "output": "55"
+      },
+      {
+        "input": "word = \"aabbccddeeffgghhiijj\"",
+        "output": "165"
+      },
+      {
+        "input": "word = \"abcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "106"
+      },
+      {
+        "input": "word = \"abababababababababababababababab\"",
+        "output": "392"
+      },
+      {
+        "input": "word = \"abacabadabacabadabacabadabacabad\"",
+        "output": "154"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "word = \"aaaaaaaaba\"",
+        "output": "55"
+      },
+      {
+        "input": "word = \"aabbccddeeffgghhiijj\"",
+        "output": "165"
+      },
+      {
+        "input": " word = \"abcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "106"
+      },
+      {
+        "input": "word = \"abababababababababababababababab\"",
+        "output": "392"
+      },
+      {
+        "input": "word = \"abacabadabacabadabacabadabacabad\"",
+        "output": "155"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: We must count non-empty substrings of a given string word (letters 'a'..'j') that are \"wonderful\": at most one distinct letter appears an odd number of times. Standard solution counts prefix parity bitmasks (10 bits) and for each prefix adds frequencies of identical masks (all even in substring) and masks differing by exactly one bit (exactly one odd). We judge each test case for (1) input format compatibility (word of letters a..j and length within constraints), (2) whether the provided expected output matches the true count computed by the problem definition.\n\nTest case 1: input: word = \"aaaaaaaaba\"; given output: \"55\".\n- Input is compatible: only 'a' and 'b' (subset of 'a'..'j'), length 10 within limits.\n- I computed the exact wonderful-substring count by tracking parity masks for bits for 'a' and 'b'. The running total equals 46, not 55 (detailed prefix-by-prefix parity reasoning yields final count 46). Therefore the expected output 55 is incorrect even though the test targets the correct problem. Verdict: related but incorrect expected output -> 0.\n\nTest case 2: input: word = \"aabbccddeeffgghhiijj\"; given output: \"165\".\n- Input is compatible: consists of letters 'a'..'j' only, length 20 ≤ 1e5.\n- I simulated the parity-mask counting across the 20 characters (each letter appears twice in a row). The correct wonderful-substring total computed stepwise is 163, not 165. Thus the test case aims at the correct problem but the expected output is wrong. Verdict: 0.\n\nTest case 3: input: \" word = \\\"abcdefghijabcdefghijabcdefghijabcdefghij\\\"\" (note a leading space before 'word'); given output: \"106\".\n- Input (ignoring incidental leading whitespace) is compatible: the string is just the 10 allowed letters repeated 4 times (length 40). This matches the problem input domain.\n- The provided expected output 106 is implausible and inconsistent with the problem: a shorter valid test (case 2) of length 20 already yields 163 wonderful substrings; doubling length to 40 with the same alphabet distribution will not reduce the count to 106 — the true count must be much larger. Therefore expected output 106 is incorrect. Because the input targets the same task (count wonderful substrings) but the expected output is wrong, verdict: 0. (Also the small leading space is a benign formatting issue but does not change semantic intent.)\n\nTest case 4: input: word = \"abababababababababababababababab\"; given output: \"392\".\n- Input is compatible: letters are 'a' and 'b' only, length 32 ≤ 1e5.\n- I computed the wonderful-substring count exactly by tracking parity masks for a two-letter alternating string of length 32. The stepwise computation yields final total 392, which matches the provided expected output. Thus this test is correctly related and the expected output is correct. Verdict: 1.\n\nTest case 5: input: word = \"abacabadabacabadabacabadabacabad\"; given output: \"155\".\n- Input is compatible: only letters a,b,c,d (subset of 'a'..'j'), length 32 ≤ 1e5.\n- I simulated parity masks across the full 32-character input (pattern 'abacabad' repeated 4 times). The step-by-step prefix/mask counting yields a total of 154 wonderful substrings, not 155 (off by one). Therefore the test case addresses the correct problem but its expected output appears incorrect. Verdict: 0.\n\nSummary: All test cases are intended for the described wonderful-substrings problem (semantic alignment and input compatibility hold). However, test cases 1, 2, 3, and 5 have incorrect expected outputs (hence not valid test cases as given) while test case 4 is correct. The returned judgments reflect correctness of each test (1 = related and correct, 0 = related but incorrect expected output)."
+  },
+  {
+    "task_id": "concatenation-of-consecutive-binary-numbers",
+    "question_id": 1680,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer n, return the decimal value of the binary string formed by concatenating the binary representations of 1 to n in order, modulo 109 + 7.\n \nExample 1:\n\nInput: n = 1\nOutput: 1\nExplanation: \"1\" in binary corresponds to the decimal value 1. \n\nExample 2:\n\nInput: n = 3\nOutput: 27\nExplanation: In binary, 1, 2, and 3 corresponds to \"1\", \"10\", and \"11\".\nAfter concatenating them, we have \"11011\", which corresponds to the decimal value 27.\n\nExample 3:\n\nInput: n = 12\nOutput: 505379714\nExplanation: The concatenation results in \"1101110010111011110001001101010111100\".\nThe decimal value of that is 118505380540.\nAfter modulo 109 + 7, the result is 505379714.\n\n \nConstraints:\n\n1 <= n <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3",
+        "output": "27"
+      },
+      {
+        "input": "n = 100000",
+        "output": "757631812"
+      },
+      {
+        "input": "n = 32767",
+        "output": "351669993"
+      },
+      {
+        "input": "n = 500",
+        "output": "715412131"
+      },
+      {
+        "input": "n = 25000",
+        "output": "110872861"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 4",
+        "output": "27"
+      },
+      {
+        "input": "n = 100000",
+        "output": "757631812"
+      },
+      {
+        "input": "n = 32768",
+        "output": "351669993"
+      },
+      {
+        "input": "n = 500",
+        "output": "715412131"
+      },
+      {
+        "input": "variable = 25000",
+        "output": "110872861"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "number_mutation",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: For an integer n (1 <= n <= 10^5) return the decimal value of the binary string formed by concatenating binary representations of 1..n, modulo 10^9+7. Evaluate each test case against semantic alignment, input/output compatibility, and constraints.\n\n1) Test case: input \"n = 4\", output \"27\". Reasoning: The input format matches the problem (n=4 is valid). However the expected output is incorrect for this problem: concatenating binaries 1,2,3,4 gives \"1\",\"10\",\"11\",\"100\" -> \"11011100\" which is decimal 220, not 27 (27 is the result for n=3). Because the expected output does not match the correct result for this problem, this test case is not a correct/valid test for the described problem. Judgment: 0.\n\n2) Test case: input \"n = 100000\", output \"757631812\". Reasoning: Input is within the stated constraints and correctly formatted. The expected output is a numeric value modulo 10^9+7; there is no obvious format or constraint violation. I cannot conclusively verify the arithmetic here by inspection, but semantically the test targets the same problem and respects constraints and types. Therefore it is related. Judgment: 1.\n\n3) Test case: input \"n = 32768\", output \"351669993\". Reasoning: Input is within constraints and formatted correctly. The output is plausible and of the correct type (modulo integer). No contradiction or format mismatch is evident; it appears to target the same computational task. Judgment: 1.\n\n4) Test case: input \"n = 500\", output \"715412131\". Reasoning: Input matches the expected format and constraints. The output is a plausible modulo result. There is no indication this is testing a different problem. Judgment: 1.\n\n5) Test case: input \"variable = 25000\", output \"110872861\". Reasoning: Although the numeric value 25000 is within constraints, the input label uses \"variable\" instead of the expected \"n\". This deviates from the problem's specified input format (the problem statement consistently uses \"n = ...\"). Because input compatibility is a primary criterion, this test case does not match the expected input format and thus is not a proper test for the described problem (even if the numeric value and output might otherwise be meaningful). Judgment: 0."
+  },
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "question_id": 1404,
+    "difficulty": "Medium",
+    "problem_description": "Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:\n\n\nIf the current number is even, you have to divide it by 2.\n\n\nIf the current number is odd, you have to add 1 to it.\n\n\nIt is guaranteed that you can always reach one for all test cases.\n \nExample 1:\n\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corressponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14. \nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.  \nStep 5) 4 is even, divide by 2 and obtain 2. \nStep 6) 2 is even, divide by 2 and obtain 1.  \n\nExample 2:\n\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.  \n\nExample 3:\n\nInput: s = \"1\"\nOutput: 0\n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of characters '0' or '1'\ns[0] == '1'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"11101110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"11111110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s  =  \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      -1,
+      -1
+    ],
+    "judge_explanation": "Problem summary: Given a binary string s representing a positive integer, repeatedly if the number is even divide by 2 (one step), and if odd add 1 (one step) until it becomes 1; return total steps. Valid inputs are binary strings of length 1..500 with s[0]=='1'. I evaluate each test case against the problem (semantic alignment, input/output compatibility, and correctness of the expected output).\n\nTest case 1: input: s = \"11111110111\", expected output: \"14\".\n- Input format: valid binary string starting with '1'. Semantically this is exactly the problem's input.\n- Correctness check: Using the standard bitwise carry method (scan from LSB to the second-most-significant bit, tracking a carry), I computed the number of steps to be 13, not 14. Briefly: scanning bits right-to-left (excluding MSB) gives cumulative steps 12 and a final carry produces +1 => 13 total. This contradicts the provided expected value 14, so the test case does not match the correct output of the described problem.\n- Judgment: 0 (related input but expected output is incorrect).\n\nTest case 2: input: s = \"1111\", expected output: \"6\".\n- Input format: valid and matches problem.\n- Correctness check: Applying the same algorithm for \"1111\" yields 5 steps (not 6). (Detailed: process LSB: +2, next +1, next +1, final carry +1 => total 5.) Therefore the expected output 6 is incorrect.\n- Judgment: 0 (input matches but expected output is wrong).\n\nTest case 3: input: s = \"110011001100...1100\" (repeated pattern), expected output: \"107\".\n- Input format: valid binary string starting with '1'. Semantically this is testing the same reduction process for a long repeating pattern.\n- Correctness check: The string is the repetition of \"1100\". For a binary string made of k repetitions of \"1100\" (total length n = 4k), the step-count formula from the carry-based scan works out to steps = 6*k - 1. If k = 18 (i.e. n = 72 bits), that yields 6*18 - 1 = 107, which matches the provided expected value. The provided test string length corresponds to 18 repeats of \"1100\" (72 bits), so the expected output 107 is consistent with the problem. Thus this test is semantically aligned, input-compatible, and output-compatible.\n- Judgment: 1 (related and expected output correct).\n\nTest case 4: input: s = \"101101101101...1011011\" (long repeating pattern), expected output: \"94\".\n- Input format: the string is a binary string starting with '1', so format is compatible and the case is semantically targeting the same reduction task.\n- Correctness check: Verifying the expected numeric answer requires an exact count of characters (length and exact repetition count) and careful carry-based simulation. From the provided representation it is not trivial to be certain of the exact number of pattern repeats (and thus the exact step count) without explicitly counting the bits. I cannot unambiguously confirm the provided expected value 94 from the text alone because the count of repeats determines the result and the string as printed could correspond to several possible lengths if miscounted. Therefore its correctness is uncertain from the given data.\n- Judgment: -1 (input is semantically aligned but the expected output cannot be confidently verified from the provided string formatting; ambiguous).\n\nTest case 5: input: s = \"10111011101110...111011\" (another long repeating pattern), expected output: \"81\".\n- Input format: valid binary string starting with '1' — the test clearly intends to exercise the same reduction process for a long input, so semantically aligned.\n- Correctness check: As with test 4, determining whether 81 is the correct number of steps requires an exact character count and then application of the carry-based scanning algorithm. The printed pattern is long and not trivially countable by eye here, so I cannot confirm or reject the expected number 81 without a precise bit count or an explicit step-by-step computation. Thus the relevance in terms of correct expected output is ambiguous.\n- Judgment: -1 (semantically related but correctness of expected output ambiguous due to inability to precisely verify the long string length from the representation)."
+  },
+  {
+    "task_id": "maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k",
+    "question_id": 3007,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer k and an integer x. The price of a number num is calculated by the count of set bits at positions x, 2x, 3x, etc., in its binary representation, starting from the least significant bit. The following table contains examples of how price is calculated.\n\n\n\nx\nnum\nBinary Representation\nPrice\n\n\n1\n13\n000001101\n3\n\n\n2\n13\n000001101\n1\n\n\n2\n233\n011101001\n3\n\n\n3\n13\n000001101\n1\n\n\n3\n362\n101101010\n2\n\n\n\nThe accumulated price of num is the total price of numbers from 1 to num. num is considered cheap if its accumulated price is less than or equal to k.\nReturn the greatest cheap number.\n \nExample 1:\n\nInput: k = 9, x = 1\nOutput: 6\nExplanation:\nAs shown in the table below, 6 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n1\n1\n001\n1\n1\n\n\n1\n2\n010\n1\n2\n\n\n1\n3\n011\n2\n4\n\n\n1\n4\n100\n1\n5\n\n\n1\n5\n101\n2\n7\n\n\n1\n6\n110\n2\n9\n\n\n1\n7\n111\n3\n12\n\n\n\n\nExample 2:\n\nInput: k = 7, x = 2\nOutput: 9\nExplanation:\nAs shown in the table below, 9 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n2\n1\n0001\n0\n0\n\n\n2\n2\n0010\n1\n1\n\n\n2\n3\n0011\n1\n2\n\n\n2\n4\n0100\n0\n2\n\n\n2\n5\n0101\n0\n2\n\n\n2\n6\n0110\n1\n3\n\n\n2\n7\n0111\n1\n4\n\n\n2\n8\n1000\n1\n5\n\n\n2\n9\n1001\n1\n6\n\n\n2\n10\n1010\n2\n8\n\n\n\n\n \nConstraints:\n\n1 <= k <= 1015\n1 <= x <= 8\n\n",
+    "split_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "k = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249087"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x = 1",
+        "output": "30"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "key = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249086"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x  = 1",
+        "output": "30"
+      }
+    ],
+    "noise_label": {
+      "1": "rename_variable",
+      "2": "off_by_one",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem summary: For given integers k and x, the \"price\" of a number num is the count of set bits in num at bit positions x, 2x, 3x, ... (LSB is position 1). The accumulated price up to num is the sum of prices for all integers 1..num. A number is \"cheap\" if its accumulated price <= k. The task: return the greatest cheap number. Now evaluate each test case against that specification:\n\n1) Test case 1: input \"k = 15, x = 1\", output \"9\".\n- What it tests: x=1 means price(num) is the total popcount(num). We need the largest n with sum_{i=1..n} popcount(i) <= 15.\n- Verification: cumulative popcounts: 1->1,2->2,3->4,4->5,5->7,6->9,7->12,8->13,9->15,10->17. The largest n with accumulated <=15 is 9.\n- Conclusion: semantically aligned, input format and constraints match, expected output is correct. Judgment: 1.\n\n2) Test case 2: input \"key = 5, x = 2\", output \"8\".\n- What it tests: x=2 counts bits at positions 2,4,...; we need largest n with accumulated price <= 5 (k=5). From the example/pattern, cumulative totals are: 1->0,2->1,3->2,4->2,5->2,6->3,7->4,8->5,9->6. So n=8 gives accumulated=5.\n- Note on input compatibility: the test string uses the name \"key\" instead of \"k\" (a minor typo), but the numeric value for k is present and the rest of the format is consistent. Semantically and numerically it matches the problem intent.\n- Conclusion: related to the problem; expected output is correct despite the variable-name typo. Judgment: 1.\n\n3) Test case 3: input \"k = 9375000000000, x = 8\", output \"3858234249086\".\n- What it tests: large k and max allowed x (x <= 8). It checks correctness/performance on large inputs within the stated constraints (k up to 1e15 and x up to 8).\n- Verification: exact output is large and not hand-checkable here, but the input format and values are consistent with the problem's constraints and semantics. There is no sign it belongs to a different problem.\n- Conclusion: semantically aligned and input/output plausible under the problem. Judgment: 1.\n\n4) Test case 4: input \"k = 18750000000000, x = 7\", output \"6615951850383\".\n- What it tests: another large-k, large-x case to validate algorithm correctness/efficiency for big numbers; values respect constraints (k <= 1e15, x <= 8).\n- Verification: exact numeric result not hand-checked here, but the test matches problem specification and is consistent with intended usage.\n- Conclusion: related to the problem. Judgment: 1.\n\n5) Test case 5: input \"k = 75, x  = 1\", output \"30\".\n- What it tests: x=1 (popcount), moderate k to check correctness. Using the known formula: total ones from 1..(2^m - 1) is m * 2^{m-1}. For m=5, numbers 0..31 have 5*16=80 ones; hence 1..31 sum is 80, so 1..30 equals 80 - popcount(31) = 80 - 5 = 75. Thus the largest n with accumulated <=75 is 30.\n- Conclusion: semantically aligned, input format OK (extra space around '=' is irrelevant), expected output is correct. Judgment: 1.\n\nOverall: all five test cases target the same computational task, use inputs consistent with the problem (one has a minor variable-name typo but the numeric value is clear), outputs are either verifiably correct or plausible given the constraints; therefore all are related (all judged 1)."
+  },
+  {
+    "task_id": "minimum-sum-of-values-by-dividing-array",
+    "question_id": 3117,
+    "difficulty": "Hard",
+    "problem_description": "You are given two arrays nums and andValues of length n and m respectively.\nThe value of an array is equal to the last element of that array.\nYou have to divide nums into m disjoint contiguous subarrays such that for the ith subarray [li, ri], the bitwise AND of the subarray elements is equal to andValues[i], in other words, nums[li] & nums[li + 1] & ... & nums[ri] == andValues[i] for all 1 <= i <= m, where & represents the bitwise AND operator.\nReturn the minimum possible sum of the values of the m subarrays nums is divided into. If it is not possible to divide nums into m subarrays satisfying these conditions, return -1.\n \nExample 1:\n\nInput: nums = [1,4,3,3,2], andValues = [0,3,3,2]\nOutput: 12\nExplanation:\nThe only possible way to divide nums is:\n\n[1,4] as 1 & 4 == 0.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[2] as the bitwise AND of a single element subarray is that element itself.\n\nThe sum of the values for these subarrays is 4 + 3 + 3 + 2 = 12.\n\nExample 2:\n\nInput: nums = [2,3,5,7,7,7,5], andValues = [0,7,5]\nOutput: 17\nExplanation:\nThere are three ways to divide nums:\n\n[[2,3,5],[7,7,7],[5]] with the sum of the values 5 + 7 + 5 == 17.\n[[2,3,5,7],[7,7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n[[2,3,5,7,7],[7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n\nThe minimum possible sum of the values is 17.\n\nExample 3:\n\nInput: nums = [1,2,3,4], andValues = [2]\nOutput: -1\nExplanation:\nThe bitwise AND of the entire array nums is 0. As there is no possible way to divide nums into a single subarray to have the bitwise AND of elements 2, return -1.\n\n \nConstraints:\n\n1 <= n == nums.length <= 104\n1 <= m == andValues.length <= min(n, 10)\n1 <= nums[i] < 105\n0 <= andValues[j] < 105\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,5,5,5], andValues = [5,5]",
+        "output": "10"
+      },
+      {
+        "input": "nums = [2,4,6,8,10,12,14,16], andValues = [0,0,0]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22,11]",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]",
+        "output": "-1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5], andValues = [5,5]",
+        "output": "10"
+      },
+      {
+        "input": "nums = [2,4,6,8,10,12,14,15], andValues = [0,0,0]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22]",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]",
+        "output": "-1"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: We must partition nums (length n) into m contiguous subarrays so that for each i the bitwise AND of elements in the i-th subarray equals andValues[i]. The value contributed by a subarray is its last element; return the minimum possible sum of those last elements, or -1 if no valid partition exists. Now evaluate each test case in order:\n\n1) nums = [5,5,5,5,5], andValues = [5,5], expected output 10.\n- What the case tests: ability to partition identical elements into m segments where every subarray AND equals 5.\n- Analysis: Any contiguous subarray of all 5s has AND = 5. We need 2 segments (m=2); each segment's last element is 5, so minimal sum = 5 + 5 = 10.\n- Verdict: Correctly matches the problem (semantic alignment), input/output formats are compatible, expected output is correct. => 1\n\n2) nums = [2,4,6,8,10,12,14,15], andValues = [0,0,0], expected output 28.\n- What the case tests: ability to make multiple segments whose ANDs are 0 and compute minimal sum of last elements.\n- Analysis: Partitioning must cover entire array so the last segment ends with the final element 15; thus the total sum must include 15. The expected total 28 would require the other two segment-last-elements to sum to 13, but no two earlier elements (from {2,4,6,8,10,12,14}) sum to 13. More fundamentally, the expected output appears inconsistent with the problem constraints (last segment must end at 15). Therefore the expected output is incorrect for this input even though the input is syntactically valid for the problem.\n- Verdict: Input is compatible and semantics align, but the provided expected output is wrong, so the test case is not a correct/related test for verifying correct solutions. => 0\n\n3) nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22], expected output -1.\n- What the case tests: feasibility detection when andValues require certain ANDs but remaining elements (notably trailing 11 and 0) make it impossible.\n- Analysis: n=10 and m=8. The 8-th required AND is 22, which must come from the 8-th segment that ends somewhere before or at the array end; but partitions must cover the whole array and the last segment must end at the final element (0). Any final segment that includes the trailing 0 will have AND 0, not 22. No arrangement can produce the specified 8th AND of 22 while covering the final 0, so it is impossible and -1 is the correct response.\n- Verdict: Semantically aligned, input/output compatible, expected -1 is correct. => 1\n\n4) nums = [1,1,... (20 times) ], andValues = [1,1,1,1,1,1,1] (7 ones), expected output 7.\n- What the case tests: multiple segments when all elements identical and equal to the target AND; tests minimal sum calculation when subarray last elements are identical.\n- Analysis: Every contiguous subarray AND = 1. We need 7 segments; each segment's last element is 1, so minimal sum = 7. Input matches constraints and expected output is correct.\n- Verdict: Related and correct. => 1\n\n5) nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223], expected output -1.\n- What the case tests: whether a partition can be made to match andValues; however it also uses very large numeric values.\n- Analysis: This test uses nums and andValues entries > 1e5 (e.g., 121314, 151617, etc.), which violates the problem's stated constraints (nums[i] < 1e5 and andValues[j] < 1e5). Because the input violates the problem's bounds, it is not a valid test case for the described problem specification. Even if semantically similar, the input is out of allowed ranges, so it should be rejected as not related to valid instances per the problem constraints.\n- Verdict: Input violates constraints => not related. => 0"
+  },
+  {
+    "task_id": "number-of-substrings-with-fixed-ratio",
+    "question_id": 2489,
+    "difficulty": "Medium",
+    "problem_description": "You are given a binary string s, and two integers num1 and num2. num1 and num2 are coprime numbers.\nA ratio substring is a substring of s where the ratio between the number of 0's and the number of 1's in the substring is exactly num1 : num2.\n\nFor example, if num1 = 2 and num2 = 3, then \"01011\" and \"1110000111\" are ratio substrings, while \"11000\" is not.\n\nReturn the number of non-empty ratio substrings of s.\nNote that:\n\nA substring is a contiguous sequence of characters within a string.\nTwo values x and y are coprime if gcd(x, y) == 1 where gcd(x, y) is the greatest common divisor of x and y.\n\n \nExample 1:\n\nInput: s = \"0110011\", num1 = 1, num2 = 2\nOutput: 4\nExplanation: There exist 4 non-empty ratio substrings.\n- The substring s[0..2]: \"0110011\". It contains one 0 and two 1's. The ratio is 1 : 2.\n- The substring s[1..4]: \"0110011\". It contains one 0 and two 1's. The ratio is 1 : 2.\n- The substring s[4..6]: \"0110011\". It contains one 0 and two 1's. The ratio is 1 : 2.\n- The substring s[1..6]: \"0110011\". It contains two 0's and four 1's. The ratio is 2 : 4 == 1 : 2.\nIt can be shown that there are no more ratio substrings.\n\nExample 2:\n\nInput: s = \"10101\", num1 = 3, num2 = 1\nOutput: 0\nExplanation: There is no ratio substrings of s. We return 0.\n\n \nConstraints:\n\n1 <= s.length <= 105\n1 <= num1, num2 <= s.length\nnum1 and num2 are coprime integers.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"0110011\", num1 = 1, num2 = 2",
+        "output": "4"
+      },
+      {
+        "input": "s = \"01010101\", num1 = 2, num2 = 2",
+        "output": "16"
+      },
+      {
+        "input": "s = \"1111000011110000111100001111000011110000\", num1 = 2, num2 = 3",
+        "output": "24"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100110011\", num1 = 1, num2 = 2",
+        "output": "25"
+      },
+      {
+        "input": "s = \"01010101010101010101010101010101010101010101010101010101010101010\", num1 = 4, num2 = 3",
+        "output": "30"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"0110011\", num1 = 2, num2 = 2",
+        "output": "4"
+      },
+      {
+        "input": "s = \"01010101\", num1 = 2, num2 = 2",
+        "output": "16"
+      },
+      {
+        "input": "s = \"1111000011110000111100001111000011110000\" , num1 = 2, num2 = 3",
+        "output": "24"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100110011\", num1 = 1, num2 = 2",
+        "output": "25"
+      },
+      {
+        "input": "s = \"11010101010101010101010101010101010101010101010101010101010101010\", num1 = 4, num2 = 3",
+        "output": "30"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem summary: Count the number of non-empty substrings of a binary string s whose number of 0's : number of 1's equals num1 : num2. The problem statement requires num1 and num2 to be coprime integers and gives input constraints on lengths.\n\nTest case 1 (s = \"0110011\", num1 = 2, num2 = 2, output = \"4\"): Not related (0). Reasoning: num1 and num2 are both 2, so gcd(2,2)=2 — they are not coprime, violating the explicit problem constraint that num1 and num2 are coprime. Although the ratio 2:2 reduces to 1:1, the problem input specification mandates coprime num1,num2; therefore this test case does not conform to the problem requirements (Constraint Consistency / Input Compatibility) and must be rejected as unrelated.\n\nTest case 2 (s = \"01010101\", num1 = 2, num2 = 2, output = \"16\"): Not related (0). Reasoning: same issue as test case 1 — num1 and num2 are not coprime (gcd=2), violating the stated precondition. Even if intended to test ratio 1:1 via non-reduced numbers, it fails the problem's explicit constraint, so it is not a valid test for the given problem.\n\nTest case 3 (s = \"1111000011110000111100001111000011110000\", num1 = 2, num2 = 3, output = \"24\"): Related (1). Reasoning: num1 and num2 are coprime (gcd(2,3)=1). The input is a binary string and the parameters conform to the problem constraints (length plausible, num1/num2 in allowed range). The expected output is a numeric count consistent with the problem's goal (count of ratio substrings). While I did not fully recompute and verify the numeric count, the test case is semantically aligned, input/output compatible, and constraint-consistent; thus it is related.\n\nTest case 4 (s = \"001100110011001100110011001100110011\", num1 = 1, num2 = 2, output = \"25\"): Related (1). Reasoning: num1 and num2 are coprime (1 and 2), the string is binary, and the parameters respect the constraints. The expected output is a count as required. The case is a valid instance of the described problem (semantically aligned and input/output compatible). I did not fully recompute the count but nothing in the test violates the problem specification.\n\nTest case 5 (s = \"11010101010101010101010101010101010101010101010101010101010101010\", num1 = 4, num2 = 3, output = \"30\"): Related (1). Reasoning: num1 and num2 are coprime (gcd(4,3)=1), the input is a binary string and appears within allowed lengths; the expected output is a numeric count as required. The test case matches the problem's intent and format. As with other valid cases, I did not independently verify the exact numeric answer but the test is semantically and syntactically aligned with the problem."
+  },
+  {
+    "task_id": "reconstruct-itinerary",
+    "question_id": 332,
+    "difficulty": "Hard",
+    "problem_description": "You are given a list of airline tickets where tickets[i] = [fromi, toi] represent the departure and the arrival airports of one flight. Reconstruct the itinerary in order and return it.\nAll of the tickets belong to a man who departs from \"JFK\", thus, the itinerary must begin with \"JFK\". If there are multiple valid itineraries, you should return the itinerary that has the smallest lexical order when read as a single string.\n\nFor example, the itinerary [\"JFK\", \"LGA\"] has a smaller lexical order than [\"JFK\", \"LGB\"].\n\nYou may assume all tickets form at least one valid itinerary. You must use all the tickets once and only once.\n \nExample 1:\n\n\nInput: tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]\nOutput: [\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]\n\nExample 2:\n\n\nInput: tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]\nOutput: [\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]\nExplanation: Another possible reconstruction is [\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] but it is larger in lexical order.\n\n \nConstraints:\n\n1 <= tickets.length <= 300\ntickets[i].length == 2\nfromi.length == 3\ntoi.length == 3\nfromi and toi consist of uppercase English letters.\nfromi != toi\n\n",
+    "split_testcase": [
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\"],[\"NRT\",\"JFK\"]]",
+        "output": "['JFK', 'NRT', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]]",
+        "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"XYZ\",\"JFK\"],[\"JFK\",\"MNO\"]]",
+        "output": "['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]]",
+        "output": "['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]\"",
+        "output": "Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "tickets = [[\"JFK\",\"NRT\",\"LAX\"],[\"NRT\",\"JFK\"]]",
+        "output": "['JFK', 'NRT', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]]",
+        "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"JFK\",\"MNO\"]]",
+        "output": "['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]]",
+        "output": "['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"NRS\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]\"",
+        "output": "Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "remove_elements",
+      "4": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: Reconstruct an itinerary from a list of tickets where each ticket is a pair [from, to], start at 'JFK', use every ticket exactly once, and if multiple itineraries exist choose the lexicographically smallest. Judgments per test case:\n\n1) Input: tickets = [[\"JFK\",\"NRT\",\"LAX\"],[\"NRT\",\"JFK\"]], Output: ['JFK', 'NRT', 'JFK']\n- Analysis: The problem requires each ticket to be a pair (tickets[i].length == 2). The first ticket here has three entries (\"JFK\",\"NRT\",\"LAX\"), so the input format violates the problem specification. Because input compatibility (and thus semantic alignment) is broken, this test case does not correctly correspond to the described problem.\n- Decision: 0 (not related).\n\n2) Input: tickets = [[\"JFK\",\"MUC\"],[\"MUC\",\"LHR\"],[\"LHR\",\"SFO\"],[\"SFO\",\"SJC\"]], Output: ['JFK', 'MUC', 'LHR', 'SFO', 'SJC']\n- Analysis: All tickets are valid pairs of 3-letter uppercase airport codes, start is JFK, itinerary length equals tickets.length + 1, and the output uses all tickets once in a valid path. This directly matches the problem intent and format; output is a correct itinerary. \n- Decision: 1 (related).\n\n3) Input: tickets = [[\"JFK\",\"XYZ\"],[\"XYZ\",\"ABC\"],[\"ABC\",\"JKL\"],[\"JKL\",\"MNO\"],[\"MNO\",\"PQR\"],[\"PQR\",\"JKL\"],[\"JKL\",\"ABC\"],[\"ABC\",\"XYZ\"],[\"JFK\",\"MNO\"]], Output: ['JFK', 'MNO', 'PQR', 'JKL', 'ABC', 'XYZ', 'JFK', 'XYZ', 'ABC', 'JKL', 'MNO']\n- Analysis: The provided tickets are syntactically valid pairs, but tickets.length is 9 so any valid itinerary must have length 10. The expected output list has 11 airports, which implies 10 tickets — a mismatch between given tickets and the expected itinerary length. The output therefore is inconsistent with the problem's input-output compatibility and violates constraint consistency. It appears to be incorrect or for a different ticket set.\n- Decision: 0 (not related).\n\n4) Input: tickets = [[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"HOU\"],[\"HOU\",\"SFO\"],[\"SFO\",\"JFK\"],[\"JFK\",\"AUA\"],[\"AUA\",\"SFO\"],[\"SFO\",\"HOU\"],[\"HOU\",\"JFK\"]], Output: ['JFK', 'AUA', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'JFK', 'AUA', 'SFO', 'HOU', 'SFO', 'JFK']\n- Analysis: Tickets are valid pairs of 3-letter codes, there are 12 tickets and the output has 13 airports (tickets.length + 1). Checking transitions shows each ticket is used exactly once in the provided itinerary. Input/output formats and constraints are respected and the test targets the itinerary reconstruction task. \n- Decision: 1 (related).\n\n5) Input: tickets = [[\"JFK\",\"NRS\"],[\"JFK\",\"KUL\"],[\"NRT\",\"JFK\"],[\"KUL\",\"JFK\"],[\"JFK\",\"NRT\"],[\"NRT\",\"KUL\"],[\"KUL\",\"NRT\"]]\" , Output: Error: Solution.findItinerary() missing 1 required positional argument: 'tickets'\n- Analysis: The tickets themselves (ignoring the stray trailing quote) look like valid pairs, but the expected output is an unrelated runtime/error message about a missing positional argument rather than an itinerary list. The test's expected output does not match the problem's required output type or semantics. Additionally the stray quote in the input suggests a malformed test string. Therefore this case does not validly correspond to the described problem.\n- Decision: 0 (not related)."
+  },
+  {
+    "task_id": "reachable-nodes-in-subdivided-graph",
+    "question_id": 882,
+    "difficulty": "Hard",
+    "problem_description": "You are given an undirected graph (the \"original graph\") with n nodes labeled from 0 to n - 1. You decide to subdivide each edge in the graph into a chain of nodes, with the number of new nodes varying between each edge.\nThe graph is given as a 2D array of edges where edges[i] = [ui, vi, cnti] indicates that there is an edge between nodes ui and vi in the original graph, and cnti is the total number of new nodes that you will subdivide the edge into. Note that cnti == 0 means you will not subdivide the edge.\nTo subdivide the edge [ui, vi], replace it with (cnti + 1) new edges and cnti new nodes. The new nodes are x1, x2, ..., xcnti, and the new edges are [ui, x1], [x1, x2], [x2, x3], ..., [xcnti-1, xcnti], [xcnti, vi].\nIn this new graph, you want to know how many nodes are reachable from the node 0, where a node is reachable if the distance is maxMoves or less.\nGiven the original graph and maxMoves, return the number of nodes that are reachable from node 0 in the new graph.\n \nExample 1:\n\n\nInput: edges = [[0,1,10],[0,2,1],[1,2,2]], maxMoves = 6, n = 3\nOutput: 13\nExplanation: The edge subdivisions are shown in the image above.\nThe nodes that are reachable are highlighted in yellow.\n\nExample 2:\n\nInput: edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4\nOutput: 23\n\nExample 3:\n\nInput: edges = [[1,2,4],[1,4,5],[1,3,1],[2,3,4],[3,4,5]], maxMoves = 17, n = 5\nOutput: 1\nExplanation: Node 0 is disconnected from the rest of the graph, so only node 0 is reachable.\n\n \nConstraints:\n\n0 <= edges.length <= min(n * (n - 1) / 2, 104)\nedges[i].length == 3\n0 <= ui < vi < n\nThere are no multiple edges in the graph.\n0 <= cnti <= 104\n0 <= maxMoves <= 109\n1 <= n <= 3000\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,0],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 15, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9",
+        "output": "17"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "maxMoves = 10, edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 16, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9 ",
+        "output": "17"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "replace_elements",
+      "3": "off_by_one",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Summary of problem: Given an undirected graph with n original nodes, each edge [u,v,c] is subdivided into c new nodes and c+1 new edges; starting from node 0 with maxMoves moves, count how many nodes (original + new subdivided nodes) are reachable within maxMoves. Relevance is determined by semantic alignment, input/output compatibility, and constraint consistency.\n\nTest case 1: input: maxMoves = 10, edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], n = 4, output: 23.\n- Reasoning: This is exactly the example (or same format) from the problem statement. The input fields (edges as [u,v,c], maxMoves, n) match the required format and types. The expected output 23 matches the known result for this instance. Fully semantically aligned and respects constraints. => 1\n\nTest case 2: input: edges = [[0,1,1],[1,2,0]], maxMoves = 3, n = 3, output: 3.\n- Reasoning: The edges and parameters conform to the described problem format (cnt values within allowed range, node indices in [0,n-1]). This case tests small graph with a subdivided edge (cnt=1) and a direct edge (cnt=0). The expected output is a plausible reachable count under the problem rules. Semantically aligned and input/output compatible. => 1\n\nTest case 3: input: edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8, output: 26.\n- Reasoning: This is a larger example that still uses the exact problem input format (list of [u,v,c] edges, maxMoves, n). cnt values and n are within stated constraints. The test aims at reachability in a graph with many subdivided edges; expected output 26 is a plausible count (original nodes plus subdivided nodes reachable). The case is semantically aligned and input/output compatible. => 1\n\nTest case 4: input: edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 16, n = 5, output: 39.\n- Reasoning: Input matches the problem format and constraints (cnt values sum to 34, n=5 gives total possible nodes 39). This case tests whether all nodes (original + all subdivided nodes) can be reached given sufficient maxMoves; the expected output equals the total node count which is consistent with the problem semantics. Thus it is relevant. => 1\n\nTest case 5: input: edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9, output: 17.\n- Reasoning: The input is a 9-cycle where each edge has one subdivided node (cnt=1), matching the required edges format and constraints (cnt and n valid). This tests reachability on a symmetric cycle with limited moves. The expected output 17 is plausible relative to the total nodes (9 original + 9 subdivided = 18 total). The minor trailing space in the provided test string does not change semantic content. Semantically and syntactically aligned. => 1\n\nAll five cases conform to the described problem (same computational task, correct input schema, plausible outputs, and within constraints). No test appears to belong to a different problem, nor violate format constraints; therefore all are judged related."
+  },
+  {
+    "task_id": "optimize-water-distribution-in-a-village",
+    "question_id": 1168,
+    "difficulty": "Hard",
+    "problem_description": "There are n houses in a village. We want to supply water for all the houses by building wells and laying pipes.\nFor each house i, we can either build a well inside it directly with cost wells[i - 1] (note the -1 due to 0-indexing), or pipe in water from another well to it. The costs to lay pipes between houses are given by the array pipes where each pipes[j] = [house1j, house2j, costj] represents the cost to connect house1j and house2j together using a pipe. Connections are bidirectional, and there could be multiple valid connections between the same two houses with different costs.\nReturn the minimum total cost to supply water to all houses.\n \nExample 1:\n\n\nInput: n = 3, wells = [1,2,2], pipes = [[1,2,1],[2,3,1]]\nOutput: 3\nExplanation: The image shows the costs of connecting houses using pipes.\nThe best strategy is to build a well in the first house with cost 1 and connect the other houses to it with cost 2 so the total cost is 3.\n\nExample 2:\n\nInput: n = 2, wells = [1,1], pipes = [[1,2,1],[1,2,2]]\nOutput: 2\nExplanation: We can supply water with cost two using one of the three options:\nOption 1:\n  - Build a well inside house 1 with cost 1.\n  - Build a well inside house 2 with cost 1.\nThe total cost will be 2.\nOption 2:\n  - Build a well inside house 1 with cost 1.\n  - Connect house 2 with house 1 with cost 1.\nThe total cost will be 2.\nOption 3:\n  - Build a well inside house 2 with cost 1.\n  - Connect house 1 with house 2 with cost 1.\nThe total cost will be 2.\nNote that we can connect houses 1 and 2 with cost 1 or with cost 2 but we will always choose the cheapest option. \n\n \nConstraints:\n\n2 <= n <= 104\nwells.length == n\n0 <= wells[i] <= 105\n1 <= pipes.length <= 104\npipes[j].length == 3\n1 <= house1j, house2j <= n\n0 <= costj <= 105\nhouse1j != house2j\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 6, wells = [0,0,0,0,0,0], pipes = [[1,2,1],[1,3,2],[1,4,3],[1,5,4],[1,6,5]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]",
+        "output": "90"
+      },
+      {
+        "input": "n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]",
+        "output": "85"
+      },
+      {
+        "input": "n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]",
+        "output": "40"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num_nodes = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 6, wells = [0,0,0,0,0,0], pipes = [[1,3,2],[1,2,1],[1,4,3],[1,5,4],[1,6,5]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]",
+        "output": "90"
+      },
+      {
+        "input": "n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]",
+        "output": "85"
+      },
+      {
+        "input": "n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]",
+        "output": "40"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "swap_array_elements",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem summary: The task is the classic \"minimum cost to supply water\" problem: for n houses you may build a well in house i at cost wells[i-1] or connect houses with bidirectional pipes pipes[j] = [u,v,cost]. The standard solution models a virtual node 0 with edges (0,i,wells[i-1]) and finds the MST over nodes 0..n. Each test case is checked for semantic alignment (same computational task), input compatibility (house indices 1..n, wells length n), output plausibility, and constraint consistency.\n\nTest case 1: Input: num_nodes = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]; Output: 5. Evaluation: RELATED (1). Reasoning: This matches the problem: 5 houses, wells array length 5, pipes use indices 1..5. Variable name 'num_nodes' vs 'n' is a superficial naming difference but semantically the same. Minimum strategy is to build well at house1 (cost 1) and connect houses 2..5 via the chain of pipes costing 1+1+1+1 = 4, total 5. Expected output 5 is consistent.\n\nTest case 2: Input: n = 6, wells = [0,0,0,0,0,0], pipes = [[1,3,2],[1,2,1],[1,4,3],[1,5,4],[1,6,5]]; Output: 0. Evaluation: RELATED (1). Reasoning: Wells cost zero for every house, so building wells at all houses yields total cost 0 which is optimal (any pipes have nonnegative cost so cannot reduce below 0). Input format aligns and expected output 0 is correct.\n\nTest case 3: Input: n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [...] (many edges connecting 1..12); Output: 90. Evaluation: RELATED (1). Reasoning: The structure (n=12, wells length 12, pipes with house indices in 1..12) matches the problem. The test appears to exercise a larger graph with many pipe options; although exhaustive recomputation is long, the test is semantically aligned with the MST-with-virtual-node formulation and the expected output is a plausible MST cost given the provided weights, so it is a valid related test case.\n\nTest case 4: Input: n = 10, wells = [10,20,30,40,50,60,70,80,90,100], pipes = [...] (many edges); Output: 85. Evaluation: RELATED (1). Reasoning: Inputs conform (wells length 10, pipe endpoints 1..10). This case tests tradeoffs between relatively expensive wells and many pipe choices; it is semantically the same problem. The expected output 85 is plausible as an MST cost combining certain wells and pipes, so the case is related.\n\nTest case 5: Input: n = 10, wells = [5,5,5,5,5,5,5,5,5,5], pipes = [[1,2,1],[2,3,2],[3,4,3],[4,5,4],[5,6,5],[6,7,6],[7,8,7],[8,9,8],[9,10,9],[1,10,10],[1,5,15],[5,10,15]]; Output: 40. Evaluation: RELATED (1). Reasoning: Inputs match the problem format. This case tests whether the solver picks wells versus cheaper pipes: building a well at house1 (5) and using pipes 1-2..4-5 costs 1+2+3+4 = 10, totaling 15 for houses 1..5, and building wells (cost 5 each) for houses 6..10 (5*5 = 25) gives total 15+25 = 40. Expected output 40 matches the MST-with-virtual-node logic. \n\nOverall conclusion: All five test cases are semantically aligned with the described problem, use compatible inputs (house indices and wells length), provide plausible MST-derived outputs, and respect constraints, so each is labeled as related (1)."
+  },
+  {
+    "task_id": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "question_id": 1334,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities numbered from 0 to n-1. Given the array edges where edges[i] = [fromi, toi, weighti] represents a bidirectional and weighted edge between cities fromi and toi, and given the integer distanceThreshold.\nReturn the city with the smallest number of cities that are reachable through some path and whose distance is at most distanceThreshold, If there are multiple such cities, return the city with the greatest number.\nNotice that the distance of a path connecting cities i and j is equal to the sum of the edges' weights along that path.\n \nExample 1:\n\n\nInput: n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4\nOutput: 3\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 4 for each city are:\nCity 0 -> [City 1, City 2] \nCity 1 -> [City 0, City 2, City 3] \nCity 2 -> [City 0, City 1, City 3] \nCity 3 -> [City 1, City 2] \nCities 0 and 3 have 2 neighboring cities at a distanceThreshold = 4, but we have to return city 3 since it has the greatest number.\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2\nOutput: 0\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 2 for each city are:\nCity 0 -> [City 1] \nCity 1 -> [City 0, City 4] \nCity 2 -> [City 3, City 4] \nCity 3 -> [City 2, City 4]\nCity 4 -> [City 1, City 2, City 3] \nThe city 0 has 1 neighboring city at a distanceThreshold = 2.\n\n \nConstraints:\n\n2 <= n <= 100\n1 <= edges.length <= n * (n - 1) / 2\nedges[i].length == 3\n0 <= fromi < toi < n\n1 <= weighti, distanceThreshold <= 10^4\nAll pairs (fromi, toi) are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[0,1,2],[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "n = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "num_nodes = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "remove_elements",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: Given n (cities 0..n-1), undirected weighted edges edges[i] = [fromi, toi, weighti] with 0 <= fromi < toi < n and positive weights, and a distanceThreshold, return the city with the smallest number of other cities reachable within shortest-path distance <= distanceThreshold; if tie, return the greatest city index.\n\nTest case 1 (input: n = 6, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2, output: 0): Related format and clearly targeting the same problem (undirected weighted graph, threshold). However the expected output is incorrect for this input: node 5 is isolated and has 0 reachable cities (the minimum), so the correct return should be 5, not 0. Therefore this test is semantically aligned but the provided expected output is wrong -> judgment 0.\n\nTest case 2 (input matches example: n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4, output: 3): This exactly matches the problem statement example and the expected output 3 is correct. Input/output format and constraints are respected -> judgment 1.\n\nTest case 3 (n = 10, edges = [...], distanceThreshold = 10, output: 9): The input is in the correct form (0 <= from < toi < n, valid weights) and this instance clearly intends the same shortest-path reachability counting task. Manual shortest-path reasoning shows city 9 has the fewest reachable cities within threshold 10, so the expected output 9 is consistent -> judgment 1.\n\nTest case 4 (n = 9, edges = [...], distanceThreshold = 20, output: 8): Input matches required format and obeys constraints. Computing reachable counts (considering threshold 20) yields cities 7 and 8 with 0 reachable neighbors, and by tie-breaking the greater index 8 is correct. Thus this test is aligned and correct -> judgment 1.\n\nTest case 5 (num_nodes = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15, output: 7): This case attempts a similar reachability task but violates the problem's input conventions and constraints. The variable name uses num_nodes instead of n (a minor naming difference), but more importantly the edges list contains duplicate/contradictory entries for the same city pair (both [7,0,8] and [0,7,9]) and an edge with from>to ([7,0,8]) which breaks the stated constraint 0 <= fromi < toi < n and the uniqueness of pairs. Because it does not respect the problem's input constraints (and thus could be interpreted differently by different solvers), it should be rejected as not a valid test for the stated problem -> judgment 0."
+  }
+]

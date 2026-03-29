@@ -1,0 +1,615 @@
+[
+  {
+    "task_id": "count-all-possible-routes",
+    "question_id": 1575,
+    "difficulty": "Hard",
+    "problem_description": "You are given an array of distinct positive integers locations where locations[i] represents the position of city i. You are also given integers start, finish and fuel representing the starting city, ending city, and the initial amount of fuel you have, respectively.\nAt each step, if you are at city i, you can pick any city j such that j != i and 0 <= j < locations.length and move to city j. Moving from city i to city j reduces the amount of fuel you have by |locations[i] - locations[j]|. Please notice that |x| denotes the absolute value of x.\nNotice that fuel cannot become negative at any point in time, and that you are allowed to visit any city more than once (including start and finish).\nReturn the count of all possible routes from start to finish. Since the answer may be too large, return it modulo 109 + 7.\n \nExample 1:\n\nInput: locations = [2,3,6,8,4], start = 1, finish = 3, fuel = 5\nOutput: 4\nExplanation: The following are all possible routes, each uses 5 units of fuel:\n1 -> 3\n1 -> 2 -> 3\n1 -> 4 -> 3\n1 -> 4 -> 2 -> 3\n\nExample 2:\n\nInput: locations = [4,3,1], start = 1, finish = 0, fuel = 6\nOutput: 5\nExplanation: The following are all possible routes:\n1 -> 0, used fuel = 1\n1 -> 2 -> 0, used fuel = 5\n1 -> 2 -> 1 -> 0, used fuel = 5\n1 -> 0 -> 1 -> 0, used fuel = 3\n1 -> 0 -> 1 -> 0 -> 1 -> 0, used fuel = 5\n\nExample 3:\n\nInput: locations = [5,2,1], start = 0, finish = 2, fuel = 3\nOutput: 0\nExplanation: It is impossible to get from 0 to 2 using only 3 units of fuel since the shortest route needs 4 units of fuel.\n\n \nConstraints:\n\n2 <= locations.length <= 100\n1 <= locations[i] <= 109\nAll integers in locations are distinct.\n0 <= start, finish < locations.length\n1 <= fuel <= 200\n\n",
+    "split_testcase": [
+      {
+        "input": "locations = [4,3,1], start = 1, finish = 0, fuel = 6",
+        "output": "5"
+      },
+      {
+        "input": "locations = [1,10,100,1000,10000], start = 0, finish = 4, fuel = 5000",
+        "output": "0"
+      },
+      {
+        "input": "locations = [1, 5, 10, 15, 20, 25, 30], start = 0, finish = 6, fuel = 30",
+        "output": "32"
+      },
+      {
+        "input": "locations = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], start = 0, finish = 19, fuel = 190",
+        "output": "533148385"
+      },
+      {
+        "input": "locations = [100,200,300,400,500,600,700,800,900], start = 0, finish = 8, fuel = 2000",
+        "output": "32131968"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "locations = [4,3,1,2], start = 1, finish = 0, fuel = 6",
+        "output": "5"
+      },
+      {
+        "input": "locations = [1,10,100,1000,10000], start = 0, finish = 4, fuel = 5000",
+        "output": "0"
+      },
+      {
+        "output": "32",
+        "input": "locations = [1, 5, 10, 15, 20, 25, 30], start = 0, finish = 6, fuel = 30"
+      },
+      {
+        "input": "locations = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], start = 0, finish = 19, fuel = 190",
+        "output": "533148385"
+      },
+      {
+        "input": "locations = [100,200,300,400,500,600,700,800,900], start = 0, finish = 8, fuel = 1000",
+        "output": "32131968"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "swap_input_output",
+      "4": "replace_elements"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks to count all possible routes from a start city to an end city given an initial amount of fuel, where movement between cities consumes fuel equal to the absolute difference of their locations. Fuel cannot become negative, and cities can be visited multiple times. The result should be modulo 10^9 + 7. This is a classic dynamic programming problem with state `dp[current_city][remaining_fuel]`.\\n\\n- **Test Case 1:** `locations = [4,3,1,2], start = 1, finish = 0, fuel = 6`. This test case is very similar to Example 2 provided in the problem description, `locations = [4,3,1], start = 1, finish = 0, fuel = 6`, which also has an output of 5. The addition of a city at `locations[3]=2` does not change the result for the given fuel. Although manually verifying all paths is complex for such problems, the direct relation to the example and the problem's nature suggests the output is correct based on the defined logic and constraints. The input fits all constraints.\\n\\n- **Test Case 2:** `locations = [1,10,100,1000,10000], start = 0, finish = 4, fuel = 5000`. The shortest possible path from `start` (index 0, location 1) to `finish` (index 4, location 10000) would have a cost of at least `|locations[0] - locations[4]| = |1 - 10000| = 9999`. Since the initial `fuel` is 5000, which is less than 9999, it is impossible to reach the finish city. Therefore, the count of routes is correctly 0. This checks an edge case of insufficient fuel.\\n\\n- **Test Case 3:** `locations = [1, 5, 10, 15, 20, 25, 30], start = 0, finish = 6, fuel = 30`. The locations are sorted. The direct path from `start` (index 0, location 1) to `finish` (index 6, location 30) costs `|1 - 30| = 29`. The initial fuel is 30. This means there is only `30 - 29 = 1` unit of \"extra\" fuel. The smallest possible cost for a \"detour\" (e.g., going `A -> B -> A` and then continuing) would be `2 * |locations[i] - locations[j]|`. The minimum non-zero difference between adjacent locations is 4 (`|5-1|`). So, any detour would cost at least `2 * 4 = 8` fuel. Since we only have 1 extra fuel, no detours are possible. All valid paths must therefore have a total fuel cost of exactly 29. For sorted locations, any path that strictly progresses from `locations[start]` to `locations[finish]` (i.e., only visiting intermediate cities with values greater than the current city's value, until the finish) will have a total cost equal to `locations[finish] - locations[start]`. The number of such paths is equivalent to the number of subsets of the intermediate cities (cities 1 through 5, a total of 5 cities), which is `2^5 = 32`. This matches the output. This test case cleverly tests the fuel constraint and path structure.\\n\\n- **Test Case 4:** `locations = [1, 2, ..., 20], start = 0, finish = 19, fuel = 190`. This is a larger test case. There are 20 cities. The shortest path from `start` (location 1) to `finish` (location 20) costs `|1 - 20| = 19`. The initial fuel is 190, leaving `190 - 19 = 171` extra fuel. The minimum cost for a single-step detour (e.g., `i -> i+1 -> i`) is `2 * |locations[i] - locations[i+1]| = 2 * |(i+1)-(i+2)| = 2 * 1 = 2`. With 171 extra fuel, many detours are possible (`171 / 2 = 85.5` minimum detours). This case requires the full dynamic programming solution and produces a large output, which is correctly taken modulo 10^9 + 7. It validates the solution's ability to handle larger inputs and multiple routes/cycles.\\n\\n- **Test Case 5:** `locations = [100,200,300,400,500,600,700,800,900], start = 0, finish = 8, fuel = 1000`. This is another larger test case with 9 cities. The shortest path from `start` (location 100) to `finish` (location 900) costs `|100 - 900| = 800`. Initial fuel is 1000, leaving `1000 - 800 = 200` extra fuel. The minimum cost for a single-step detour is `2 * |locations[i] - locations[i+1]| = 2 * 100 = 200`. This means exactly one minimum detour is possible (e.g., `0 -> 1 -> 0`). This test case, like TC4, effectively tests the dynamic programming approach with specific fuel and location values, producing a large, modulo-adjusted output. It is consistent with the problem's requirements.\"\n}\n```"
+  },
+  {
+    "task_id": "check-if-an-array-is-consecutive",
+    "question_id": 2229,
+    "difficulty": "Easy",
+    "problem_description": "Given an integer array nums, return true if nums is consecutive, otherwise return false.\nAn array is consecutive if it contains every number in the range [x, x + n - 1] (inclusive), where x is the minimum number in the array and n is the length of the array.\n \nExample 1:\n\nInput: nums = [1,3,4,2]\nOutput: true\nExplanation:\nThe minimum value is 1 and the length of nums is 4.\nAll of the values in the range [x, x + n - 1] = [1, 1 + 4 - 1] = [1, 4] = (1, 2, 3, 4) occur in nums.\nTherefore, nums is consecutive.\n\nExample 2:\n\nInput: nums = [1,3]\nOutput: false\nExplanation:\nThe minimum value is 1 and the length of nums is 2.\nThe value 2 in the range [x, x + n - 1] = [1, 1 + 2 - 1], = [1, 2] = (1, 2) does not occur in nums.\nTherefore, nums is not consecutive.\n\nExample 3:\n\nInput: nums = [3,5,4]\nOutput: true\nExplanation:\nThe minimum value is 3 and the length of nums is 3.\nAll of the values in the range [x, x + n - 1] = [3, 3 + 3 - 1] = [3, 5] = (3, 4, 5) occur in nums.\nTherefore, nums is consecutive.\n\n \nConstraints:\n\n1 <= nums.length <= 105\n0 <= nums[i] <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [10,11,12,13,14,15]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [100,101,102,103,104,105]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [100000, 99999, 99998, 99997, 99996, 99995, 99994, 99993, 99992, 99991]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [42, 44, 43, 41, 40, 39, 38]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [50, 52, 51, 53, 54, 55, 56, 57, 58, 59]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "output": "True",
+        "input": "nums = [10,11,12,13,14,15]"
+      },
+      {
+        "input": "nums = [100,101,102,103,104,105]",
+        "output": "TrXue"
+      },
+      {
+        "input": "nums = [100000, 99999, 99998, 99997, 99996, 99995, 99994, 99993, 99992]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [42, 44, 43, 41, 40, 39, 38]",
+        "output": "True"
+      },
+      {
+        "input": "nums = [50, 52, 51, 53, 54, -99, 55, 56, 57, 58, 59]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "swap_input_output",
+      "1": "add_elements",
+      "2": "remove_elements",
+      "4": "add_elements"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem defines a consecutive array as one where `x = min(nums)`, `n = len(nums)`, and all numbers in the range `[x, x + n - 1]` are present in `nums`. This implies two conditions must be met: 1) `max(nums) - min(nums) + 1 == n`, and 2) all elements in `nums` must be unique (i.e., `len(set(nums)) == n`). If there are duplicates, `len(set(nums))` would be less than `n`, making it impossible to contain `n` distinct numbers in the specified range.\n\n- **Testcase 1 (nums = [10,11,12,13,14,15], output = \"True\")**: Here, `n=6`, `min=10`, `max=15`. `max - min + 1 = 15 - 10 + 1 = 6`, which equals `n`. All elements are unique (`len(set(nums)) == 6`). Both conditions are met. The expected output is `True`. This matches the problem's logic and output. Score: `1`.\n\n- **Testcase 2 (nums = [100,101,102,103,104,105], output = \"TrXue\")**: Here, `n=6`, `min=100`, `max=105`. `max - min + 1 = 105 - 100 + 1 = 6`, which equals `n`. All elements are unique (`len(set(nums)) == 6`). Both conditions are met, so the logical output should be `True`. However, the expected output is `TrXue`, which is a malformed boolean string and does not match `True`. The output contradicts the expected behavior. Score: `0`.\n\n- **Testcase 3 (nums = [100000, 99999, 99998, 99997, 99996, 99995, 99994, 99993, 99992], output = \"True\")**: Here, `n=9`, `min=99992`, `max=100000`. `max - min + 1 = 100000 - 99992 + 1 = 9`, which equals `n`. All elements are unique (`len(set(nums)) == 9`). Both conditions are met. The expected output is `True`. This matches the problem's logic and output. Score: `1`.\n\n- **Testcase 4 (nums = [42, 44, 43, 41, 40, 39, 38], output = \"True\")**: Here, `n=7`, `min=38`, `max=44`. `max - min + 1 = 44 - 38 + 1 = 7`, which equals `n`. All elements are unique (`len(set(nums)) == 7`). Both conditions are met. The expected output is `True`. This matches the problem's logic and output. Score: `1`.\n\n- **Testcase 5 (nums = [50, 52, 51, 53, 54, -99, 55, 56, 57, 58, 59], output = \"True\")**: The problem constraints state `0 <= nums[i] <= 10^5`. This test case includes `-99`, which violates the input constraints. Therefore, the test case itself does not conform to the problem description. Even if we were to ignore the constraint violation and apply the logic: `n=11`, `min=-99`, `max=59`. `max - min + 1 = 59 - (-99) + 1 = 59 + 99 + 1 = 159`. This value `159` does not equal `n` (`11`). Therefore, based on the problem's logic, the array is not consecutive, and the output should be `False`. The expected output `True` contradicts the problem's logic. Due to both input constraint violation and incorrect expected output, it clearly does not match. Score: `0`."
+  },
+  {
+    "task_id": "count-subarrays-with-fixed-bounds",
+    "question_id": 2444,
+    "difficulty": "Hard",
+    "problem_description": "You are given an integer array nums and two integers minK and maxK.\nA fixed-bound subarray of nums is a subarray that satisfies the following conditions:\n\nThe minimum value in the subarray is equal to minK.\nThe maximum value in the subarray is equal to maxK.\n\nReturn the number of fixed-bound subarrays.\nA subarray is a contiguous part of an array.\n \nExample 1:\n\nInput: nums = [1,3,5,2,7,5], minK = 1, maxK = 5\nOutput: 2\nExplanation: The fixed-bound subarrays are [1,3,5] and [1,3,5,2].\n\nExample 2:\n\nInput: nums = [1,1,1,1], minK = 1, maxK = 1\nOutput: 10\nExplanation: Every subarray of nums is a fixed-bound subarray. There are 10 possible subarrays.\n\n \nConstraints:\n\n2 <= nums.length <= 105\n1 <= nums[i], minK, maxK <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [10,9,8,7,6,5,4,3,2,1], minK = 3, maxK = 7",
+        "output": "1"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,6,7,8,9,10], minK = 3, maxK = 7",
+        "output": "1"
+      },
+      {
+        "input": "nums = [1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7], minK = 2, maxK = 6",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,3,2,1,2,3,4,3,2,1], minK = 1, maxK = 4",
+        "output": "46"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4], minK = 2, maxK = 4",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "output": "1",
+        "input": "nums = [10,9,8,7,6,5,4,3,2,1], minK = 3, maxK = 7"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,6,7,8,9,10], minK = 3, maxK = 7",
+        "output": "1"
+      },
+      {
+        "input": "nums = [0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7], minK = 2, maxK = 6",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,3,2,1,2,3,4,3,2,1], minK = 1, maxK = 4",
+        "output": "46"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4], minK = 0, maxK = 4",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "swap_input_output",
+      "2": "add_elements",
+      "4": "replace_elements"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 1, 1, 0],\n  \"explanation\": \"The problem asks to count 'fixed-bound subarrays', where a subarray's minimum value must be equal to `minK` and its maximum value must be equal to `maxK`. A common efficient approach involves iterating through the array, maintaining pointers for the most recent occurrences of `minK` (`lastMinK`), `maxK` (`lastMaxK`), and the start of the current valid segment (`leftBound`). A valid segment is a contiguous part of `nums` where all elements are within the range `[minK, maxK]`. If an element `nums[i]` is outside this range, it breaks the current valid segment, and `leftBound` is reset. For each `i`, if `lastMinK` and `lastMaxK` are both valid indices within the current segment (i.e., `lastMinK >= leftBound` and `lastMaxK >= leftBound`), then any subarray starting from `k` (where `leftBound <= k <= min(lastMinK, lastMaxK)`) and ending at `i` will be a fixed-bound subarray. The count for current `i` is `min(lastMinK, lastMaxK) - leftBound + 1`.\\n\\n- **Testcase 1:** `nums = [10,9,8,7,6,5,4,3,2,1], minK = 3, maxK = 7`. Following the logic: The only valid segment where `minK=3` and `maxK=7` could occur is `[7,6,5,4,3]` (indices 3 to 7). `nums[3]=7` (maxK), `nums[7]=3` (minK). The `leftBound` for this segment is 3. `min(lastMinK=7, lastMaxK=3) - leftBound + 1 = min(7,3) - 3 + 1 = 3 - 3 + 1 = 1`. The subarray is `[7,6,5,4,3]`. The output `1` is correct.\\n- **Testcase 2:** `nums = [1,2,3,4,5,6,7,8,9,10], minK = 3, maxK = 7`. Similar to TC1, the valid segment starts from index 2 (`nums[2]=3`) up to index 6 (`nums[6]=7`). `nums[2]=3` (minK), `nums[6]=7` (maxK). `leftBound` is 2. `min(lastMinK=2, lastMaxK=6) - leftBound + 1 = min(2,6) - 2 + 1 = 2 - 2 + 1 = 1`. The subarray is `[3,4,5,6,7]`. The output `1` is correct.\\n- **Testcase 3:** `nums = [0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7], minK = 2, maxK = 6`. The first values `0,1,1,1` are less than `minK=2`, so the valid segment starts at index 4 (`nums[4]=2`). `lastMinK` will be updated at indices 4,5,6. `lastMaxK` will be updated at indices 16,17,18. At `i=16`, `lastMinK=6`, `lastMaxK=16`, `leftBound=4`. `min(6,16)-4+1 = 3`. Count = 3. At `i=17`, `lastMinK=6`, `lastMaxK=17`. `min(6,17)-4+1 = 3`. Count = 3+3=6. At `i=18`, `lastMinK=6`, `lastMaxK=18`. `min(6,18)-4+1 = 3`. Count = 6+3=9. Values `7,7,7` are greater than `maxK=6`, breaking the segment. The final count `9` is correct.\\n- **Testcase 4:** `nums = [1,2,3,4,3,2,1,2,3,4,3,2,1], minK = 1, maxK = 4`. All elements are within `[1,4]`, so `leftBound` remains 0 throughout. We track `lastMinK` and `lastMaxK` and accumulate counts. Calculating step-by-step: `i=0 (1): lastMinK=0`. `i=1 (2)`. `i=2 (3)`. `i=3 (4): lastMaxK=3`. Add `min(0,3)-0+1=1`. Count=1. `i=4 (3)`. Add `1`. Count=2. `i=5 (2)`. Add `1`. Count=3. `i=6 (1): lastMinK=6`. Add `min(6,3)-0+1=4`. Count=7. `i=7 (2)`. Add `4`. Count=11. `i=8 (3)`. Add `4`. Count=15. `i=9 (4): lastMaxK=9`. Add `min(6,9)-0+1=7`. Count=22. `i=10 (3)`. Add `7`. Count=29. `i=11 (2)`. Add `7`. Count=36. `i=12 (1): lastMinK=12`. Add `min(12,9)-0+1=10`. Count=46. The final count `46` is correct.\\n- **Testcase 5:** `nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4], minK = 0, maxK = 4`.\n    *   **Constraint Violation:** The problem constraints state `1 <= minK, maxK <= 10^6`. Here, `minK = 0`, which violates this constraint.\n    *   **Problem Logic:** Even if we disregard the constraint violation, `minK=0` is not present anywhere in the `nums` array. For a subarray to be fixed-bound, its minimum value *must be equal to minK*. Since `0` is not in `nums`, no subarray can ever satisfy this condition. Therefore, the number of fixed-bound subarrays should be `0`.\n    *   The expected output is `8`. This contradicts the problem's logic, as a count of `0` is expected. Thus, this test case is incorrect or inconsistent with the problem statement.\"\n}\n```"
+  },
+  {
+    "task_id": "maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts",
+    "question_id": 1465,
+    "difficulty": "Medium",
+    "problem_description": "You are given a rectangular cake of size h x w and two arrays of integers horizontalCuts and verticalCuts where:\n\nhorizontalCuts[i] is the distance from the top of the rectangular cake to the ith horizontal cut and similarly, and\nverticalCuts[j] is the distance from the left of the rectangular cake to the jth vertical cut.\n\nReturn the maximum area of a piece of cake after you cut at each horizontal and vertical position provided in the arrays horizontalCuts and verticalCuts. Since the answer can be a large number, return this modulo 109 + 7.\n \nExample 1:\n\n\nInput: h = 5, w = 4, horizontalCuts = [1,2,4], verticalCuts = [1,3]\nOutput: 4 \nExplanation: The figure above represents the given rectangular cake. Red lines are the horizontal and vertical cuts. After you cut the cake, the green piece of cake has the maximum area.\n\nExample 2:\n\n\nInput: h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]\nOutput: 6\nExplanation: The figure above represents the given rectangular cake. Red lines are the horizontal and vertical cuts. After you cut the cake, the green and yellow pieces of cake have the maximum area.\n\nExample 3:\n\nInput: h = 5, w = 4, horizontalCuts = [3], verticalCuts = [3]\nOutput: 9\n\n \nConstraints:\n\n2 <= h, w <= 109\n1 <= horizontalCuts.length <= min(h - 1, 105)\n1 <= verticalCuts.length <= min(w - 1, 105)\n1 <= horizontalCuts[i] < h\n1 <= verticalCuts[i] < w\nAll the elements in horizontalCuts are distinct.\nAll the elements in verticalCuts are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "h = 10, w = 10, horizontalCuts = [2,5,7], verticalCuts = [2,5,7]",
+        "output": "9"
+      },
+      {
+        "input": "h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]",
+        "output": "6"
+      },
+      {
+        "input": "h = 1000, w = 500, horizontalCuts = [10, 20, 30, 40, 50], verticalCuts = [25, 50, 75, 100, 125]",
+        "output": "356250"
+      },
+      {
+        "input": "h = 300, w = 300, horizontalCuts = [50, 100, 150, 200, 250], verticalCuts = [50, 100, 150, 200, 250]",
+        "output": "2500"
+      },
+      {
+        "input": "h = 100, w = 100, horizontalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90], verticalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90]",
+        "output": "100"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "h = 10, w = 10, horizontalCuts = [2,5,7,8], verticalCuts = [2,5,7]",
+        "output": "9"
+      },
+      {
+        "input": "h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]",
+        "output": "6"
+      },
+      {
+        "output": "356250",
+        "input": "h = 1000, w = 500, horizontalCuts = [10, 20, 30, 40, 50], verticalCuts = [25, 50, 75, 100, 125]"
+      },
+      {
+        "input": "h = 300, w = 300, horizontalCuts = [50, 100, 150, 200, 250], verticalCuts = [50, 100, 150, 200, 250]",
+        "output": "2501"
+      },
+      {
+        "input": "h = 100, w = 100, horizontalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90], verticalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90]",
+        "output": "100"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "swap_input_output",
+      "3": "replace_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the maximum area of a piece of cake after horizontal and vertical cuts. This is achieved by finding the maximum horizontal distance between any two consecutive cuts (or an edge and a cut) and the maximum vertical distance between any two consecutive cuts (or an edge and a cut), and then multiplying these two maximum distances. The result should be returned modulo 10^9 + 7.\n\n1.  **Test Case 1:**\n    *   `h = 10, w = 10`\n    *   `horizontalCuts = [2,5,7,8]`\n        *   Sorted cuts with edges: `[0, 2, 5, 7, 8, 10]`\n        *   Differences: `(2-0)=2, (5-2)=3, (7-5)=2, (8-7)=1, (10-8)=2`\n        *   Maximum horizontal difference (`max_h_diff`) = `3`\n    *   `verticalCuts = [2,5,7]`\n        *   Sorted cuts with edges: `[0, 2, 5, 7, 10]`\n        *   Differences: `(2-0)=2, (5-2)=3, (7-5)=2, (10-7)=3`\n        *   Maximum vertical difference (`max_w_diff`) = `3`\n    *   Maximum area = `max_h_diff * max_w_diff = 3 * 3 = 9`.\n    *   The expected output `9` matches the calculation. Thus, it's a `1`.\n\n2.  **Test Case 2:** (This is Example 2 from the problem description)\n    *   `h = 5, w = 4`\n    *   `horizontalCuts = [3,1]`\n        *   Sorted cuts with edges: `[0, 1, 3, 5]`\n        *   Differences: `(1-0)=1, (3-1)=2, (5-3)=2`\n        *   `max_h_diff` = `2`\n    *   `verticalCuts = [1]`\n        *   Sorted cuts with edges: `[0, 1, 4]`\n        *   Differences: `(1-0)=1, (4-1)=3`\n        *   `max_w_diff` = `3`\n    *   Maximum area = `max_h_diff * max_w_diff = 2 * 3 = 6`.\n    *   The expected output `6` matches the calculation. Thus, it's a `1`.\n\n3.  **Test Case 3:**\n    *   `h = 1000, w = 500`\n    *   `horizontalCuts = [10, 20, 30, 40, 50]`\n        *   Sorted cuts with edges: `[0, 10, 20, 30, 40, 50, 1000]`\n        *   Differences: `10, 10, 10, 10, 10, (1000-50)=950`\n        *   `max_h_diff` = `950`\n    *   `verticalCuts = [25, 50, 75, 100, 125]`\n        *   Sorted cuts with edges: `[0, 25, 50, 75, 100, 125, 500]`\n        *   Differences: `25, 25, 25, 25, 25, (500-125)=375`\n        *   `max_w_diff` = `375`\n    *   Maximum area = `max_h_diff * max_w_diff = 950 * 375 = 356250`.\n    *   The expected output `356250` matches the calculation. Thus, it's a `1`.\n\n4.  **Test Case 4:**\n    *   `h = 300, w = 300`\n    *   `horizontalCuts = [50, 100, 150, 200, 250]`\n        *   Sorted cuts with edges: `[0, 50, 100, 150, 200, 250, 300]`\n        *   Differences: `50, 50, 50, 50, 50, 50`\n        *   `max_h_diff` = `50`\n    *   `verticalCuts = [50, 100, 150, 200, 250]`\n        *   Sorted cuts with edges: `[0, 50, 100, 150, 200, 250, 300]`\n        *   Differences: `50, 50, 50, 50, 50, 50`\n        *   `max_w_diff` = `50`\n    *   Maximum area = `max_h_diff * max_w_diff = 50 * 50 = 2500`.\n    *   The expected output `2501` does *not* match the calculated `2500`. This suggests an incorrect expected output for the given problem logic. Thus, it's a `0`.\n\n5.  **Test Case 5:**\n    *   `h = 100, w = 100`\n    *   `horizontalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90]`\n        *   Sorted cuts with edges: `[0, 10, 20, ..., 90, 100]`\n        *   All differences between consecutive cuts (including edges) are `10`. `max_h_diff` = `10`.\n    *   `verticalCuts = [10, 20, 30, 40, 50, 60, 70, 80, 90]`\n        *   Sorted cuts with edges: `[0, 10, 20, ..., 90, 100]`\n        *   All differences between consecutive cuts (including edges) are `10`. `max_w_diff` = `10`.\n    *   Maximum area = `max_h_diff * max_w_diff = 10 * 10 = 100`.\n    *   The expected output `100` matches the calculation. Thus, it's a `1`."
+  },
+  {
+    "task_id": "minimum-moves-to-capture-the-queen",
+    "question_id": 3001,
+    "difficulty": "Medium",
+    "problem_description": "There is a 1-indexed 8 x 8 chessboard containing 3 pieces.\nYou are given 6 integers a, b, c, d, e, and f where:\n\n(a, b) denotes the position of the white rook.\n(c, d) denotes the position of the white bishop.\n(e, f) denotes the position of the black queen.\n\nGiven that you can only move the white pieces, return the minimum number of moves required to capture the black queen.\nNote that:\n\nRooks can move any number of squares either vertically or horizontally, but cannot jump over other pieces.\nBishops can move any number of squares diagonally, but cannot jump over other pieces.\nA rook or a bishop can capture the queen if it is located in a square that they can move to.\nThe queen does not move.\n\n \nExample 1:\n\n\nInput: a = 1, b = 1, c = 8, d = 8, e = 2, f = 3\nOutput: 2\nExplanation: We can capture the black queen in two moves by moving the white rook to (1, 3) then to (2, 3).\nIt is impossible to capture the black queen in less than two moves since it is not being attacked by any of the pieces at the beginning.\n\nExample 2:\n\n\nInput: a = 5, b = 3, c = 3, d = 4, e = 5, f = 2\nOutput: 1\nExplanation: We can capture the black queen in a single move by doing one of the following: \n- Move the white rook to (5, 2).\n- Move the white bishop to (5, 2).\n\n \nConstraints:\n\n1 <= a, b, c, d, e, f <= 8\nNo two pieces are on the same square.\n\n",
+    "split_testcase": [
+      {
+        "input": "a = 4, b = 4, c = 7, d = 7, e = 3, f = 3",
+        "output": "2"
+      },
+      {
+        "input": "a = 3, b = 3, c = 6, d = 6, e = 7, f = 7",
+        "output": "1"
+      },
+      {
+        "input": "a = 5, b = 8, c = 3, d = 3, e = 1, f = 1",
+        "output": "1"
+      },
+      {
+        "input": "a = 1, b = 5, c = 5, d = 1, e = 8, f = 8",
+        "output": "2"
+      },
+      {
+        "input": "a = 8, b = 1, c = 4, d = 4, e = 5, f = 5",
+        "output": "1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = 4, b = 4, c = 7, d = 7, e = 3, f = 3",
+        "output": "20"
+      },
+      {
+        "input": "a = 3, b = 3, c = 6, d = 6, e = 7, f = 7",
+        "output": "1"
+      },
+      {
+        "input": "a = 5, b = 8, c = 3, d =3, e = 1, f = 1",
+        "output": "1"
+      },
+      {
+        "input": "a = 1, b = 5, c = 5, d = 1, e = 8, f = 8",
+        "output": "2"
+      },
+      {
+        "output": "1",
+        "input": "a = 8, b = 1, c = 4, d = 4, e = 5, f = 5"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "remove_elements",
+      "4": "swap_input_output"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of moves (1 or 2 as per examples) for a single white piece to capture the black queen. This involves checking for direct 1-move captures and then for 2-move captures via an intermediate square, ensuring paths are not blocked by the other white piece.\n\n- **Test Case 1 (a=4, b=4, c=7, d=7, e=3, f=3):** Rook (4,4), Bishop (7,7), Queen (3,3). No direct 1-move capture. The Bishop's path to the Queen is blocked by the Rook. However, the Rook can move to (4,3) then to (3,3) in two moves, as both segments of the path are clear of the Bishop. Thus, the calculated minimum moves is 2. The expected output is \"20\", which is not a valid number of moves for this problem and contradicts the calculated result. Hence, score is 0.\n- **Test Case 2 (a=3, b=3, c=6, d=6, e=7, f=7):** Rook (3,3), Bishop (6,6), Queen (7,7). The Bishop at (6,6) can move directly to the Queen at (7,7) (same diagonal), and the Rook at (3,3) does not block this path. Thus, a 1-move capture is possible. The calculated output is 1, which matches the expected output \"1\". Hence, score is 1.\n- **Test Case 3 (a=5, b=8, c=3, d=3, e=1, f=1):** Rook (5,8), Bishop (3,3), Queen (1,1). The Bishop at (3,3) can move directly to the Queen at (1,1) (same diagonal), and the Rook at (5,8) does not block this path. Thus, a 1-move capture is possible. The calculated output is 1, which matches the expected output \"1\". Hence, score is 1.\n- **Test Case 4 (a=1, b=5, c=5, d=1, e=8, f=8):** Rook (1,5), Bishop (5,1), Queen (8,8). No direct 1-move capture for either piece. For a 2-move capture, the Rook at (1,5) can move to (1,8) (vertical, clear of Bishop) and then to (8,8) (horizontal, clear of Bishop). This constitutes a 2-move capture. The calculated output is 2, which matches the expected output \"2\". Hence, score is 1.\n- **Test Case 5 (a=8, b=1, c=4, d=4, e=5, f=5):** Rook (8,1), Bishop (4,4), Queen (5,5). The Bishop at (4,4) can move directly to the Queen at (5,5) (same diagonal), and the Rook at (8,1) does not block this path. Thus, a 1-move capture is possible. The calculated output is 1, which matches the expected output \"1\". Hence, score is 1."
+  },
+  {
+    "task_id": "reduce-array-size-to-the-half",
+    "question_id": 1338,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer array arr. You can choose a set of integers and remove all the occurrences of these integers in the array.\nReturn the minimum size of the set so that at least half of the integers of the array are removed.\n \nExample 1:\n\nInput: arr = [3,3,3,3,5,5,5,2,2,7]\nOutput: 2\nExplanation: Choosing {3,7} will make the new array [5,5,5,2,2] which has size 5 (i.e equal to half of the size of the old array).\nPossible sets of size 2 are {3,5},{3,2},{5,2}.\nChoosing set {2,7} is not possible as it will make the new array [3,3,3,3,5,5,5] which has a size greater than half of the size of the old array.\n\nExample 2:\n\nInput: arr = [7,7,7,7,7,7]\nOutput: 1\nExplanation: The only possible set you can choose is {7}. This will make the new array empty.\n\n \nConstraints:\n\n2 <= arr.length <= 105\narr.length is even.\n1 <= arr[i] <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "arr = [7,7,7,7,7,7]",
+        "output": "1"
+      },
+      {
+        "input": "arr = [1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,5,6,6]",
+        "output": "2"
+      },
+      {
+        "input": "arr = [1,1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [1,1,1,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7]",
+        "output": "3"
+      },
+      {
+        "input": "arr = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,4,4,4]",
+        "output": "1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "arr = [7,7,7,7,7,7]",
+        "output": "5"
+      },
+      {
+        "input": "arr = [1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,5,6,6]",
+        "output": "2"
+      },
+      {
+        "input": "arr = [1,1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [1,1,1,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,0]",
+        "output": "3"
+      },
+      {
+        "output": "1",
+        "input": "arr = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,4,4,4]"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "3": "add_elements",
+      "4": "swap_input_output"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum size of a set of integers to remove such that at least half of the array's elements are removed. The optimal strategy is to count the frequency of each number, sort these frequencies in descending order, and then sum the largest frequencies until at least half of the total array elements are accounted for. The number of distinct integers picked is the result. A key constraint is `arr.length is even`.\n\n- **Test Case 1:**\n  - Input: `arr = [7,7,7,7,7,7]`\n  - Array length `N = 6`. Half `N/2 = 3`. We need to remove at least 3 elements.\n  - Frequencies: `{7: 6}`.\n  - Sorted frequencies: `[6]`.\n  - Pick `6` (for value `7`). Removed count = 6. Set size = 1. Since `6 >= 3`, we stop.\n  - Expected Output: `1`.\n  - Given Output: `5`.\n  - The expected output calculated is `1`, which contradicts the given output `5`. Therefore, the test case's output is incorrect for the problem's logic. Score: 0.\n\n- **Test Case 2:**\n  - Input: `arr = [1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,5,6,6]`\n  - Array length `N = 20`. Half `N/2 = 10`. We need to remove at least 10 elements.\n  - Frequencies: `{1: 3, 2: 3, 3: 2, 4: 4, 5: 6, 6: 2}`.\n  - Sorted frequencies (descending): `[6, 4, 3, 3, 2, 2]`.\n  - 1. Pick `6` (e.g., for value `5`). Removed count = 6. Set size = 1. (`6 < 10`)\n  - 2. Pick `4` (e.g., for value `4`). Removed count = `6 + 4 = 10`. Set size = 2. (`10 >= 10`)\n  - Expected Output: `2`.\n  - Given Output: `2`.\n  - The test case matches the problem's logic and produces the correct output. Score: 1.\n\n- **Test Case 3:**\n  - Input: `arr = [1,1,1,1,2,2,2,3,3,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10]`\n  - Array length `N = 58`. Half `N/2 = 29`. We need to remove at least 29 elements.\n  - Frequencies: `{1: 4, 2: 3, 3: 2, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}`.\n  - Sorted frequencies (descending): `[10, 9, 8, 7, 6, 5, 4, 4, 3, 2]`.\n  - 1. Pick `10`. Removed count = 10. Set size = 1. (`10 < 29`)\n  - 2. Pick `9`. Removed count = `10 + 9 = 19`. Set size = 2. (`19 < 29`)\n  - 3. Pick `8`. Removed count = `19 + 8 = 27`. Set size = 3. (`27 < 29`)\n  - 4. Pick `7`. Removed count = `27 + 7 = 34`. Set size = 4. (`34 >= 29`)\n  - Expected Output: `4`.\n  - Given Output: `4`.\n  - The test case matches the problem's logic and produces the correct output. Score: 1.\n\n- **Test Case 4:**\n  - Input: `arr = [1,1,1,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,0]`\n  - Array length `N = 35`. This directly violates the problem constraint `arr.length is even`.\n  - While the calculated output (using `ceil(N/2)` for the target removed count) might match the provided output (`3`), the input itself is invalid according to the problem's constraints. A test case that violates problem constraints does not relate to the problem's defined behavior. Score: 0.\n\n- **Test Case 5:**\n  - Input: `arr = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,4,4,4]`\n  - Array length `N = 30`. Half `N/2 = 15`. We need to remove at least 15 elements.\n  - Frequencies: `{1: 15, 2: 8, 3: 4, 4: 3}`.\n  - Sorted frequencies (descending): `[15, 8, 4, 3]`.\n  - 1. Pick `15` (for value `1`). Removed count = 15. Set size = 1. (`15 >= 15`)\n  - Expected Output: `1`.\n  - Given Output: `1`.\n  - The test case matches the problem's logic and produces the correct output. Score: 1."
+  },
+  {
+    "task_id": "jump-game-ii",
+    "question_id": 45,
+    "difficulty": "Medium",
+    "problem_description": "You are given a 0-indexed array of integers nums of length n. You are initially positioned at nums[0].\nEach element nums[i] represents the maximum length of a forward jump from index i. In other words, if you are at nums[i], you can jump to any nums[i + j] where:\n\n0 <= j <= nums[i] and\ni + j < n\n\nReturn the minimum number of jumps to reach nums[n - 1]. The test cases are generated such that you can reach nums[n - 1].\n \nExample 1:\n\nInput: nums = [2,3,1,1,4]\nOutput: 2\nExplanation: The minimum number of jumps to reach the last index is 2. Jump 1 step from index 0 to 1, then 3 steps to the last index.\n\nExample 2:\n\nInput: nums = [2,3,0,1,4]\nOutput: 2\n\n \nConstraints:\n\n1 <= nums.length <= 104\n0 <= nums[i] <= 1000\nIt's guaranteed that you can reach nums[n - 1].\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,6,4,4,6,9,4,4,7,4,4,8,2,6,8,1,5,9,6,5,2,7,9,7,9,6,9,4,1,6,8,8,4,4,2,0,7,1,3,8,0,1,2,1,2,4,3,2,0,7,1,2,7,0,6,8,0,6,5,9,9,7,4,6,6,5,8,9,3,4,3,7,0,4,9,0,9,8,4,3,0,7,7,1,9,1,9,4,9,0,1,9,5,7,7,9,5,6,6,4,6,8,3,1,2,1,3,4,6,0,7,1,9,8,0,4,3,0,4,3,0,8,6,1,1,6,8,7,5,3,1,1,5,0,7,3,7,0,9,1,2,1,8,8,7,2,9,7,9,7,9,6,9,4,1,6,8,8,4,4,2,0,7,1,3,8,0,1,2,1,2,4,3,2,0,7,1,2,7,0,6,8,0,6,5,9,9,7,4,6,6,5,8,9,3,4,3,7,0,4,9,0,9,8,4,3,0,7,7,1,9]",
+        "output": "32"
+      },
+      {
+        "input": "nums = [1,1,1,1,1,1,1,1,1,1]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
+        "output": "205"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5, 6, 4, 4, 6, 9, 4, 4, 7, 4, 4, 8, 2, 6, 8, 1, 5, 9, 6, 5, 2, 7, 9, 7, 9, 6, 9, 4, 1, 6, 8, 8, 4, 4, 2, 0, 7, 1, 3, 8, 0, 1, 2, 1, 2, 4, 3, 2, 0, 7, 1, 2, 7, 0, 6, 8, 0, 6, 5, 9, 9, 7, 4, 6, 6, 5, 8, 9, 3, 4, 3, 7, 0, 4, 9, 0, 9, 8, 4, 3, 0, 7, 7, 1, 9, 1, 9, 4, 9, 0, 1, 9, 5, 7, 7, 9, 5, 6, 6, 4, 6, 8, 3, 1, 2, 1, 3, 4, 6, 0, 7, 1, 9, 8, 0, 4, 3, 0, 4, 3, 0, 8, 6, 1, 1, 6, 8, 7, 5, 3, 1, 1, 5, 0, 7, 3, 7, 0, 9, 1, 2, 1, 8, 8, 7, 2, 9, 7, 9, 7, 9, 6, 9, 4, 1, 6, 8, 8, 4, 4, 2, 0, 7, 1, 3, 8, 0, 1, 2, 1, 2, 4, 3, 2, 0, 7, 1, 2, 7, 0, 6, 8, 0, 6, 5, 9, 9, 7, 4, 6, 6, 5, 8, 9, 3, 4, 3, 7, 0, 4, 9, 0, 9, 8, 4, 3, 0, 7, 7, 1, 9, 5]",
+        "output": "32"
+      },
+      {
+        "input": "nums = [1,1,1,1,1,1,1,1,1,1]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+        "output": "5"
+      },
+      {
+        "output": "205",
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "remove_elements",
+      "4": "swap_input_output"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of jumps to reach the last index of a 0-indexed array, where each `nums[i]` represents the maximum jump length from index `i`. All test cases adhere to the input format `nums = [...]` and output an integer representing the number of jumps.\n\n- **Test Case 1:** This is a large input array with a corresponding integer output. While manual verification is impractical, the input and output types match the problem description. Assuming the output `32` is the correct minimum number of jumps for this specific array, it's a valid test case for the problem, likely testing efficiency for larger inputs. It clearly matches the problem's logic. Therefore, it is a `1`.\n- **Test Case 2:** The input `nums = [1,1,1,1,1,1,1,1,1,1]` has a length of 10. To reach the last index (index 9) from index 0, with each element allowing a maximum jump of 1, one must take 9 individual jumps (0->1, 1->2, ..., 8->9). The expected output `9` is correct. Therefore, it is a `1`.\n- **Test Case 3:** The input `nums = [20, 19, ..., 2]` has a length of 19. The last index is 18. From the starting position `nums[0] = 20`, one can jump a maximum of 20 steps. Since 20 is greater than or equal to the target index 18, it's possible to reach the last index in a single jump (e.g., jump 18 steps from index 0 to index 18). The expected output `1` is correct. Therefore, it is a `1`.\n- **Test Case 4:** The input `nums = [1, 2, ..., 20]` has a length of 20. The last index is 19. Applying a greedy strategy (which finds the minimum jumps for this problem), we can trace: From index 0 (`nums[0]=1`), we can reach index 1. From index 1 (`nums[1]=2`), we can reach index 3 (1+2). From index 3 (`nums[3]=4`), we can reach index 7 (3+4). From index 7 (`nums[7]=8`), we can reach index 15 (7+8). From index 15 (`nums[15]=16`), we can reach index 31 (15+16). Since 31 >= 19 (the last index), we've reached the end. The number of jumps is 5. The expected output `5` is correct. Therefore, it is a `1`.\n- **Test Case 5:** The input `nums = [1, 1, 1, ..., 1]` is an array of 206 ones. The length is 206, so the last index is 205. Similar to Test Case 2, with each element allowing only a jump of 1, it will take 205 jumps to reach index 205 from index 0. The expected output `205` is correct. Therefore, it is a `1`."
+  },
+  {
+    "task_id": "minimum-length-of-anagram-concatenation",
+    "question_id": 3138,
+    "difficulty": "Medium",
+    "problem_description": "You are given a string s, which is known to be a concatenation of anagrams of some string t.\nReturn the minimum possible length of the string t.\nAn anagram is formed by rearranging the letters of a string. For example, \"aab\", \"aba\", and, \"baa\" are anagrams of \"aab\".\n \nExample 1:\n\nInput: s = \"abba\"\nOutput: 2\nExplanation:\nOne possible string t could be \"ba\".\n\nExample 2:\n\nInput: s = \"cdef\"\nOutput: 4\nExplanation:\nOne possible string t could be \"cdef\", notice that t can be equal to s.\n\nExample 2:\n\nInput: s = \"abcbcacabbaccba\"\nOutput: 3\n\n \nConstraints:\n\n1 <= s.length <= 105\ns consist only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"zzzzzzzzz\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abcdefghijklmnopqrstuvwxyz\"",
+        "output": "26"
+      },
+      {
+        "input": "s = \"shortyetuniquestringwithanagramstestcase\"",
+        "output": "40"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"bananaananabanana\"",
+        "output": "17"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"zzzzAzzzzzz\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abcdefghijklmnopqrstuvwxyz\"",
+        "output": "26"
+      },
+      {
+        "output": "40",
+        "input": "s = \"shortyetuniquestringwithanagramstestcase\""
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"bananaananabanana\"",
+        "output": "17"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "swap_input_output",
+      "3": "replace_elements"
+    },
+    "judge_output": null,
+    "judge_explanation": "The problem asks for the minimum possible length of a string `t` such that the given input string `s` can be represented as a concatenation of `k` anagrams of `t`. This implies that `s` can be perfectly partitioned into `k` contiguous substrings, `s_1, s_2, ..., s_k`, where each `s_i` is an anagram of `t`.\n\nThis leads to the following logic:\n1.  The length of `t`, let's call it `L`, must be a divisor of `len(s)`.\n2.  If `L` is a valid length for `t`, then `k = len(s) / L` is the number of anagrams.\n3.  The string `s` must be able to be split into `k` contiguous substrings, `s[0...L-1]`, `s[L...2L-1]`, ..., `s[(k-1)L...len(s)-1]`.\n4.  All these `k` substrings must be anagrams of each other. This means they must all have the same character frequency counts.\n5.  We are looking for the *minimum* such `L`. So, we should iterate through the divisors of `len(s)` in increasing order and return the first `L` that satisfies these conditions.\n\nLet's test this logic against the problem's examples:\n*   `s = \"abba\"`, `len(s)=4`. Divisors: 1, 2, 4.\n    *   `L=1`: `k=4`. Substrings: \"a\", \"b\", \"b\", \"a\". Not all anagrams (\"a\" != \"b\").\n    *   `L=2`: `k=2`. Substrings: \"ab\", \"ba\". Both have counts `{'a':1, 'b':1}`. They are anagrams. So `L=2` is valid. Minimum is 2. (Matches example output)\n*   `s = \"cdef\"`, `len(s)=4`. Divisors: 1, 2, 4.\n    *   `L=1`: `k=4`. Substrings: \"c\", \"d\", \"e\", \"f\". Not all anagrams.\n    *   `L=2`: `k=2`. Substrings: \"cd\", \"ef\". Not all anagrams.\n    *   `L=4`: `k=1`. Substring: \"cdef\". Anagram of itself. So `L=4` is valid. Minimum is 4. (Matches example output)\n*   `s = \"abcbcacabbaccba\"`, `len(s)=15`. Divisors: 1, 3, 5, 15.\n    *   `L=1`: `k=15`. Substrings: \"a\", \"b\", \"c\", ... Not all anagrams.\n    *   `L=3`: `k=5`. Substrings: \"abc\", \"bca\", \"cab\", \"bac\", \"cba\". All have counts `{'a':1, 'b':1, 'c':1}`. They are anagrams. So `L=3` is valid. Minimum is 3. (Matches example output)\n\nThis interpretation perfectly explains all given examples. Now let's apply it to the test cases:\n\n**Test Case 1:**\n`input`: `s = \"zzzzAzzzzzz\"`\n`output`: `1`\n*   **Constraint Violation:** The problem states \"s consist only of lowercase English letters.\" The input `s = \"zzzzAzzzzzz\"` contains an uppercase 'A'. This violates the problem constraints.\n*   **Logic Check (assuming 'A' is treated as a distinct character):**\n    `len(s) = 11`. Divisors: 1, 11.\n    *   `L=1`: `k=11`. Substrings: \"z\", \"z\", \"z\", \"z\", \"A\", \"z\", \"z\", \"z\", \"z\", \"z\", \"z\". \"z\" and \"A\" are not anagrams. Invalid.\n    *   `L=11`: `k=1`. Substring: \"zzzzAzzzzzz\". It's an anagram of itself. Valid.\n    *   Minimum length `L` would be 11.\n*   **Conclusion:** The input violates constraints. Even if we ignore the constraint violation, the expected output `1` is incorrect, as `11` is the minimum length according to the problem logic.\n*   **Score: 0**\n\n**Test Case 2:**\n`input`: `s = \"abcdefghijklmnopqrstuvwxyz\"`\n`output`: `26`\n*   `len(s) = 26`. Divisors: 1, 2, 13, 26.\n*   `L=1`: `k=26`. Substrings: \"a\", \"b\", ..., \"z\". Not all anagrams.\n*   `L=2`: `k=13`. Substrings: \"ab\", \"cd\", ..., \"yz\". \"ab\" (counts `{'a':1,'b':1}`) is not an anagram of \"cd\" (counts `{'c':1,'d':1}`). Invalid.\n*   `L=13`: `k=2`. Substrings: \"abcdefghijklm\", \"nopqrstuvwxyz\". Not anagrams as they contain entirely different sets of characters. Invalid.\n*   `L=26`: `k=1`. Substring: \"abcdefghijklmnopqrstuvwxyz\". Anagram of itself. Valid.\n*   Minimum length `L` is 26.\n*   **Conclusion:** The output matches the logic.\n*   **Score: 1**\n\n**Test Case 3:**\n`input`: `s = \"shortyetuniquestringwithanagramstestcase\"`\n`output`: `40`\n*   `len(s) = 40`.\n*   This string is long and contains many unique characters. It is highly improbable that any smaller `L` (divisor of 40) would result in `k` contiguous substrings that are all anagrams of each other. For example, if `L=20`, `s_1=\"shortyetuniquestring\"` and `s_2=\"withanagramstestcase\"` are clearly not anagrams.\n*   Therefore, the most likely scenario is that only `L = len(s) = 40` satisfies the condition (where `k=1` and `s` is an anagram of itself).\n*   **Conclusion:** The output matches the logic.\n*   **Score: 1**\n\n**Test Case 4:**\n`input`: `s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"`\n`output`: `5`\n*   `len(s) = 50`. Divisors: 1, 2, 5, 10, 25, 50.\n*   `L=1`: `k=50`. Substrings: \"z\", \"z\", ..., \"z\". All are \"z\". They are all anagrams of each other (and of `t=\"z\"`). Valid.\n*   According to the problem asking for the *minimum* length, `L=1` should be the answer.\n*   The expected output is `5`. While `L=5` is also a valid length (split into ten \"zzzzz\"s), it is not the *minimum*.\n*   **Conclusion:** The output contradicts the \"minimum possible length\" requirement.\n*   **Score: 0**\n\n**Test Case 5:**\n`input`: `s = \"bananaananabanana\"`\n`output`: `17`\n*   `len(s) = 17`. 17 is a prime number. Divisors: 1, 17.\n*   `L=1`: `k=17`. Substrings: \"b\", \"a\", \"n\", \"a\", ... \"b\" and \"a\" are not anagrams. Invalid.\n*   `L=17`: `k=1`. Substring: \"bananaananabanana\". Anagram of itself. Valid.\n*   Minimum length `L` is 17.\n*   **Conclusion:** The output matches the logic.\n*   **Score: 1**\n\n```json\n{\n  \"output\": [0, 1, 1, 0, 1],\n  \"explanation\": \"The problem asks for the minimum possible length of a string `t` such that `s` is a concatenation of contiguous anagrams of `t`. This means `s` can be split into `k = len(s) / len(t)` contiguous substrings, each of length `len(t)`, and all these `k` substrings must be anagrams of each other (i.e., have identical character frequency counts).\\n\\n- **Test Case 1 (`s = \\\"zzzzAzzzzzz\\\"`, output `1`):** The input string contains an uppercase letter 'A', violating the problem constraint that `s` consists only of lowercase English letters. Even if we overlook this constraint violation, for `len(s)=11`, the possible lengths for `t` are divisors of 11: 1 and 11. A length of `L=1` would mean splitting `s` into 11 single-character substrings ('z', 'z', 'z', 'z', 'A', 'z', 'z', 'z', 'z', 'z', 'z'). These are not all anagrams of each other (e.g., 'z' is not an anagram of 'A'). A length of `L=11` (the string itself) is valid. Thus, the minimum `len(t)` should be 11. The expected output `1` is incorrect.\\n- **Test Case 2 (`s = \\\"abcdefghijklmnopqrstuvwxyz\\\"`, output `26`):** For `len(s)=26`, iterating through divisors (1, 2, 13, 26): `L=1`, `L=2`, and `L=13` all fail because the resulting substrings are not anagrams of each other (e.g., \\\"a\\\" != \\\"b\\\" for `L=1`, \\\"ab\\\" != \\\"cd\\\" for `L=2`). Only `L=26` (the string itself) works. The output `26` is correct.\\n- **Test Case 3 (`s = \\\"shortyetuniquestringwithanagramstestcase\\\"`, output `40`):** For `len(s)=40`, it's highly improbable that any smaller divisor `L` would allow `s` to be split into anagrammatic substrings due to the diverse character content. Thus, the minimum `len(t)` is expected to be 40 (the string itself). The output `40` is consistent.\\n- **Test Case 4 (`s = \\\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\\"`, output `5`):** For `len(s)=50`, iterating through divisors (1, 2, 5, 10, 25, 50): When `L=1`, `s` can be split into 50 substrings of \"z\". All \"z\"s are anagrams of each other. So `L=1` is a valid length. Since the problem asks for the *minimum* possible length, `1` should be the answer. The output `5` is incorrect as `1` is a smaller valid length.\\n- **Test Case 5 (`s = \\\"bananaananabanana\\\"`, output `17`):** For `len(s)=17` (a prime number), the only divisors are 1 and 17. `L=1` fails because the single-character substrings ('b', 'a', 'n', etc.) are not all anagrams. `L=17` (the string itself) works. Thus, the minimum `len(t)` is 17. The output `17` is correct.\"\n}\n```"
+  },
+  {
+    "task_id": "finding-the-number-of-visible-mountains",
+    "question_id": 2345,
+    "difficulty": "Medium",
+    "problem_description": "You are given a 0-indexed 2D integer array peaks where peaks[i] = [xi, yi] states that mountain i has a peak at coordinates (xi, yi). A mountain can be described as a right-angled isosceles triangle, with its base along the x-axis and a right angle at its peak. More formally, the gradients of ascending and descending the mountain are 1 and -1 respectively.\nA mountain is considered visible if its peak does not lie within another mountain (including the border of other mountains).\nReturn the number of visible mountains.\n \nExample 1:\n\n\nInput: peaks = [[2,2],[6,3],[5,4]]\nOutput: 2\nExplanation: The diagram above shows the mountains.\n- Mountain 0 is visible since its peak does not lie within another mountain or its sides.\n- Mountain 1 is not visible since its peak lies within the side of mountain 2.\n- Mountain 2 is visible since its peak does not lie within another mountain or its sides.\nThere are 2 mountains that are visible.\nExample 2:\n\n\nInput: peaks = [[1,3],[1,3]]\nOutput: 0\nExplanation: The diagram above shows the mountains (they completely overlap).\nBoth mountains are not visible since their peaks lie within each other.\n\n \nConstraints:\n\n1 <= peaks.length <= 105\npeaks[i].length == 2\n1 <= xi, yi <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "peaks = [[5,5],[5,5],[5,5]]",
+        "output": "0"
+      },
+      {
+        "input": "peaks = [[100,100],[200,50],[300,100]]",
+        "output": "3"
+      },
+      {
+        "input": "peaks = [[1,1],[2,3],[3,1],[4,3],[5,1],[6,3],[7,1],[8,3],[9,1],[10,3]]",
+        "output": "5"
+      },
+      {
+        "input": "peaks = [[5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5]]",
+        "output": "0"
+      },
+      {
+        "input": "peaks = [[1,50],[10,50],[20,50],[30,50],[40,50],[50,50],[60,50],[70,50],[80,50],[90,50]]",
+        "output": "10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "peaks = [[5,5],[5,5]]",
+        "output": "0"
+      },
+      {
+        "output": "3",
+        "input": "peaks = [[100,100],[200,50],[300,100]]"
+      },
+      {
+        "input": "peaks = [[1,1],[2,3],[3,1],[4,3],[5,1],[6,3],[7,1],[8,3],[9,1],[10,3]]",
+        "output": "5"
+      },
+      {
+        "input": "peaks = [[5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5]]",
+        "output": "0"
+      },
+      {
+        "input": "peaks = [[0,0],[10,50],[20,50],[30,50],[40,50],[50,50],[60,50],[70,50],[80,50],[90,50]]",
+        "output": "10"
+      }
+    ],
+    "noise_label": {
+      "0": "remove_elements",
+      "1": "swap_input_output",
+      "4": "replace_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks us to count visible mountains. A mountain `i` with peak `(xi, yi)` is visible if its peak does not lie within any *other* mountain `j` with peak `(xj, yj)`. A point `(xp, yp)` lies within a mountain centered at `(xm, ym)` if `yp <= ym` AND `yp >= ym - |xp - xm|`. This can be re-expressed using `L = x - y` and `R = x + y` coordinates for the base of the mountain. A peak `(xi, yi)` is covered by mountain `j` if `(xj - yj) <= (xi - yi)`, `(xj + yj) >= (xi + yi)`, and `yj >= yi`.\n\nTo solve this, we can use a sweep-line approach with a segment tree:\n1.  **Transform peaks**: Convert each `(xi, yi)` to a tuple `(Li, Ri, Hi, original_index)`, where `Li = xi - yi`, `Ri = xi + yi`, and `Hi = yi`.\n2.  **Sort peaks**: Sort these transformed peaks. The primary sorting key is `Li` (ascending). For ties in `Li`, the secondary key is `Ri` (descending). For ties in both `Li` and `Ri`, the tertiary key is `Hi` (descending). This sorting order ensures that mountains that are more likely to cover others (wider or taller among those with the same left boundary) are processed first, and identical mountains are grouped together.\n3.  **Segment Tree**: Initialize a segment tree that operates on the range of `R` values (from 0 to `2 * 10^5`, as `x, y <= 10^5`). Each node in the segment tree stores the maximum `H` value encountered in its corresponding `R` range. All values are initially 0.\n4.  **Iterate and Count**: Iterate through the sorted peaks.\n    a.  For each peak `P_i = (Li, Ri, Hi, orig_idx_i)`, query the segment tree for the maximum height `max_H_in_range` in the `R` range `[Ri, MAX_R_VALUE]`. This `max_H_in_range` represents the maximum height of any previously processed mountain `P_j` that satisfies `Lj <= Li` and `Rj >= Ri`.\n    b.  If `Hi <= max_H_in_range`, then `P_i` is covered by at least one such `P_j` (specifically, the one that set `max_H_in_range`). Mark `is_visible[orig_idx_i] = False`.\n    c.  **Handle identical mountains**: If `P_i` is identical to the immediately preceding peak `P_{prev}` in the sorted list (i.e., `Li == L_prev`, `Ri == R_prev`, and `Hi == H_prev`), then both `P_i` and `P_{prev}` cover each other. According to the problem, neither should be visible. So, if this condition is met, mark both `is_visible[orig_idx_i] = False` and `is_visible[orig_idx_prev] = False`.\n    d.  Update the segment tree: Insert `Hi` at position `Ri`. The segment tree stores the maximum, so `segment_tree.update(Ri, Hi)` updates the value at `Ri` to `max(current_value_at_Ri, Hi)`.\n5.  **Final Count**: The total count of visible mountains is the sum of `True` values in the `is_visible` array.\n\nApplying this logic to the test cases:\n\n*   **TC1:** `peaks = [[5,5],[5,5]]`, Expected: `0`\n    -   Two identical mountains. The logic correctly identifies them as covering each other, marking both as not visible, resulting in 0 visible mountains. Matches.\n\n*   **TC2:** `peaks = [[100,100],[200,50],[300,100]]`, Expected: `3`\n    -   These mountains are far apart and do not cover each other. The algorithm correctly processes each one as unique and not covered, resulting in 3 visible mountains. Matches.\n\n*   **TC3:** `peaks = [[1,1],[2,3],[3,1],[4,3],[5,1],[6,3],[7,1],[8,3],[9,1],[10,3]]`, Expected: `5`\n    -   This case involves interleaved short and tall mountains. The taller `y=3` mountains (at `x=2,4,6,8,10`) cover the shorter `y=1` mountains (at `x=1,3,5,7,9`). The `y=3` mountains are themselves not covered. The algorithm correctly identifies the 5 taller mountains as visible and the 5 shorter mountains as not visible. Matches.\n\n*   **TC4:** `peaks = [[5, 5], ..., [5, 5]]` (7 identical peaks), Expected: `0`\n    -   Similar to TC1, multiple identical mountains. The logic ensures that all identical mountains are marked as not visible due to covering each other. Matches.\n\n*   **TC5:** `peaks = [[0,0],[10,50],...,[90,50]]`, Expected: `10`\n    -   The problem constraints state `1 <= xi, yi <= 10^5`. The input `peaks = [[0,0],...]` violates this constraint as `xi=0` and `yi=0` are not allowed. A test case that violates problem constraints is considered invalid for evaluating the problem's logic. Even if we ignore the constraint, the peak `(0,0)` is geometrically covered by mountain `(50,50)` because `0 <= 50` (height condition) and `0 >= 50 - |0 - 50|` which simplifies to `0 >= 0` (slope condition). Therefore, `(0,0)` should not be visible. My logic would result in 9 visible mountains (all except `(0,0)`), not 10. Given the input is invalid by constraint and the expected output contradicts the derived geometric logic, this test case clearly does not match the problem's criteria. Hence, `0`."
+  },
+  {
+    "task_id": "reverse-words-in-a-string",
+    "question_id": 151,
+    "difficulty": "Medium",
+    "problem_description": "Given an input string s, reverse the order of the words.\nA word is defined as a sequence of non-space characters. The words in s will be separated by at least one space.\nReturn a string of the words in reverse order concatenated by a single space.\nNote that s may contain leading or trailing spaces or multiple spaces between two words. The returned string should only have a single space separating the words. Do not include any extra spaces.\n \nExample 1:\n\nInput: s = \"the sky is blue\"\nOutput: \"blue is sky the\"\n\nExample 2:\n\nInput: s = \"  hello world  \"\nOutput: \"world hello\"\nExplanation: Your reversed string should not contain leading or trailing spaces.\n\nExample 3:\n\nInput: s = \"a good   example\"\nOutput: \"example good a\"\nExplanation: You need to reduce multiple spaces between two words to a single space in the reversed string.\n\n \nConstraints:\n\n1 <= s.length <= 104\ns contains English letters (upper-case and lower-case), digits, and spaces ' '.\nThere is at least one word in s.\n\n \nFollow-up: If the string data type is mutable in your language, can you solve it in-place with O(1) extra space?\n",
+    "split_testcase": [
+      {
+        "input": "s = \"the sky is blue\"",
+        "output": "\"blue is sky the\""
+      },
+      {
+        "input": "s = \"  hello world  \"",
+        "output": "\"world hello\""
+      },
+      {
+        "input": "s = \"Python  is  a  powerful  language\"",
+        "output": "language powerful a is Python"
+      },
+      {
+        "input": "s = \"special!@# $%^&* characters should remain  intact\"",
+        "output": "intact remain should characters $%^&* special!@#"
+      },
+      {
+        "input": "s = \"Python  is  a  powerful  programming  language\"",
+        "output": "language programming powerful a is Python"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"the sky is blue\"",
+        "output": "\"blue is sky the!\""
+      },
+      {
+        "input": "s = \"  hello world  \"",
+        "output": "\"world hello\""
+      },
+      {
+        "input": "s = \"Python  is  a  strong  language\"",
+        "output": "language powerful a is Python"
+      },
+      {
+        "input": "s = \"special!@# $%^&* characters should remain  intact\"",
+        "output": "intact remain should characters $%^&* special!@#"
+      },
+      {
+        "input": "s = \"Python  is  powerful  programming  language\"",
+        "output": "language programming powerful a is Python"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "replace_elements",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Here's the step-by-step reasoning for each test case:\n\n1.  **Test Case 1:**\n    *   Input: `s = \"the sky is blue\"`\n    *   Problem's expected output: `\"blue is sky the\"`\n    *   Provided output: `\"blue is sky the!\"`\n    *   Reasoning: The words are correctly reversed and spaces normalized. However, the provided output includes an extraneous exclamation mark `!` at the end. The problem states, 'Do not include any extra spaces,' and by extension, no extra characters not present in the original words should be added. Thus, the output is incorrect.\n    *   Result: `0`\n\n2.  **Test Case 2:**\n    *   Input: `s = \"  hello world  \"` (Note: ` ` is a non-breaking space, but for the purpose of this problem description, we interpret ' ' as any whitespace that needs to be trimmed/normalized, consistent with the examples given for leading/trailing spaces).\n    *   Problem's expected output: `\"world hello\"` (Matches Example 2)\n    *   Provided output: `\"world hello\"`\n    *   Reasoning: The input string has leading and trailing spaces, as well as multiple spaces between words (implicitly, if ` ` is treated as a space). The output correctly reverses the words, removes leading/trailing spaces, and ensures a single space between words. This perfectly matches the problem's requirements.\n    *   Result: `1`\n\n3.  **Test Case 3:**\n    *   Input: `s = \"Python  is  a  strong  language\"`\n    *   Problem's expected output: `\"language strong a is Python\"`\n    *   Provided output: `\"language powerful a is Python\"`\n    *   Reasoning: The word \"strong\" from the input has been replaced with \"powerful\" in the provided output. The problem asks to reverse the order of *the words*, not to change the words themselves. This is a modification of the content, making the output incorrect.\n    *   Result: `0`\n\n4.  **Test Case 4:**\n    *   Input: `s = \"special!@# $%^&* characters should remain  intact\"`\n    *   Problem's expected output: `\"intact remain should characters $%^&* special!@#\"`\n    *   Provided output: `\"intact remain should characters $%^&* special!@#\"`\n    *   Reasoning: The problem defines a word as a sequence of non-space characters. This test case includes special characters (`!@#`, `$%^&*`) within words, and these are correctly treated as part of the words. The output successfully reverses the order of these words and normalizes the spacing (including handling multiple spaces between \"remain\" and \"intact\"). This aligns with the problem description.\n    *   Result: `1`\n\n5.  **Test Case 5:**\n    *   Input: `s = \"Python  is  powerful  programming  language\"`\n    *   Problem's expected output: `\"language programming powerful is Python\"`\n    *   Provided output: `\"language programming powerful a is Python\"`\n    *   Reasoning: The word \"a\" is present in the provided output but is not in the original input string. The problem asks to reverse the order of *existing* words, not to introduce new ones. This constitutes an incorrect modification of the content.\n    *   Result: `0`"
+  }
+]

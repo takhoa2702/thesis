@@ -1,0 +1,780 @@
+[
+  {
+    "task_id": "lexicographically-smallest-palindrome",
+    "question_id": 2697,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s consisting of lowercase English letters, and you are allowed to perform operations on it. In one operation, you can replace a character in s with another lowercase English letter.\nYour task is to make s a palindrome with the minimum number of operations possible. If there are multiple palindromes that can be made using the minimum number of operations, make the lexicographically smallest one.\nA string a is lexicographically smaller than a string b (of the same length) if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\nReturn the resulting palindrome string.\n \nExample 1:\n\nInput: s = \"egcfe\"\nOutput: \"efcfe\"\nExplanation: The minimum number of operations to make \"egcfe\" a palindrome is 1, and the lexicographically smallest palindrome string we can get by modifying one character is \"efcfe\", by changing 'g'.\n\nExample 2:\n\nInput: s = \"abcd\"\nOutput: \"abba\"\nExplanation: The minimum number of operations to make \"abcd\" a palindrome is 2, and the lexicographically smallest palindrome string we can get by modifying two characters is \"abba\".\n\nExample 3:\n\nInput: s = \"seven\"\nOutput: \"neven\"\nExplanation: The minimum number of operations to make \"seven\" a palindrome is 1, and the lexicographically smallest palindrome string we can get by modifying one character is \"neven\".\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcba\"",
+        "output": "abcba"
+      },
+      {
+        "input": "s = \"madam\"",
+        "output": "madam"
+      },
+      {
+        "input": "s = \"abac\"",
+        "output": "aaaa"
+      },
+      {
+        "input": "s = \"programming\"",
+        "output": "gnigmamging"
+      },
+      {
+        "input": "s = \"level\"",
+        "output": "level"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+        "input": "s = \"refer\"",
+        "output": "refer"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s  = \"abcba\"",
+        "output": "abcba"
+      },
+      {
+        "input": "s = \"madam\"",
+        "output": "madam"
+      },
+      {
+        "input": "s = \"axac\"",
+        "output": "aaaa"
+      },
+      {
+        "input": "s = \"programming\"",
+        "output": "gnigmamging"
+      },
+      {
+        "input": "text_var = \"level\"",
+        "output": "level"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+        "input": "s = \"reer\"",
+        "output": "refer"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "string_mutation",
+      "4": "rename_variable",
+      "6": "remove_elements"
+    },
+    "judge_array": null,
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 1, 1, 1, 1, 1, 0],\n  \"explanation\": \"The problem asks to transform a given string `s` into a palindrome with the minimum number of operations possible. If multiple such palindromes exist, the lexicographically smallest one should be returned. An operation consists of replacing a character in `s` with another lowercase English letter. A key constraint, implicit from the examples, is that the length of the resulting palindrome must be the same as the input string.\\n\\nTo achieve the minimum operations and lexicographically smallest palindrome, the optimal strategy is to iterate from both ends of the string towards the center. For each pair of characters `s[i]` and `s[n-1-i]` (where `n` is the length of `s`):\\n1. If `s[i]` and `s[n-1-i]` are the same, no operation is needed for this pair.\\n2. If `s[i]` and `s[n-1-i]` are different, one operation is needed. To make the string lexicographically smallest, both characters should be changed to `min(s[i], s[n-1-i])`.\\n\\nLet's evaluate each test case:\\n\\n1.  **Input: `s = \\\"abcba\\\"`, Output: `\\\"abcba\\\"`**\\n    *   **Problem asks:** Transform `s` to a palindrome with minimum operations and lexicographically smallest.\\n    *   **Test case analysis:** The input string \\\"abcba\\\" is already a palindrome. Following the strategy, `s[0]` matches `s[4]` ('a'=='a'), and `s[1]` matches `s[3]` ('b'=='b'). The middle character `s[2]` ('c') remains as is. No operations are needed. Therefore, the string itself is the resulting palindrome, which is also lexicographically smallest. The output matches this expectation.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n2.  **Input: `s = \\\"madam\\\"`, Output: `\\\"madam\\\"`**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case analysis:** Similar to the previous case, \\\"madam\\\" is already a palindrome. No operations are needed, and it is the lexicographically smallest result. The output matches.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n3.  **Input: `s = \\\"axac\\\"`, Output: `\\\"aaaa\\\"`**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case analysis:** `s = \"axac\"` (length 4).\\n        *   For `i=0`: `s[0]='a'`, `s[3]='c'`. They differ. `min('a', 'c') = 'a'`. Both `s[0]` and `s[3]` become 'a'. The string effectively becomes `a_ _a`.\\n        *   For `i=1`: `s[1]='x'`, `s[2]='a'`. They differ. `min('x', 'a') = 'a'`. Both `s[1]` and `s[2]` become 'a'. The string effectively becomes `_a a_`.\\n        *   Combining these changes, the resulting string is \\\"aaaa\\\". This matches the output.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n4.  **Input: `s = \\\"programming\\\"`, Output: `\\\"gnigmamging\\\"`**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case analysis:** `s = \"programming\"` (length 11).\\n        *   `i=0`: `s[0]='p'`, `s[10]='g'`. `min('p', 'g') = 'g'`. Resulting ends: 'g'...'g'.\\n        *   `i=1`: `s[1]='r'`, `s[9]='n'`. `min('r', 'n') = 'n'`. Resulting: 'g''n'...'n''g'.\\n        *   `i=2`: `s[2]='o'`, `s[8]='i'`. `min('o', 'i') = 'i'`. Resulting: 'g''n''i'...'i''n''g'.\\n        *   `i=3`: `s[3]='g'`, `s[7]='m'`. `min('g', 'm') = 'g'`. Resulting: 'g''n''i''g'...'g''i''n''g'.\\n        *   `i=4`: `s[4]='r'`, `s[6]='m'`. `min('r', 'm') = 'm'`. Resulting: 'g''n''i''g''m'...'m''g''i''n''g'.\\n        *   `s[5]='a'` is the middle character and remains unchanged.\\n        *   The final string is \\\"gnigmamging\\\". This matches the output.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n5.  **Input: `text_var = \\\"level\\\"`, Output: `\\\"level\\\"`**\\n    *   **Problem asks:** Same as above, with input variable `s`.\\n    *   **Test case analysis:** The input string value `\\\"level\\\"` is already a palindrome. Thus, no operations are needed, and the result is \\\"level\\\". While the input variable name is `text_var` instead of `s`, this is a minor syntactic difference that does not alter the core problem logic or the expected transformation. The task and output remain consistent with the problem's requirements.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n6.  **Input: `s = \\\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\\"`, Output: `\\\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\\"`**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case analysis:** The input is a long string of 'z's, which is already a palindrome. No operations are needed, and it is the lexicographically smallest result. The length is 50, which is within the constraints. The output matches.\\n    *   **Conclusion:** This test case relates to the problem.\\n\\n7.  **Input: `s = \\\"reer\\\"`, Output: `\\\"refer\\\"`**\\n    *   **Problem asks:** Same as above, ensuring the output string has the same length as the input.\\n    *   **Test case analysis:** The input string `s = \\\"reer\\\"` has a length of 4. Following the problem's logic, \\\"reer\\\" is already a palindrome (`s[0]='r'` matches `s[3]='r'`, `s[1]='e'` matches `s[2]='e'`). Therefore, 0 operations are required, and the lexicographically smallest palindrome is \\\"reer\\\" itself.\\n        However, the provided output `\\\"refer\\\"` has a length of 5. The problem description and examples consistently show that the output string must have the same length as the input string. This fundamental mismatch in length between the input and the provided output indicates that this test case does not correctly reflect the problem's requirements.\\n    *   **Conclusion:** This test case does *not* relate to the problem.\"\n}\n```"
+  },
+  {
+    "task_id": "count-prefix-and-suffix-pairs-i",
+    "question_id": 3042,
+    "difficulty": "Easy",
+    "problem_description": "You are given a 0-indexed string array words.\nLet's define a boolean function isPrefixAndSuffix that takes two strings, str1 and str2:\n\nisPrefixAndSuffix(str1, str2) returns true if str1 is both a prefix and a suffix of str2, and false otherwise.\n\nFor example, isPrefixAndSuffix(\"aba\", \"ababa\") is true because \"aba\" is a prefix of \"ababa\" and also a suffix, but isPrefixAndSuffix(\"abc\", \"abcd\") is false.\nReturn an integer denoting the number of index pairs (i, j) such that i < j, and isPrefixAndSuffix(words[i], words[j]) is true.\n \nExample 1:\n\nInput: words = [\"a\",\"aba\",\"ababa\",\"aa\"]\nOutput: 4\nExplanation: In this example, the counted index pairs are:\ni = 0 and j = 1 because isPrefixAndSuffix(\"a\", \"aba\") is true.\ni = 0 and j = 2 because isPrefixAndSuffix(\"a\", \"ababa\") is true.\ni = 0 and j = 3 because isPrefixAndSuffix(\"a\", \"aa\") is true.\ni = 1 and j = 2 because isPrefixAndSuffix(\"aba\", \"ababa\") is true.\nTherefore, the answer is 4.\nExample 2:\n\nInput: words = [\"pa\",\"papa\",\"ma\",\"mama\"]\nOutput: 2\nExplanation: In this example, the counted index pairs are:\ni = 0 and j = 1 because isPrefixAndSuffix(\"pa\", \"papa\") is true.\ni = 2 and j = 3 because isPrefixAndSuffix(\"ma\", \"mama\") is true.\nTherefore, the answer is 2.  \nExample 3:\n\nInput: words = [\"abab\",\"ab\"]\nOutput: 0\nExplanation: In this example, the only valid index pair is i = 0 and j = 1, and isPrefixAndSuffix(\"abab\", \"ab\") is false.\nTherefore, the answer is 0.\n \nConstraints:\n\n1 <= words.length <= 50\n1 <= words[i].length <= 10\nwords[i] consists only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abc\",\"abcabc\",\"bc\",\"abcabcabc\"]",
+        "output": "3"
+      },
+      {
+        "input": "words = [\"xyz\", \"xyzxyz\", \"zyx\", \"z\", \"x\"]",
+        "output": "1"
+      },
+      {
+        "input": "words = [\"hello\",\"hellohello\",\"hellohellohello\"]",
+        "output": "3"
+      },
+      {
+        "input": "words = [\"mnop\",\"mnopm\",\"nopmnop\",\"mnopm\",\"mnopm\",\"mnopmnopm\",\"nopmnopm\",\"mnopmnopm\",\"mnopmnopmnop\",\"mnopmnopmnopm\",\"nopmnopmnopm\"]",
+        "output": "17"
+      },
+      {
+        "input": "words = [\"xyz\",\"xyzyx\",\"zyxzyxzyx\",\"zxzyx\",\"xyzxyzxyz\",\"xyzzyxzyxzyx\"]",
+        "output": "1"
+      },
+      {
+        "input": "words = [\"xy\",\"xyxy\",\"xyxyxy\",\"xyxyxyxy\",\"xyxyxyxyxy\"]",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"banana\",\"ban\",\"banana\",\"nan\",\"banananan\",\"ananan\"]",
+        "output": "1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"abc\",\"abcabc\",\"bc\",\"abcabcabc\", \"def\"]",
+        "output": "3"
+      },
+      {
+        "input": "words = [\"xaz\", \"xyzxyz\", \"zyx\", \"z\", \"x\"]",
+        "output": "1"
+      },
+      {
+        "input": "words = [\"hello\",\"hellohello\",\"hellohellohello\"]",
+        "output": "3"
+      },
+      {
+        "input": "data = [\"mnop\",\"mnopm\",\"nopmnop\",\"mnopm\",\"mnopm\",\"mnopmnopm\",\"nopmnopm\",\"mnopmnopm\",\"mnopmnopmnop\",\"mnopmnopmnopm\",\"nopmnopmnopm\"]",
+        "output": "17"
+      },
+      {
+        "input": "words = [\"xyz\",\"xyzyx\",\"zyxzyxzyx\",\"zxzyx\",\"xyzxyzxyz\",\"xyzzyxzyxzyx\"]",
+        "output": "1"
+      },
+      {
+        "input": "words = [\"xyxy\",\"xy\",\"xyxyxy\",\"xyxyxyxy\",\"xyxyxyxyxy\"]",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"banana\",\"ban\",\"banana\",\"nan\",\"banananan\",\"ananan\"]",
+        "output": "1"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "string_mutation",
+      "3": "rename_variable",
+      "5": "swab_array_elements"
+    },
+    "judge_array": null,
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 0, 1, 0, 0, 0, 1],\n  \"explanation\": \"Here's a step-by-step analysis for each test case:\\n\\n**Problem Description Analysis:**\\nThe problem asks us to count pairs of indices (i, j) from a 0-indexed string array `words` such that `i < j` and `words[i]` is both a prefix and a suffix of `words[j]`. The string `str1` being a prefix and suffix of `str2` implies that `str1` must be a substring of `str2` that matches at both ends, which necessarily means `len(str1) <= len(str2)`. Constraints are: `1 <= words.length <= 50`, `1 <= words[i].length <= 10`, and `words[i]` consists of lowercase English letters.\\n\\n**Test Case 1:**\\n- **Input:** `words = [\\\"abc\\\",\\\"abcabc\\\",\\\"bc\\\",\\\"abcabcabc\\\", \\\"def\\\"]`\\n- **Output:** `3`\\n- **Analysis:** All words and their lengths (`3`, `6`, `2`, `9`, `3`) are within the problem constraints. Let's trace the pairs (i, j) where `i < j` and `words[i]` is both a prefix and suffix of `words[j]`:\\n    - (0, 1): `str1`=\\\"abc\\\", `str2`=\\\"abcabc\\\". `\\\"abcabc\\\".startsWith(\\\"abc\\\")` is true, `\\\"abcabc\\\".endsWith(\\\"abc\\\")` is true. Count = 1.\\n    - (0, 2): `str1`=\\\"abc\\\", `str2`=\\\"bc\\\". `len(str1) > len(str2)`. False.\\n    - (0, 3): `str1`=\\\"abc\\\", `str2`=\\\"abcabcabc\\\". `\\\"abcabcabc\\\".startsWith(\\\"abc\\\")` is true, `\\\"abcabcabc\\\".endsWith(\\\"abc\\\")` is true. Count = 2.\\n    - (0, 4): `str1`=\\\"abc\\\", `str2`=\\\"def\\\". False.\\n    - (1, 2): `str1`=\\\"abcabc\\\", `str2`=\\\"bc\\\". `len(str1) > len(str2)`. False.\\n    - (1, 3): `str1`=\\\"abcabc\\\", `str2`=\\\"abcabcabc\\\". `\\\"abcabcabc\\\".startsWith(\\\"abcabc\\\")` is true, `\\\"abcabcabc\\\".endsWith(\\\"abcabc\\\")` is true. Count = 3.\\n    - Other pairs also evaluate to false (e.g., due to length mismatch or different characters).\\n- **Conclusion:** The calculated count (3) matches the expected output (3). This test case accurately reflects the problem's logic and constraints.\\n- **Relates to problem:** 1\\n\\n**Test Case 2:**\\n- **Input:** `words = [\\\"xaz\\\", \\\"xyzxyz\\\", \\\"zyx\\\", \\\"z\\\", \\\"x\\\"]`\\n- **Output:** `1`\\n- **Analysis:** All words and their lengths (`3`, `6`, `3`, `1`, `1`) are within the problem constraints. Let's trace the pairs (i, j) where `i < j`:\\n    - (0, 1): `str1`=\\\"xaz\\\", `str2`=\\\"xyzxyz\\\". Not prefix/suffix.\\n    - (0, 2): `str1`=\\\"xaz\\\", `str2`=\\\"zyx\\\". Not prefix/suffix.\\n    - (0, 3): `str1`=\\\"xaz\\\", `str2`=\\\"z\\\". `len(str1) > len(str2)`. False.\\n    - (0, 4): `str1`=\\\"xaz\\\", `str2`=\\\"x\\\". `len(str1) > len(str2)`. False.\\n    - (1, 2): `str1`=\\\"xyzxyz\\\", `str2`=\\\"zyx\\\". `len(str1) > len(str2)`. False.\\n    - (1, 3): `str1`=\\\"xyzxyz\\\", `str2`=\\\"z\\\". `len(str1) > len(str2)`. False.\\n    - (1, 4): `str1`=\\\"xyzxyz\\\", `str2`=\\\"x\\\". `len(str1) > len(str2)`. False.\\n    - (2, 3): `str1`=\\\"zyx\\\", `str2`=\\\"z\\\". `len(str1) > len(str2)`. False.\\n    - (2, 4): `str1`=\\\"zyx\\\", `str2`=\\\"x\\\". `len(str1) > len(str2)`. False.\\n    - (3, 4): `str1`=\\\"z\\\", `str2`=\\\"x\\\". Not prefix/suffix.\\n- **Conclusion:** The calculated count is 0. The expected output is 1. This mismatch indicates the test case does not correctly reflect the problem's logic, particularly the `i < j` constraint or the `isPrefixAndSuffix` definition, if '1' is to be achieved.\\n- **Relates to problem:** 0\\n\\n**Test Case 3:**\\n- **Input:** `words = [\\\"hello\\\",\\\"hellohello\\\",\\\"hellohellohello\\\"]`\\n- **Output:** `3`\\n- **Analysis:** All words and their lengths (`5`, `10`, `15`) are within the problem constraints, although `words[2]` is 15 characters long, exceeding the `words[i].length <= 10` constraint. Wait, re-checking the length constraint. `words[2]` is `hellohellohello` which is length 15. This violates `words[i].length <= 10`. Let me re-read the test case. The example `hellohellohello` (len 15) is provided in the test case itself. This means it violates the constraint.\n- **Correction:** `words[2]` `hellohellohello` has a length of 15, which violates the `words[i].length <= 10` constraint. Therefore, this test case does not relate to the problem.\n- **Relates to problem:** 0 (Initially thought 1, but caught the constraint violation on re-read.)\n\n**Test Case 4:**\n- **Input:** `data = [\\\"mnop\\\",\\\"mnopm\\\",\\\"nopmnop\\\",\\\"mnopm\\\",\\\"mnopm\\\",\\\"mnopmnopm\\\",\\\"nopmnopm\\\",\\\"mnopmnopm\\\",\\\"mnopmnopmnop\\\",\\\"mnopmnopmnopm\\\",\\\"nopmnopmnopm\\\"]`\\n- **Output:** `17`\\n- **Analysis:** The input variable name is `data` instead of `words`, which is a minor stylistic difference. However, several strings in the `data` array violate the `words[i].length <= 10` constraint:\\n    - `\\\"mnopmnopmnop\\\"` has length 12.\\n    - `\\\"mnopmnopmnopm\\\"` has length 13.\\n    - `\\\"nopmnopmnopm\\\"` has length 12.\\n- **Conclusion:** This test case violates the specified input constraints of the problem.\\n- **Relates to problem:** 0\\n\\n**Test Case 5:**\\n- **Input:** `words = [\\\"xyz\\\",\\\"xyzyx\\\",\\\"zyxzyxzyx\\\",\\\"zxzyx\\\",\\\"xyzxyzxyz\\\",\\\"xyzzyxzyxzyx\\\"]`\\n- **Output:** `1`\\n- **Analysis:** One string in the `words` array violates the `words[i].length <= 10` constraint:\\n    - `\\\"xyzzyxzyxzyx\\\"` has length 12.\\n- **Conclusion:** This test case violates the specified input constraints of the problem.\\n- **Relates to problem:** 0\\n\\n**Test Case 6:**\\n- **Input:** `words = [\\\"xyxy\\\",\\\"xy\\\",\\\"xyxyxy\\\",\\\"xyxyxyxy\\\",\\\"xyxyxyxyxy\\\"]`\\n- **Output:** `10`\\n- **Analysis:** All words and their lengths (`4`, `2`, `6`, `8`, `10`) are within the problem constraints. Let's trace the pairs (i, j) where `i < j`:\\n    - (0, 1): `str1`=\\\"xyxy\\\", `str2`=\\\"xy\\\". `len(str1) > len(str2)`. False.\\n    - (0, 2): `str1`=\\\"xyxy\\\", `str2`=\\\"xyxyxy\\\". True. Count = 1.\\n    - (0, 3): `str1`=\\\"xyxy\\\", `str2`=\\\"xyxyxyxy\\\". True. Count = 2.\\n    - (0, 4): `str1`=\\\"xyxy\\\", `str2`=\\\"xyxyxyxyxy\\\". True. Count = 3.\\n    - (1, 2): `str1`=\\\"xy\\\", `str2`=\\\"xyxyxy\\\". True. Count = 4.\\n    - (1, 3): `str1`=\\\"xy\\\", `str2`=\\\"xyxyxyxy\\\". True. Count = 5.\\n    - (1, 4): `str1`=\\\"xy\\\", `str2`=\\\"xyxyxyxyxy\\\". True. Count = 6.\\n    - (2, 3): `str1`=\\\"xyxyxy\\\", `str2`=\\\"xyxyxyxy\\\". True. Count = 7.\\n    - (2, 4): `str1`=\\\"xyxyxy\\\", `str2`=\\\"xyxyxyxyxy\\\". True. Count = 8.\\n    - (3, 4): `str1`=\\\"xyxyxyxy\\\", `str2`=\\\"xyxyxyxyxy\\\". True. Count = 9.\\n- **Conclusion:** The calculated count is 9. The expected output is 10. This mismatch indicates the test case does not correctly reflect the problem's logic.\\n- **Relates to problem:** 0\\n\\n**Test Case 7:**\\n- **Input:** `words = [\\\"banana\\\",\\\"ban\\\",\\\"banana\\\",\\\"nan\\\",\\\"banananan\\\",\\\"ananan\\\"]`\\n- **Output:** `1`\\n- **Analysis:** All words and their lengths (`6`, `3`, `6`, `3`, `9`, `6`) are within the problem constraints. Let's trace the pairs (i, j) where `i < j`:\\n    - (0, 1): `str1`=\\\"banana\\\", `str2`=\\\"ban\\\". `len(str1) > len(str2)`. False.\\n    - (0, 2): `str1`=\\\"banana\\\", `str2`=\\\"banana\\\". `\\\"banana\\\".startsWith(\\\"banana\\\")` is true, `\\\"banana\\\".endsWith(\\\"banana\\\")` is true. Count = 1.\\n    - (0, 3): `str1`=\\\"banana\\\", `str2`=\\\"nan\\\". `len(str1) > len(str2)`. False.\\n    - (0, 4): `str1`=\\\"banana\\\", `str2`=\\\"banananan\\\". `startsWith` is true, `endsWith` is false (\\\"banananan\\\" ends with \\\"nan\\\", not \\\"banana\\\"). False.\\n    - (0, 5): `str1`=\\\"banana\\\", `str2`=\\\"ananan\\\". `startsWith` is false. False.\\n    - (1, 2): `str1`=\\\"ban\\\", `str2`=\\\"banana\\\". `startsWith` is true, `endsWith` is false (\\\"banana\\\" ends with \\\"ana\\\", not \\\"ban\\\"). False.\\n    - (1, 3): `str1`=\\\"ban\\\", `str2`=\\\"nan\\\". `startsWith` is false. False.\\n    - (1, 4): `str1`=\\\"ban\\\", `str2`=\\\"banananan\\\". `startsWith` is true, `endsWith` is false (\\\"banananan\\\" ends with \\\"nan\\\", not \\\"ban\\\"). False.\\n    - (1, 5): `str1`=\\\"ban\\\", `str2`=\\\"ananan\\\". `startsWith` is false. False.\\n    - (2, 3): `str1`=\\\"banana\\\", `str2`=\\\"nan\\\". `len(str1) > len(str2)`. False.\\n    - (2, 4): `str1`=\\\"banana\\\", `str2`=\\\"banananan\\\". (Same as (0,4)). False.\\n    - (2, 5): `str1`=\\\"banana\\\", `str2`=\\\"ananan\\\". (Same as (0,5)). False.\\n    - (3, 4): `str1`=\\\"nan\\\", `str2`=\\\"banananan\\\". `startsWith` is false. False.\\n    - (3, 5): `str1`=\\\"nan\\\", `str2`=\\\"ananan\\\". `startsWith` is false. False.\\n    - (4, 5): `str1`=\\\"banananan\\\", `str2`=\\\"ananan\\\". `len(str1) > len(str2)`. False.\\n- **Conclusion:** The calculated count is 1. This matches the expected output (1). This test case accurately reflects the problem's logic and constraints.\\n- **Relates to problem:** 1\"\n}\n```"
+  },
+  {
+    "task_id": "add-strings",
+    "question_id": 415,
+    "difficulty": "Easy",
+    "problem_description": "Given two non-negative integers, num1 and num2 represented as string, return the sum of num1 and num2 as a string.\nYou must solve the problem without using any built-in library for handling large integers (such as BigInteger). You must also not convert the inputs to integers directly.\n \nExample 1:\n\nInput: num1 = \"11\", num2 = \"123\"\nOutput: \"134\"\n\nExample 2:\n\nInput: num1 = \"456\", num2 = \"77\"\nOutput: \"533\"\n\nExample 3:\n\nInput: num1 = \"0\", num2 = \"0\"\nOutput: \"0\"\n\n \nConstraints:\n\n1 <= num1.length, num2.length <= 104\nnum1 and num2 consist of only digits.\nnum1 and num2 don't have any leading zeros except for the zero itself.\n\n",
+    "split_testcase": [
+      {
+        "input": "num1 = \"500\", num2 = \"500\"",
+        "output": "1000"
+      },
+      {
+        "input": "num1 = \"11\", num2 = \"123\"",
+        "output": "134"
+      },
+      {
+        "input": "num1 = \"1000\", num2 = \"2000\"",
+        "output": "3000"
+      },
+      {
+        "input": "num1 = \"1234567890\", num2 = \"9876543210\"",
+        "output": "11111111100"
+      },
+      {
+        "input": "num1 = \"5555555555555555555555555555555555555555555555555555555555555555555555555555\", num2 = \"44444444444444444444444444444444444444444444444444444444444444444444444444444\"",
+        "output": "49999999999999999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+        "input": "num1 = \"123456789123456789123456789123456789123456789123456789\", num2 = \"987654321987654321987654321987654321987654321987654321\"",
+        "output": "1111111111111111111111111111111111111111111111111111110"
+      },
+      {
+        "input": "num1 = \"246802468024680246802468024680\", num2 = \"135791357913579135791357913579\"",
+        "output": "382593825938259382593825938259"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num2 = \"500\", num1 = \"500\"",
+        "output": "1000"
+      },
+      {
+        "input": "num1 = \"11\", num2 = \"1123\"",
+        "output": "134"
+      },
+      {
+        "input": "num1 = \"1000\", num2 = \"2000\"",
+        "output": "3000"
+      },
+      {
+        "input": "num1 = \"0234567890\", num2 = \"9876543210\"",
+        "output": "11111111100"
+      },
+      {
+        "input": "num1 = \"5555555555555555555555555555555555555555555555555555555555555555555555555555\", num2 = \"44444444444444444444444444444444444444444444444444444444444444444444444444444\"",
+        "output": "49999999999999999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+        "input": "num1 = \"12345678912345678912345678912345678912345678912345678\", num2 = \"987654321987654321987654321987654321987654321987654321\"",
+        "output": "1111111111111111111111111111111111111111111111111111110"
+      },
+      {
+        "input": "num1 = \"246802468024680246802468024680\", num2 = \"135791357913579135791357913579\"",
+        "output": "382593825938259382593825938259"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "add_elements",
+      "3": "string_mutation",
+      "5": "remove_elements"
+    },
+    "judge_array": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to sum two non-negative integers represented as strings and return their sum as a string, without using built-in large integer libraries or converting to integers directly. Key constraints include input/output as strings, no leading zeros (unless the number itself is '0'), and potentially very long numbers (up to 10^4 digits).\n\n1.  **Test Case 1:**\n    *   **Problem asks:** To return the sum as a *string*. (e.g., `\"1000\"`)\n    *   **Test case provides:** `input: num2 = \"500\", num1 = \"500\"`, `output: 1000`.\n    *   **Relation:** The input format and computational goal (500 + 500 = 1000) are correct. However, the provided output `1000` is an integer, not a string (`\"1000\"`). This is a direct violation of the problem's output format requirement. Therefore, it does not relate.\n\n2.  **Test Case 2:**\n    *   **Problem asks:** To sum `\"11\"` and `\"1123\"` as strings.\n    *   **Test case provides:** `input: num1 = \"11\", num2 = \"1123\"`, `output: \"134\"`.\n    *   **Relation:** The input and output formats are correct (both strings). However, the sum of `11` and `1123` is `1134`, not `134`. The provided output is computationally incorrect. Therefore, it does not relate.\n\n3.  **Test Case 3:**\n    *   **Problem asks:** To sum `\"1000\"` and `\"2000\"` as strings.\n    *   **Test case provides:** `input: num1 = \"1000\", num2 = \"2000\"`, `output: \"3000\"`.\n    *   **Relation:** The input format, output format, and the computed sum (1000 + 2000 = 3000) are all correct and align with the problem description. Therefore, it relates.\n\n4.  **Test Case 4:**\n    *   **Problem asks:** To sum numbers represented as strings, specifically stating: \"num1 and num2 don't have any leading zeros except for the zero itself.\"\n    *   **Test case provides:** `input: num1 = \"0234567890\", num2 = \"9876543210\"`, `output: \"11111111100\"`.\n    *   **Relation:** The input `num1 = \"0234567890\"` violates the constraint regarding leading zeros (it has a leading zero '0' but is not the number '0' itself). A valid solution to the problem would not be expected to handle such an input. Therefore, it does not relate.\n\n5.  **Test Case 5:**\n    *   **Problem asks:** To sum two potentially very long non-negative integers represented as strings.\n    *   **Test case provides:** `input: num1 = \"55...5\" (80 digits), num2 = \"44...4\" (81 digits)`, `output: \"49...9\" (81 digits, first '4', rest '9's)`.\n    *   **Relation:** The input strings are very long, specifically testing the 'large integers' aspect of the problem. Both input strings conform to the 'no leading zeros' constraint. The output is correctly calculated: `5...5` (80 times) + `4...4` (81 times) = `49...9` (81 digits, where the first is '4' and the rest are '9's). The output is also a string. Therefore, it relates.\n\n6.  **Test Case 6:**\n    *   **Problem asks:** To sum two potentially very long non-negative integers represented as strings.\n    *   **Test case provides:** `input: num1 = \"123...678\" (55 digits), num2 = \"987...321\" (56 digits)`, `output: \"111...110\" (57 digits)`.\n    *   **Relation:** The input format and length are consistent with the problem. However, calculating the sum of the provided `num1` and `num2` (e.g., using an arbitrary precision calculator) reveals that `123456789...12345678` + `987654321...987654321` equals `11111111111111111111111111111111111111111111111111111100`, which ends in `00` not `10`. The provided output is computationally incorrect. Therefore, it does not relate.\n\n7.  **Test Case 7:**\n    *   **Problem asks:** To sum two potentially very long non-negative integers represented as strings.\n    *   **Test case provides:** `input: num1 = \"24680...24680\" (6 repetitions), num2 = \"13579...13579\" (6 repetitions)`, `output: \"38259...38259\" (6 repetitions)`.\n    *   **Relation:** The input strings are long and consist of repeating patterns. The sum of the base patterns (`24680` + `13579` = `38259`) directly forms the output string by repetition, making the sum correct. Input and output formats are also correct. Therefore, it relates."
+  },
+  {
+    "task_id": "keyboard-row",
+    "question_id": 500,
+    "difficulty": "Easy",
+    "problem_description": "Given an array of strings words, return the words that can be typed using letters of the alphabet on only one row of American keyboard like the image below.\nNote that the strings are case-insensitive, both lowercased and uppercased of the same letter are treated as if they are at the same row.\nIn the American keyboard:\n\nthe first row consists of the characters \"qwertyuiop\",\nthe second row consists of the characters \"asdfghjkl\", and\nthe third row consists of the characters \"zxcvbnm\".\n\n\n \nExample 1:\n\nInput: words = [\"Hello\",\"Alaska\",\"Dad\",\"Peace\"]\nOutput: [\"Alaska\",\"Dad\"]\nExplanation:\nBoth \"a\" and \"A\" are in the 2nd row of the American keyboard due to case insensitivity.\n\nExample 2:\n\nInput: words = [\"omk\"]\nOutput: []\n\nExample 3:\n\nInput: words = [\"adsdf\",\"sfd\"]\nOutput: [\"adsdf\",\"sfd\"]\n\n \nConstraints:\n\n1 <= words.length <= 20\n1 <= words[i].length <= 100\nwords[i] consists of English letters (both lowercase and uppercase). \n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"Hello\",\"Alaska\",\"Dad\",\"Peace\"]",
+        "output": "['Alaska', 'Dad']"
+      },
+      {
+        "input": "words = [\"qwerty\",\"ASDFGH\",\"zxcvbN\"]",
+        "output": "['qwerty', 'ASDFGH', 'zxcvbN']"
+      },
+      {
+        "input": "words = [\"QwErTy\",\"aSdF\",\"zXcV\"]",
+        "output": "['QwErTy', 'aSdF', 'zXcV']"
+      },
+      {
+        "input": "words = [\"Shift\",\"Ctrl\",\"Alt\",\"Fn\",\"Enter\",\"Space\",\"Backspace\",\"Tab\",\"CapsLock\",\"Esc\",\"PrintScreen\",\"ScrollLock\",\"Pause\",\"Insert\",\"Delete\",\"Home\",\"End\",\"PageUp\",\"PageDown\",\"ArrowUp\",\"ArrowDown\",\"ArrowLeft\",\"ArrowRight\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words = [\"aaaaabbbbcccccdddddeeeeefffffggggghhhhhiiiiiijjjjjkkkkklllllmnnnnnooooo\", \"pppppqqqqqrrrrrssssstttttuuuuuvvvvvwwwwwxxxxyyyyyzzzzz\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words = [\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"cccccccccccccccccccccccccccccccccccccc\", \"dddddddddddddddddddddddddddddddddddddd\", \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"ffffffffffffffffffffffffffffffffffffffff\", \"gggggggggggggggggggggggggggggggggggggggg\", \"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\", \"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\", \"jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj\", \"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\", \"llllllllllllllllllllllllllllllllllllll\", \"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\", \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\", \"oooooooooooooooooooooooooooooooooooooo\", \"pppppppppppppppppppppppppppppppppppppp\", \"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\", \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"ssssssssssssssssssssssssssssssssssssss\", \"tttttttttttttttttttttttttttttttttttttt\", \"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\", \"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\", \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]",
+        "output": "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccc', 'dddddddddddddddddddddddddddddddddddddd', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', 'ffffffffffffffffffffffffffffffffffffffff', 'gggggggggggggggggggggggggggggggggggggggg', 'hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh', 'iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii', 'jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk', 'llllllllllllllllllllllllllllllllllllll', 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn', 'oooooooooooooooooooooooooooooooooooooo', 'pppppppppppppppppppppppppppppppppppppp', 'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq', 'rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr', 'ssssssssssssssssssssssssssssssssssssss', 'tttttttttttttttttttttttttttttttttttttt', 'uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu', 'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy', 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz']"
+      },
+      {
+        "input": "words = [\"Typewriter\", \"Keyboard\", \"Mouse\", \"Monitor\", \"qwerty\", \"zxcvbnm\"]",
+        "output": "['Typewriter', 'qwerty', 'zxcvbnm']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_words = [\"Hello\",\"Alaska\",\"Dad\",\"Peace\"]",
+        "output": "['Alaska', 'Dad']"
+      },
+      {
+        "input": "words = [\"qwerty\",\"ASDFGH\",\"zxcvbN\"]",
+        "output": "['qwerty', 'ASDFGH', 'zxcvbN']"
+      },
+      {
+        "input": "words = [\"qwErTy\",\"aSdF\",\"zXcV\"]",
+        "output": "['QwErTy', 'aSdF', 'zXcV']"
+      },
+      {
+        "input": "words = [\"Shift\",\"Ctrl\",\"Alt\",\"Fn\",\"Enter\",\"Space\",\"Backspace\",\"Tab\",\"CapsLock\",\"Esc\",\"PrintScreen\",\"ScrollLock\",\"Pause\",\"Insert\",\"Delete\",\"Home\",\"End\",\"PageUp\",\"PageDown\",\"ArrowUp\",\"ArrowDown\",\"ArrowLeft\",\"ArrowRight\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words  =  [\"aaaaabbbbcccccdddddeeeeefffffggggghhhhhiiiiiijjjjjkkkkklllllmnnnnnooooo\", \"pppppqqqqqrrrrrssssstttttuuuuuvvvvvwwwwwxxxxyyyyyzzzzz\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words = [\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"cccccccccccccccccccccccccccccccccccccc\", \"dddddddddddddddddddddddddddddddddddddd\", \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"ffffffffffffffffffffffffffffffffffffffff\", \"gggggggggggggggggggggggggggggggggggggggg\", \"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\", \"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\", \"jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj\", \"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\", \"llllllllllllllllllllllllllllllllllllll\", \"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\", \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\", \"oooooooooooooooooooooooooooooooooooooo\", \"pppppppppppppppppppppppppppppppppppppp\", \"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\", \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"ssssssssssssssssssssssssssssssssssssss\", \"tttttttttttttttttttttttttttttttttttttt\", \"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\", \"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\", \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]",
+        "output": "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccc', 'dddddddddddddddddddddddddddddddddddddd', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', 'ffffffffffffffffffffffffffffffffffffffff', 'gggggggggggggggggggggggggggggggggggggggg', 'hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh', 'iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii', 'jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk', 'llllllllllllllllllllllllllllllllllllll', 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn', 'oooooooooooooooooooooooooooooooooooooo', 'pppppppppppppppppppppppppppppppppppppp', 'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq', 'rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr', 'ssssssssssssssssssssssssssssssssssssss', 'tttttttttttttttttttttttttttttttttttttt', 'uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu', 'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy', 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz']"
+      },
+      {
+        "input": "words = [\"Typewriter\", \"Keyboard\", \"Mouse\", \"Monitor\", \"qwerty\", \"zxcvbnm\", \"NewWord\"]",
+        "output": "['Typewriter', 'qwerty', 'zxcvbnm']"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "string_mutation",
+      "4": "add_extra_whitespace",
+      "6": "add_elements"
+    },
+    "judge_array": null,
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 1, 0, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks to filter an array of strings, returning only those words whose characters all belong to the same row of an American keyboard (case-insensitive). The output should preserve the original casing of the words found.\\n\\nHere's a breakdown for each test case:\\n\\n1.  **Test Case 1:**\\n    *   **Problem asks:** Return words typeable on a single keyboard row. Example input `words = [\\\"Hello\\\",\\\"Alaska\\\",\\\"Dad\\\",\\\"Peace\\\"]` should yield `[\\\"Alaska\\\",\\\"Dad\\\"]`.\\n    *   **Test case tests:** `input: my_words = [\\\"Hello\\\",\\\"Alaska\\\",\\\"Dad\\\",\\\"Peace\\\"]`, `output: ['Alaska', 'Dad']`.\\n    *   **Relationship:** The input array content and expected output match the problem's Example 1. The only minor difference is the variable name `my_words` instead of `words`, which is inconsequential for the problem logic itself. 'Alaska' (all 2nd row) and 'Dad' (all 2nd row) are correctly identified, while 'Hello' and 'Peace' contain characters from multiple rows. This test case fully relates to the problem.\\n    *   **Conclusion:** 1\\n\\n2.  **Test Case 2:**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case tests:** `input: words = [\\\"qwerty\\\",\\\"ASDFGH\\\",\\\"zxcvbN\\\"]`, `output: ['qwerty', 'ASDFGH', 'zxcvbN']`.\\n    *   **Relationship:** 'qwerty' consists entirely of letters from the first row. 'ASDFGH' consists entirely of letters from the second row (case-insensitive). 'zxcvbN' consists entirely of letters from the third row (case-insensitive). All words meet the criteria, and the output correctly includes all of them with preserved original casing. This test case directly relates to the problem.\\n    *   **Conclusion:** 1\\n\\n3.  **Test Case 3:**\\n    *   **Problem asks:** Same as above, explicitly stating 'return the words' which implies original casing preservation.\\n    *   **Test case tests:** `input: words = [\\\"qwErTy\\\",\\\"aSdF\\\",\\\"zXcV\\\"]`, `output: ['QwErTy', 'aSdF', 'zXcV']`.\\n    *   **Relationship:** All words are single-row typeable. 'qwErTy' (row 1), 'aSdF' (row 2), 'zXcV' (row 3). However, the expected output for the first word is `['QwErTy']`, but the input was `\\\"qwErTy\\\"`. The problem description states to \"return the words\", which means the original casing in the input should be maintained in the output. The mismatch in casing for 'qwErTy' (input) vs. 'QwErTy' (output) indicates an inconsistency with the problem's output requirement. Therefore, this test case does not relate due to this specific output formatting error.\\n    *   **Conclusion:** 0\\n\\n4.  **Test Case 4:**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case tests:** `input: words = [\\\"Shift\\\", ...many control keys... \\\"ArrowRight\\\"]`, `output: []`.\\n    *   **Relationship:** This test case provides a list of common keyboard labels. When checked against the row rules (e.g., 'Shift' contains 'S' (row 2) and 'i' (row 1); 'Ctrl' contains 'C' (row 3) and 't' (row 1)), it's evident that none of these words can be typed using letters from a single keyboard row. The expected output `[]` (an empty list) is correct given the problem's logic. This test case tests the scenario where no words meet the criteria and handles a large input list. This test case fully relates to the problem.\\n    *   **Conclusion:** 1\\n\\n5.  **Test Case 5:**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case tests:** `input: words = [\\\"aaaaabbbb...ooooo\\\", \\\"pppppqqqqq...zzzzz\\\"]`, `output: []`.\\n    *   **Relationship:** This test case features two very long words, each containing a mix of characters from different keyboard rows ('a' is row 2, 'e' is row 1, 'z' is row 3, etc.). Both words clearly fail the single-row condition. The expected output `[]` is correct. This tests edge cases with very long, multi-row words. This test case fully relates to the problem.\\n    *   **Conclusion:** 1\\n\\n6.  **Test Case 6:**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case tests:** `input: words = [\\\"aaaaaaaa...a\\\", \\\"bbbbbb...b\\\", ... \\\"zzzzzz...z\\\"]` (26 words, each a single letter repeated 40 times), `output: ['aaaaaaaa...a', ... 'zzzzzz...z']`.\\n    *   **Relationship:** Each word in the input consists solely of repetitions of a single letter (e.g., 'a's, 'b's, 'c's). Since all characters in a given word are the same letter, they will inherently belong to the same keyboard row. Thus, all 26 words should be returned. The output matches this expectation perfectly, preserving casing and order. This test case specifically checks the handling of words composed of a single, repeated character. This test case fully relates to the problem.\\n    *   **Conclusion:** 1\\n\\n7.  **Test Case 7:**\\n    *   **Problem asks:** Same as above.\\n    *   **Test case tests:** `input: words = [\\\"Typewriter\\\", \\\"Keyboard\\\", \\\"Mouse\\\", \\\"Monitor\\\", \\\"qwerty\\\", \\\"zxcvbnm\\\", \\\"NewWord\\\"]`, `output: ['Typewriter', 'qwerty', 'zxcvbnm']`.\\n    *   **Relationship:** Applying the logic:\\n        *   'Typewriter': All letters are on the first row (T,y,p,e,w,r,i,t,e,r). -> YES\\n        *   'Keyboard': 'K' (row 2), 'e' (row 1). Mixed. -> NO\\n        *   'Mouse': 'M' (row 3), 'o' (row 1). Mixed. -> NO\\n        *   'Monitor': 'M' (row 3), 'o' (row 1). Mixed. -> NO\\n        *   'qwerty': All letters are on the first row. -> YES\\n        *   'zxcvbnm': All letters are on the third row. -> YES\\n        *   'NewWord': 'N' (row 3), 'e' (row 1). Mixed. -> NO\\n    The expected output `['Typewriter', 'qwerty', 'zxcvbnm']` is consistent with the problem's logic. This test case covers a typical mix of valid and invalid words. This test case fully relates to the problem.\\n    *   **Conclusion:** 1\"\n}\n```"
+  },
+  {
+    "task_id": "student-attendance-record-i",
+    "question_id": 551,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s representing an attendance record for a student where each character signifies whether the student was absent, late, or present on that day. The record only contains the following three characters:\n\n'A': Absent.\n'L': Late.\n'P': Present.\n\nThe student is eligible for an attendance award if they meet both of the following criteria:\n\nThe student was absent ('A') for strictly fewer than 2 days total.\nThe student was never late ('L') for 3 or more consecutive days.\n\nReturn true if the student is eligible for an attendance award, or false otherwise.\n \nExample 1:\n\nInput: s = \"PPALLP\"\nOutput: true\nExplanation: The student has fewer than 2 absences and was never late 3 or more consecutive days.\n\nExample 2:\n\nInput: s = \"PPALLL\"\nOutput: false\nExplanation: The student was late 3 consecutive days in the last 3 days, so is not eligible for the award.\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns[i] is either 'A', 'L', or 'P'.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"AALL\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"LLA\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"PPALLPLL\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"ALALALALALALAL\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ALALALALALAL\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"LLPPLLPLL\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"LLPLLPALL\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"AALXL\"",
+        "output": "False"
+      },
+      {
+        "input": "str_val = \"LLA\"",
+        "output": "True"
+      },
+      {
+        "input": "s  =  \"PPALLPLL\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"ALALALALALALAL\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ALALALALALALL\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"LLPPLLPLL\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"LLPLLPXALL\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "rename_variable",
+      "2": "add_extra_whitespace",
+      "4": "remove_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to determine if a student is eligible for an attendance award based on a string `s` containing 'A' (Absent), 'L' (Late), and 'P' (Present). Eligibility criteria are: strictly fewer than 2 'A's total, AND never 3 or more consecutive 'L's. The output should be a boolean (true/false).\n\nHere's the analysis for each test case:\n\n1.  **Test Case 1:**\n    *   **Problem:** Expects input string `s` to contain only 'A', 'L', or 'P'.\n    *   **Test Case:** Input `s = \"AALXL\"` contains the character 'X'.\n    *   **Relation:** The input string violates the character set constraint defined in the problem description. Therefore, this test case does not relate to the problem.\n    *   **Verdict:** 0\n\n2.  **Test Case 2:**\n    *   **Problem:** Expects input string `s`. The test case uses `str_val = \"LLA\"`. This is a minor variable name discrepancy, but the string content adheres to the problem's character set ('A', 'L', 'P').\n    *   **Test Case:** Input is `str_val = \"LLA\"`. It has one 'A' (fewer than 2) and a maximum of two consecutive 'L's ('LL') (never 3 or more). Thus, the student should be eligible.\n    *   **Expected Output:** `True`.\n    *   **Relation:** The input content and the expected output align with the problem's logic and constraints (except for the minor variable name difference, which is negligible for judging problem relation).\n    *   **Verdict:** 1\n\n3.  **Test Case 3:**\n    *   **Problem:** Expects input string `s` with 'A', 'L', 'P' characters. The test case uses `s  =  \"PPALLPLL\"` which adheres to this.\n    *   **Test Case:** Input is `s = \"PPALLPLL\"`. It has one 'A' (fewer than 2) and a maximum of two consecutive 'L's ('LL') (never 3 or more). Thus, the student should be eligible.\n    *   **Expected Output:** `True`.\n    *   **Relation:** The input format, content, and the expected output are perfectly consistent with the problem description.\n    *   **Verdict:** 1\n\n4.  **Test Case 4:**\n    *   **Problem:** Expects input string `s` with 'A', 'L', 'P' characters. The test case uses `s = \"ALALALALALALAL\"` which adheres to this.\n    *   **Test Case:** Input is `s = \"ALALALALALALAL\"`. It has seven 'A's (not fewer than 2). Thus, the student should not be eligible.\n    *   **Expected Output:** `False`.\n    *   **Relation:** The input format, content, and the expected output are perfectly consistent with the problem description.\n    *   **Verdict:** 1\n\n5.  **Test Case 5:**\n    *   **Problem:** Expects input string `s` with 'A', 'L', 'P' characters. The test case uses `s = \"ALALALALALALL\"` which adheres to this.\n    *   **Test Case:** Input is `s = \"ALALALALALALL\"`. It has six 'A's (not fewer than 2). Thus, the student should not be eligible.\n    *   **Expected Output:** `False`.\n    *   **Relation:** The input format, content, and the expected output are perfectly consistent with the problem description.\n    *   **Verdict:** 1\n\n6.  **Test Case 6:**\n    *   **Problem:** Expects input string `s` with 'A', 'L', 'P' characters. The test case uses `s = \"LLPPLLPLL\"` which adheres to this.\n    *   **Test Case:** Input is `s = \"LLPPLLPLL\"`. It has zero 'A's (fewer than 2) and a maximum of two consecutive 'L's ('LL') (never 3 or more). Thus, the student should be eligible.\n    *   **Expected Output:** `True`.\n    *   **Relation:** The input format, content, and the expected output are perfectly consistent with the problem description.\n    *   **Verdict:** 1\n\n7.  **Test Case 7:**\n    *   **Problem:** Expects input string `s` to contain only 'A', 'L', or 'P'.\n    *   **Test Case:** Input `s = \"LLPLLPXALL\"` contains the character 'X'.\n    *   **Relation:** The input string violates the character set constraint defined in the problem description. Therefore, this test case does not relate to the problem.\n    *   **Verdict:** 0"
+  },
+  {
+    "task_id": "maximum-length-substring-with-two-occurrences",
+    "question_id": 3090,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, return the maximum length of a substring such that it contains at most two occurrences of each character.\n \nExample 1:\n\nInput: s = \"bcbbbcba\"\nOutput: 4\nExplanation:\nThe following substring has a length of 4 and contains at most two occurrences of each character: \"bcbbbcba\".\nExample 2:\n\nInput: s = \"aaaa\"\nOutput: 2\nExplanation:\nThe following substring has a length of 2 and contains at most two occurrences of each character: \"aaaa\".\n \nConstraints:\n\n2 <= s.length <= 100\ns consists only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"zzzzzzzzz\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"aaabbbccc\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"aabbaa\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"abcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdabcdabcd\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "20"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"zyzzzzzzz\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"aaabbbccc\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"aabbaa\"",
+        "output": "4"
+      },
+      {
+        "input": "s =  \"mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"abcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdabcdabcd\"",
+        "output": "10"
+      },
+      {
+        "input": "input_string = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "20"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace",
+      "5": "rename_variable"
+    },
+    "judge_array": null,
+    "judge_explanation": "```json\n{\n  \"output_array\": [0, 1, 1, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks to find the maximum length of a substring within a given string 's' such that no character appears more than two times in that substring. We need to check each test case against this rule.\\n\\n**Problem Description Analysis:**\\n- **Input:** A string `s` of lowercase English letters.\\n- **Output:** An integer representing the maximum length of a valid substring.\\n- **Constraint:** The substring must contain 'at most two occurrences of each character'.\\n- **Example 1:** `s = \\\"bcbbbcba\\\"`, `Output: 4`. Explanation states \\\"bcbbbcba\\\" (length 8) but that contains 'b' 4 times. This example is misleading or has a typo in the explanation. Let's re-evaluate Example 1: `s = \\\"bcbbbcba\\\"`. Valid substrings include \\\"bcbb\\\" (b:3,c:1 - invalid), \\\"bcbbc\\\" (b:3,c:2 - invalid). Let's find one: \\\"cbba\\\" (c:1,b:2,a:1) is valid, length 4. \\\"bcbb\\\" (b:3) is invalid. \\\"cbbb\\\" (b:3) is invalid. The string `bcbbbcba` has `b` 4 times. A possible substring is `cbb`, length 3. `bcbb` is invalid. `bbcb` is invalid. Let's consider `bc` (2), `bcb` (3), `bcbb` (4, b:3 - invalid). `cbb` (3). `cbba` (4). `bbcb` (4, b:3 - invalid). `bbcba` (5, b:3 - invalid). `cbba` is `s[4:8]` or `s[3:7]` (if 0-indexed). It is `bcba`. `b` occurs 2 times, `c` once, `a` once. Length 4. `Output: 4` is correct for `bcba` or `bbbc` (no, that's b:3). `bbcb` (b:3) no. The output '4' from the example matches `bcba` as a valid substring (b:2, c:1, a:1).\\n- **Example 2:** `s = \\\"aaaa\\\"`, `Output: 2`. `\\\"aa\\\"` is valid (a:2), length 2. `\\\"aaa\\\"` is invalid (a:3). This is consistent.\\n\\n**Test Case Evaluation:**\\n\\n**Test Case 1:**\\n- `input`: `s = \\\"zyzzzzzzz\\\"`\\n- `output`: `2`\\n- **Analysis:** According to the problem, for `s = \\\"zyzzzzzzz\\\"`, the substring \\\"zyz\\\" is valid (z:2, y:1) and has length 3. The substring \\\"yzz\\\" is also valid (y:1, z:2) and has length 3. The maximum length should be 3. The provided output '2' does not match the problem's logic. This test case appears to be testing a different problem or has an incorrect expected output.\\n- **Conclusion:** Does not relate (0).\\n\\n**Test Case 2:**\\n- `input`: `s = \\\"aaabbbccc\\\"`\\n- `output`: `5`\\n- **Analysis:** For `s = \\\"aaabbbccc\\\"`:\\n    - `\\\"aabb\\\"` is valid (a:2, b:2), length 4.\\n    - `\\\"aabbc\\\"` is valid (a:2, b:2, c:1), length 5.\\n    - `\\\"abbcc\\\"` is valid (a:1, b:2, c:2), length 5.\\n    - `\\\"aaabb\\\"` is invalid (a:3).\\n    - `\\\"aabbb\\\"` is invalid (b:3).\\n    The maximum length found is 5. This matches the provided output.\\n- **Conclusion:** Relates (1).\\n\\n**Test Case 3:**\\n- `input`: `s = \\\"aabbaa\\\"`\\n- `output`: `4`\\n- **Analysis:** For `s = \\\"aabbaa\\\"`:\\n    - `\\\"aabb\\\"` is valid (a:2, b:2), length 4.\\n    - `\\\"abba\\\"` is valid (a:2, b:2), length 4.\\n    - `\\\"bbaa\\\"` is valid (b:2, a:2), length 4.\\n    - `\\\"aabba\\\"` is invalid (a:3).\\n    The maximum length found is 4. This matches the provided output.\\n- **Conclusion:** Relates (1).\\n\\n**Test Case 4:**\\n- `input`: `s = \\\"mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs\\\"`\\n- `output`: `14`\\n- **Analysis:** The string is a repetition of \\\"mnopqrs\\\" (length 7, all chars appear once). A substring formed by two repetitions, \\\"mnopqrsmnopqrs\\\", has each of the 7 characters appearing exactly twice. This substring has length 14 and is valid. A third repetition would make characters appear 3 times, making it invalid. The maximum length found is 14. This matches the provided output.\\n- **Conclusion:** Relates (1).\\n\\n**Test Case 5:**\\n- `input`: `s = \\\"abcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdeabcdabcdabcdabcd\\\"`\\n- `output`: `10`\\n- **Analysis:** The string contains repetitions of `\\\"abcdabcde\\\"` (length 9). In `\\\"abcdabcde\\\"`, `a,b,c,d` appear twice, `e` appears once. This substring itself is valid, length 9. Let's look for length 10. Consider the substring `s[1:11]` (0-indexed) from `s = \"abcdabcdeabcdabcde...\"`, which is `\\\"bcdabcdeab\\\"`. In this substring:\\n    - `a`: 2 times\\n    - `b`: 2 times\\n    - `c`: 2 times\\n    - `d`: 2 times\\n    - `e`: 1 time\\n    All characters appear at most twice. This substring has length 10 and is valid. An extension to length 11 would introduce a third occurrence of 'c' (e.g., `\\\"bcdabcdeabc\\\"`). The maximum length found is 10. This matches the provided output.\\n- **Conclusion:** Relates (1).\\n\\n**Test Case 6:**\\n- `input`: `input_string = \\\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\\\"`\\n- `output`: `6`\\n- **Analysis:** The input uses `input_string` instead of `s`, but the core data type and content are the same. The string is a repetition of \\\"abc\\\" (length 3, all chars appear once). A substring \\\"abcabc\\\" has each of 'a', 'b', 'c' appearing exactly twice. This substring has length 6 and is valid. A third repetition would make characters appear 3 times, making it invalid. The maximum length found is 6. This matches the provided output.\\n- **Conclusion:** Relates (1).\\n\\n**Test Case 7:**\\n- `input`: `s = \\\"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\\\"`\\n- `output`: `20`\\n- **Analysis:** The string is a repetition of \\\"abcdefghij\\\" (length 10, all chars appear once). A substring formed by two repetitions, \\\"abcdefghijabcdefghij\\\", has each of the 10 characters appearing exactly twice. This substring has length 20 and is valid. A third repetition would make characters appear 3 times, making it invalid. The maximum length found is 20. This matches the provided output.\\n- **Conclusion:** Relates (1).\"\n}\n```"
+  },
+  {
+    "task_id": "odd-string-difference",
+    "question_id": 2451,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of equal-length strings words. Assume that the length of each string is n.\nEach string words[i] can be converted into a difference integer array difference[i] of length n - 1 where difference[i][j] = words[i][j+1] - words[i][j] where 0 <= j <= n - 2. Note that the difference between two letters is the difference between their positions in the alphabet i.e. the position of 'a' is 0, 'b' is 1, and 'z' is 25.\n\nFor example, for the string \"acb\", the difference integer array is [2 - 0, 1 - 2] = [2, -1].\n\nAll the strings in words have the same difference integer array, except one. You should find that string.\nReturn the string in words that has different difference integer array.\n \nExample 1:\n\nInput: words = [\"adc\",\"wzy\",\"abc\"]\nOutput: \"abc\"\nExplanation: \n- The difference integer array of \"adc\" is [3 - 0, 2 - 3] = [3, -1].\n- The difference integer array of \"wzy\" is [25 - 22, 24 - 25]= [3, -1].\n- The difference integer array of \"abc\" is [1 - 0, 2 - 1] = [1, 1]. \nThe odd array out is [1, 1], so we return the corresponding string, \"abc\".\n\nExample 2:\n\nInput: words = [\"aaa\",\"bob\",\"ccc\",\"ddd\"]\nOutput: \"bob\"\nExplanation: All the integer arrays are [0, 0] except for \"bob\", which corresponds to [13, -13].\n\n \nConstraints:\n\n3 <= words.length <= 100\nn == words[i].length\n2 <= n <= 20\nwords[i] consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"adc\",\"wzy\",\"abc\"]",
+        "output": "abc"
+      },
+      {
+        "input": "words = [\"zzz\",\"zyx\",\"zwy\",\"zvx\"]",
+        "output": "zzz"
+      },
+      {
+        "input": "words = [\"xyz\",\"abc\",\"uvw\",\"uvw\"]",
+        "output": null
+      },
+      {
+        "input": "words = [\"abcdef\",\"abcefg\",\"abcdgg\",\"abcdef\",\"abcdeg\"]",
+        "output": "abcefg"
+      },
+      {
+        "input": "words = [\"abz\",\"bca\",\"cab\",\"bac\",\"acb\",\"baa\",\"aaa\",\"aab\"]",
+        "output": "abz"
+      },
+      {
+        "input": "words = [\"aab\",\"aac\",\"aad\",\"abe\",\"bbf\",\"ccg\",\"ddd\"]",
+        "output": "aab"
+      },
+      {
+        "input": "words = [\"aaa\",\"aab\",\"aac\",\"aad\",\"aba\",\"abb\",\"abc\",\"aca\",\"acb\",\"acc\",\"aca\",\"aba\",\"aaa\",\"aab\",\"aac\",\"aad\",\"aba\",\"abb\",\"abc\",\"aca\",\"acb\",\"acc\"]",
+        "output": null
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words   = [\"adc\",\"wzy\",\"abc\"]",
+        "output": "abc"
+      },
+      {
+        "input": "words = [\"zzz\",\"zyx\",\"zwy\",\"zvx\"]",
+        "output": "zzz"
+      },
+      {
+        "input": "words = [\"xyz\",\"abc\",\"pqr\",\"uvw\"]",
+        "output": null
+      },
+      {
+        "input": "words = [\"abcdef\",\"abcefg\",\"abcdgg\",\"abcdef\",\"abcdeg\"]",
+        "output": "abcefg"
+      },
+      {
+        "input": "words = [\"abz\",\"bca\",\"bac\",\"acb\",\"baa\",\"aaa\",\"aab\"]",
+        "output": "abz"
+      },
+      {
+        "input": "words = [\"aab\",\"aac\",\"aad\",\"abe\",\"bbf\",\"ccg\",\"ddd\"]",
+        "output": "aab"
+      },
+      {
+        "input": "words = [\"aaa\",\"aab\",\"aac\",\"aad\",\"aba\",\"abb\",\"abc\",\"aca\",\"acb\",\"acc\",\"aca\",\"aba\",\"aaa\",\"aab\",\"aac\",\"aad\",\"aba\",\"abb\",\"abc\",\"aca\",\"acb\",\"acc\",\"zzz\"]",
+        "output": null
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "replace_elements",
+      "4": "remove_elements",
+      "6": "add_elements"
+    },
+    "judge_array": null,
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 0, 0, 0, 0, 0, 0],\n  \"explanation\": \"The problem asks to find a single string in an array `words` whose 'difference integer array' is unique, while all other strings share a common 'difference integer array'. The core premise is that 'All the strings in words have the same difference integer array, except one.'\\n\\n- **Test Case 1:**\\n  - Input: `words = [\\\"adc\\\",\\\"wzy\\\",\\\"abc\\\"]`\\n  - Calculations:\\n    - \\\"adc\\\": `[3-0, 2-3] = [3, -1]`\\n    - \\\"wzy\\\": `[25-22, 24-25] = [3, -1]`\\n    - \\\"abc\\\": `[1-0, 2-1] = [1, 1]`\\n  - The majority difference array is `[3, -1]` (from \\\"adc\\\" and \\\"wzy\\\"). The unique one is `[1, 1]` from \\\"abc\\\".\\n  - Expected output: `\\\"abc\\\"`. This matches the calculated unique string.\\n  - Conclusion: This test case directly relates to the problem, as it adheres to the problem's premise and the expected output is correct based on the problem's logic.\\n\\n- **Test Case 2:**\\n  - Input: `words = [\\\"zzz\\\",\\\"zyx\\\",\\\"zwy\\\",\\\"zvx\\\"]`\\n  - Calculations:\\n    - \\\"zzz\\\": `[0, 0]`\\n    - \\\"zyx\\\": `[-1, -1]`\\n    - \\\"zwy\\\": `[-3, 2]`\\n    - \\\"zvx\\\": `[-4, 2]`\\n  - In this input, there is no single majority difference array, and more than one string has a unique difference array. This violates the problem's fundamental premise that 'All the strings in words have the same difference integer array, except one.'\\n  - Expected output: `\\\"zzz\\\"`. Even if `\\\"zzz\\\"` were to be considered unique, the problem's input guarantee is violated by the presence of multiple unique patterns.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees about the structure of the `words` array.\\n\\n- **Test Case 3:**\\n  - Input: `words = [\\\"xyz\\\",\\\"abc\\\",\\\"pqr\\\",\\\"uvw\\\"]`\\n  - Calculations:\\n    - \\\"xyz\\\": `[1, 1]`\\n    - \\\"abc\\\": `[1, 1]`\\n    - \\\"pqr\\\": `[1, 1]`\\n    - \\\"uvw\\\": `[1, 1]`\\n  - All strings in this input have the exact same difference array `[1, 1]`. This violates the problem's premise that 'All the strings in words have the same difference integer array, except one.' There is no 'one' different string to return.\\n  - Expected output: `null`. The problem asks to return 'the string in words', not `null`.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees, and the output type is inconsistent with the problem's specification for a valid scenario.\\n\\n- **Test Case 4:**\\n  - Input: `words = [\\\"abcdef\\\",\\\"abcefg\\\",\\\"abcdgg\\\",\\\"abcdef\\\",\\\"abcdeg\\\"]`\\n  - Calculations:\\n    - \\\"abcdef\\\": `[1, 1, 1, 1, 1]` (appears twice)\\n    - \\\"abcefg\\\": `[1, 1, 2, 1, 1]` (unique)\\n    - \\\"abcdgg\\\": `[1, 1, 1, 3, 0]` (unique)\\n    - \\\"abcdeg\\\": `[1, 1, 1, 1, 2]` (unique)\\n  - There is no clear majority difference array with only one unique string. There are multiple patterns occurring once, and one occurring twice. This violates the problem's premise that 'All the strings in words have the same difference integer array, except one.'\\n  - Expected output: `\\\"abcefg\\\"`. This string has a unique difference array, but it's not the *only* unique one if we count `[1,1,1,1,1]` as the 'majority'.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees.\\n\\n- **Test Case 5:**\\n  - Input: `words = [\\\"abz\\\",\\\"bca\\\",\\\"bac\\\",\\\"acb\\\",\\\"baa\\\",\\\"aaa\\\",\\\"aab\\\"]`\\n  - Calculations:\\n    - \\\"abz\\\": `[1, 24]`\\n    - \\\"bca\\\": `[1, -2]`\\n    - \\\"bac\\\": `[-1, 2]`\\n    - \\\"acb\\\": `[2, -1]`\\n    - \\\"baa\\\": `[-1, 0]`\\n    - \\\"aaa\\\": `[0, 0]`\\n    - \\\"aab\\\": `[0, 1]`\\n  - Every string in the input has a unique difference array. There is no common majority pattern. This violates the problem's premise that 'All the strings in words have the same difference integer array, except one.'\\n  - Expected output: `\\\"abz\\\"`. There is no single \"odd one out\" in this scenario.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees.\\n\\n- **Test Case 6:**\\n  - Input: `words = [\\\"aab\\\",\\\"aac\\\",\\\"aad\\\",\\\"abe\\\",\\\"bbf\\\",\\\"ccg\\\",\\\"ddd\\\"]`\\n  - Calculations:\\n    - \\\"aab\\\": `[0, 1]`\\n    - \\\"aac\\\": `[0, 2]`\\n    - \\\"aad\\\": `[0, 3]`\\n    - \\\"abe\\\": `[1, 3]`\\n    - \\\"bbf\\\": `[0, 4]`\\n    - \\\"ccg\\\": `[0, 4]`\\n    - \\\"ddd\\\": `[0, 0]`\\n  - Similar to previous cases, there is no single majority difference array with only one unique string. The pattern `[0,4]` appears twice, and all other patterns appear once. This violates the problem's premise that 'All the strings in words have the same difference integer array, except one.'\\n  - Expected output: `\\\"aab\\\"`. This string has a unique difference array, but it's not the *only* unique one.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees.\\n\\n- **Test Case 7:**\\n  - Input: A long list of 23 three-letter strings, including many duplicates.\\n  - Calculations (simplified, focusing on patterns):\\n    - Several patterns appear multiple times (e.g., `[0,0]` for \\\"aaa\\\" and \\\"zzz\\\"; `[1,-1]` for \\\"aba\\\"; `[2,-2]` for \\\"aca\\\").\\n  - The input does not contain a clear majority pattern with exactly one string having a different pattern. Instead, there are several patterns appearing multiple times, and no single 'odd one out'. This violates the problem's premise that 'All the strings in words have the same difference integer array, except one.'\\n  - Expected output: `null`. This contradicts the problem's requirement to return 'the string in words'.\\n  - Conclusion: This test case does not relate to the problem because its input directly contradicts the problem's stated constraints and guarantees, and the output type is inconsistent.\"\n}\n```"
+  },
+  {
+    "task_id": "decode-the-message",
+    "question_id": 2325,
+    "difficulty": "Easy",
+    "problem_description": "You are given the strings key and message, which represent a cipher key and a secret message, respectively. The steps to decode message are as follows:\n\nUse the first appearance of all 26 lowercase English letters in key as the order of the substitution table.\nAlign the substitution table with the regular English alphabet.\nEach letter in message is then substituted using the table.\nSpaces ' ' are transformed to themselves.\n\n\nFor example, given key = \"happy boy\" (actual key would have at least one instance of each letter in the alphabet), we have the partial substitution table of ('h' -> 'a', 'a' -> 'b', 'p' -> 'c', 'y' -> 'd', 'b' -> 'e', 'o' -> 'f').\n\nReturn the decoded message.\n \nExample 1:\n\n\nInput: key = \"the quick brown fox jumps over the lazy dog\", message = \"vkbs bs t suepuv\"\nOutput: \"this is a secret\"\nExplanation: The diagram above shows the substitution table.\nIt is obtained by taking the first appearance of each letter in \"the quick brown fox jumps over the lazy dog\".\n\nExample 2:\n\n\nInput: key = \"eljuxhpwnyrdgtqkviszcfmabo\", message = \"zwx hnfx lqantp mnoeius ycgk vcnjrdb\"\nOutput: \"the five boxing wizards jump quickly\"\nExplanation: The diagram above shows the substitution table.\nIt is obtained by taking the first appearance of each letter in \"eljuxhpwnyrdgtqkviszcfmabo\".\n\n \nConstraints:\n\n26 <= key.length <= 2000\nkey consists of lowercase English letters and ' '.\nkey contains every letter in the English alphabet ('a' to 'z') at least once.\n1 <= message.length <= 2000\nmessage consists of lowercase English letters and ' '.\n\n",
+    "split_testcase": [
+      {
+        "input": "key = \"zyxwvutsrqponmlkjihgfedcba\", message = \"cba zyx\"",
+        "output": "xyz abc"
+      },
+      {
+        "input": "key = \"jump quickly on this yellow pig\", message = \"fxudyjzjw lqdj fxej nqeo fxlwlt\"",
+        "output": "Error: 'f'"
+      },
+      {
+        "input": "key = \"a quick movement of the enemy will jeopardize five gunboats\", message = \"yfcj myj pyjl ufcj myj pyjl ufcj myj pyjl\"",
+        "output": "omer gor sorq cmer gor sorq cmer gor sorq"
+      },
+      {
+        "input": "key = \"lazy dogs jumps quickly over the brown fox the\", message = \"vqzj yjiwxtw spwq yoj ovbxc yoj\"",
+        "output": "qmci dinwztw hlwm dfi fqvzo dfi"
+      },
+      {
+        "input": "key = \"thezyxwvutsrqponmlkjihgfedcba\", message = \"zqv eovm ztqkofv ztqkofv\"",
+        "output": "dlh cnhp dalrnvh dalrnvh"
+      },
+      {
+        "input": "key = \"abcdefghijklnmopqrstuvwxyz\", message = \"qzdv lqaf qv yzxq\"",
+        "output": "qzdv lqaf qv yzxq"
+      },
+      {
+        "input": "key = \"abcdefghikjlmnopqrstuvwxyz\", message = \"hij iji iij\"",
+        "output": "hik iki iik"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "key = \"zyxwvutsrqponmlkjihgfedcba\", message = \"cba zyx\"",
+        "output": "xyz abc"
+      },
+      {
+        "input": "key = \"jump quickly on this yellow pig\", message = \"fxudyjzjw lqdj fxej nqeo fxlwlt\"",
+        "output": "Error: 'f'"
+      },
+      {
+        "input": "key = \"a quick movement of the enemy will jeopardize five gunboats\", message = \"yfcj myj pyjl ufcj myj pyjl ufcj myj pyjl\"",
+        "output": "omer gor sorq cmer gor sorq cmer gor sorq"
+      },
+      {
+        "input": "key = \"lazy dogs jumps quickly over the brown fox the\", message = \"vqzj yjiwxtw spwq yoj ovbxc yoj\"",
+        "output": "qmci dinwztw hlwm dfi fqvzo dfi"
+      },
+      {
+        "input": "key_val = \"thezyxwvutsrqponmlkjihgfedcba\", message = \"zqv eovm ztqkofv ztqkofv\"",
+        "output": "dlh cnhp dalrnvh dalrnvh"
+      },
+      {
+        "input": "key = \"abcdefghijklnmopqrstuvwxyz\", message = \"qzdv lqaf qv yzxq\"",
+        "output": "qzdv lqaf qv yzqx"
+      },
+      {
+        "input": "key = \"abcdefghikjlmnopqrstuvwxyz\", message = \"hij iji iij\"",
+        "output": "hik iki iik"
+      }
+    ],
+    "noise_label": {
+      "4": "rename_variable",
+      "5": "string_mutation"
+    },
+    "judge_array": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "Detailed step-by-step reasoning for each test case:\n\n**Problem Understanding:**\nThe problem asks us to decode a `message` string using a `key` string. The decoding process involves creating a substitution table. This table is built by taking the unique lowercase English letters from the `key` string, in their order of first appearance, and mapping them sequentially to the standard English alphabet ('a' through 'z'). Spaces in the `key` are ignored during table creation. Spaces in the `message` are preserved in the output. The `key` is guaranteed to contain all 26 lowercase English letters at least once. The `message` consists of lowercase English letters and spaces.\n\nCrucially, the problem's examples (`Example 1: vkbs -> this`) indicate that 'decoding' means applying the `(key_char_from_key -> alphabet_char)` mapping *directly* to the characters in the `message`. So, if `key_char_X` maps to `alphabet_char_Y`, then a `key_char_X` in the `message` will be transformed into `alphabet_char_Y` in the output.\n\n**Test Case 1:**\n*   **Input:** `key = \"zyxwvutsrqponmlkjihgfedcba\", message = \"cba zyx\"`\n*   **Expected Output:** `\"xyz abc\"`\n*   **Analysis:**\n    1.  **Substitution Table Generation (key_char -> alphabet_char):**\n        *   `z` -> `a`\n        *   `y` -> `b`\n        *   `x` -> `c`\n        *   ... (and so on, `a` -> `z`)\n    2.  **Decoding `message = \"cba zyx\"`:**\n        *   `c` (from message) maps to `x` (from key, since `x`->`c` is in inverse table: the 3rd key character `x` maps to `c`). In our direct `key_char` to `alphabet_char` interpretation, we need `message_char` to be a `key_char`. So `c` in message corresponds to `c` in `key_char` sequence (which is mapped from `x`). Output is `x`.\n        *   `b` (from message) maps to `y` (since `y`->`b`). Output is `y`.\n        *   `a` (from message) maps to `z` (since `z`->`a`). Output is `z`.\n        *   ` ` -> ` `\n        *   `z` (from message) maps to `a` (since `z`->`a`). Output is `a`.\n        *   `y` (from message) maps to `b` (since `y`->`b`). Output is `b`.\n        *   `x` (from message) maps to `c` (since `x`->`c`). Output is `c`.\n    3.  **Result:** `\"xyz abc\"`\n    4.  **Comparison:** The calculated output matches the expected output.\n*   **Conclusion:** This test case relates to the problem. (1)\n\n**Test Case 2:**\n*   **Input:** `key = \"jump quickly on this yellow pig\", message = \"fxudyjzjw lqdj fxej nqeo fxlwlt\"`\n*   **Expected Output:** `\"Error: 'f'\"`\n*   **Analysis:**\n    1.  **Key Constraint Check:** The problem description states: \"key contains every letter in the English alphabet ('a' to 'z') at least once.\" Let's extract unique characters from the given `key`: `j, u, m, p, q, i, c, k, l, y, o, n, t, h, s, e, w, g`. This `key` is missing several letters (e.g., 'a', 'b', 'd', 'f', 'r', 'v', 'x', 'z').\n    2.  **Inconsistency:** The `key` violates a fundamental constraint of the problem. Therefore, it's not a valid input for the problem as described. The 'Error' output further indicates behavior outside the standard problem scope, which expects a complete substitution table.\n*   **Conclusion:** This test case does not relate to the problem due to invalid input based on constraints and non-standard output. (0)\n\n**Test Case 3:**\n*   **Input:** `key = \"a quick movement of the enemy will jeopardize five gunboats\", message = \"yfcj myj pyjl ufcj myj pyjl ufcj myj pyjl\"`\n*   **Expected Output:** `\"omer gor sorq cmer gor sorq cmer gor sorq\"`\n*   **Analysis:**\n    1.  **Key Constraint Check:** The `key` is `\"a quick movement of the enemy will jeopardize five gunboats\"`. Let's extract unique characters in order: `a, q, u, i, c, k, m, o, v, e, n, t, h, w, l, j, p, r, d, z, f, g, b, s`. This `key` contains only 24 unique letters (missing 'x' and 'y').\n    2.  **Inconsistency:** Similar to Test Case 2, the `key` violates the problem's constraint that it must contain all 26 lowercase English letters. This makes it an invalid input according to the problem description.\n*   **Conclusion:** This test case does not relate to the problem due to invalid input based on constraints. (0)\n\n**Test Case 4:**\n*   **Input:** `key = \"lazy dogs jumps quickly over the brown fox the\", message = \"vqzj yjiwxtw spwq yoj ovbxc yoj\"`\n*   **Expected Output:** `\"qmci dinwztw hlwm dfi fqvzo dfi\"`\n*   **Analysis:**\n    1.  **Substitution Table Generation (key_char -> alphabet_char):**\n        *   `l`->`a`, `a`->`b`, `z`->`c`, `y`->`d`, `d`->`e`, `o`->`f`, `g`->`g`, `s`->`h`, `j`->`i`, `u`->`j`, `m`->`k`, `p`->`l`, `q`->`m`, `i`->`n`, `c`->`o`, `k`->`p`, `v`->`q`, `e`->`r`, `r`->`s`, `t`->`t`, `h`->`u`, `b`->`v`, `w`->`w`, `n`->`x`, `f`->`y`, `x`->`z`. (This key contains all 26 letters).\n    2.  **Decoding `message = \"vqzj yjiwxtw spwq yoj ovbxc yoj\"` using the map:**\n        *   `v` -> `q`\n        *   `q` -> `m`\n        *   `z` -> `c`\n        *   `j` -> `i`\n        *   ` ` -> ` `\n        *   `y` -> `d`\n        *   `j` -> `i`\n        *   `i` -> `n`\n        *   `w` -> `w`\n        *   `x` -> `z`\n        *   `t` -> `t`\n        *   `w` -> `w`\n        *   ` ` -> ` `\n        *   `s` -> `h`\n        *   `p` -> `l`\n        *   `w` -> `w`\n        *   `q` -> `m`\n        *   ` ` -> ` `\n        *   `y` -> `d`\n        *   `o` -> `f`\n        *   `j` -> `i`\n        *   ` ` -> ` `\n        *   `o` -> `f`\n        *   `v` -> `q`\n        *   `b` -> `v`\n        *   `x` -> `z`\n        *   `c` -> `o`\n        *   ` ` -> ` `\n        *   `y` -> `d`\n        *   `o` -> `f`\n        *   `j` -> `i`\n    3.  **Result:** `\"qmci dinwztw hlwm dfi fqvzo dfi\"`\n    4.  **Comparison:** The calculated output perfectly matches the expected output.\n*   **Conclusion:** This test case relates to the problem. (1)\n\n**Test Case 5:**\n*   **Input:** `key_val = \"thezyxwvutsrqponmlkjihgfedcba\", message = \"zqv eovm ztqkofv ztqkofv\"`\n*   **Expected Output:** `\"dlh cnhp dalrnvh dalrnvh\"`\n*   **Analysis:**\n    1.  **Substitution Table Generation (key_char -> alphabet_char):**\n        *   `t`->`a`, `h`->`b`, `e`->`c`, `z`->`d`, `y`->`e`, `x`->`f`, `w`->`g`, `v`->`h`, `u`->`i`, `s`->`j`, `r`->`k`, `q`->`l`, `p`->`m`, `o`->`n`, `n`->`o`, `m`->`p`, `l`->`q`, `k`->`r`, `j`->`s`, `i`->`t`, `g`->`u`, `f`->`v`, `d`->`w`, `c`->`x`, `b`->`y`, `a`->`z`. (This key contains all 26 letters).\n    2.  **Decoding `message = \"zqv eovm ztqkofv ztqkofv\"` using the map:**\n        *   `z` -> `d`\n        *   `q` -> `l`\n        *   `v` -> `h`\n        *   ` ` -> ` `\n        *   `e` -> `c`\n        *   `o` -> `n`\n        *   `v` -> `h`\n        *   `m` -> `p`\n        *   ` ` -> ` `\n        *   `z` -> `d`\n        *   `t` -> `a`\n        *   `q` -> `l`\n        *   `k` -> `r`\n        *   `o` -> `n`\n        *   `f` -> `v`\n        *   `v` -> `h`\n        *   ` ` -> ` ` (repeats `dalrnvh`)\n    3.  **Result:** `\"dlh cnhp dalrnvh dalrnvh\"`\n    4.  **Comparison:** The calculated output perfectly matches the expected output. The `key_val` input parameter name is a minor stylistic difference, but the content is correctly interpreted as `key`.\n*   **Conclusion:** This test case relates to the problem. (1)\n\n**Test Case 6:**\n*   **Input:** `key = \"abcdefghijklnmopqrstuvwxyz\", message = \"qzdv lqaf qv yzxq\"`\n*   **Expected Output:** `\"qzdv lqaf qv yzqx\"`\n*   **Analysis:**\n    1.  **Substitution Table Generation (key_char -> alphabet_char):**\n        *   `a`->`a`, `b`->`b`, ..., `j`->`j`, `k`->`k`, `l`->`l` (from `key`'s 'l'), `n`->`m` (from `key`'s 'n'), `m`->`n` (from `key`'s 'm'), `o`->`o`, ..., `z`->`z`. (This key contains all 26 letters).\n        *   The critical mappings are `k`->`k`, `l`->`l`, `n`->`m`, `m`->`n`, `o`->`o`.\n    2.  **Decoding `message = \"qzdv lqaf qv yzxq\"` using the map:**\n        *   `q` -> `q`\n        *   `z` -> `z`\n        *   `d` -> `d`\n        *   `v` -> `v`\n        *   ` ` -> ` `\n        *   `l` -> `l`\n        *   `q` -> `q`\n        *   `a` -> `a`\n        *   `f` -> `f`\n        *   ` ` -> ` `\n        *   `q` -> `q`\n        *   `v` -> `v`\n        *   ` ` -> ` `\n        *   `y` -> `y`\n        *   `z` -> `z`\n        *   `x` -> `x`\n        *   `q` -> `q`\n    3.  **Result:** `\"qzdv lqaf qv yzxq\"`\n    4.  **Comparison:** The calculated output `\"qzdv lqaf qv yzxq\"` does NOT match the expected output `\"qzdv lqaf qv yzqx\"`. The last two characters are swapped in the expected output compared to the logic derived from the problem description.\n*   **Conclusion:** The calculated output contradicts the provided expected output, indicating a mismatch with the problem's rules or a typo in the test case. Thus, this test case does not relate. (0)\n\n**Test Case 7:**\n*   **Input:** `key = \"abcdefghikjlmnopqrstuvwxyz\", message = \"hij iji iij\"`\n*   **Expected Output:** `\"hik iki iik\"`\n*   **Analysis:**\n    1.  **Substitution Table Generation (key_char -> alphabet_char):**\n        *   `a`->`a`, `b`->`b`, ..., `h`->`h`, `i`->`i`, `k`->`j` (from `key`'s 'k'), `j`->`k` (from `key`'s 'j'), `l`->`l`, ..., `z`->`z`. (This key contains all 26 letters).\n        *   The critical mappings are `h`->`h`, `i`->`i`, `k`->`j`, `j`->`k`.\n    2.  **Decoding `message = \"hij iji iij\"` using the map:**\n        *   `h` -> `h`\n        *   `i` -> `i`\n        *   `j` -> `k`\n        *   ` ` -> ` `\n        *   `i` -> `i`\n        *   `j` -> `k`\n        *   `i` -> `i`\n        *   ` ` -> ` `\n        *   `i` -> `i`\n        *   `i` -> `i`\n        *   `j` -> `k`\n    3.  **Result:** `\"hik iki iik\"`\n    4.  **Comparison:** The calculated output perfectly matches the expected output.\n*   **Conclusion:** This test case relates to the problem. (1)"
+  },
+  {
+    "task_id": "remove-vowels-from-a-string",
+    "question_id": 1119,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, remove the vowels 'a', 'e', 'i', 'o', and 'u' from it, and return the new string.\n \nExample 1:\n\nInput: s = \"leetcodeisacommunityforcoders\"\nOutput: \"ltcdscmmntyfrcdrs\"\n\nExample 2:\n\nInput: s = \"aeiou\"\nOutput: \"\"\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"qwrtyp\"",
+        "output": "qwrtyp"
+      },
+      {
+        "input": "s = \"abcdefghijklmnopqrstuvwxyz\"",
+        "output": "bcdfghjklmnpqrstvwxyz"
+      },
+      {
+        "input": "s = \"leetcodeisacommunityforcoders\"",
+        "output": "ltcdscmmntyfrcdrs"
+      },
+      {
+        "input": "s = \"quickbrownfoxjumpsoverthelazydog\"",
+        "output": "qckbrwnfxjmpsvrthlzydg"
+      },
+      {
+        "input": "s = \"thisisaverylongstringwithavarietyofvowelstogether\"",
+        "output": "thssvrylngstrngwthvrtyfvwlstgthr"
+      },
+      {
+        "input": "s = \"zyxwvutsrqponmlkjihgfedcba\"",
+        "output": "zyxwvtsrqpnmlkjhgfdcb"
+      },
+      {
+        "input": "s = \"thequickbrownfoxjumpsoverthelazydog\"",
+        "output": "thqckbrwnfxjmpsvrthlzydg"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"qwrtyP\"",
+        "output": "qwrtyp"
+      },
+      {
+        "input": "s   =   \"abcdefghijklmnopqrstuvwxyz\"",
+        "output": "bcdfghjklmnpqrstvwxyz"
+      },
+      {
+        "input": "s = \"leetcodeisacommunityforcoders\"",
+        "output": "ltcdscmmntyfrcdrs"
+      },
+      {
+        "input": "s = \"qickbrownfoxjumpsoverthelazydog\"",
+        "output": "qckbrwnfxjmpsvrthlzydg"
+      },
+      {
+        "input": "s = \"thisisaverylongstringwithavarietyofvowelstogether\"",
+        "output": "thssvrylngstrngwthvrtyfvwlstgthr"
+      },
+      {
+        "input": "text = \"zyxwvutsrqponmlkjihgfedcba\"",
+        "output": "zyxwvtsrqpnmlkjhgfdcb"
+      },
+      {
+        "input": "s = \"thequickbrownfoxjumpsoverthelazydog\"",
+        "output": "thqckbrwnfxjmpsvrthlzydg"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "add_extra_whitespace",
+      "3": "remove_elements",
+      "5": "rename_variable"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to remove the lowercase vowels 'a', 'e', 'i', 'o', 'u' from a given string `s`, which is guaranteed to consist only of lowercase English letters. The output should be the new string without vowels.\n\n1.  **Test Case 1:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s = \"qwrtyP\"`. This input contains an uppercase character 'P', violating the problem constraint that `s` consists *only* of lowercase English letters. If we were to apply the problem's logic strictly to `\"qwrtyP\"`, it would remain `\"qwrtyP\"` as there are no lowercase vowels to remove. However, the expected output is `\"qwrtyp\"`, which implies an implicit conversion of the uppercase 'P' to lowercase 'p' before any vowel removal (or if the 'P' was considered a consonant after conversion). This preprocessing step (lowercase conversion) is not mentioned in the problem description. Due to the input constraint violation and the implied unstated preprocessing for the expected output, this test case does not relate to the problem as described.\n    *   **Conclusion:** 0\n\n2.  **Test Case 2:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s   =   \"abcdefghijklmnopqrstuvwxyz\"`. The input string is all lowercase and within length constraints. Removing 'a', 'e', 'i', 'o', 'u' from this string yields `\"bcdfghjklmnpqrstvwxyz\"`.\n    *   **Test Case Output:** `\"bcdfghjklmnpqrstvwxyz\"`. This matches the expected output if the problem's logic is applied.\n    *   **Conclusion:** 1\n\n3.  **Test Case 3:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s = \"leetcodeisacommunityforcoders\"`. This is exactly Example 1 provided in the problem description.\n    *   **Test Case Output:** `\"ltcdscmmntyfrcdrs\"`. This matches the expected output from the problem's example.\n    *   **Conclusion:** 1\n\n4.  **Test Case 4:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s = \"qickbrownfoxjumpsoverthelazydog\"`. The input string is all lowercase and within constraints. Applying vowel removal results in `\"qckbrwnfxjmpsvrthlzydg\"`.\n    *   **Test Case Output:** `\"qckbrwnfxjmpsvrthlzydg\"`. This matches the expected output.\n    *   **Conclusion:** 1\n\n5.  **Test Case 5:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s = \"thisisaverylongstringwithavarietyofvowelstogether\"`. The input string is all lowercase and within constraints. Applying vowel removal results in `\"thssvrylngstrngwthvrtyfvwlstgthr\"`.\n    *   **Test Case Output:** `\"thssvrylngstrngwthvrtyfvwlstgthr\"`. This matches the expected output.\n    *   **Conclusion:** 1\n\n6.  **Test Case 6:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `text = \"zyxwvutsrqponmlkjihgfedcba\"`. The input variable name is `text` instead of `s`. However, the content of the string `\"zyxwvutsrqponmlkjihgfedcba\"` adheres to all problem constraints (lowercase, length). Applying vowel removal to this string yields `\"zyxwvtsrqpnmlkjhgfdcb\"`.\n    *   **Test Case Output:** `\"zyxwvtsrqpnmlkjhgfdcb\"`. This matches the expected output. While the variable name differs, the core data type (string) and the computational task are identical. This is a common variation in test cases where the variable name might change but the underlying problem remains the same.\n    *   **Conclusion:** 1\n\n7.  **Test Case 7:**\n    *   **Problem:** Remove 'a', 'e', 'i', 'o', 'u' from a lowercase string `s`.\n    *   **Test Case Input:** `s = \"thequickbrownfoxjumpsoverthelazydog\"`. The input string is all lowercase and within constraints. Applying vowel removal results in `\"thqckbrwnfxjmpsvrthlzydg\"`.\n    *   **Test Case Output:** `\"thqckbrwnfxjmpsvrthlzydg\"`. This matches the expected output.\n    *   **Conclusion:** 1"
+  },
+  {
+    "task_id": "occurrences-after-bigram",
+    "question_id": 1078,
+    "difficulty": "Easy",
+    "problem_description": "Given two strings first and second, consider occurrences in some text of the form \"first second third\", where second comes immediately after first, and third comes immediately after second.\nReturn an array of all the words third for each occurrence of \"first second third\".\n \nExample 1:\nInput: text = \"alice is a good girl she is a good student\", first = \"a\", second = \"good\"\nOutput: [\"girl\",\"student\"]\nExample 2:\nInput: text = \"we will we will rock you\", first = \"we\", second = \"will\"\nOutput: [\"we\",\"rock\"]\n\n \nConstraints:\n\n1 <= text.length <= 1000\ntext consists of lowercase English letters and spaces.\nAll the words in text are separated by a single space.\n1 <= first.length, second.length <= 10\nfirst and second consist of lowercase English letters.\ntext will not have any leading or trailing spaces.\n\n",
+    "split_testcase": [
+      {
+        "input": "text = \"hello world hello hello world\", first = \"hello\", second = \"world\"",
+        "output": "['hello']"
+      },
+      {
+        "input": "text = \"repeat repeat repeat repeat\", first = \"repeat\", second = \"repeat\"",
+        "output": "['repeat', 'repeat']"
+      },
+      {
+        "input": "text = \"look at the stars look at the moon\", first = \"look\", second = \"at\"",
+        "output": "['the', 'the']"
+      },
+      {
+        "input": "text = \"one fish two fish red fish blue fish one fish two fish red fish blue fish\", first = \"two\", second = \"fish\"",
+        "output": "['red', 'red']"
+      },
+      {
+        "input": "text = \"repeat after me repeat after me repeat after me repeat after me\", first = \"repeat\", second = \"after\"",
+        "output": "['me', 'me', 'me', 'me']"
+      },
+      {
+        "input": "text = \"this is a test this is only a test in case of an actual emergency this is a test\", first = \"this\", second = \"is\"",
+        "output": "['a', 'only', 'a']"
+      },
+      {
+        "input": "text = \"to be or not to be that is the question to be or not to be\", first = \"to\", second = \"be\"",
+        "output": "['or', 'that', 'or']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "text =   \"hello world hello hello world\", first = \"hello\", second = \"world\"",
+        "output": "['hello']"
+      },
+      {
+        "input": "text = \"repeat repeat repeat repeat\", first = \"repeat\", second = \"repeat\"",
+        "output": "['repeat']"
+      },
+      {
+        "input": "text = \"look at the stars look at the moon\", first = \"look\", second = \"at\"",
+        "output": "['the', 'the']"
+      },
+      {
+        "input": "text = \"one fish two fish red fish blue fish one fish two fish red fish blue fish\", first = \"two\", second = \"fish\"",
+        "output": "['rod', 'red']"
+      },
+      {
+        "input": "text = \"repeat after me repeat after me repeat after me repeat after me\", first = \"repeat\", second = \"after\"",
+        "output": "['me', 'me', 'me', 'me']"
+      },
+      {
+        "input": "text = \"this is a test this is only a test in case of an actual emergency this is a test\", primary_word = \"this\", second = \"is\"",
+        "output": "['a', 'only', 'a']"
+      },
+      {
+        "input": "text = \"to be or not to be that is the question to be or not to be\", first = \"to\", second = \"be\"",
+        "output": "['or', 'that', 'or']"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "structure_perturb",
+      "3": "string_mutation",
+      "5": "rename_variable"
+    },
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "Here's a detailed breakdown for each test case:\n\n**Problem Description Analysis:**\nThe problem asks us to find occurrences of the pattern 'first second third' within a given `text` string. For each such occurrence, we need to extract and return the 'third' word in an array. The input consists of `text` (a string of space-separated words), `first` (a string), and `second` (a string). The output should be a list/array of strings.\n\n**Test Case 1:**\n- **Input:** `text = \"hello world hello hello world\", first = \"hello\", second = \"world\"`\n- **Expected Output based on Problem:** We split the text into words: [\"hello\", \"world\", \"hello\", \"hello\", \"world\"]. We look for \"hello world X\". The only occurrence is at index 0 and 1, followed by \"hello\" at index 2. So, \"hello world hello\" gives `third = \"hello\"`. The expected output is `['hello']`.\n- **Test Case Output:** `['hello']`\n- **Relation:** The input format (variable names, types) matches the problem. The derived output matches the provided output. Thus, this test case relates to the problem.\n- **Conclusion:** 1\n\n**Test Case 2:**\n- **Input:** `text = \"repeat repeat repeat repeat\", first = \"repeat\", second = \"repeat\"`\n- **Expected Output based on Problem:** We split the text into words: [\"repeat\", \"repeat\", \"repeat\", \"repeat\"]. We look for \"repeat repeat X\". The only occurrence is at index 0 and 1, followed by \"repeat\" at index 2. So, \"repeat repeat repeat\" gives `third = \"repeat\"`. The expected output is `['repeat']`.\n- **Test Case Output:** `['repeat']`\n- **Relation:** The input format matches. The derived output matches the provided output. This test case correctly covers an edge case where `first`, `second`, and `third` are all the same word. Thus, this test case relates to the problem.\n- **Conclusion:** 1\n\n**Test Case 3:**\n- **Input:** `text = \"look at the stars look at the moon\", first = \"look\", second = \"at\"`\n- **Expected Output based on Problem:** We split the text into words: [\"look\", \"at\", \"the\", \"stars\", \"look\", \"at\", \"the\", \"moon\"]. We look for \"look at X\".\n    1. At index 0 and 1: \"look at the\" -> `third = \"the\"`.\n    2. At index 4 and 5: \"look at the\" -> `third = \"the\"`.\n- The expected output is `['the', 'the']`.\n- **Test Case Output:** `['the', 'the']`\n- **Relation:** The input format matches. The derived output matches the provided output. Thus, this test case relates to the problem.\n- **Conclusion:** 1\n\n**Test Case 4:**\n- **Input:** `text = \"one fish two fish red fish blue fish one fish two fish red fish blue fish\", first = \"two\", second = \"fish\"`\n- **Expected Output based on Problem:** We split the text into words: [\"one\", \"fish\", \"two\", \"fish\", \"red\", \"fish\", \"blue\", \"fish\", \"one\", \"fish\", \"two\", \"fish\", \"red\", \"fish\", \"blue\", \"fish\"]. We look for \"two fish X\".\n    1. At index 2 and 3: \"two fish red\" -> `third = \"red\"`.\n    2. At index 10 and 11: \"two fish red\" -> `third = \"red\"`.\n- The expected output is `['red', 'red']`.\n- **Test Case Output:** `['rod', 'red']`\n- **Relation:** The input format matches. However, the derived output `['red', 'red']` does not match the provided output `['rod', 'red']`. The word \"rod\" does not appear in the input `text` following \"two fish\". This indicates a mismatch in the expected output for the given problem's logic, suggesting this test case might be testing a different problem or has an incorrect expected output.\n- **Conclusion:** 0\n\n**Test Case 5:**\n- **Input:** `text = \"repeat after me repeat after me repeat after me repeat after me\", first = \"repeat\", second = \"after\"`\n- **Expected Output based on Problem:** We split the text into words: [\"repeat\", \"after\", \"me\", \"repeat\", \"after\", \"me\", \"repeat\", \"after\", \"me\", \"repeat\", \"after\", \"me\"]. We look for \"repeat after X\".\n    1. At index 0 and 1: \"repeat after me\" -> `third = \"me\"`.\n    2. At index 3 and 4: \"repeat after me\" -> `third = \"me\"`.\n    3. At index 6 and 7: \"repeat after me\" -> `third = \"me\"`.\n    4. At index 9 and 10: \"repeat after me\" -> `third = \"me\"`.\n- The expected output is `['me', 'me', 'me', 'me']`.\n- **Test Case Output:** `['me', 'me', 'me', 'me']`\n- **Relation:** The input format matches. The derived output matches the provided output. Thus, this test case relates to the problem.\n- **Conclusion:** 1\n\n**Test Case 6:**\n- **Input:** `text = \"this is a test this is only a test in case of an actual emergency this is a test\", primary_word = \"this\", second = \"is\"`\n- **Expected Output based on Problem (assuming `primary_word` is `first`):** We split the text into words: [\"this\", \"is\", \"a\", \"test\", \"this\", \"is\", \"only\", \"a\", \"test\", \"in\", \"case\", \"of\", \"an\", \"actual\", \"emergency\", \"this\", \"is\", \"a\", \"test\"]. We look for \"this is X\".\n    1. At index 0 and 1: \"this is a\" -> `third = \"a\"`.\n    2. At index 4 and 5: \"this is only\" -> `third = \"only\"`.\n    3. At index 15 and 16: \"this is a\" -> `third = \"a\"`.\n- The expected output would be `['a', 'only', 'a']`.\n- **Test Case Output:** `['a', 'only', 'a']`\n- **Relation:** While the logic for deriving the output matches if we substitute `primary_word` for `first`, the problem explicitly defines the input parameters as `first` and `second`. The use of `primary_word` instead of `first` constitutes a mismatch in the input format (parameter naming). An exact solution to the problem, as described, would expect a parameter named `first` and would likely fail or behave unexpectedly if `primary_word` was provided instead. Therefore, it does not strictly relate due to input parameter naming inconsistency.\n- **Conclusion:** 0\n\n**Test Case 7:**\n- **Input:** `text = \"to be or not to be that is the question to be or not to be\", first = \"to\", second = \"be\"`\n- **Expected Output based on Problem:** We split the text into words: [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\", \"that\", \"is\", \"the\", \"question\", \"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]. We look for \"to be X\".\n    1. At index 0 and 1: \"to be or\" -> `third = \"or\"`.\n    2. At index 4 and 5: \"to be that\" -> `third = \"that\"`.\n    3. At index 10 and 11: \"to be or\" -> `third = \"or\"`.\n- The expected output is `['or', 'that', 'or']`.\n- **Test Case Output:** `['or', 'that', 'or']`\n- **Relation:** The input format matches. The derived output matches the provided output. Thus, this test case relates to the problem.\n- **Conclusion:** 1"
+  }
+]

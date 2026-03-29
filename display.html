@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Problem Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-left {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+select, input[type="file"] {
+    padding: 6px 8px;
+    font-size: 14px;
+}
+
+/* Sections */
+h2 {
+    font-size: 18px;
+    margin: 16px 0 8px 0;
+}
+
+.description {
+    background: #f9fafb;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-line;
+}
+
+.testcases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px;
+}
+
+.testcase {
+    background: #f9fafb;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.label {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+pre {
+    background: #eef2f7;
+    padding: 8px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.output {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="header-row">
+    <div class="header-left">Problem Viewer</div>
+
+    <div class="header-right">
+        <input type="file" id="jsonFile">
+
+        <select id="taskSelector">
+            <option value="">Select task_id</option>
+        </select>
+
+        <select id="testcaseType">
+            <option value="">Select testcase type</option>
+            <option value="split_testcase">split_testcase</option>
+            <option value="noise_testcase">noise_testcase</option>
+        </select>
+    </div>
+</div>
+
+<hr>
+
+<h2>Problem Description</h2>
+<div id="description" class="description"></div>
+
+<h2>Testcases</h2>
+<div id="testcases" class="testcases"></div>
+
+</div>
+
+<script>
+
+let jsonData = null;
+
+/* LOAD JSON */
+document.getElementById("jsonFile").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        jsonData = JSON.parse(e.target.result);
+        populateTaskList();
+    };
+
+    reader.readAsText(file);
+});
+
+/* Populate task dropdown */
+function populateTaskList() {
+    const selector = document.getElementById("taskSelector");
+    selector.innerHTML = '<option value="">Select task_id</option>';
+
+    jsonData.forEach(problem => {
+        const option = document.createElement("option");
+        option.value = problem.task_id;
+        option.textContent = problem.task_id;
+        selector.appendChild(option);
+    });
+}
+
+/* Clean description */
+function cleanProblemDescription(text) {
+
+    if (!text) return "No description.";
+
+    let descriptionPart = text;
+    let constraintPart = "";
+
+    const exampleIndex = text.indexOf("Example 1:");
+    const constraintIndex = text.indexOf("Constraints:");
+
+    if (exampleIndex !== -1) {
+        descriptionPart = text.substring(0, exampleIndex).trim();
+    }
+
+    if (constraintIndex !== -1) {
+        constraintPart = text.substring(constraintIndex).trim();
+    }
+
+    let finalText = descriptionPart + "\n" + constraintPart;
+
+    // Collapse multiple \n\n into single \n
+    finalText = finalText.replace(/\n\s*\n+/g, "\n");
+
+    return finalText.trim();
+}
+
+/* When task OR testcase type changes */
+document.getElementById("taskSelector").addEventListener("change", updateView);
+document.getElementById("testcaseType").addEventListener("change", updateView);
+
+function updateView() {
+
+    const taskId = document.getElementById("taskSelector").value;
+    const type = document.getElementById("testcaseType").value;
+
+    if (!taskId || !type || !jsonData) return;
+
+    const problem = jsonData.find(p => p.task_id == taskId);
+    if (!problem) return;
+
+    document.getElementById("description").textContent =
+        cleanProblemDescription(problem.problem_description);
+
+    const testcases = problem[type] || [];
+    renderTestcases(testcases);
+}
+
+/* Render testcases */
+function renderTestcases(testcases) {
+
+    const container = document.getElementById("testcases");
+    container.innerHTML = "";
+
+    if (!testcases.length) {
+        container.innerHTML = "<p>No testcases available.</p>";
+        return;
+    }
+
+    testcases.forEach((tc, index) => {
+
+        const block = document.createElement("div");
+        block.className = "testcase";
+
+        block.innerHTML = `
+            <strong>TC ${index + 1}</strong>
+            <div class="label">Input:</div>
+            <pre>${tc.input}</pre>
+            <div class="label">Expected:</div>
+            <div class="output">${tc.output}</div>
+        `;
+
+        container.appendChild(block);
+    });
+}
+
+</script>
+
+</body>
+</html>

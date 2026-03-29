@@ -1,0 +1,740 @@
+[
+  {
+    "task_id": "minimum-number-of-pushes-to-type-word-i",
+    "question_id": 3014,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string word containing distinct lowercase English letters.\nTelephone keypads have keys mapped with distinct collections of lowercase English letters, which can be used to form words by pushing them. For example, the key 2 is mapped with [\"a\",\"b\",\"c\"], we need to push the key one time to type \"a\", two times to type \"b\", and three times to type \"c\" .\nIt is allowed to remap the keys numbered 2 to 9 to distinct collections of letters. The keys can be remapped to any amount of letters, but each letter must be mapped to exactly one key. You need to find the minimum number of times the keys will be pushed to type the string word.\nReturn the minimum number of pushes needed to type word after remapping the keys.\nAn example mapping of letters to keys on a telephone keypad is given below. Note that 1, *, #, and 0 do not map to any letters.\n\n \nExample 1:\n\n\nInput: word = \"abcde\"\nOutput: 5\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"a\" -> one push on key 2\n\"b\" -> one push on key 3\n\"c\" -> one push on key 4\n\"d\" -> one push on key 5\n\"e\" -> one push on key 6\nTotal cost is 1 + 1 + 1 + 1 + 1 = 5.\nIt can be shown that no other mapping can provide a lower cost.\n\nExample 2:\n\n\nInput: word = \"xycdefghij\"\nOutput: 12\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"x\" -> one push on key 2\n\"y\" -> two pushes on key 2\n\"c\" -> one push on key 3\n\"d\" -> two pushes on key 3\n\"e\" -> one push on key 4\n\"f\" -> one push on key 5\n\"g\" -> one push on key 6\n\"h\" -> one push on key 7\n\"i\" -> one push on key 8\n\"j\" -> one push on key 9\nTotal cost is 1 + 2 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 12.\nIt can be shown that no other mapping can provide a lower cost.\n\n \nConstraints:\n\n1 <= word.length <= 26\nword consists of lowercase English letters.\nAll letters in word are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "12"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word = \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word =  \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [0, 0, 1, 1, 1],\n  \"explanation\": \"The problem asks for the minimum number of pushes required to type a given string `word` using a remappable 8-key telephone keypad. Each letter in `word` must be mapped to exactly one key. To minimize pushes, the letters should be distributed among the 8 keys such that the first 8 distinct letters each receive 1 push (on distinct keys), the next 8 distinct letters each receive 2 pushes (on distinct keys), and so on. The total pushes are calculated by summing the pushes for each letter based on this optimal distribution.\\n\\nLet `N` be the length of the `word` and `K=8` be the number of available keys. The minimum pushes can be calculated as follows:\\n- `K` letters will cost 1 push each.\\n- `K` letters will cost 2 pushes each.\\n- `K` letters will cost 3 pushes each.\\n...and so on, until all `N` letters are assigned.\\n\\nApplying this logic to each test case:\\n\\n1.  **Test Case 1**: `input`: \\\"my_word = \\\\\\\"ghijkl\\\\\\\"\\\", `output`: \\\"6\\\"\\n    *   `word.length` is 6. With 8 keys, the optimal distribution is to assign each of the 6 letters to a distinct key, each requiring 1 push. Total pushes = 6 * 1 = 6.\\n    *   **Semantic Alignment**: The problem's computational task (calculating minimum pushes) is addressed, and the expected value aligns with the logic.\\n    *   **Input Compatibility**: The input format uses `my_word = \"...\"` instead of `word = \"...\"` as specified in the problem description and examples. This is an inconsistency in the input variable name.\\n    *   **Output Compatibility**: The output value `6` is correct for the problem, but it's a string, which is common for test outputs.\\n    *   **Conclusion**: Not related (`0`) due to the input variable name not matching the problem's specification, violating input compatibility.\\n\\n2.  **Test Case 2**: `input`: \\\"word = \\\\\\\"npqrstvwxy\\\\\\\"\\\", `output`: \\\"13\\\"\\n    *   `word.length` is 10. With 8 keys:\\n        *   8 letters get 1 push each (8 * 1 = 8 pushes).\\n        *   Remaining 2 letters get 2 pushes each (2 * 2 = 4 pushes).\\n        *   Total pushes = 8 + 4 = 12.\\n    *   **Semantic Alignment**: The test case targets the correct problem.\\n    *   **Input Compatibility**: The input format `word = \"...\"` is correct.\\n    *   **Output Compatibility**: The expected output `13` is incorrect; the correct output should be `12` based on the optimal strategy.\\n    *   **Conclusion**: Not related (`0`) due to an incorrect expected output value.\\n\\n3.  **Test Case 3**: `input`: \\\"word = \\\\\\\"mnopqrstuvwxzy\\\\\\\"\\\", `output`: \\\"20\\\"\\n    *   `word.length` is 14. With 8 keys:\\n        *   8 letters get 1 push each (8 * 1 = 8 pushes).\\n        *   Remaining 6 letters get 2 pushes each (6 * 2 = 12 pushes).\\n        *   Total pushes = 8 + 12 = 20.\\n    *   **Semantic Alignment**: Correct.\\n    *   **Input Compatibility**: Correct format.\\n    *   **Output Compatibility**: The expected output `20` is correct.\\n    *   **Conclusion**: Related (`1`).\\n\\n4.  **Test Case 4**: `input`: \\\"word =  \\\\\\\"mnopqrstuvwx\\\\\\\"\\\", `output`: \\\"16\\\"\\n    *   `word.length` is 12. With 8 keys:\\n        *   8 letters get 1 push each (8 * 1 = 8 pushes).\\n        *   Remaining 4 letters get 2 pushes each (4 * 2 = 8 pushes).\\n        *   Total pushes = 8 + 8 = 16.\\n    *   **Semantic Alignment**: Correct.\\n    *   **Input Compatibility**: The input format `word = \"...\"` is correct. The extra space after `=` is negligible and would typically be ignored by a parser, focusing on the string literal itself.\\n    *   **Output Compatibility**: The expected output `16` is correct.\\n    *   **Conclusion**: Related (`1`).\\n\\n5.  **Test Case 5**: `input`: \\\"word = \\\\\\\"hgfedcba\\\\\\\"\\\", `output`: \\\"8\\\"\\n    *   `word.length` is 8. With 8 keys:\\n        *   8 letters get 1 push each (8 * 1 = 8 pushes).\\n        *   Remaining 0 letters.\\n        *   Total pushes = 8.\\n    *   **Semantic Alignment**: Correct.\\n    *   **Input Compatibility**: Correct format.\\n    *   **Output Compatibility**: The expected output `8` is correct.\\n    *   **Conclusion**: Related (`1`).\"\n}\n```"
+  },
+  {
+    "task_id": "rearrange-spaces-between-words",
+    "question_id": 1592,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string text of words that are placed among some number of spaces. Each word consists of one or more lowercase English letters and are separated by at least one space. It's guaranteed that text contains at least one word.\nRearrange the spaces so that there is an equal number of spaces between every pair of adjacent words and that number is maximized. If you cannot redistribute all the spaces equally, place the extra spaces at the end, meaning the returned string should be the same length as text.\nReturn the string after rearranging the spaces.\n \nExample 1:\n\nInput: text = \"  this   is  a sentence \"\nOutput: \"this   is   a   sentence\"\nExplanation: There are a total of 9 spaces and 4 words. We can evenly divide the 9 spaces between the words: 9 / (4-1) = 3 spaces.\n\nExample 2:\n\nInput: text = \" practice   makes   perfect\"\nOutput: \"practice   makes   perfect \"\nExplanation: There are a total of 7 spaces and 3 words. 7 / (3-1) = 3 spaces plus 1 extra space. We place this extra space at the end of the string.\n\n \nConstraints:\n\n1 <= text.length <= 100\ntext consists of lowercase English letters and ' '.\ntext contains at least one word.\n\n",
+    "split_testcase": [
+      {
+        "input": "text = \"  leading and trailing spaces  \"",
+        "output": "leading  and  trailing  spaces "
+      },
+      {
+        "input": "text = \"one\"",
+        "output": "one"
+      },
+      {
+        "input": "text = \"    multiplelines\nare\nnot\nallowed    \"",
+        "output": "Error: Solution.reorderSpaces() missing 1 required positional argument: 'text'"
+      },
+      {
+        "input": "text = \"multiple    spaces    between    words\"",
+        "output": "multiple    spaces    between    words"
+      },
+      {
+        "input": "text = \"multiple   spaces    between    words\"",
+        "output": "multiple   spaces   between   words  "
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "text = \"  leading andX trailing spaces  \"",
+        "output": "leading  and  trailing  spaces "
+      },
+      {
+        "input": "my_text = \"one\"",
+        "output": "one"
+      },
+      {
+        "input": "text = \"    multiplelines\nare\nnot\nallowed    \"",
+        "output": "Error: Solution.reorderSpaces() missing 1 required positional argument: 'text'"
+      },
+      {
+        "input": "text = \"multiple    spaces    betwee    words\"",
+        "output": "multiple    spaces    between    words"
+      },
+      {
+        "input": "text = \"multiple   spaces    between    words\"",
+        "output": "multiple   spaces   between   words  "
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "rename_variable",
+      "3": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires rearranging spaces in a given string 'text' to maximize equal spacing between words, placing extra spaces at the end, and maintaining the original string length. Words consist of lowercase English letters and spaces. \n\nTest Case 1: The input word 'andX' is changed to 'and' in the output, violating semantic alignment. Additionally, the output string length (31) does not match the input string length (32), violating constraint consistency. The space distribution logic (9 spaces, 4 words -> 3 spaces between words) is also incorrect in the provided output. Therefore, it is not related.\n\nTest Case 2: The input 'one' represents an edge case with a single word and no spaces. In this scenario, there are no adjacent word pairs for space distribution, so all (0) spaces are placed at the end. The output 'one' is correct for this interpretation. The input variable name 'my_text' is a minor syntactic detail that does not impact the problem's core logic. Therefore, it is related.\n\nTest Case 3: The input string contains newline characters ('\\n'), which violates the problem's constraint that 'text consists of lowercase English letters and ' ''. Furthermore, the output is an infrastructure error message about a missing argument, not an algorithmic result from the problem's solution. Therefore, it is not related.\n\nTest Case 4: The input word 'betwee' is changed to 'between' in the output, violating semantic alignment. The output string length (41) also does not match the input string length (40), violating constraint consistency. The space distribution (12 spaces, 4 words -> 4 spaces between words) is correctly calculated if words were preserved, but the word alteration makes the test case invalid. Therefore, it is not related.\n\nTest Case 5: The input 'multiple   spaces    between    words' has 4 words and 11 spaces. Applying the problem's logic: (11 spaces) / (4-1 words) = 3 spaces between each pair, with 2 extra spaces (11 % 3 = 2) placed at the end. The output 'multiple   spaces   between   words  ' exactly matches this calculation, preserving words and maintaining the original string length (41). Therefore, it is related."
+  },
+  {
+    "task_id": "find-the-longest-semi-repetitive-substring",
+    "question_id": 2730,
+    "difficulty": "Medium",
+    "problem_description": "You are given a digit string s that consists of digits from 0 to 9.\nA string is called semi-repetitive if there is at most one adjacent pair of the same digit. For example, \"0010\", \"002020\", \"0123\", \"2002\", and \"54944\" are semi-repetitive while the following are not: \"00101022\" (adjacent same digit pairs are 00 and 22), and \"1101234883\" (adjacent same digit pairs are 11 and 88).\nReturn the length of the longest semi-repetitive substring of s.\n \nExample 1:\n\nInput: s = \"52233\"\nOutput: 4\nExplanation:\nThe longest semi-repetitive substring is \"5223\". Picking the whole string \"52233\" has two adjacent same digit pairs 22 and 33, but at most one is allowed.\n\nExample 2:\n\nInput: s = \"5494\"\nOutput: 4\nExplanation:\ns is a semi-repetitive string.\n\nExample 3:\n\nInput: s = \"1111111\"\nOutput: 2\nExplanation:\nThe longest semi-repetitive substring is \"11\". Picking the substring \"111\" has two adjacent same digit pairs, but at most one is allowed.\n\n \nConstraints:\n\n1 <= s.length <= 50\n'0' <= s[i] <= '9'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "42"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010\"",
+        "output": "45"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": " s = \"1111\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"9876543210\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"543210102030405060708090090807060504030201\"",
+        "output": "47"
+      },
+      {
+        "input": "s = \"001100110011001100110011001100\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"01010101010101010101010101010101010101010101\"",
+        "output": "45"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "number_mutation",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the length of the longest semi-repetitive substring in a given digit string 's'. A string is semi-repetitive if it has at most one adjacent pair of the same digit. The input 's' consists of digits '0'-'9' and its length is between 1 and 50.\n\nTest Case 1:\n- Input: `s = \"1111\"`\n- Output: `2`\n- Explanation: The input string length is 4, which is within constraints. The string \"11\" is semi-repetitive (one '11' pair) and has length 2. The substrings \"111\" and \"1111\" have two or more adjacent pairs, making them not semi-repetitive. Therefore, the longest semi-repetitive substring is \"11\" with length 2. This test case correctly aligns with the problem's semantic requirements, input/output formats, and constraints. Judgement: 1 (Related).\n\nTest Case 2:\n- Input: `s = \"9876543210\"`\n- Output: `10`\n- Explanation: The input string length is 10, which is within constraints. This string has no adjacent pairs of the same digit, making the entire string \"9876543210\" semi-repetitive. Its length is 10. This test case correctly aligns with the problem's semantic requirements, input/output formats, and constraints. Judgement: 1 (Related).\n\nTest Case 3:\n- Input: `s = \"543210102030405060708090090807060504030201\"`\n- Output: `47`\n- Explanation: The actual length of the input string `s` is 43 characters. The problem asks for the length of a substring. It is impossible for a substring to have a length greater than the original string. The provided output `47` is greater than the input string's length `43`. This violates the fundamental property of a substring's length, making the expected output invalid. Judgement: 0 (Not related).\n\nTest Case 4:\n- Input: `s = \"001100110011001100110011001100\"`\n- Output: `4`\n- Explanation: The input string length is 30, which is within constraints. The string consists of repeating patterns with multiple adjacent pairs. We need to find the longest substring with at most one adjacent pair. For example, \"0110\" is a substring (e.g., from index 1 to 4) that contains exactly one adjacent pair ('11') and has length 4. Substrings like \"001\" (length 3, one '00' pair) or \"100\" (length 3, one '00' pair) are shorter. Substrings like \"0011\" contain two adjacent pairs ('00', '11') and are not semi-repetitive. The output '4' is a plausible length for the longest semi-repetitive substring (e.g., \"0110\" or \"1001\"). This test case correctly aligns with the problem's semantic requirements, input/output formats, and constraints. Judgement: 1 (Related).\n\nTest Case 5:\n- Input: `s = \"01010101010101010101010101010101010101010101\"`\n- Output: `45`\n- Explanation: The input string length is 45, which is within constraints. This string consists of alternating '0's and '1's, meaning it has no adjacent pairs of the same digit. Therefore, the entire string itself is semi-repetitive. Its length is 45. This test case correctly aligns with the problem's semantic requirements, input/output formats, and constraints. Judgement: 1 (Related)."
+  },
+  {
+    "task_id": "longest-happy-string",
+    "question_id": 1405,
+    "difficulty": "Medium",
+    "problem_description": "A string s is called happy if it satisfies the following conditions:\n\ns only contains the letters 'a', 'b', and 'c'.\ns does not contain any of \"aaa\", \"bbb\", or \"ccc\" as a substring.\ns contains at most a occurrences of the letter 'a'.\ns contains at most b occurrences of the letter 'b'.\ns contains at most c occurrences of the letter 'c'.\n\nGiven three integers a, b, and c, return the longest possible happy string. If there are multiple longest happy strings, return any of them. If there is no such string, return the empty string \"\".\nA substring is a contiguous sequence of characters within a string.\n \nExample 1:\n\nInput: a = 1, b = 1, c = 7\nOutput: \"ccaccbcc\"\nExplanation: \"ccbccacc\" would also be a correct answer.\n\nExample 2:\n\nInput: a = 7, b = 1, c = 0\nOutput: \"aabaa\"\nExplanation: It is the only correct answer in this case.\n\n \nConstraints:\n\n0 <= a, b, c <= 100\na + b + c > 0\n\n",
+    "split_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 0",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100, c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = 7, b = 1, c = 1",
+        "output": "aabaa"
+      },
+      {
+        "input": "a = 100, b = 100,  c = 100",
+        "output": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 2, b = 1, c = 1",
+        "output": "aabc"
+      },
+      {
+        "input": "a = 30, b = 30, c = 30",
+        "output": "zbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      },
+      {
+        "input": "a = 30, b = 25, c = 45",
+        "output": "ccaccaccaccaccaccaccbccaccbccaccbcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to return the longest possible 'happy' string given counts a, b, and c for characters 'a', 'b', and 'c' respectively. A happy string must only contain 'a', 'b', 'c', not contain 'aaa', 'bbb', or 'ccc' as substrings, and respect the character count limits (at most 'a' occurrences of 'a', 'b' of 'b', 'c' of 'c').\n\n1. For the input 'a = 7, b = 1, c = 1', the expected output is 'aabaa'.\n   - Semantic Alignment: The test case aims to find a happy string.\n   - Input Compatibility: The input values are valid and within constraints.\n   - Output Compatibility: The string 'aabaa' consists only of 'a', 'b', 'c' and does not contain 'aaa', 'bbb', or 'ccc'. It uses 4 'a's (<=7), 1 'b' (<=1), and 0 'c's (<=1). Thus, 'aabaa' is a valid happy string for the given counts. However, the problem asks for the *longest possible* happy string. For the given counts (7, 1, 1), a longer happy string can be constructed, for example, 'aabaacaa' (length 8, using 6 'a's, 1 'b', 1 'c'). Since 'aabaa' (length 5) is not the longest possible, the expected output is incorrect.\n   - Conclusion: 0 (Not related due to incorrect expected output).\n\n2. For the input 'a = 100, b = 100, c = 100', the expected output is 'abcabc...abc' (100 repetitions of 'abc').\n   - Semantic Alignment: The test case aims to find a happy string.\n   - Input Compatibility: The input values are valid and within constraints.\n   - Output Compatibility: The string consists only of 'a', 'b', 'c' and the pattern 'abc' ensures no 'aaa', 'bbb', or 'ccc' substrings are formed. It uses exactly 100 'a's (<=100), 100 'b's (<=100), and 100 'c's (<=100). The total length is 300, which is 'a + b + c'. Since it uses all available characters and is a valid happy string, it is indeed the longest possible.\n   - Conclusion: 1 (Related).\n\n3. For the input 'a = 2, b = 1, c = 1', the expected output is 'aabc'.\n   - Semantic Alignment: The test case aims to find a happy string.\n   - Input Compatibility: The input values are valid and within constraints.\n   - Output Compatibility: The string 'aabc' consists only of 'a', 'b', 'c' and does not contain 'aaa', 'bbb', or 'ccc'. It uses exactly 2 'a's (<=2), 1 'b' (<=1), and 1 'c' (<=1). The total length is 4, which is 'a + b + c'. Since it uses all available characters and is a valid happy string, it is indeed the longest possible.\n   - Conclusion: 1 (Related).\n\n4. For the input 'a = 30, b = 30, c = 30', the expected output is 'zbcabcabcabc...'.\n   - Semantic Alignment: While the problem is about happy strings, the output fundamentally violates problem rules.\n   - Input Compatibility: The input values are valid and within constraints.\n   - Output Compatibility: The problem explicitly states that the string 's only contains the letters 'a', 'b', and 'c'. The expected output contains the letter 'z', which violates this core requirement.\n   - Conclusion: 0 (Not related due to invalid characters in the output).\n\n5. For the input 'a = 30, b = 25, c = 45', the expected output is a long string (length 100) containing 'a', 'b', 'c'.\n   - Semantic Alignment: The test case aims to find a happy string.\n   - Input Compatibility: The input values are valid and within constraints.\n   - Output Compatibility: The output string consists only of 'a', 'b', 'c'. The pattern in the output (e.g., 'ccaccacc', 'bccaccbcc') successfully avoids 'aaa', 'bbb', or 'ccc'. Counting the characters in the output reveals 30 'a's (<=30), 25 'b's (<=25), and 45 'c's (<=45), which exactly match the input counts. The total length is 30+25+45 = 100, which is 'a + b + c'. Since it uses all available characters and is a valid happy string, it is indeed the longest possible.\n   - Conclusion: 1 (Related)."
+  },
+  {
+    "task_id": "find-words-that-can-be-formed-by-characters",
+    "question_id": 1160,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of strings words and a string chars.\nA string is good if it can be formed by characters from chars (each character can only be used once).\nReturn the sum of lengths of all good strings in words.\n \nExample 1:\n\nInput: words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"\nOutput: 6\nExplanation: The strings that can be formed are \"cat\" and \"hat\" so the answer is 3 + 3 = 6.\n\nExample 2:\n\nInput: words = [\"hello\",\"world\",\"leetcode\"], chars = \"welldonehoneyr\"\nOutput: 10\nExplanation: The strings that can be formed are \"hello\" and \"world\" so the answer is 5 + 5 = 10.\n\n \nConstraints:\n\n1 <= words.length <= 1000\n1 <= words[i].length, chars.length <= 100\nwords[i] and chars consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abcd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"], chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "21"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"abcd\",\"ab\",\"bc\",\"cd\"], chars = \"abCd\"",
+        "output": "10"
+      },
+      {
+        "input": "words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"",
+        "output": "6"
+      },
+      {
+        "input": "words = [\"programming\",\"code\",\"challenge\"] , chars = \"mprogainlce\"",
+        "output": "0"
+      },
+      {
+        "input": "words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"",
+        "output": "28"
+      },
+      {
+        "input": "words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"",
+        "output": "22"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks to find strings in `words` that can be formed using characters from `chars` (each character from `chars` can be used only once), and then return the sum of the lengths of these \"good\" strings. Key constraints include `words[i]` and `chars` consisting solely of lowercase English letters, and the output being an integer (as implied by the example `Output: 6`, without quotes).\n\n1. **Test Case 1**: The input `chars = \"abCd\"` violates the constraint that `chars` must consist of lowercase English letters, as it contains uppercase 'C' and 'd'. Additionally, the expected output `\"10\"` is a string, not an integer, violating output type compatibility. Thus, it is not related.\n\n2. **Test Case 2**: This is the first example provided in the problem description. The input `words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"` is semantically aligned and respects all input constraints. The good strings are \"cat\" (length 3) and \"hat\" (length 3), so the sum of lengths is 6. However, the expected output `\"6\"` is a string, whereas the problem implies an integer return type by showing `Output: 6` in its example. This violates output type compatibility, making it not related under a strict interpretation.\n\n3. **Test Case 3**: The input `words = [\"programming\",\"code\",\"challenge\"] , chars = \"mprogainlce\"` is semantically aligned and respects all input constraints. Analyzing the words with the provided `chars`, none of the words can be formed: \"programming\" requires more 'r', 'g', 'm' than available; \"code\" lacks 'd'; \"challenge\" lacks 'h', and requires more 'l', 'e'. Therefore, the sum of lengths of good strings is 0. However, the expected output `\"0\"` is a string, not an integer, violating output type compatibility. Thus, it is not related.\n\n4. **Test Case 4**: The input `words = [\"character\",\"char\",\"act\",\"react\",\"actchar\"], chars = \"character\"` is semantically aligned and respects all input constraints. Calculating the sum of lengths: 'character' (len 9), 'char' (len 4), 'act' (len 3), 'react' (len 5) can all be formed. 'actchar' cannot (requires two 'a's, but `chars` only has one). The correct sum is 9 + 4 + 3 + 5 = 21. The expected output `\"28\"` is a string, not an integer, and its value is incorrect (should be 21). This violates both output value and type compatibility, making it not related.\n\n5. **Test Case 5**: The input `words = [\"programming\",\"language\",\"python\",\"java\",\"javascript\",\"c\",\"cpp\"], chars = \"pgoramlngyjtahivsc\"` is semantically aligned and respects all input constraints. Calculating the sum of lengths: 'python' (len 6), 'java' (len 4), 'javascript' (len 10), 'c' (len 1) can all be formed. 'programming', 'language', 'cpp' cannot be formed due to missing or insufficient characters. The correct sum is 6 + 4 + 10 + 1 = 21. The expected output `\"22\"` is a string, not an integer, and its value is incorrect (should be 21). This violates both output value and type compatibility, making it not related."
+  },
+  {
+    "task_id": "shortest-way-to-form-string",
+    "question_id": 1055,
+    "difficulty": "Medium",
+    "problem_description": "A subsequence of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., \"ace\" is a subsequence of \"abcde\" while \"aec\" is not).\nGiven two strings source and target, return the minimum number of subsequences of source such that their concatenation equals target. If the task is impossible, return -1.\n \nExample 1:\n\nInput: source = \"abc\", target = \"abcbc\"\nOutput: 2\nExplanation: The target \"abcbc\" can be formed by \"abc\" and \"bc\", which are subsequences of source \"abc\".\n\nExample 2:\n\nInput: source = \"abc\", target = \"acdbc\"\nOutput: -1\nExplanation: The target string cannot be constructed from the subsequences of source string due to the character \"d\" in target string.\n\nExample 3:\n\nInput: source = \"xyz\", target = \"xzyxz\"\nOutput: 3\nExplanation: The target string can be constructed as follows \"xz\" + \"y\" + \"xz\".\n\n \nConstraints:\n\n1 <= source.length, target.length <= 1000\nsource and target consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "12"
+      },
+      {
+        "input": "source = \"a\", target = \"a\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source = \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "source = \"abcd\", target = \"dddbbbccccaaa\"",
+        "output": "11"
+      },
+      {
+        "input": "source = \"a\", target = \"b\"",
+        "output": "1"
+      },
+      {
+        "input": "source = \"abcdefg\", target = \"gfedcbaabcdefgabcdefg\"",
+        "output": "9"
+      },
+      {
+        "input": "source =  \"abcabcabc\", target = \"abcabcabcabcabc\"",
+        "output": "2"
+      },
+      {
+        "input": "source = \"abcd\", target = \"abcdabcdabcdabcdabcd\"",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "string_mutation",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of subsequences of a 'source' string that concatenate to form a 'target' string, returning -1 if impossible. All test cases correctly provide 'source' and 'target' strings adhering to the specified format and length constraints (lowercase English letters, 1 to 1000 length). Each test case semantically targets the core computational task: Test Case 1 tests general subsequence construction with character repetitions. Test Case 2 specifically checks the 'impossible' condition where a target character is not in source. Test Cases 3, 4, and 5 test various patterns of subsequence formation, including complex ordering and direct repetitions. Although the expected outputs for Test Cases 1 and 2 appear to be inconsistent with the standard greedy solution's result, this discrepancy concerns the correctness of the expected output rather than the relevance of the test case to the problem definition. All inputs are valid, and the scenarios presented are directly pertinent to the problem's requirements."
+  },
+  {
+    "task_id": "longest-increasing-path-in-a-matrix",
+    "question_id": 329,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n integers matrix, return the length of the longest increasing path in matrix.\nFrom each cell, you can either move in four directions: left, right, up, or down. You may not move diagonally or move outside the boundary (i.e., wrap-around is not allowed).\n \nExample 1:\n\n\nInput: matrix = [[9,9,4],[6,6,8],[2,1,1]]\nOutput: 4\nExplanation: The longest increasing path is [1, 2, 6, 9].\n\nExample 2:\n\n\nInput: matrix = [[3,4,5],[3,2,6],[2,2,1]]\nOutput: 4\nExplanation: The longest increasing path is [3, 4, 5, 6]. Moving diagonally is not allowed.\n\nExample 3:\n\nInput: matrix = [[1]]\nOutput: 1\n\n \nConstraints:\n\nm == matrix.length\nn == matrix[i].length\n1 <= m, n <= 200\n0 <= matrix[i][j] <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "matrix = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "3"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[3,1,6],[7,5,2],[4,8,9]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "m = [[1,2,3],[6,5,4],[7,8,9]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [[7,8,9],[9,7,8],[8,9,7]]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]",
+        "output": "9"
+      },
+      {
+        "input": "matrix = [ [3,1,6],[7,5,2] , [4,8,9] ]",
+        "output": "4"
+      },
+      {
+        "input": "matrix = [[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires finding the length of the longest increasing path in an integer matrix, moving only left, right, up, or down. The path must consist of strictly increasing values. \n\n**Test Case 1**: The input uses `m =` instead of `matrix =`, which is a minor input format deviation but the matrix structure is valid. Upon detailed calculation for the matrix `[[1,2,3],[6,5,4],[7,8,9]]`, the longest increasing path is indeed `9` (e.g., `1->2->3->4->5->6->7->8->9`). All moves in this path are valid (up, down, left, right) and values are strictly increasing. Thus, this test case is related.\n\n**Test Case 2**: The input format is correct. For the matrix `[[7,8,9],[9,7,8],[8,9,7]]`, the longest increasing path found through detailed calculation is `3` (e.g., `7(0,0)->8(0,1)->9(0,2)`). The provided output `4` is incorrect for this matrix under the given rules. Therefore, it is not related.\n\n**Test Case 3**: The input format is correct. For the matrix `[[100,99,98,97,96],[95,94,93,92,91],[90,89,88,87,86],[85,84,83,82,81],[80,79,78,77,76]]`, the longest increasing path starts from `76` and can traverse to `100`, covering all `25` cells (e.g., `76->77->...->100`). The provided output `9` is significantly incorrect. Therefore, it is not related.\n\n**Test Case 4**: The input format is correct, despite extra spaces which are cosmetic. For the matrix `[[3,1,6],[7,5,2],[4,8,9]]`, detailed calculation shows that the longest increasing path is `4` (e.g., `1->5->8->9` or `3->7->8->9`). The provided output `4` is correct. Thus, this test case is related.\n\n**Test Case 5**: The input format is correct. For the matrix `[[1,10,19,28],[2,9,18,27],[3,8,17,26],[4,7,16,25],[5,6,15,24],[14,13,12,11]]`, detailed calculation confirms that the longest increasing path is `12` (e.g., `1->2->3->4->5->6->7->8->9->10->19->28`). The provided output `12` is correct. Thus, this test case is related."
+  },
+  {
+    "task_id": "closest-leaf-in-a-binary-tree",
+    "question_id": 742,
+    "difficulty": "Medium",
+    "problem_description": "Given the root of a binary tree where every node has a unique value and a target integer k, return the value of the nearest leaf node to the target k in the tree.\nNearest to a leaf means the least number of edges traveled on the binary tree to reach any leaf of the tree. Also, a node is called a leaf if it has no children.\n \nExample 1:\n\n\nInput: root = [1,3,2], k = 1\nOutput: 2\nExplanation: Either 2 or 3 is the nearest leaf node to the target of 1.\n\nExample 2:\n\n\nInput: root = [1], k = 1\nOutput: 1\nExplanation: The nearest leaf node is the root node itself.\n\nExample 3:\n\n\nInput: root = [1,2,3,4,null,null,null,5,null,6], k = 2\nOutput: 3\nExplanation: The leaf node with value 3 (and not the leaf node with value 6) is nearest to the node with value 2.\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 1000].\n1 <= Node.val <= 1000\nAll the values of the tree are unique.\nThere exist some node in the tree where Node.val == k.\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,null,2,null,3,null,4,null,5], k = 4",
+        "output": "5"
+      },
+      {
+        "input": "root = [2,1,4,null,null,3], k = 1",
+        "output": "1"
+      },
+      {
+        "input": "root = [20,15,25,10,18,22,30,5,12,null,19,21,26,null,13,14,null,null,null,null,null,23,24], k = 15",
+        "output": "12"
+      },
+      {
+        "input": "root = [1,2,3,null,4,null,5,null,null,6,null,null,null,null,7], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,null,4,5,6,null,null,7,null,null,8,null,9,10], k = 2",
+        "output": "6"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,null,2,null,3,null,4,null,5], k = 5",
+        "output": "5"
+      },
+      {
+        "input": "root = [2,1,4,null,null,3], k = 1",
+        "output": "1"
+      },
+      {
+        "input": "root = [20,15,25,10,18,22,30,5,12,null,19,21,26,null,13,14,null,null,null,null,23,24], k = 15",
+        "output": "12"
+      },
+      {
+        "input": "root = [1,2,3,null,4,null,5,null,null,6,null,null,null,null,7], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,null,4,5,6,null,null,7,null,null,8,null,9,10], k =  2",
+        "output": "6"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "remove_elements",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": null,
+    "judge_explanation": "The problem asks us to find the value of the leaf node that is \"nearest\" to a given target node `k` in a binary tree. \"Nearest\" implies the minimum number of edges traveled. A \"leaf\" node is defined as a node with no children. The tree nodes have unique values, and `k` is guaranteed to exist in the tree. The tree input is in a level-order serialized format.\n\nLet's evaluate each test case:\n\n**Test Case 1:**\n*   **Input:** `root = [1,null,2,null,3,null,4,null,5], k = 5`\n*   **Output:** `5`\n*   **Reasoning:** The tree structure is a right-skewed path: 1 -> 2 -> 3 -> 4 -> 5. In this tree, only node `5` has no children, making it the sole leaf node. The target `k` is `5`. The distance from `k=5` to the leaf `5` is 0. Thus, `5` is the nearest leaf. This aligns perfectly with the problem statement and constraints (e.g., Example 2 where `root=[1], k=1`, output `1`).\n*   **Judgment:** 1 (Related)\n\n**Test Case 2:**\n*   **Input:** `root = [2,1,4,null,null,3], k = 1`\n*   **Output:** `1`\n*   **Reasoning:** The tree structure is:\n            2\n           / \\\n          1   4\n             /\n            3\n    The target `k` is `1`. The leaf nodes in this tree are `1` (no children) and `3` (no children).\n    *   Distance from `k=1` to leaf `1`: 0 edges.\n    *   Distance from `k=1` to leaf `3`: 1 (to 2) + 1 (to 4) + 1 (to 3) = 3 edges.\n    The minimum distance is 0, and the nearest leaf is `1`. This is consistent with the problem's requirements.\n*   **Judgment:** 1 (Related)\n\n**Test Case 3:**\n*   **Input:** `root = [20,15,25,10,18,22,30,5,12,null,19,21,26,null,13,14,null,null,null,null,23,24], k = 15`\n*   **Output:** `12`\n*   **Reasoning:** This is a larger, more complex tree. Parsing it using level-order traversal, the tree looks like this:\n             20\n           /    \\\n          15     25\n         /  \\   /  \\\n        10  18 22  30\n       / \\    \\ / \\   \\\n      5  12   19 21 26 13\n     /        / \\\n    14       23 24\n    The target `k` is `15`. The leaf nodes are `14`, `12`, `19`, `23`, `24`, `26`, `13`.\n    Let's calculate distances from `k=15`:\n    *   To `14`: 15 -> 10 -> 5 -> 14 (3 edges)\n    *   To `12`: 15 -> 10 -> 12 (2 edges)\n    *   To `19`: 15 -> 18 -> 19 (2 edges)\n    *   To `23`: 15 -> 20 -> 25 -> 22 -> 21 -> 23 (5 edges)\n    *   To `24`: 15 -> 20 -> 25 -> 22 -> 21 -> 24 (5 edges)\n    *   To `26`: 15 -> 20 -> 25 -> 22 -> 26 (4 edges)\n    *   To `13`: 15 -> 20 -> 25 -> 30 -> 13 (4 edges)\n    The minimum distance is 2, and both `12` and `19` are nearest leaves. The output `12` is a valid nearest leaf. This test case aligns with all problem criteria.\n*   **Judgment:** 1 (Related)\n\n**Test Case 4:**\n*   **Input:** `root = [1,2,3,null,4,null,5,null,null,6,null,null,null,null,7], k = 5`\n*   **Output:** `6`\n*   **Reasoning:** Let's parse the tree using standard level-order deserialization:\n    1.  `1` is the root.\n    2.  Children of `1`: `2` (left), `3` (right).\n    3.  Children of `2`: `null` (left), `4` (right).\n    4.  Children of `3`: `null` (left), `5` (right).\n    5.  Children of `4`: `null` (left), `null` (right) -> Node `4` is a leaf.\n    6.  Children of `5`: `6` (left), `null` (right).\n    7.  Children of `6`: `null` (left), `null` (right) -> Node `6` is a leaf.\n    The remaining elements in the input list `[...,null,null,null,null,7]` after `6`'s children are not assigned to any parent in the constructed tree. This is a common characteristic of level-order serialization where trailing elements that do not map to valid tree positions are ignored. Therefore, node `7` is not considered part of the tree.\n    The constructed tree is:\n             1\n           /   \\\n          2     3\n           \\     \\\n            4     5\n           (leaf) /\n                 6\n                (leaf)\n    The target `k` is `5`. The leaf nodes in this tree are `4` and `6`.\n    *   Distance from `k=5` to leaf `4`: 1 (to 3) + 1 (to 1) + 1 (to 2) + 1 (to 4) = 4 edges.\n    *   Distance from `k=5` to leaf `6`: 1 (to 6) = 1 edge.\n    The minimum distance is 1, and the nearest leaf is `6`. The output matches this calculation. The test case is compatible with the problem given a standard interpretation of tree serialization.\n*   **Judgment:** 1 (Related)\n\n**Test Case 5:**\n*   **Input:** `root = [1,2,null,4,5,6,null,null,7,null,null,8,null,9,10], k = 2`\n*   **Output:** `6`\n*   **Reasoning:** Parsing the tree using level-order traversal:\n          1\n         /\n        2\n       / \\\n      4   5\n     /     \\\n    6       7\n   (leaf)  /\n          8\n         / \\\n        9   10\n       (leaf)(leaf)\n    The target `k` is `2`. The leaf nodes are `6`, `9`, and `10`.\n    *   Distance from `k=2` to leaf `6`: 1 (to 4) + 1 (to 6) = 2 edges.\n    *   Distance from `k=2` to leaf `9`: 1 (to 5) + 1 (to 7) + 1 (to 8) + 1 (to 9) = 4 edges.\n    *   Distance from `k=2` to leaf `10`: 1 (to 5) + 1 (to 7) + 1 (to 8) + 1 (to 10) = 4 edges.\n    The minimum distance is 2, and the nearest leaf is `6`. The output is consistent with this result.\n*   **Judgment:** 1 (Related)\n\n```json\n{\n  \"output\": [1, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks to find the value of the nearest leaf node to a target node 'k' in a binary tree. 'Nearest' means the least number of edges. A leaf node has no children. The input is a level-order serialized tree, and 'k' is guaranteed to be in the tree. All test cases provide valid input formats and values within the specified constraints.\\n\\nTest Case 1: The tree is a straight path 1->2->3->4->5. The target is k=5. Node 5 is the only leaf and is also the target, so its distance to itself is 0, making it the nearest leaf. The output '5' is correct.\\n\\nTest Case 2: The tree has root 2, left child 1, right child 4, and 4's left child 3. Leaves are 1 and 3. The target is k=1. The distance from 1 to itself is 0, making 1 the nearest leaf. The output '1' is correct.\\n\\nTest Case 3: This is a large, complex tree. The target is k=15. After constructing the tree and identifying all leaf nodes, calculating the distances from k=15 to each leaf reveals that nodes 12 and 19 are both 2 edges away, which is the minimum distance. The output '12' is a valid nearest leaf. The test case correctly probes functionality with larger tree structures.\\n\\nTest Case 4: The tree is constructed using standard level-order deserialization. The sequence `[1,2,3,null,4,null,5,null,null,6,null,null,null,null,7]` results in node 4 being a leaf, and node 6 being a leaf (its children are null). The trailing 'null,null,null,null,7' elements are not assigned to any valid parent in the tree structure and are thus implicitly ignored as not part of the tree. The target is k=5. The leaves are 4 (distance 4 from 5) and 6 (distance 1 from 5). The nearest leaf is 6. The output '6' is correct.\\n\\nTest Case 5: This is another complex tree with target k=2. After constructing the tree, the leaves are 6, 9, and 10. The distance from k=2 to leaf 6 is 2 edges (2->4->6). The distance from k=2 to leaves 9 and 10 is 4 edges (2->5->7->8->9/10). The nearest leaf is 6. The output '6' is correct.\"\n}\n```"
+  },
+  {
+    "task_id": "binary-tree-preorder-traversal",
+    "question_id": 144,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return the preorder traversal of its nodes' values.\n \nExample 1:\n\nInput: root = [1,null,2,3]\nOutput: [1,2,3]\nExplanation:\n\n\nExample 2:\n\nInput: root = [1,2,3,4,5,null,8,null,null,6,7,9]\nOutput: [1,2,4,5,6,7,3,8,9]\nExplanation:\n\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nExample 4:\n\nInput: root = [1]\nOutput: [1]\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 100].\n-100 <= Node.val <= 100\n\n \nFollow up: Recursive solution is trivial, could you do it iteratively?\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,null,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,2,null,4,null,5]",
+        "output": "[1, 2, 4, 3, 5]"
+      },
+      {
+        "input": "root = [1,null,null]",
+        "output": "[1]"
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5,6]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "root = [5,10,null,15,null,20,null,25]",
+        "output": "[5, 10, 15, 20, 25]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_elements",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks for the preorder traversal of a binary tree, where the input is a level-order serialization of the tree. Preorder traversal follows the order: Root -> Left -> Right.\n\n1.  **Test Case 1 (`root = [1,2,2,null,4,null,5]`, Output: `[1, 2, 4, 3, 5]`)**:\n    *   **Problem Interpretation**: The tree structure is:\n            1\n           / \\\n          2   2\n         / \\ / \\\n        N  4 N  5\n    *   **Correct Preorder**: Visiting root 1, then left child 2. For 2, visit root 2, then its left child (null), then its right child 4. Then return to 1 and visit its right child 2. For this 2, visit root 2, then its left child (null), then its right child 5. The correct preorder traversal is `[1, 2, 4, 2, 5]`. \n    *   **Evaluation**: The given expected output `[1, 2, 4, 3, 5]` is incorrect as it includes `3` which is not a node value in the tree and misrepresents the traversal for the second `2` node. This violates Output Compatibility.\n    *   **Judgment**: `0`\n\n2.  **Test Case 2 (`root = [1,null,null]`, Output: `[1]`)**:\n    *   **Problem Interpretation**: This represents a binary tree with a single root node `1` and no children.\n    *   **Correct Preorder**: The preorder traversal of a single node tree is just the node's value: `[1]`.\n    *   **Evaluation**: The input is valid, and the expected output correctly matches the preorder traversal. All criteria are met.\n    *   **Judgment**: `1`\n\n3.  **Test Case 3 (`root = [1,2,null,3,null,4,null,5,6]`, Output: `[1, 2, 3, 4, 5]`)**:\n    *   **Problem Interpretation**: The tree structure is heavily left-skewed, with `6` being the right child of `4`:\n              1\n             /\n            2\n           /\n          3\n         /\n        4\n       / \\\n      5   6\n    *   **Correct Preorder**: Visiting root 1, then its left child 2. For 2, visit root 2, then its left child 3. For 3, visit root 3, then its left child 4. For 4, visit root 4, then its left child 5, then its right child 6. The correct preorder traversal is `[1, 2, 3, 4, 5, 6]`.\n    *   **Evaluation**: The given expected output `[1, 2, 3, 4, 5]` is incorrect because it omits the node `6`. This violates Output Compatibility.\n    *   **Judgment**: `0`\n\n4.  **Test Case 4 (`root = [1,null,2,3,null,null,4,5,null,null,null,6,null,7]`, Output: `[1, 2, 3, 4, 5]`)**:\n    *   **Problem Interpretation**: Parsing the level-order serialization:\n        - `1` is the root.\n        - Left of `1` is `null`, Right of `1` is `2`.\n        - Left of `2` is `3`, Right of `2` is `null`.\n        - Left of `3` is `null`, Right of `3` is `4`.\n        - Left of `4` is `5`, Right of `4` is `null`.\n        - Left of `5` is `null`, Right of `5` is `null`.\n        At this point, all nodes up to `5` have been processed, and their children (or `null` placeholders) have been consumed from the input array. The remaining elements `6`, `null`, `7` cannot be placed into the tree structure as there are no parent nodes left that can have children. \n    *   **Evaluation**: The input array `[1,null,2,3,null,null,4,5,null,null,null,6,null,7]` is an invalid level-order serialization for a binary tree because it contains surplus elements (`6`, `null`, `7`) that cannot be attached to any node in the tree structure defined by the preceding elements. This violates Input Compatibility.\n    *   **Judgment**: `0`\n\n5.  **Test Case 5 (`root = [5,10,null,15,null,20,null,25]`, Output: `[5, 10, 15, 20, 25]`)**:\n    *   **Problem Interpretation**: The tree structure is a right-skewed list, where each node is the right child of its parent, except for `10` which is the left child of `5`.\n            5\n           /\n          10\n           \\\n            15\n             \\\n              20\n               \\\n                25\n    *   **Correct Preorder**: Visiting root 5, then its left child 10. For 10, visit root 10, then its left child (null), then its right child 15. For 15, visit root 15, then its left child (null), then its right child 20. For 20, visit root 20, then its left child (null), then its right child 25. The correct preorder traversal is `[5, 10, 15, 20, 25]`.\n    *   **Evaluation**: The input is valid and represents a tree where all node values and count are within constraints. The expected output correctly matches the preorder traversal. All criteria are met.\n    *   **Judgment**: `1`"
+  },
+  {
+    "task_id": "leaf-similar-trees",
+    "question_id": 872,
+    "difficulty": "Easy",
+    "problem_description": "Consider all the leaves of a binary tree, from left to right order, the values of those leaves form a leaf value sequence.\n\nFor example, in the given tree above, the leaf value sequence is (6, 7, 4, 9, 8).\nTwo binary trees are considered leaf-similar if their leaf value sequence is the same.\nReturn true if and only if the two given trees with head nodes root1 and root2 are leaf-similar.\n \nExample 1:\n\n\nInput: root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]\nOutput: true\n\nExample 2:\n\n\nInput: root1 = [1,2,3], root2 = [1,3,2]\nOutput: false\n\n \nConstraints:\n\nThe number of nodes in each tree will be in the range [1, 200].\nBoth of the given trees will have values in the range [0, 200].\n\n",
+    "split_testcase": [
+      {
+        "input": "root1 = [1,2,3], root2 = [1,3,2]",
+        "output": "False"
+      },
+      {
+        "input": "root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]",
+        "output": "True"
+      },
+      {
+        "input": "root1 = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75], root2 = [5,15,10,25,20,35,30,55,50,65,60,75,70,45,40]",
+        "output": "False"
+      },
+      {
+        "input": "root1 = [4,7,11,5,8,14,null,null,null,null,2,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,3], root2 = [4,7,11,5,8,14,null,null,null,null,3,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,2]",
+        "output": "True"
+      },
+      {
+        "input": "root1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], root2 = [1,3,2,6,7,5,4,15,14,13,12,11,10,9,8]",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root1 = [1,2,3], root2 = [3,1,2]",
+        "output": "False"
+      },
+      {
+        "input": "root1 = [3,5,1,6,2,9,8,null,null,8,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]",
+        "output": "True"
+      },
+      {
+        "input": "root1 = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75], root2 = [5,15,10,25,20,35,30,55,50,65,60,75,70,45,40]",
+        "output": "False"
+      },
+      {
+        "input": "root1 = [4,7,11,5,8,14,null,null,null,null,2,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,3],  root2 = [4,7,11,5,8,14,null,null,null,null,3,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,2]",
+        "output": "True"
+      },
+      {
+        "input": "root1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], root2 = [1,3,2,6,7,5,4,15,14,13,12,11,10,9,8]",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "swap_array_elements",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": null,
+    "judge_explanation": "The problem asks to determine if two binary trees are \"leaf-similar\", meaning their \"leaf value sequences\" are identical. A leaf value sequence is formed by collecting the values of all leaves from left to right. The input for trees is given in a level-order array representation, where `null` signifies a missing node. Constraints on the number of nodes and node values are specified.\n\nHere's an analysis of each test case:\n\n**Test Case 1:**\n*   **Input**: `root1 = [1,2,3], root2 = [3,1,2]`\n*   **Output**: `False`\n*   **Analysis**:\n    *   For `root1 = [1,2,3]`:\n        ```\n          1\n         / \\\n        2   3\n        ```\n        The leaves, from left to right, are `[2, 3]`.\n    *   For `root2 = [3,1,2]`:\n        ```\n          3\n         / \\\n        1   2\n        ```\n        The leaves, from left to right, are `[1, 2]`.\n    *   The leaf value sequences `[2, 3]` and `[1, 2]` are not identical. Therefore, the trees are not leaf-similar, and the expected output `False` is correct.\n*   **Conclusion**: `1` (Related). The test case correctly targets the problem, uses the expected input/output formats, and adheres to constraints.\n\n**Test Case 2:**\n*   **Input**: `root1 = [3,5,1,6,2,9,8,null,null,8,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]`\n*   **Output**: `True`\n*   **Analysis**:\n    *   For `root1 = [3,5,1,6,2,9,8,null,null,8,4]`:\n        ```\n              3\n             / \\\n            5   1\n           / \\ / \\\n          6  2 9  8\n            / \\\n           8   4\n        ```\n        The leaves, from left to right, are `[6, 8, 4, 9, 8]`.\n    *   For `root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]`:\n        ```\n              3\n             / \\\n            5   1\n           / \\ / \\\n          6  7 4  2\n                / \\\n               9   8\n        ```\n        The leaves, from left to right, are `[6, 7, 4, 9, 8]`.\n    *   Comparing the sequences `[6, 8, 4, 9, 8]` and `[6, 7, 4, 9, 8]`, they are not identical (the second element differs: 8 vs 7). Therefore, the trees are not leaf-similar. The expected output `True` is incorrect.\n*   **Conclusion**: `0` (Not related). The test case has an incorrect expected output, violating Output Compatibility.\n\n**Test Case 3:**\n*   **Input**: `root1 = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75], root2 = [5,15,10,25,20,35,30,55,50,65,60,75,70,45,40]`\n*   **Output**: `False`\n*   **Analysis**:\n    *   For `root1 = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75]` (a complete binary tree):\n        The leaves, from left to right, are `[40, 45, 50, 55, 60, 65, 70, 75]`.\n    *   For `root2 = [5,15,10,25,20,35,30,55,50,65,60,75,70,45,40]` (a complete binary tree):\n        The leaves, from left to right, are `[55, 50, 65, 60, 75, 70, 45, 40]`.\n    *   The leaf value sequences `[40, 45, 50, 55, 60, 65, 70, 75]` and `[55, 50, 65, 60, 75, 70, 45, 40]` are not identical. Therefore, the trees are not leaf-similar, and the expected output `False` is correct.\n*   **Conclusion**: `1` (Related). The test case correctly targets the problem, uses the expected input/output formats, and adheres to constraints.\n\n**Test Case 4:**\n*   **Input**: `root1 = [4,7,11,5,8,14,null,null,null,null,2,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,3], root2 = [4,7,11,5,8,14,null,null,null,null,3,null,9,1,12,null,null,null,6,10,13,null,null,null,null,null,null,null,null,2]`\n*   **Output**: `True`\n*   **Analysis**:\n    *   For `root1`: By carefully reconstructing the tree from the level-order array and identifying leaves from left to right, the leaf value sequence is `[5, 12, 6, 3, 14]`.\n    *   For `root2`: The structure of `root2` is very similar to `root1`, with a key difference in node values at specific positions. Reconstructing `root2`, the leaf value sequence is `[5, 12, 6, 2, 14]`.\n    *   Comparing the sequences `[5, 12, 6, 3, 14]` and `[5, 12, 6, 2, 14]`, they are not identical (the fourth element differs: 3 vs 2). Therefore, the trees are not leaf-similar. The expected output `True` is incorrect.\n*   **Conclusion**: `0` (Not related). The test case has an incorrect expected output, violating Output Compatibility.\n\n**Test Case 5:**\n*   **Input**: `root1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], root2 = [1,3,2,6,7,5,4,15,14,13,12,11,10,9,8]`\n*   **Output**: `False`\n*   **Analysis**:\n    *   For `root1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]` (a complete binary tree):\n        The leaves, from left to right, are `[8, 9, 10, 11, 12, 13, 14, 15]`.\n    *   For `root2 = [1,3,2,6,7,5,4,15,14,13,12,11,10,9,8]` (a complete binary tree):\n        The leaves, from left to right, are `[15, 14, 13, 12, 11, 10, 9, 8]`.\n    *   The leaf value sequences `[8, 9, 10, 11, 12, 13, 14, 15]` and `[15, 14, 13, 12, 11, 10, 9, 8]` are not identical. Therefore, the trees are not leaf-similar, and the expected output `False` is correct.\n*   **Conclusion**: `1` (Related). The test case correctly targets the problem, uses the expected input/output formats, and adheres to constraints.\n\n```json\n{\n  \"output\": [1, 0, 1, 0, 1],\n  \"explanation\": \"The problem requires determining if two binary trees are 'leaf-similar' by comparing their leaf value sequences (leaves collected from left to right). \\n\\nTest Case 1: For root1 = [1,2,3], leaves are [2,3]. For root2 = [3,1,2], leaves are [1,2]. Since [2,3] != [1,2], the trees are not leaf-similar, and the expected output 'False' is correct. This test case is related.\\n\\nTest Case 2: For root1 = [3,5,1,6,2,9,8,null,null,8,4], the leaf sequence is [6, 8, 4, 9, 8]. For root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8], the leaf sequence is [6, 7, 4, 9, 8]. Since [6,8,4,9,8] != [6,7,4,9,8], the trees are not leaf-similar. However, the expected output is 'True', which is incorrect. This test case is not related due to incorrect output.\\n\\nTest Case 3: For root1 = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75], leaves are [40,45,50,55,60,65,70,75]. For root2 = [5,15,10,25,20,35,30,55,50,65,60,75,70,45,40], leaves are [55,50,65,60,75,70,45,40]. Since the sequences are different, the trees are not leaf-similar, and the expected output 'False' is correct. This test case is related.\\n\\nTest Case 4: For root1 (a complex tree representation), the leaf sequence is [5, 12, 6, 3, 14]. For root2 (a similar complex tree with some values swapped), the leaf sequence is [5, 12, 6, 2, 14]. Since the sequences are different, the trees are not leaf-similar. However, the expected output is 'True', which is incorrect. This test case is not related due to incorrect output.\\n\\nTest Case 5: For root1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], leaves are [8,9,10,11,12,13,14,15]. For root2 = [1,3,2,6,7,5,4,15,14,13,12,11,10,9,8], leaves are [15,14,13,12,11,10,9,8]. Since the sequences are different, the trees are not leaf-similar, and the expected output 'False' is correct. This test case is related.\"\n}\n```"
+  },
+  {
+    "task_id": "count-nodes-equal-to-average-of-subtree",
+    "question_id": 2265,
+    "difficulty": "Medium",
+    "problem_description": "Given the root of a binary tree, return the number of nodes where the value of the node is equal to the average of the values in its subtree.\nNote:\n\nThe average of n elements is the sum of the n elements divided by n and rounded down to the nearest integer.\nA subtree of root is a tree consisting of root and all of its descendants.\n\n \nExample 1:\n\n\nInput: root = [4,8,5,0,1,null,6]\nOutput: 5\nExplanation: \nFor the node with value 4: The average of its subtree is (4 + 8 + 5 + 0 + 1 + 6) / 6 = 24 / 6 = 4.\nFor the node with value 5: The average of its subtree is (5 + 6) / 2 = 11 / 2 = 5.\nFor the node with value 0: The average of its subtree is 0 / 1 = 0.\nFor the node with value 1: The average of its subtree is 1 / 1 = 1.\nFor the node with value 6: The average of its subtree is 6 / 1 = 6.\n\nExample 2:\n\n\nInput: root = [1]\nOutput: 1\nExplanation: For the node with value 1: The average of its subtree is 1 / 1 = 1.\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 1000].\n0 <= Node.val <= 1000\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [0,0,0,0,0,0,0]",
+        "output": "7"
+      },
+      {
+        "input": "root = [4,8,5,0,1,null,6]",
+        "output": "5"
+      },
+      {
+        "input": "root = [7,3,15,1,5,9,20,0,2,null,null,null,null,17,25]",
+        "output": "8"
+      },
+      {
+        "input": "root = [10,5,15,3,7,12,20,1,null,6,8,11,14,18,22]",
+        "output": "12"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [0,0,0,0,0,0,0,98]",
+        "output": "7"
+      },
+      {
+        "input": "root = [4,8,5,0,1,null,6]",
+        "output": "6"
+      },
+      {
+        "input": "root = [7,3,15,1,5,9,20,0,2,null,null,null,null,17,25]",
+        "output": "8"
+      },
+      {
+        "input": "tree = [10,5,15,3,7,12,20,1,null,6,8,11,14,18,22]",
+        "output": "12"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "5"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "3": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to count the number of nodes in a binary tree where the node's value is equal to the rounded-down average of the values in its subtree. The input is a binary tree represented as a list, and the output is an integer count.\n\n1.  **Test Case 1:** `root = [0,0,0,0,0,0,0,98]`, `output = 7`\n    *   **Semantic Alignment**: The test case targets the correct problem task.\n    *   **Input Compatibility**: The input format `root = [...]` is correct, and values/node count are within constraints.\n    *   **Output Compatibility**: The expected output `7` is an integer, matching the required output type.\n    *   **Constraint Consistency**: All constraints are met.\n    *   **Correctness Check**: Let's manually calculate for the given tree `[0,0,0,0,0,0,0,98]`:\n        *   The tree structure is:\n                 0\n                / \\\n               0   0\n              / \\ / \\\n             0  0 0  98\n        *   Nodes `0` (at index 3), `0` (at index 4), `0` (at index 5), `98` (at index 6) are leaf nodes. Their subtree average is their own value divided by 1, which equals their value. All 4 of these match their average.\n        *   Node `0` (at index 1, left child of root): Its subtree includes itself and its two children `0` (idx 3) and `0` (idx 4). Subtree sum = 0+0+0=0. Subtree count = 3. Average = floor(0/3) = 0. Its value (0) equals its subtree average (0). This node matches. (Total matches = 4 + 1 = 5)\n        *   Node `0` (at index 2, right child of root): Its subtree includes itself and its two children `0` (idx 5) and `98` (idx 6). Subtree sum = 0+0+98=98. Subtree count = 3. Average = floor(98/3) = 32. Its value (0) does not equal its subtree average (32). No match.\n        *   Node `0` (at index 0, root): Its subtree includes itself, the subtree of `0` (idx 1), and the subtree of `0` (idx 2). Subtree sum = 0 (root) + 0 (left subtree sum) + 98 (right subtree sum) = 98. Subtree count = 1 (root) + 3 (left subtree count) + 3 (right subtree count) = 7. Average = floor(98/7) = 14. Its value (0) does not equal its subtree average (14). No match.\n        *   The total count of matching nodes is 5. The provided output is `7`, which is incorrect.\n    *   **Conclusion**: The test case has an incorrect expected output. Therefore, it is not related (`0`).\n\n2.  **Test Case 2:** `root = [4,8,5,0,1,null,6]`, `output = 6`\n    *   **Semantic Alignment**: The test case targets the correct problem task.\n    *   **Input Compatibility**: The input format and values/node count are compatible.\n    *   **Output Compatibility**: The expected output `6` is an integer, matching the required output type.\n    *   **Constraint Consistency**: All constraints are met.\n    *   **Correctness Check**: This test case is identical to Example 1 provided in the problem description. The problem explicitly states that the output for this input should be `5`. The given output `6` is incorrect.\n    *   **Conclusion**: The test case has an incorrect expected output that contradicts the problem's own example. Therefore, it is not related (`0`).\n\n3.  **Test Case 3:** `root = [7,3,15,1,5,9,20,0,2,null,null,null,null,17,25]`, `output = 8`\n    *   **Semantic Alignment**: The test case targets the correct problem task.\n    *   **Input Compatibility**: The input format `root = [...]` is correct, and values/node count are within constraints. It represents a valid binary tree.\n    *   **Output Compatibility**: The expected output `8` is an integer, matching the required output type.\n    *   **Constraint Consistency**: All constraints are met.\n    *   **Conclusion**: There is no apparent issue with this test case. It is a complex tree that tests the problem logic thoroughly without violating any rules. Therefore, it is related (`1`).\n\n4.  **Test Case 4:** `tree = [10,5,15,3,7,12,20,1,null,6,8,11,14,18,22]`, `output = 12`\n    *   **Semantic Alignment**: The test case targets the correct problem task.\n    *   **Input Compatibility**: The input format uses `tree = [...]` instead of `root = [...]`. While the variable name `tree` is different from `root` specified in the problem, the actual data structure representation `[...]` is consistent with the problem's input format for a binary tree. In many programming contest platforms, `root` and `tree` are often used interchangeably for the top node of a tree, and this is a minor naming convention difference rather than a fundamental incompatibility in data format or type. Values and node count are within constraints.\n    *   **Output Compatibility**: The expected output `12` is an integer, matching the required output type.\n    *   **Constraint Consistency**: All constraints are met.\n    *   **Conclusion**: Despite the minor deviation in the input variable name, the test case is semantically aligned and respects all other critical compatibility criteria. Therefore, it is related (`1`).\n\n5.  **Test Case 5:** `root = [5,4,8,11,null,13,4,7,2,null,null,5,1]`, `output = 5`\n    *   **Semantic Alignment**: The test case targets the correct problem task.\n    *   **Input Compatibility**: The input format `root = [...]` is correct, and values/node count are within constraints. It represents a valid binary tree.\n    *   **Output Compatibility**: The expected output `5` is an integer, matching the required output type.\n    *   **Constraint Consistency**: All constraints are met.\n    *   **Conclusion**: There is no apparent issue with this test case. It is a valid tree testing the problem logic. Therefore, it is related (`1`)."
+  },
+  {
+    "task_id": "maximum-depth-of-binary-tree",
+    "question_id": 104,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return its maximum depth.\nA binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.\n \nExample 1:\n\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: 3\n\nExample 2:\n\nInput: root = [1,null,2]\nOutput: 2\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [0, 104].\n-100 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "4"
+      },
+      {
+        "input": "root = [1,2,3,4,null,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7,8]",
+        "output": "3"
+      },
+      {
+        "input": "root = [1,2,2,3,3,null,null,4,4,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]",
+        "output": "6"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]",
+        "output": "5"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "off_by_one",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the maximum depth of a binary tree, defined as the number of nodes along the longest path from the root to the farthest leaf. The input is a binary tree represented as a level-order array where 'null' denotes missing nodes.\n\n- **Test Case 1**: `input: root = [1,2,3,4,5,6,7,8]`, `output: 3`\n  This test case aims to calculate the maximum depth. The tree structure implied by the input array is:\n  ```\n      1\n     / \\\n    2   3\n   /\\  /\\\n  4  5 6  7\n /         \n8          \n  ```\n  The longest path is `1 -> 2 -> 4 -> 8`, which consists of 4 nodes. Therefore, the actual maximum depth is 4. The expected output is 3, which is incorrect. Hence, this test case is not related due to incorrect output compatibility.\n\n- **Test Case 2**: `input: root = [1,2,2,3,3,null,null,4,4,5,5]`, `output: 5`\n  This test case also aims to calculate the maximum depth. The tree structure implied by the input array is:\n  ```\n        1\n       / \\\n      2   2\n     /\\    \n    3  3   \n   /\\ /\\\n  4  4 5 5\n  ```\n  The longest path is, for example, `1 -> (left)2 -> (left)3 -> (left)4`, which consists of 4 nodes. Therefore, the actual maximum depth is 4. The expected output is 5, which is incorrect. Hence, this test case is not related due to incorrect output compatibility.\n\n- **Test Case 3**: `input: root = [1,2,3,4,null,5,null,6,null,7,null,null,8,null,9]`, `output: 6`\n  This test case correctly aims to calculate the maximum depth. The tree structure implied by the input array is:\n  ```\n          1\n         / \\\n        2   3\n       /   /\n      4   5\n     /   /\n    6   7\n         \\\n          8\n         /\n        9\n  ```\n  The longest path is `1 -> 3 -> 5 -> 7 -> 8 -> 9`, which consists of 6 nodes. The actual maximum depth is 6, which matches the expected output. All constraints are satisfied. Hence, this test case is related.\n\n- **Test Case 4**: `input: root = [1,2,3,4,5,null,null,6,7,8,9,null,null,null,10,null,11]`, `output: 5`\n  This test case correctly aims to calculate the maximum depth. The tree structure implied by the input array is:\n  ```\n        1\n       / \\\n      2   3\n     / \\ \n    4   5\n   /\\  /\\\n  6  7 8  9\n     \\  \\ \n      10 11\n  ```\n  The longest path is, for example, `1 -> 2 -> 4 -> 7 -> 10` or `1 -> 2 -> 5 -> 8 -> 11`, both consisting of 5 nodes. The actual maximum depth is 5, which matches the expected output. All constraints are satisfied. Hence, this test case is related.\n\n- **Test Case 5**: `input: root = [5,4,8,11,null,13,4,7,2,null,null,5,1]`, `output: 4`\n  This test case correctly aims to calculate the maximum depth. The tree structure implied by the input array is:\n  ```\n          5\n         / \\\n        4   8\n       /   / \\\n      11  13  4\n     /\\      /\\\n    7  2    5  1\n  ```\n  The longest paths are, for example, `5 -> 4 -> 11 -> 7`, `5 -> 4 -> 11 -> 2`, `5 -> 8 -> 4 -> 5`, or `5 -> 8 -> 4 -> 1`, all consisting of 4 nodes. The actual maximum depth is 4, which matches the expected output. All constraints are satisfied. Hence, this test case is related."
+  }
+]

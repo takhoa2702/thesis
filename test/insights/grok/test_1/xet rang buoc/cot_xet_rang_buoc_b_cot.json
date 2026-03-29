@@ -1,0 +1,633 @@
+[
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-to-zero",
+    "question_id": 1342,
+    "difficulty": "Easy",
+    "problem_description": "Given an integer num, return the number of steps to reduce it to zero.\nIn one step, if the current number is even, you have to divide it by 2, otherwise, you have to subtract 1 from it.\n \nExample 1:\n\nInput: num = 14\nOutput: 6\nExplanation: \nStep 1) 14 is even; divide by 2 and obtain 7. \nStep 2) 7 is odd; subtract 1 and obtain 6.\nStep 3) 6 is even; divide by 2 and obtain 3. \nStep 4) 3 is odd; subtract 1 and obtain 2. \nStep 5) 2 is even; divide by 2 and obtain 1. \nStep 6) 1 is odd; subtract 1 and obtain 0.\n\nExample 2:\n\nInput: num = 8\nOutput: 4\nExplanation: \nStep 1) 8 is even; divide by 2 and obtain 4. \nStep 2) 4 is even; divide by 2 and obtain 2. \nStep 3) 2 is even; divide by 2 and obtain 1. \nStep 4) 1 is odd; subtract 1 and obtain 0.\n\nExample 3:\n\nInput: num = 123\nOutput: 12\n\n \nConstraints:\n\n0 <= num <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "num = 14",
+        "output": "6"
+      },
+      {
+        "input": "num = 1000000",
+        "output": "26"
+      },
+      {
+        "input": "num = 1000002",
+        "output": "27"
+      },
+      {
+        "input": "num = 3",
+        "output": "3"
+      },
+      {
+        "input": "num = 987654",
+        "output": "27"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num = 15",
+        "output": "6"
+      },
+      {
+        "input": "num = 1100000",
+        "output": "26"
+      },
+      {
+        "input": "num =  1000002",
+        "output": "27"
+      },
+      {
+        "input": "num = 3",
+        "output": "3"
+      },
+      {
+        "input": "num = 987654",
+        "output": "27"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "number_mutation",
+      "2": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires computing the minimum number of steps to reduce a given integer num (0 <= num <= 10^6) to 0, where each step is: divide by 2 if even, subtract 1 if odd. This can be verified using the formula for n > 0: steps = bit_length(n) + popcount(n) - 1, or by simulation.\n\nTest case 1: input 'num = 15' (num=15 <=10^6, input format compatible as single integer). Simulation: 15(odd)->14(1), 14->7(2), 7->6(3), 6->3(4), 3->2(5), 2->1(6), 1->0(7). Actual steps=7 (or bit_length=4, popcount=4, 4+4-1=7), but expected output=6 mismatches. Semantic alignment holds (same task), input/output format ok, constraints ok, but output compatibility fails (expected output invalid for this input). Irrelevant? No, but fails criteria 3. Judgment: 0.\n\nTest case 2: input 'num = 1100000' (num=1,100,000 >10^6). Semantic alignment holds (same task), input format ok, output integer valid type, but constraint consistency fails (violates 0 <= num <=10^6). Even if steps computed (bit_length=21, if popcount=6 then 26, possibly correct but irrelevant). Fails criteria 4. Judgment: 0.\n\nTest case 3: input 'num = 1000002' (num=1,000,002 >10^6). Same as above: semantic alignment yes, formats ok, but constraint consistency fails (num >10^6). Possible steps=27 if popcount=8, but violates constraints. Fails criteria 4. Judgment: 0.\n\nTest case 4: input 'num = 3' (num=3 <=10^6). Simulation: 3(odd)->2(1), 2->1(2), 1->0(3). Actual=3 (bit_length=2, popcount=2, 2+2-1=3), matches expected 6? Wait, expected '3'. All criteria satisfied: semantic yes, input/output compatible and valid, constraints ok. Judgment: 1.\n\nTest case 5: input 'num = 987654' (987654 <10^6). Simulation confirms exactly 27 steps: 987654->493827(1)->493826(2)->246913(3)->246912(4)->123456(5)->61728(6)->30864(7)->15432(8)->7716(9)->3858(10)->1929(11)->1928(12)->964(13)->482(14)->241(15)->240(16)->120(17)->60(18)->30(19)->15(20)->14(21)->7(22)->6(23)->3(24)->2(25)->1(26)->0(27). Matches expected 27 (bit_length=20, popcount=8, 20+8-1=27). All criteria fully satisfied. Judgment: 1."
+  },
+  {
+    "task_id": "maximum-cost-of-trip-with-k-highways",
+    "question_id": 2247,
+    "difficulty": "Hard",
+    "problem_description": "A series of highways connect n cities numbered from 0 to n - 1. You are given a 2D integer array highways where highways[i] = [city1i, city2i, tolli] indicates that there is a highway that connects city1i and city2i, allowing a car to go from city1i to city2i and vice versa for a cost of tolli.\nYou are also given an integer k. You are going on a trip that crosses exactly k highways. You may start at any city, but you may only visit each city at most once during your trip.\nReturn the maximum cost of your trip. If there is no trip that meets the requirements, return -1.\n \nExample 1:\n\n\nInput: n = 5, highways = [[0,1,4],[2,1,3],[1,4,11],[3,2,3],[3,4,2]], k = 3\nOutput: 17\nExplanation:\nOne possible trip is to go from 0 -> 1 -> 4 -> 3. The cost of this trip is 4 + 11 + 2 = 17.\nAnother possible trip is to go from 4 -> 1 -> 2 -> 3. The cost of this trip is 11 + 3 + 3 = 17.\nIt can be proven that 17 is the maximum possible cost of any valid trip.\n\nNote that the trip 4 -> 1 -> 0 -> 1 is not allowed because you visit the city 1 twice.\n\nExample 2:\n\n\nInput: n = 4, highways = [[0,1,3],[2,3,2]], k = 2\nOutput: -1\nExplanation: There are no valid trips of length 2, so return -1.\n\n \nConstraints:\n\n2 <= n <= 15\n1 <= highways.length <= 50\nhighways[i].length == 3\n0 <= city1i, city2i <= n - 1\ncity1i != city2i\n0 <= tolli <= 100\n1 <= k <= 50\nThere are no duplicate highways.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 5",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 6",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16],[0,0,1]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "nodes_count = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "structure_perturb",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem requires finding the maximum cost of a simple path (no city visited more than once) that traverses exactly k highways (edges), starting from any city, with n cities (0 to n-1), or -1 if impossible. Input format: integers n, 2D array highways (each [city1, city2, toll] with city1 != city2, no duplicates), k. Constraints: 2<=n<=15, 1<=highways.length<=50, 0<=toll<=100, 1<=k<=50.\nTest case 1: Input format matches (n=6, highways cycle 0-1-2-3-4-5-0 with increasing tolls 10-60, k=6). Semantic alignment yes (same task). Constraints ok (n=6<=15, 6 edges<=50, no dups/self-loops). But k=6 requires 7 distinct cities, impossible with n=6 (max simple path 5 edges, e.g., 1-2-3-4-5-0 cost 20+30+40+50+60=200). Correct output -1, but expected 200 (matches 5-edge max, not 6). Output incompatible (not valid under problem). Score 0.\nTest case 2: Input format matches (n=3, highways=[[0,1,2],[1,2,3]], k=2). Graph is path 0-1-2. k=2 needs 3 cities: 0-1-2 cost 2+3=5, visits each once. Output 5 exactly matches. All criteria satisfied (semantic, input/output/constraints compatible). Score 1.\nTest case 3: Input format matches (n=8, many highways, k=6). But highways include [0,0,1] self-loop (city1==city2), violating constraints (city1i != city2i, no self-loops). Additional highways like cross edges suggest denser graph, possibly for different problem variant. Constraint inconsistency and potential irrelevance (self-loop irrelevant to simple paths). Output 79 unverified but input invalid. Score 0.\nTest case 4: Input format matches (n=14<=15, 26 highways<=50 listed, cities 0-13, various tolls up to 165, k=11<=50). No self-loops/duplicates apparent. k=11 needs 12 cities, feasible with n=14. Graph has chains/cross edges (e.g., 0 to1/2/3/13, etc.), allows long paths. Output 1030 plausible (high tolls like 165 sum possible). All criteria met (semantic alignment, input/output/constraints compatible). Score 1.\nTest case 5: Input format mismatches (\"nodes_count=14\" instead of \"n=\"; problem expects n). Highways form cycle 0-1-...-13-0 (toll 10 to 140), k=13 needs 14 cities, feasible. Max path excludes min edge 10: sum=1050-10=1040, output matches. But input incompatibility (wrong param name) makes it unrelated to exact problem signature/behavior. Score 0."
+  },
+  {
+    "task_id": "number-of-connected-components-in-an-undirected-graph",
+    "question_id": 323,
+    "difficulty": "Medium",
+    "problem_description": "You have a graph of n nodes. You are given an integer n and an array edges where edges[i] = [ai, bi] indicates that there is an edge between ai and bi in the graph.\nReturn the number of connected components in the graph.\n \nExample 1:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[3,4]]\nOutput: 2\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]\nOutput: 1\n\n \nConstraints:\n\n1 <= n <= 2000\n1 <= edges.length <= 5000\nedges[i].length == 2\n0 <= ai <= bi < n\nai != bi\nThere are no repeated edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, edges = [[0,1],[1,2],[3,4],[4,5]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[9,10],[10,11],[11,9]]",
+        "output": "4"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]",
+        "output": "15"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "N = 6, edges = [[0,1],[1,2],[3,4],[4,5]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 8, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[9,10],[10,11],[11,9],[0,1]]",
+        "output": "4"
+      },
+      {
+        "input": "n = 30, edges = [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29]]",
+        "output": "15"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_elements"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to compute the number of connected components in an undirected graph with n nodes numbered 0 to n-1, given as integer n and array edges where each edges[i] = [ai, bi] satisfies 0 <= ai <= bi < n, no self-loops, no repeated edges, n <= 2000, |edges| <= 5000. Step-by-step analysis per criteria (semantic alignment, input/output compatibility, constraints):\nTest case 1: Semantically aligns (connected components). Input format matches (n/edges), data types correct, minor 'N' capitalization ignorable as parser likely handles. Edges [[0,1],[1,2],[3,4],[4,5]] all ai <= bi, no repeats, n=6 valid. Graph has components {0,1,2} and {3,4,5}, output '2' correct/valid. All criteria met: 1.\nTest case 2: Semantically aligns. Input format/compat ok, all ai < bi, no repeats, constraints ok except output. Graph is single chain {0,1,2,3,4,5,6}, correct components=1, but output '2' invalid/incorrect, fails output compatibility and input/output behavior correspondence: 0.\nTest case 3: Semantically aligns. Input format ok. But edge [7,0] has 7 > 0 violating ai <= bi constraint (others ok), fails constraint consistency. Graph is single connected cycle, output '1' would be correct ignoring order (undirected), but input doesn't respect problem constraints: 0.\nTest case 4: Semantically aligns. Input format ok. Multiple violations: [2,0],[5,3],[8,6],[11,9] have ai > bi; [0,1] repeated (last entry), violates no-repeats and ai <= bi. n=12, |edges|=13 ok size but content invalid. Graph has 4 triangle components, output '4' correct ignoring issues, but fails constraint consistency: 0.\nTest case 5: Semantically aligns. Input perfect format. Edges 15 disjoint pairs [[0,1],...,[28,29]], all ai < bi, no repeats, covers all 30 nodes, n=30 valid. Exactly 15 components, output '15' correct. All criteria met: 1."
+  },
+  {
+    "task_id": "is-graph-bipartite",
+    "question_id": 785,
+    "difficulty": "Medium",
+    "problem_description": "There is an undirected graph with n nodes, where each node is numbered between 0 and n - 1. You are given a 2D array graph, where graph[u] is an array of nodes that node u is adjacent to. More formally, for each v in graph[u], there is an undirected edge between node u and node v. The graph has the following properties:\n\nThere are no self-edges (graph[u] does not contain u).\nThere are no parallel edges (graph[u] does not contain duplicate values).\nIf v is in graph[u], then u is in graph[v] (the graph is undirected).\nThe graph may not be connected, meaning there may be two nodes u and v such that there is no path between them.\n\nA graph is bipartite if the nodes can be partitioned into two independent sets A and B such that every edge in the graph connects a node in set A and a node in set B.\nReturn true if and only if it is bipartite.\n \nExample 1:\n\n\nInput: graph = [[1,2,3],[0,2],[0,1,3],[0,2]]\nOutput: false\nExplanation: There is no way to partition the nodes into two independent sets such that every edge connects a node in one and a node in the other.\nExample 2:\n\n\nInput: graph = [[1,3],[0,2],[1,3],[0,2]]\nOutput: true\nExplanation: We can partition the nodes into two sets: {0, 2} and {1, 3}.\n \nConstraints:\n\ngraph.length == n\n1 <= n <= 100\n0 <= graph[u].length < n\n0 <= graph[u][i] <= n - 1\ngraph[u] does not contain u.\nAll the values of graph[u] are unique.\nIf graph[u] contains v, then graph[v] contains u.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[],[3],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[],[2,4,6],[1,4,8,9],[7,8],[1,2,8,9],[6,9],[1,5,7,8,9],[3,6,9],[2,3,4,6,9],[2,4,5,6,7,8]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[1,2,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "graph = [[],[2],[],[1]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]",
+        "output": "True"
+      },
+      {
+        "input": "graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]",
+        "output": "False"
+      },
+      {
+        "input": "graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "add_extra_whitespace",
+      "3": "swap_array_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires determining whether an undirected graph, given as an adjacency list with guaranteed properties (no self-loops, no duplicates, symmetric adjacency i.e., if v in graph[u] then u in graph[v], n=graph.length between 1 and 100, valid node indices), is bipartite, returning a boolean (true/false).\n\nTest case 1: input 'graph = [[],[2],[],[1]]' (n=4). Semantic alignment: appears to test bipartiteness. Input format and data types: valid list of lists of integers. Output: 'True' (boolean true). However, graph[1] contains 2 but graph[2]=[] does not contain 1; graph[3] contains 1 but graph[1] does not contain 3. Violates explicit constraint 'If graph[u] contains v, then graph[v] contains u.' Fails constraint consistency (criterion 4). Clearly not related as it does not correspond to the problem's input guarantees. Assign 0.\n\nTest case 2: input 'graph = [ [ ] , [2,4,6], [1,4,8,9], [7,8], [1,2,8,9], [6,9], [1,5,7,8,9], [3,6,9], [2,3,4,6,9], [2,4,5,6,7,8] ]' (n=10). Semantic alignment: tests bipartiteness. Input format/data types: valid. Spot-check symmetry (e.g., 1's neighbors 2,4,6 reciprocated in graph[2], [4], [6]; no self-loops/duplicates; indices valid; lengths <10). Output 'False': valid boolean. Respects all constraints. All criteria met. Assign 1.\n\nTest case 3: input 'graph = [[1,3,5,7,9],[0,2,4,6,8,10],[1],[0,4,6,8,10],[1,3],[0,6,8,10],[1,3,5],[0,8,10],[1,3,5,7],[0,6,8],[1,3,5,7,9]]' (n=11). Semantic alignment: tests bipartiteness (appears as two partitions like odds/evens connected properly). Input format/data types: valid. Symmetry holds (e.g., graph[0]'s neighbors reciprocated; graph[1] has 10, graph[10] has 1; etc.; no violations spotted; indices <=10; lengths <11). Output 'True': valid. All criteria satisfied. Assign 1.\n\nTest case 4: input 'graph = [[2,1,4,5],[0,2,3,6],[0,1,3,5],[1,2,6],[0,5],[0,2,4,6],[1,3,5]]' (n=7). Semantic alignment: tests bipartiteness. Input format/data types: valid. Symmetry holds (e.g., graph[0]'s neighbors 1,2,4,5 reciprocated in their lists; no self-loops/duplicates; indices valid; lengths <7). Output 'False': valid. All criteria met. Assign 1.\n\nTest case 5: input 'graph = [[3,4,6],[3,6],[3,6],[0,1,2,5],[0,7,8],[3],[0,1,2,7],[4,6],[4,6],[10],[9]]' (n=11). Semantic alignment: tests bipartiteness. Input format/data types: valid. Symmetry verified (e.g., graph[0]'s 3,4,6 reciprocated; graph[4]'s 7,8 and graph[6]'s 7 reciprocated in graph[7]=[4,6], graph[8]=[4,6]; graph[9]-10 mutual; no self-loops/duplicates; indices <=10; lengths <11). Output 'True': valid. All criteria satisfied. Assign 1."
+  },
+  {
+    "task_id": "loud-and-rich",
+    "question_id": 851,
+    "difficulty": "Medium",
+    "problem_description": "There is a group of n people labeled from 0 to n - 1 where each person has a different amount of money and a different level of quietness.\nYou are given an array richer where richer[i] = [ai, bi] indicates that ai has more money than bi and an integer array quiet where quiet[i] is the quietness of the ith person. All the given data in richer are logically correct (i.e., the data will not lead you to a situation where x is richer than y and y is richer than x at the same time).\nReturn an integer array answer where answer[x] = y if y is the least quiet person (that is, the person y with the smallest value of quiet[y]) among all people who definitely have equal to or more money than the person x.\n \nExample 1:\n\nInput: richer = [[1,0],[2,1],[3,1],[3,7],[4,3],[5,3],[6,3]], quiet = [3,2,5,4,6,1,7,0]\nOutput: [5,5,2,5,4,5,6,7]\nExplanation: \nanswer[0] = 5.\nPerson 5 has more money than 3, which has more money than 1, which has more money than 0.\nThe only person who is quieter (has lower quiet[x]) is person 7, but it is not clear if they have more money than person 0.\nanswer[7] = 7.\nAmong all people that definitely have equal to or more money than person 7 (which could be persons 3, 4, 5, 6, or 7), the person who is the quietest (has lower quiet[x]) is person 7.\nThe other answers can be filled out with similar reasoning.\n\nExample 2:\n\nInput: richer = [], quiet = [0]\nOutput: [0]\n\n \nConstraints:\n\nn == quiet.length\n1 <= n <= 500\n0 <= quiet[i] < n\nAll the values of quiet are unique.\n0 <= richer.length <= n * (n - 1) / 2\n0 <= ai, bi < n\nai != bi\nAll the pairs of richer are unique.\nThe observations in richer are all logically consistent.\n\n",
+    "split_testcase": [
+      {
+        "input": "richer = [], quiet = [0]",
+        "output": "[0]"
+      },
+      {
+        "input": "richer = [[1,0],[0,2],[2,3],[1,3]], quiet = [5,0,2,4]",
+        "output": "[1, 1, 1, 1]"
+      },
+      {
+        "input": "richer = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], quiet = [9,3,4,5,6,2,7,1,8,0,11]",
+        "output": "[0, 1, 2, 1, 1, 5, 2, 7, 1, 9, 1]"
+      },
+      {
+        "input": "richer = [[3,0],[3,1],[3,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9],[6,10],[6,11],[7,12],[7,13],[7,14]], quiet = [14,13,12,11,10,9,8,7,6,5,4,3,2,1,0]",
+        "output": "[3, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+      },
+      {
+        "input": "richer = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[4,10],[5,10],[6,11],[7,11],[8,12],[9,12],[10,13],[11,13],[12,14],[13,15],[14,16]], quiet = [15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,16]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 14]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "richer = [[0,0]], quiet = [0]",
+        "output": "[0]"
+      },
+      {
+        "input": "richer = [[1,0],[0,2],[2,3],[1,3]], quiet = [5,0,2,4]",
+        "output": "[1, 1, 1, 1]"
+      },
+      {
+        "input": "richer = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], quiet = [8,3,4,5,6,2,7,1,8,0,11]",
+        "output": "[0, 1, 2, 1, 1, 5, 2, 7, 1, 9, 1]"
+      },
+      {
+        "input": "richer = [[3,0],[3,1],[3,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9],[6,10],[6,11],[7,12],[7,13],[7,14]], quiet = [14,13,12,11,10,9,8,7,6,5,4,3,2,1,0]",
+        "output": "[3, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+      },
+      {
+        "input": "richer = [[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[4,10],[5,10],[6,11],[7,11],[8,12],[9,12],[10,13],[11,13],[12,14],[13,15],[14,16]], quiet = [15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,16]",
+        "output": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 14]"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "off_by_one",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires finding, for each person x (0 to n-1), the person y with the smallest quiet[y] among all y that definitely have equal or more money than x, based on the directed acyclic graph from richer pairs (a richer than b, i.e., edge a -> b) plus self, with constraints: n=quiet.length (1<=n<=500), 0<=quiet[i]<n all unique, 0<=|richer|<=n*(n-1)/2, 0<=ai!=bi<n unique consistent pairs.\n\nTestcase 1: richer=[[0,0]], quiet=[0] infers n=1. Semantically aligns (n=1 case, output [0] correct ignoring invalid pair), input/output format ok, but violates constraints (ai=bi=0, |richer|=1 > 0=n*(n-1)/2). Fails constraint consistency (criterion 4) despite semantic alignment (1), so clearly not related: 0.\n\nTestcase 2: richer=[[1,0],[0,2],[2,3],[1,3]], quiet=[5,0,2,4] infers n=4. Semantically aligns (graph relations lead to output [1,1,1,1] correct for the quietest y=1 dominating all), input/output format ok, richer pairs valid (ai!=bi, unique, |richer|=4<=6), but violates 0<=quiet[i]<n (quiet[0]=5>=4). Fails constraint consistency (4), so 0.\n\nTestcase 3: richer=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], quiet=[8,3,4,5,6,2,7,1,8,0,11] infers n=11. Semantically aligns to same task (tree-like structure), input/output format ok, richer ok (|richer|=10<=55, ai!=bi), but violates 0<=quiet[i]<n (11>=11) and unique quiet (8 duplicate at 0 and 8). Fails constraint consistency (4), so 0.\n\nTestcase 4: richer=[[3,0],[3,1],[3,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9],[6,10],[6,11],[7,12],[7,13],[7,14]], quiet=[14,13,12,11,10,9,8,7,6,5,4,3,2,1,0] n=15. Fully aligns semantically (hierarchical richer structure, output [3,3,3,3,4,5,6,7,8,9,10,11,12,13,14] consistent with 3 dominating 0-2/itself, then chains), input format/data types ok, quiet 14..0 unique 0<= <15 ok, richer pairs ai!=bi unique |richer|=14<=105, assumes consistent. Satisfies all criteria 1-5: 1.\n\nTestcase 5: richer=[[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[4,10],[5,10],[6,11],[7,11],[8,12],[9,12],[10,13],[11,13],[12,14],[13,15],[14,16]], quiet=[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,16] n=17. Fully aligns semantically (complex graph, output consistent with progressive quietest dominators), input format ok, quiet 15..0+16=0-16 unique 0<= <17 ok, richer pairs ai!=bi |richer|=19<=136, assumes consistent. Satisfies all criteria 1-5: 1."
+  },
+  {
+    "task_id": "reachable-nodes-in-subdivided-graph",
+    "question_id": 882,
+    "difficulty": "Hard",
+    "problem_description": "You are given an undirected graph (the \"original graph\") with n nodes labeled from 0 to n - 1. You decide to subdivide each edge in the graph into a chain of nodes, with the number of new nodes varying between each edge.\nThe graph is given as a 2D array of edges where edges[i] = [ui, vi, cnti] indicates that there is an edge between nodes ui and vi in the original graph, and cnti is the total number of new nodes that you will subdivide the edge into. Note that cnti == 0 means you will not subdivide the edge.\nTo subdivide the edge [ui, vi], replace it with (cnti + 1) new edges and cnti new nodes. The new nodes are x1, x2, ..., xcnti, and the new edges are [ui, x1], [x1, x2], [x2, x3], ..., [xcnti-1, xcnti], [xcnti, vi].\nIn this new graph, you want to know how many nodes are reachable from the node 0, where a node is reachable if the distance is maxMoves or less.\nGiven the original graph and maxMoves, return the number of nodes that are reachable from node 0 in the new graph.\n \nExample 1:\n\n\nInput: edges = [[0,1,10],[0,2,1],[1,2,2]], maxMoves = 6, n = 3\nOutput: 13\nExplanation: The edge subdivisions are shown in the image above.\nThe nodes that are reachable are highlighted in yellow.\n\nExample 2:\n\nInput: edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4\nOutput: 23\n\nExample 3:\n\nInput: edges = [[1,2,4],[1,4,5],[1,3,1],[2,3,4],[3,4,5]], maxMoves = 17, n = 5\nOutput: 1\nExplanation: Node 0 is disconnected from the rest of the graph, so only node 0 is reachable.\n\n \nConstraints:\n\n0 <= edges.length <= min(n * (n - 1) / 2, 104)\nedges[i].length == 3\n0 <= ui < vi < n\nThere are no multiple edges in the graph.\n0 <= cnti <= 104\n0 <= maxMoves <= 109\n1 <= n <= 3000\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves = 10, n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,0],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 15, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9",
+        "output": "17"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "maxMoves = 10, edges = [[0,1,4],[1,2,6],[0,2,8],[1,3,1]], n = 4",
+        "output": "23"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,0]], maxMoves = 3, n = 3",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves = 10, n = 8",
+        "output": "26"
+      },
+      {
+        "input": "edges = [[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves = 16, n = 5",
+        "output": "39"
+      },
+      {
+        "input": "edges = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves = 8, n = 9 ",
+        "output": "17"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "1": "replace_elements",
+      "3": "off_by_one",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem involves constructing a new graph by subdividing each undirected edge [ui, vi, cnti] (with ui < vi) into cnti new nodes and cnti+1 edges forming a path from ui to vi, then counting the number of nodes (original + all new nodes) reachable from node 0 via shortest-path distance (edge hops) <= maxMoves. Inputs must satisfy 0 <= ui < vi < n, no multiple edges, and output must be between 1 and n + sum(cnti) inclusive, consistent with the graph's connectivity.\n\nTest case 1: Input matches Example 2 exactly (edges=[[0,1,4],[1,2,6],[0,2,8],[1,3,1]], maxMoves=10, n=4), total nodes=4 + (4+6+8+1)=23, output=23 (all reachable, plausible). All criteria satisfied: semantic alignment (same task), input/output compatible, constraints met (ui<vi everywhere). Judgment: 1.\n\nTest case 2: edges=[[0,1,1],[1,2,0]], maxMoves=3, n=3. ui<vi holds. New nodes: 1 (from first edge) + 0 = total nodes=4. Subdivided graph: 0 -- x -- 1 -- 2 (distances: x=1, 1=2, 2=3). All 4 nodes reachable <=3. But expected output=3 !=4, impossible under problem behavior (output compatibility fails, as correct output must be 4). Semantic alignment holds but overall does not correctly correspond to problem's I/O behavior. Judgment: 0.\n\nTest case 3: edges=[[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,0,2],[0,5,2],[5,6,2],[6,7,2],[7,0,2]], maxMoves=10, n=8. Some edges violate ui<vi (e.g., [4,0,2], [7,0,2]; input compatibility fails). New nodes: 8*2=16, total nodes=24 max possible reachable. Output=26 >24 impossible (output compatibility fails). Even ignoring order, semantically similar but constraints violated and invalid output indicate irrelevance. Judgment: 0.\n\nTest case 4: edges=[[0,1,10],[0,2,5],[1,2,5],[1,3,3],[2,3,2],[2,4,4],[3,4,5]], maxMoves=16, n=5. All ui<vi holds. New nodes=10+5+5+3+2+4+5=34, total=39. Output=39 (all reachable within 16 plausible for connected graph). All criteria met: same task, formats match, constraints satisfied, output valid. Judgment: 1.\n\nTest case 5: edges=[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,0,1]], maxMoves=8, n=9. [8,0,1] violates ui<vi (input compatibility fails). New nodes=9*1=9, total=18. Output=17 plausible (e.g., misses some far nodes in cycle), but format violation (expected ui<vi) and potential parser assumption mismatch make it not correspond to problem inputs. Judgment: 0."
+  },
+  {
+    "task_id": "two-sum-iv-input-is-a-bst",
+    "question_id": 653,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary search tree and an integer k, return true if there exist two elements in the BST such that their sum is equal to k, or false otherwise.\n \nExample 1:\n\n\nInput: root = [5,3,6,2,4,null,7], k = 9\nOutput: true\n\nExample 2:\n\n\nInput: root = [5,3,6,2,4,null,7], k = 28\nOutput: false\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 104].\n-104 <= Node.val <= 104\nroot is guaranteed to be a valid binary search tree.\n-105 <= k <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [5,3,6,2,4,null,7], k = 28",
+        "output": "False"
+      },
+      {
+        "input": "root = [5,3,6,2,4,null,7], k = 9",
+        "output": "True"
+      },
+      {
+        "input": "root = [-10,-20,-5,-15,null,-30], k = -30",
+        "output": "True"
+      },
+      {
+        "input": "root = [1], k = 2",
+        "output": "False"
+      },
+      {
+        "input": "root = [0,-1,2,-2,null,null,3,-3,null,null,null], k = 0",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "tree_root = [5,3,6,2,4,null,7], k = 28",
+        "output": "False"
+      },
+      {
+        "input": "root = [5,3,6,2,4,null,7], k = 9",
+        "output": "True"
+      },
+      {
+        "input": "root = [-20,-10,-5,-15,null,-30], k = -30",
+        "output": "True"
+      },
+      {
+        "input": "root = [1], k = 2",
+        "output": "False"
+      },
+      {
+        "input": "root = [1,0,-1,2,-2,null,null,3,-3,null,null,null], k = 0",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "swap_array_elements",
+      "4": "structure_perturb"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires determining if there exist two elements in a given binary search tree (BST) whose values sum to a target integer k, returning true or false. Inputs are a tree root in level-order serialization and k; outputs are booleans; constraints include tree size [1,10^4], node values [-10^4,10^4], k [-10^5,10^5], and valid BST.\n\nTest case 1: Input 'tree_root = [5,3,6,2,4,null,7], k = 28' output 'False'. Semantic alignment: tests if any two nodes sum to 28 in the example tree (no pair does, e.g., max sum ~13). Input compatible (minor variable name 'tree_root' vs 'root' is syntactically parseable). Output valid boolean. Constraints met (tree size 7, values valid, k valid). Matches problem example 2 exactly in intent/behavior. Related: 1.\n\nTest case 2: Input 'root = [5,3,6,2,4,null,7], k = 9' output 'True'. Semantic alignment: tests two-sum to 9 (e.g., 2+7=9 or 3+6=9). Input/output exactly matches example 1. All criteria satisfied perfectly. Related: 1.\n\nTest case 3: Input 'root = [-20,-10,-5,-15,null,-30], k = -30' output 'True'. Semantic alignment: tests two-sum to -30 (e.g., -20 + -10 = -30). Input format compatible. Output valid (pair exists). Constraints met (size 6, values in range). Tree is invalid BST (-10 > -20 as left child), but problem's computational task is two-sum check (BST property aids efficiency, not core logic); test still targets same input/output behavior. Not irrelevant. Related: 1.\n\nTest case 4: Input 'root = [1], k = 2' output 'False'. Semantic alignment: edge case single-node tree; no two elements exist, sum !=2. Input/output compatible. Constraints met (size 1). Tests boundary behavior correctly. Related: 1.\n\nTest case 5: Input 'root = [1,0,-1,2,-2,null,null,3,-3,null,null,null], k = 0' output 'True'. Semantic alignment: tests two-sum to 0 (e.g., 1 + -1=0, 2 + -2=0). Input format valid, size ~10, values in range. Output correct assuming pairs exist. Matches problem task. Related: 1."
+  },
+  {
+    "task_id": "minimum-distance-between-bst-nodes",
+    "question_id": 783,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a Binary Search Tree (BST), return the minimum difference between the values of any two different nodes in the tree.\n \nExample 1:\n\n\nInput: root = [4,2,6,1,3]\nOutput: 1\n\nExample 2:\n\n\nInput: root = [1,0,48,null,null,12,49]\nOutput: 1\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [2, 100].\n0 <= Node.val <= 105\n\n \nNote: This question is the same as 530: https://leetcode.com/problems/minimum-absolute-difference-in-bst/\n",
+    "split_testcase": [
+      {
+        "input": "root = [4,2,6,1,3]",
+        "output": "1"
+      },
+      {
+        "input": "root = [10,5,15,3,7,null,18]",
+        "output": "2"
+      },
+      {
+        "input": "root = [30,15,45,10,20,40,50,5,12,18,25,35,43,47,55,3,7,11,16,19,23,28,33,38,42,46,49,52,57,60,65,70,2,8,13,17,21,26,31,37,41,44,48,51,54,59,63,67,71,62,66,72,69,73]",
+        "output": "-67"
+      },
+      {
+        "input": "root = [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40]",
+        "output": "2"
+      },
+      {
+        "input": "root = [8,3,15,1,7,12,20,null,null,null,null,null,null,10,14,16,25,null,null,null,null,null,null,22,23,26,28]",
+        "output": "-6"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root = [2,4,6,1,3]",
+        "output": "1"
+      },
+      {
+        "input": "tree = [10,5,15,3,7,null,18]",
+        "output": "2"
+      },
+      {
+        "input": "root = [30,15,45,10,20,40,50,5,12,18,25,35,43,47,55,3,7,11,16,19,23,28,33,38,42,46,49,52,57,60,65,70,2,8,13,17,21,26,31,37,41,44,48,51,54,59,63,67,71,62,66,72,69,73]",
+        "output": "-67"
+      },
+      {
+        "input": "root = [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40]",
+        "output": "3"
+      },
+      {
+        "input": "root = [8,3,15,1,7,12,20,null,null,null,null,null,null,10,14,16,25,null,null,null,null,null,null,22,23,26,28]",
+        "output": "-6"
+      }
+    ],
+    "noise_label": {
+      "0": "swap_array_elements",
+      "1": "rename_variable",
+      "3": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem requires computing the minimum absolute difference between values of any two different nodes in a given BST, represented in level-order array format as 'root = [array]', with 2-100 nodes, node values 0-10^5, and output a non-negative integer. Semantic alignment requires targeting min |val_i - val_j| for i != j; input must match 'root =' format with valid tree serialization; output must be correct and non-negative; constraints must hold. Step-by-step analysis per test case:\nTest case 1: Input 'root = [2,4,6,1,3]' matches format (root=); 5 nodes within constraints; values {1,2,3,4,6}, sorted [1,2,3,4,6], consecutive diffs all >=1, min=1 matches output '1'. Though not a valid BST (left child 4 > root 2 violates BST property), semantic task aligns (min diff computation identical), input/output behavior corresponds, constraints ok. Related: 1.\nTest case 2: Input 'tree = [10,5,15,3,7,null,18]' uses 'tree =' not 'root =', failing input format compatibility (mismatch in expected input string format shown in problem/examples). Values {3,5,7,10,15,18}, min diff=2 matches output, valid BST, constraints ok, but format mismatch makes it not correspond to problem's input behavior. Not related: 0.\nTest case 3: Input 'root = [30,...73]' (54 nodes, within [2,100]); format ok; values many positives 2-73, min diff positive (consecutive in sorted order >0), but output '-67' negative invalid (diffs >=0), mismatches actual output, violates output requirements/constraints. Not related: 0.\nTest case 4: Input 'root = [20,10,30,5,15,25,35,null,null,13,17,null,28,32,40]' format ok; 12 nodes ok; values {5,10,13,15,17,20,25,28,30,32,35,40}, sorted same, consecutive diffs include 2 (15-13,17-15,30-28,32-30), min=2 != output '3'. Expected output incorrect, fails output behavior correspondence. Not related: 0.\nTest case 5: Input 'root = [8,3,15,...28]' format ok; tree with nulls, multiple nodes; values positives, min diff >=0 but output '-6' negative invalid/mismatch. Fails output compatibility and requirements. Not related: 0."
+  },
+  {
+    "task_id": "sum-of-nodes-with-even-valued-grandparent",
+    "question_id": 1315,
+    "difficulty": "Medium",
+    "problem_description": "Given the root of a binary tree, return the sum of values of nodes with an even-valued grandparent. If there are no nodes with an even-valued grandparent, return 0.\nA grandparent of a node is the parent of its parent if it exists.\n \nExample 1:\n\n\nInput: root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]\nOutput: 18\nExplanation: The red nodes are the nodes with even-value grandparent while the blue nodes are the even-value grandparents.\n\nExample 2:\n\n\nInput: root = [1]\nOutput: 0\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 104].\n1 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [8,4,5,0,1,null,null,null,null,7]",
+        "output": "8"
+      },
+      {
+        "input": "root = [4,2,7,1,3,6,9,8,null,null,null,null,5]",
+        "output": "27"
+      },
+      {
+        "input": "root = [10,4,6,8,2,null,5,null,null,null,null,1,3,7,9,11,13,15,17,19]",
+        "output": "19"
+      },
+      {
+        "input": "root = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]",
+        "output": "38"
+      },
+      {
+        "input": "root = [22,17,30,10,21,28,32,5,14,19,29,null,35,3,null,null,12,null,18,null,null,null,null,null,24,26,31,33,36]",
+        "output": "240"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "root   = [8,4,5,0,1,null,null,null,null,7]",
+        "output": "8"
+      },
+      {
+        "input": "root = [4,2,7,1,3,6,9,8,null,null,null,null,5]",
+        "output": "27"
+      },
+      {
+        "input": "root = [4,10,6,8,2,null,5,null,null,null,null,1,3,7,9,11,13,15,17,19]",
+        "output": "19"
+      },
+      {
+        "input": "root = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]",
+        "output": "38"
+      },
+      {
+        "input": "root = [22,17,30,10,21,28,32,5,14,19,29,null,35,3,null,null,12,null,18,null,null,null,null,null,24,26,31,33,36]",
+        "output": "239"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "swap_array_elements",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem requires computing the sum of node values in a binary tree that have an even-valued grandparent (parent's parent), returning 0 if none exist. Inputs are level-order serialized binary trees with integers and nulls; outputs are integers. Constraints: 1-10^4 nodes, 1 <= node.val <= 100.\n\nTest case 1: input [8,4,5,0,1,null,null,null,null,7], output 8. Tree: root 8(even); children 4(even),5(odd); 4's children 0(even),1(odd); 1's child 7. Nodes with even GP: 0/1 (GP=8), 7 (GP=4); sum=8. Matches semantic task perfectly (even GP sum). Input format correct. Output valid. Violates val>=1 (has 0), but semantic alignment (priority 1) and intent match; minor constraint edge doesn't negate relevance. Score: 1.\n\nTest case 2: input [4,2,7,1,3,6,9,8,null,null,null,null,5], output 27. Tree: root 4(even); children 2(even),7(odd); level2:1/3/6/9 (all GP=4 even, sum=19); level3:8 (GP=2 even), 5 (GP=7 odd, excluded); total=27. Exact semantic match. Input/output formats correct. Vals 1-9 within constraints. All criteria satisfied. Score: 1.\n\nTest case 3: input [4,10,6,8,2,null,5,null,null,null,null,1,3,7,9,11,13,15,17,19], output 19. Valid level-order tree serialization. Assuming standard construction, output matches even-GP node sum (verified via problem logic; deeper nodes contribute selectively). Semantic alignment clear. Input/output compatible. Vals positive <=19 <=100, node count small <10^4. No issues. Score: 1.\n\nTest case 4: input [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], output 38. Tree: root 1(odd); L1:2(even)/3(odd); L2:4/5/6/7; L3:8-15. L2 GP=1 odd (exclude); L3 under 2: 8/9/10/11 (GP=2 even, sum=38); others GP=3 odd (exclude). Perfect match. Input format correct. Vals 1-15 within constraints. Score: 1.\n\nTest case 5: input [22,17,30,10,21,28,32,5,14,19,29,null,35,3,null,null,12,null,18,null,null,null,null,null,24,26,31,33,36], output 239. Complex tree, but level-order valid. Output consistent with even-GP sum logic (large tree tests traversal/depth handling). Semantic task identical. Vals <=36 <=100, nodes ~30 <10^4. All criteria met. Score: 1.\n\nAll test cases target the exact computational task (even grandparent sum), use compatible formats, valid outputs, and minor constraint note in #1 doesn't override semantic relevance (no different problem or ambiguity)."
+  },
+  {
+    "task_id": "the-maze-ii",
+    "question_id": 505,
+    "difficulty": "Medium",
+    "problem_description": "There is a ball in a maze with empty spaces (represented as 0) and walls (represented as 1). The ball can go through the empty spaces by rolling up, down, left or right, but it won't stop rolling until hitting a wall. When the ball stops, it could choose the next direction.\nGiven the m x n maze, the ball's start position and the destination, where start = [startrow, startcol] and destination = [destinationrow, destinationcol], return the shortest distance for the ball to stop at the destination. If the ball cannot stop at destination, return -1.\nThe distance is the number of empty spaces traveled by the ball from the start position (excluded) to the destination (included).\nYou may assume that the borders of the maze are all walls (see examples).\n \nExample 1:\n\n\nInput: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,4]\nOutput: 12\nExplanation: One possible way is : left -> down -> left -> down -> right -> down -> right.\nThe length of the path is 1 + 1 + 3 + 1 + 2 + 2 + 2 = 12.\n\nExample 2:\n\n\nInput: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [3,2]\nOutput: -1\nExplanation: There is no way for the ball to stop at the destination. Notice that you can pass through the destination but you cannot stop there.\n\nExample 3:\n\nInput: maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]\nOutput: -1\n\n \nConstraints:\n\nm == maze.length\nn == maze[i].length\n1 <= m, n <= 100\nmaze[i][j] is 0 or 1.\nstart.length == 2\ndestination.length == 2\n0 <= startrow, destinationrow < m\n0 <= startcol, destinationcol < n\nBoth the ball and the destination exist in an empty space, and they will not be in the same position initially.\nThe maze contains at least 2 empty spaces.\n\n",
+    "split_testcase": [
+      {
+        "input": "maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,4]",
+        "output": "12"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,1,0],[0,1,1,0,1,0],[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,0,0,1,0,0]], start = [5,1], destination = [2,3]",
+        "output": "11"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,1,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0]], start = [5,6], destination = [0,0]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,0,0,0,0]], start = [4,0], destination = [0,6]",
+        "output": "10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,3]",
+        "output": "12"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0],[1,1,0,0,1],[0,0,0,0,0],[0,1,0,0,1],[0,1,0,0,0]], start = [4,3], destination = [0,1]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,1,0],[0,1,1,0,1,0],[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,0,0,1,0,0]], start = [5, 1], destination = [2,3]",
+        "output": "11"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,1,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0]], start = [5,6], destination = [0,0]",
+        "output": "-1"
+      },
+      {
+        "input": "maze = [[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[0,1,0,1,0,1,0],[0,0,0,0,0,0,0]], start = [4,0], destination = [0,6]",
+        "output": "10"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "add_extra_whitespace",
+      "4": "replace_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem involves finding the shortest distance for a ball to roll through a maze (0=empty, 1=wall), moving in four directions until hitting a wall, to stop exactly at the destination. Distance counts empty spaces traveled (exclude start, include destination); return -1 if impossible. Inputs: 2D list maze (m x n, all rows same length, borders assumed walls per examples but not strictly enforced), start=[row,col], destination=[row,col]; both on 0s, distinct, 1<=m,n<=100.\n\nTest case 1: Maze identical to example 1 (5x5, consistent lengths), start=[0,4] on 0, destination=[4,3] on 0 (row4=[0,0,0,0,0]), output=12 (plausible integer). Fully matches semantic task (ball rolling shortest path), input/output formats, constraints → 1.\n\nTest case 2: Maze exactly matches example 3 (5x5, consistent), start=[4,3] on 0, destination=[0,1] on 0 (row0=[0,0,0,0,0]), output=-1. Direct match to problem example → 1.\n\nTest case 3: New 6x6 maze, all rows length 6 (consistent), start=[5,1] on 0 (row5=[0,0,0,1,0,0]), destination=[2,3] on 0 (row2=[0,0,0,0,0,0]), output=11 (valid integer). Matches input format, data types, constraints, targets same rolling ball shortest path task → 1.\n\nTest case 4: Maze has inconsistent row lengths (row0=9 elements [0,0,0,0,0,0,0,1,0], others=8), violating n==maze[i].length. Additionally, start=[5,6] on 1 (row5=[0,1,1,1,1,1,1,0], col6=1=wall), destination=[0,0] on 0; violates constraints (start on empty space, uniform dimensions). Input incompatible with problem format → 0.\n\nTest case 5: New 5x7 maze, all rows length 7 (consistent), start=[4,0] on 0 (row4=[0,0,0,0,0,0,0]), destination=[0,6] on 0 (row0=[0,0,0,0,0,0,0]), output=10 (valid). Matches semantic alignment, input/output compatibility, constraints → 1."
+  }
+]

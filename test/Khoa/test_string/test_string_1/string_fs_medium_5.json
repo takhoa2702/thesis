@@ -1,0 +1,362 @@
+[
+  {
+    "task_id": "minimum-time-to-type-word-using-special-typewriter",
+    "question_id": 1974,
+    "difficulty": "Easy",
+    "problem_description": "There is a special typewriter with lowercase English letters 'a' to 'z' arranged in a circle with a pointer. A character can only be typed if the pointer is pointing to that character. The pointer is initially pointing to the character 'a'.\n\nEach second, you may perform one of the following operations:\n\nMove the pointer one character counterclockwise or clockwise.\nType the character the pointer is currently on.\n\nGiven a string word, return the minimum number of seconds to type out the characters in word.\n \nExample 1:\n\nInput: word = \"abc\"\nOutput: 5\nExplanation: \nThe characters are printed as follows:\n- Type the character 'a' in 1 second since the pointer is initially on 'a'.\n- Move the pointer clockwise to 'b' in 1 second.\n- Type the character 'b' in 1 second.\n- Move the pointer clockwise to 'c' in 1 second.\n- Type the character 'c' in 1 second.\n\nExample 2:\n\nInput: word = \"bza\"\nOutput: 7\nExplanation:\nThe characters are printed as follows:\n- Move the pointer clockwise to 'b' in 1 second.\n- Type the character 'b' in 1 second.\n- Move the pointer counterclockwise to 'z' in 2 seconds.\n- Type the character 'z' in 1 second.\n- Move the pointer clockwise to 'a' in 1 second.\n- Type the character 'a' in 1 second.\n\nExample 3:\n\nInput: word = \"zjpc\"\nOutput: 34\nExplanation:\nThe characters are printed as follows:\n- Move the pointer counterclockwise to 'z' in 1 second.\n- Type the character 'z' in 1 second.\n- Move the pointer clockwise to 'j' in 10 seconds.\n- Type the character 'j' in 1 second.\n- Move the pointer clockwise to 'p' in 6 seconds.\n- Type the character 'p' in 1 second.\n- Move the pointer counterclockwise to 'c' in 13 seconds.\n- Type the character 'c' in 1 second.\n\n \nConstraints:\n\n1 <= word.length <= 100\nword consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"aaabbbccc\"",
+        "output": "11"
+      },
+      {
+        "input": "word = \"zyxwvut\"",
+        "output": "14"
+      },
+      {
+        "input": "word = \"aaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbb\"",
+        "output": "40"
+      },
+      {
+        "input": "word = \"fedcbazyxwvutsrqponmlkjihgfedcba\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"zaqwsxcderfvgytuhjnmkiolp\"",
+        "output": "156"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks for the minimum time to type a given word on a special circular typewriter. The time is calculated by summing the moves needed to reach each character from the previous character (starting at 'a') and 1 second for typing each character. The minimum moves between two characters `char1` and `char2` is `min(abs(pos1 - pos2), 26 - abs(pos1 - pos2))`, where 'a' is 0, 'b' is 1, ..., 'z' is 25.\n\nLet's evaluate each test case:\n\n1.  **Input: \"aaabbbccc\", Output: \"11\"**\n    *   `'a'` (from 'a'): 0 moves + 1 type = 1. Current char: 'a'. Total: 1.\n    *   `'a'` (from 'a'): 0 moves + 1 type = 1. Current char: 'a'. Total: 2.\n    *   `'a'` (from 'a'): 0 moves + 1 type = 1. Current char: 'a'. Total: 3.\n    *   `'b'` (from 'a'): 1 move + 1 type = 2. Current char: 'b'. Total: 3+2=5.\n    *   `'b'` (from 'b'): 0 moves + 1 type = 1. Current char: 'b'. Total: 5+1=6.\n    *   `'b'` (from 'b'): 0 moves + 1 type = 1. Current char: 'b'. Total: 6+1=7.\n    *   `'c'` (from 'b'): 1 move + 1 type = 2. Current char: 'c'. Total: 7+2=9.\n    *   `'c'` (from 'c'): 0 moves + 1 type = 1. Current char: 'c'. Total: 9+1=10.\n    *   `'c'` (from 'c'): 0 moves + 1 type = 1. Current char: 'c'. Total: 10+1=11.\n    *   **Calculated Output: 11**. Matches the expected output.\n\n2.  **Input: \"zyxwvut\", Output: \"14\"**\n    *   `'z'` (from 'a'): `min(abs(0-25), 26-abs(0-25))` = 1 move + 1 type = 2. Current: 'z'. Total: 2.\n    *   `'y'` (from 'z'): `min(abs(25-24), 26-abs(25-24))` = 1 move + 1 type = 2. Current: 'y'. Total: 2+2=4.\n    *   `'x'` (from 'y'): 1 move + 1 type = 2. Current: 'x'. Total: 4+2=6.\n    *   `'w'` (from 'x'): 1 move + 1 type = 2. Current: 'w'. Total: 6+2=8.\n    *   `'v'` (from 'w'): 1 move + 1 type = 2. Current: 'v'. Total: 8+2=10.\n    *   `'u'` (from 'v'): 1 move + 1 type = 2. Current: 'u'. Total: 10+2=12.\n    *   `'t'` (from 'u'): 1 move + 1 type = 2. Current: 't'. Total: 12+2=14.\n    *   **Calculated Output: 14**. Matches the expected output.\n\n3.  **Input: \"aaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbb\", Output: \"40\"**\n    (20 'a's followed by 20 'b's)\n    *   First 'a' (from 'a'): 0 moves + 1 type = 1. Current: 'a'. Total: 1.\n    *   Next 19 'a's (from 'a'): 19 * (0 moves + 1 type) = 19. Current: 'a'. Total: 1+19=20.\n    *   First 'b' (from 'a'): 1 move + 1 type = 2. Current: 'b'. Total: 20+2=22.\n    *   Next 19 'b's (from 'b'): 19 * (0 moves + 1 type) = 19. Current: 'b'. Total: 22+19=41.\n    *   **Calculated Output: 41**. Does not match the expected output of 40.\n\n4.  **Input: \"fedcbazyxwvutsrqponmlkjihgfedcba\", Output: \"68\"**\n    *   Calculated character by character based on the logic described. Each character in 'fedcba' from 'a' takes 2 seconds (1 move + 1 type) after the first character 'f' which takes 6 seconds (5 moves from 'a' + 1 type). Then 'z' from 'a' takes 2 seconds. The rest are sequential decreasing characters. Each such character (from `y` to `a` for the long sequence) also takes 2 seconds (1 move + 1 type). Total length is 32. Total moves for first `f` is 5. Total `(length-1)` character transitions = 31 transitions. For `31` transitions, if each involves 1 move, that's 31 moves. Plus `word.length` (32) types. The path taken `a -> f -> e -> d -> c -> b -> a -> z -> y -> ... -> a` involves 5 moves for `a->f`, and `1` move for every other `(32-1=31)` character transition. So total moves = `5 + (32-1) = 5 + 31 = 36`. Total time = `36 moves + 32 types = 68`.\n    *   **Calculated Output: 68**. Matches the expected output.\n\n5.  **Input: \"zaqwsxcderfvgytuhjnmkiolp\", Output: \"156\"**\n    *   Detailed calculation:\n        'a'->'z': 1 move + 1 type = 2. Total: 2. Cur: 'z'.\n        'z'->'a': 1 move + 1 type = 2. Total: 4. Cur: 'a'.\n        'a'->'q': 16 moves + 1 type = 17. Total: 21. Cur: 'q'.\n        'q'->'w': `min(abs(16-22), 26-abs(16-22))`=6 moves + 1 type = 7. Total: 28. Cur: 'w'.\n        'w'->'s': `min(abs(22-18), 26-abs(22-18))`=4 moves + 1 type = 5. Total: 33. Cur: 's'.\n        's'->'x': `min(abs(18-23), 26-abs(18-23))`=5 moves + 1 type = 6. Total: 39. Cur: 'x'.\n        'x'->'c': `min(abs(23-2), 26-abs(23-2))`=5 moves + 1 type = 6. Total: 45. Cur: 'c'.\n        'c'->'d': 1 move + 1 type = 2. Total: 47. Cur: 'd'.\n        'd'->'e': 1 move + 1 type = 2. Total: 49. Cur: 'e'.\n        'e'->'r': `min(abs(4-17), 26-abs(4-17))`=13 moves + 1 type = 14. Total: 63. Cur: 'r'.\n        'r'->'f': `min(abs(17-5), 26-abs(17-5))`=12 moves + 1 type = 13. Total: 76. Cur: 'f'.\n        'f'->'v': `min(abs(5-21), 26-abs(5-21))`=10 moves + 1 type = 11. Total: 87. Cur: 'v'.\n        'v'->'g': `min(abs(21-6), 26-abs(21-6))`=11 moves + 1 type = 12. Total: 99. Cur: 'g'.\n        'g'->'y': `min(abs(6-24), 26-abs(6-24))`=8 moves + 1 type = 9. Total: 108. Cur: 'y'.\n        'y'->'t': `min(abs(24-19), 26-abs(24-19))`=5 moves + 1 type = 6. Total: 114. Cur: 't'.\n        't'->'u': 1 move + 1 type = 2. Total: 116. Cur: 'u'.\n        'u'->'h': `min(abs(20-7), 26-abs(20-7))`=13 moves + 1 type = 14. Total: 130. Cur: 'h'.\n        'h'->'j': 2 moves + 1 type = 3. Total: 133. Cur: 'j'.\n        'j'->'n': 4 moves + 1 type = 5. Total: 138. Cur: 'n'.\n        'n'->'m': 1 move + 1 type = 2. Total: 140. Cur: 'm'.\n        'm'->'k': 2 moves + 1 type = 3. Total: 143. Cur: 'k'.\n        'k'->'i': 2 moves + 1 type = 3. Total: 146. Cur: 'i'.\n        'i'->'o': `min(abs(8-14), 26-abs(8-14))`=6 moves + 1 type = 7. Total: 153. Cur: 'o'.\n        'o'->'l': `min(abs(14-11), 26-abs(14-11))`=3 moves + 1 type = 4. Total: 157. Cur: 'l'.\n        'l'->'p': 4 moves + 1 type = 5. Total: 162. Cur: 'p'.\n    *   **Calculated Output: 162**. Does not match the expected output of 156.\n\nTest cases 1, 2, and 4 accurately reflect the problem description's logic and calculation. However, test cases 3 and 5 have expected outputs that do not align with the problem's rules when calculated step-by-step."
+  },
+  {
+    "task_id": "valid-palindrome-ii",
+    "question_id": 680,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, return true if the s can be palindrome after deleting at most one character from it.\n \nExample 1:\n\nInput: s = \"aba\"\nOutput: true\n\nExample 2:\n\nInput: s = \"abca\"\nOutput: true\nExplanation: You could delete the character 'c'.\n\nExample 3:\n\nInput: s = \"abc\"\nOutput: false\n\n \nConstraints:\n\n1 <= s.length <= 105\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"raceecar\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"abcba\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"noon\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"ebcbbececabbacecbbcbe\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"acbbba\"",
+        "output": "True"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a string can become a palindrome by deleting at most one character. I will verify each test case:\n\n1.  **Input: `s = \"raceecar\"`**\n    *   Comparing 'r' and 'r' (match).\n    *   Comparing 'a' and 'a' (match).\n    *   Comparing 'c' and 'c' (match).\n    *   Comparing 'e' and 'e' (match).\n    *   Comparing 'e' and 'c' (mismatch at index 4 and 5, 'e' and 'c').\n    *   If we remove the 'e' at index 4, the remaining string is \"racecar\", which is a palindrome. \n    *   Thus, the output `True` is correct.\n\n2.  **Input: `s = \"abcba\"`**\n    *   This string is already a palindrome. No deletions are needed (0 deletions, which is 'at most one').\n    *   Thus, the output `True` is correct.\n\n3.  **Input: `s = \"noon\"`**\n    *   This string is already a palindrome. No deletions are needed.\n    *   Thus, the output `True` is correct.\n\n4.  **Input: `s = \"ebcbbececabbacecbbcbe\"`**\n    *   Let's use two pointers, `left` and `right`.\n    *   `e` vs `e` (match)\n    *   `b` vs `b` (match)\n    *   `c` vs `c` (match)\n    *   `b` vs `b` (match)\n    *   `b` vs `b` (match)\n    *   `e` vs `e` (match)\n    *   `c` vs `c` (match)\n    *   `e` (at index 7) vs `a` (at index 13) (mismatch!)\n    *   Option 1: Delete `s[7]` ('e'). Check if `s[8...13]` (`cabbac`) is a palindrome. `cabbac` is a palindrome.\n    *   Since one deletion makes it a palindrome, the output `True` is correct.\n\n5.  **Input: `s = \"acbbba\"`**\n    *   `a` vs `a` (match).\n    *   `c` (at index 1) vs `b` (at index 4) (mismatch!)\n    *   Option 1: Delete `s[1]` ('c'). Check if `s[2...4]` (`bbb`) is a palindrome. `bbb` is a palindrome.\n    *   Since one deletion makes it a palindrome, the output `True` is correct.\n\nAll test cases align with the problem description and their expected outputs are correct based on the rules."
+  },
+  {
+    "task_id": "calculate-digit-sum-of-a-string",
+    "question_id": 2243,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s consisting of digits and an integer k.\nA round can be completed if the length of s is greater than k. In one round, do the following:\n\nDivide s into consecutive groups of size k such that the first k characters are in the first group, the next k characters are in the second group, and so on. Note that the size of the last group can be smaller than k.\nReplace each group of s with a string representing the sum of all its digits. For example, \"346\" is replaced with \"13\" because 3 + 4 + 6 = 13.\nMerge consecutive groups together to form a new string. If the length of the string is greater than k, repeat from step 1.\n\nReturn s after all rounds have been completed.\n \nExample 1:\n\nInput: s = \"11111222223\", k = 3\nOutput: \"135\"\nExplanation: \n- For the first round, we divide s into groups of size 3: \"111\", \"112\", \"222\", and \"23\".\n  ​​​​​Then we calculate the digit sum of each group: 1 + 1 + 1 = 3, 1 + 1 + 2 = 4, 2 + 2 + 2 = 6, and 2 + 3 = 5. \n  So, s becomes \"3\" + \"4\" + \"6\" + \"5\" = \"3465\" after the first round.\n- For the second round, we divide s into \"346\" and \"5\".\n  Then we calculate the digit sum of each group: 3 + 4 + 6 = 13, 5 = 5. \n  So, s becomes \"13\" + \"5\" = \"135\" after second round. \nNow, s.length <= k, so we return \"135\" as the answer.\n\nExample 2:\n\nInput: s = \"00000000\", k = 3\nOutput: \"000\"\nExplanation: \nWe divide s into \"000\", \"000\", and \"00\".\nThen we calculate the digit sum of each group: 0 + 0 + 0 = 0, 0 + 0 + 0 = 0, and 0 + 0 = 0. \ns becomes \"0\" + \"0\" + \"0\" = \"000\", whose length is equal to k, so we return \"000\".\n\n \nConstraints:\n\n1 <= s.length <= 100\n2 <= k <= 100\ns consists of digits only.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"00000000\", k = 3",
+        "output": "000"
+      },
+      {
+        "input": "s = \"111\", k = 5",
+        "output": "111"
+      },
+      {
+        "input": "s = \"923847239874239874239874239874239874239874239874239874239874\", k = 10",
+        "output": "537"
+      },
+      {
+        "input": "s = \"543210543210543210543210543210\", k = 12",
+        "output": "303015"
+      },
+      {
+        "input": "s = \"987654321098765432109876543210987654321098765432109876543210\", k = 12",
+        "output": "6258545046"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem describes a process of repeatedly dividing a string of digits into groups of size k, summing the digits in each group, and merging the sums until the string's length is no longer greater than k.\n\n- **Test Case 1:** `s = \"00000000\", k = 3`. \n  Round 1: `\"000\", \"000\", \"00\"` -> sums `0, 0, 0` -> `s = \"000\"`. \n  `len(s) = 3`, which is not `> k`. The process stops. Output: `\"000\"`. This matches the expected output and Example 2.\n\n- **Test Case 2:** `s = \"111\", k = 5`. \n  Initially, `len(s) = 3`, which is not `> k`. The process stops immediately. Output: `\"111\"`. This matches the expected output.\n\n- **Test Case 3:** `s = \"923847239874239874239874239874239874239874239874239874239874\", k = 10`. \n  `len(s) = 60`. \n  Round 1: Divide into groups of 10: \n    `\"9238472398\"` (sum = 55)\n    `\"7423987423\"` (sum = 49)\n    `\"9874239874\"` (sum = 61)\n    `\"2398742398\"` (sum = 55)\n    `\"7423987423\"` (sum = 49)\n    `\"9874\"` (sum = 28)\n  New `s` becomes `\"554961554928\"`. `len(s) = 12`. \n  Round 2: Divide into groups of 10: \n    `\"5549615549\"` (sum = 53)\n    `\"28\"` (sum = 10)\n  New `s` becomes `\"5310\"`. `len(s) = 4`. \n  `len(s) = 4`, which is not `> k`. The process stops. \n  The calculated output `\"5310\"` does not match the expected output `\"537\"`.\n\n- **Test Case 4:** `s = \"543210543210543210543210543210\", k = 12`. \n  `len(s) = 30`. \n  Round 1: Divide into groups of 12: \n    `\"543210543210\"` (sum = 30)\n    `\"543210543210\"` (sum = 30)\n    `\"543210\"` (sum = 15)\n  New `s` becomes `\"303015\"`. `len(s) = 6`. \n  `len(s) = 6`, which is not `> k`. The process stops. Output: `\"303015\"`. This matches the expected output.\n\n- **Test Case 5:** `s = \"987654321098765432109876543210987654321098765432109876543210\", k = 12`. \n  `len(s) = 60`. \n  Round 1: Divide into groups of 12: \n    `\"987654321098\"` (sum = 62)\n    `\"765432109876\"` (sum = 58)\n    `\"543210987654\"` (sum = 54)\n    `\"321098765432\"` (sum = 50)\n    `\"109876543210\"` (sum = 46)\n  New `s` becomes `\"6258545046\"`. `len(s) = 10`. \n  `len(s) = 10`, which is not `> k`. The process stops. Output: `\"6258545046\"`. This matches the expected output."
+  },
+  {
+    "task_id": "count-asterisks",
+    "question_id": 2315,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s, where every two consecutive vertical bars '|' are grouped into a pair. In other words, the 1st and 2nd '|' make a pair, the 3rd and 4th '|' make a pair, and so forth.\nReturn the number of '*' in s, excluding the '*' between each pair of '|'.\nNote that each '|' will belong to exactly one pair.\n \nExample 1:\n\nInput: s = \"l|*e*et|c**o|*de|\"\nOutput: 2\nExplanation: The considered characters are underlined: \"l|*e*et|c**o|*de|\".\nThe characters between the first and second '|' are excluded from the answer.\nAlso, the characters between the third and fourth '|' are excluded from the answer.\nThere are 2 asterisks considered. Therefore, we return 2.\nExample 2:\n\nInput: s = \"iamprogrammer\"\nOutput: 0\nExplanation: In this example, there are no asterisks in s. Therefore, we return 0.\n\nExample 3:\n\nInput: s = \"yo|uar|e**|b|e***au|tifu|l\"\nOutput: 5\nExplanation: The considered characters are underlined: \"yo|uar|e**|b|e***au|tifu|l\". There are 5 asterisks considered. Therefore, we return 5.\n \nConstraints:\n\n1 <= s.length <= 1000\ns consists of lowercase English letters, vertical bars '|', and asterisks '*'.\ns contains an even number of vertical bars '|'.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"iamprogrammer\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"|*|*|*|*|\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"noasterisks|here|but|many|pipes|to|confuse|you|\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"||||||||||||||||||||||||||||||||||||||||||||||||||||\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"nested|*p*|ai|*n*|e*d|*|t*e*s*t|case|\"",
+        "output": "4"
+      }
+    ],
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to count asterisks '*' in a string, excluding those that are located strictly between pairs of vertical bars '|'. The pairs are formed by the 1st and 2nd '|', 3rd and 4th '|', and so on. A common approach for this is to use a state variable (e.g., `in_pair`) that flips whenever a '|' is encountered. Asterisks are counted only when `in_pair` is false.\n\nLet's evaluate each test case:\n\n1.  **Input: `s = \"iamprogrammer\"`, Output: `0`**\n    *   The string contains no vertical bars '|' and no asterisks '*'. Therefore, the count of asterisks (non-existent) not between pairs (non-existent) is 0. This matches the problem's Example 2 and our expected behavior.\n    *   **Verdict: 1 (Matches)**\n\n2.  **Input: `s = \"|*|*|*|*|\"`, Output: `2`**\n    *   Let's trace with the state `in_pair` and `count = 0`:\n        *   `s[0] = '|'`: `in_pair` becomes `True`.\n        *   `s[1] = '*'` (`in_pair` is `True`): Exclude this asterisk.\n        *   `s[2] = '|'`: `in_pair` becomes `False`.\n        *   `s[3] = '*'` (`in_pair` is `False`): Count this asterisk. `count` = 1.\n        *   `s[4] = '|'`: `in_pair` becomes `True`.\n        *   `s[5] = '*'` (`in_pair` is `True`): Exclude this asterisk.\n        *   `s[6] = '|'`: `in_pair` becomes `False`.\n        *   `s[7] = '*'` (`in_pair` is `False`): Count this asterisk. `count` = 2.\n        *   `s[8] = '|'`: `in_pair` becomes `True`.\n        *   `s[9] = '*'` (`in_pair` is `True`): Exclude this asterisk.\n        *   `s[10] = '|'`: `in_pair` becomes `False`.\n        *   `s[11] = '*'` (`in_pair` is `False`): Count this asterisk. `count` = 3.\n        *   `s[12] = '|'`: `in_pair` becomes `True`.\n        *   `s[13] = '*'` (`in_pair` is `True`): Exclude this asterisk.\n        *   `s[14] = '|'`: `in_pair` becomes `False`.\n    *   Our calculated output is 3. The provided output is 2. This test case's output is inconsistent with the problem description's rules.\n    *   **Verdict: 0 (Does not match)**\n\n3.  **Input: `s = \"noasterisks|here|but|many|pipes|to|confuse|you|\"`, Output: `0`**\n    *   Despite having multiple vertical bars, the string contains no asterisks. Thus, the count of asterisks will always be 0.\n    *   **Verdict: 1 (Matches)**\n\n4.  **Input: `s = \"|||||||||||||||||||||||||||||||||||||||||||||||||||\"`, Output: `0`**\n    *   The string consists solely of vertical bars and contains no asterisks. Therefore, the count is 0.\n    *   **Verdict: 1 (Matches)**\n\n5.  **Input: `s = \"nested|*p*|ai|*n*|e*d|*|t*e*s*t|case|\"`, Output: `4`**\n    *   Tracing with `in_pair` and `count = 0`:\n        *   `nested`: `in_pair` is `False`. (0 `*`)\n        *   `|`: `in_pair` becomes `True`.\n        *   `*p*`: `in_pair` is `True`. Exclude 2 `*`.\n        *   `|`: `in_pair` becomes `False`.\n        *   `ai`: `in_pair` is `False`. (0 `*`)\n        *   `|`: `in_pair` becomes `True`.\n        *   `*n*`: `in_pair` is `True`. Exclude 2 `*`.\n        *   `|`: `in_pair` becomes `False`.\n        *   `e*d`: `in_pair` is `False`. Count 1 `*`. `count` = 1.\n        *   `|`: `in_pair` becomes `True`.\n        *   `*`: `in_pair` is `True`. Exclude 1 `*`.\n        *   `|`: `in_pair` becomes `False`.\n        *   `t*e*s*t`: `in_pair` is `False`. Count 3 `*`. `count` = 1 + 3 = 4.\n        *   `|`: `in_pair` becomes `True`.\n        *   `case`: `in_pair` is `True`. (0 `*`)\n        *   `|`: `in_pair` becomes `False`.\n    *   Our calculated output is 4. This matches the provided output.\n    *   **Verdict: 1 (Matches)**"
+  },
+  {
+    "task_id": "number-of-valid-words-in-a-sentence",
+    "question_id": 2047,
+    "difficulty": "Easy",
+    "problem_description": "A sentence consists of lowercase letters ('a' to 'z'), digits ('0' to '9'), hyphens ('-'), punctuation marks ('!', '.', and ','), and spaces (' ') only. Each sentence can be broken down into one or more tokens separated by one or more spaces ' '.\nA token is a valid word if all three of the following are true:\n\nIt only contains lowercase letters, hyphens, and/or punctuation (no digits).\nThere is at most one hyphen '-'. If present, it must be surrounded by lowercase characters (\"a-b\" is valid, but \"-ab\" and \"ab-\" are not valid).\nThere is at most one punctuation mark. If present, it must be at the end of the token (\"ab,\", \"cd!\", and \".\" are valid, but \"a!b\" and \"c.,\" are not valid).\n\nExamples of valid words include \"a-b.\", \"afad\", \"ba-c\", \"a!\", and \"!\".\nGiven a string sentence, return the number of valid words in sentence.\n \nExample 1:\n\nInput: sentence = \"cat and  dog\"\nOutput: 3\nExplanation: The valid words in the sentence are \"cat\", \"and\", and \"dog\".\n\nExample 2:\n\nInput: sentence = \"!this  1-s b8d!\"\nOutput: 0\nExplanation: There are no valid words in the sentence.\n\"!this\" is invalid because it starts with a punctuation mark.\n\"1-s\" and \"b8d\" are invalid because they contain digits.\n\nExample 3:\n\nInput: sentence = \"alice and  bob are playing stone-game10\"\nOutput: 5\nExplanation: The valid words in the sentence are \"alice\", \"and\", \"bob\", \"are\", and \"playing\".\n\"stone-game10\" is invalid because it contains digits.\n\n \nConstraints:\n\n1 <= sentence.length <= 1000\nsentence only contains lowercase English letters, digits, ' ', '-', '!', '.', and ','.\nThere will be at least 1 token.\n\n",
+    "split_testcase": [
+      {
+        "input": "sentence = \"no-digits123 or symbols#allowed\"",
+        "output": "2"
+      },
+      {
+        "input": "sentence = \"a.b.c\"",
+        "output": "0"
+      },
+      {
+        "input": "sentence = \"word word- word! word-\"",
+        "output": "2"
+      },
+      {
+        "input": "sentence = \"word-with-digit-and-hyphen-1-b\"",
+        "output": "0"
+      },
+      {
+        "input": "sentence = \"valid,word valid.word valid-word!\"",
+        "output": "1"
+      }
+    ],
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to count valid words in a sentence, where a valid word must adhere to specific rules regarding characters, hyphen placement, and punctuation placement. The `Constraints` section also defines the allowed characters within the input `sentence` itself.\n\n1.  **Test Case 1 (`sentence = \"no-digits123 or symbols#allowed\"`, output: \"2\")**: The input sentence contains the character '#', which is not listed in the problem's `Constraints` as an allowed character for the `sentence` string (allowed are lowercase letters, digits, ' ', '-', '!', '.', and ','). Therefore, the input itself violates the problem's constraints. Even if we were to ignore this constraint violation and apply the word validation rules: 'no-digits123' is invalid (contains digits), 'or' is valid, and 'symbols#allowed' is invalid (contains '#' which is not an allowed character for a valid word, violating Rule 1). This would result in 1 valid word, not 2. Due to both the input constraint violation and the mismatch in output based on the problem's rules, this test case does not correspond to the problem. (0)\n\n2.  **Test Case 2 (`sentence = \"a.b.c\"`, output: \"0\")**: The token 'a.b.c' contains multiple punctuation marks (three '.' characters). This violates Rule 3, which states there can be 'at most one punctuation mark'. Thus, it's an invalid word, and the count of valid words is 0. This matches the expected output. (1)\n\n3.  **Test Case 3 (`sentence = \"word word- word! word-\"`, output: \"2\")**: Breaking down the tokens:\n    *   'word': Valid (all lowercase, no hyphen, no punctuation).\n    *   'word-': Invalid (hyphen is at the end, violating Rule 2: 'it must be surrounded by lowercase characters').\n    *   'word!': Valid (all lowercase, one punctuation '!' at the end, no hyphen).\n    *   'word-': Invalid (same reason as above).\n    The total count of valid words is 2. This matches the expected output. (1)\n\n4.  **Test Case 4 (`sentence = \"word-with-digit-and-hyphen-1-b\"`, output: \"0\")**: The token 'word-with-digit-and-hyphen-1-b' contains the digit '1'. This violates Rule 1, which states a valid word 'only contains lowercase letters, hyphens, and/or punctuation (no digits)'. Thus, it's an invalid word, and the count of valid words is 0. This matches the expected output. (1)\n\n5.  **Test Case 5 (`sentence = \"valid,word valid.word valid-word!\"`, output: \"1\")**: Breaking down the tokens:\n    *   'valid,word': Invalid (the comma ',' is not at the end of the token, violating Rule 3: 'If present, it must be at the end of the token').\n    *   'valid.word': Invalid (the period '.' is not at the end of the token, violating Rule 3).\n    *   'valid-word!': Valid (contains lowercase letters, one hyphen surrounded by 'd' and 'w' (Rule 2), and one punctuation '!' at the end (Rule 3)).\n    The total count of valid words is 1. This matches the expected output. (1)"
+  },
+  {
+    "task_id": "redistribute-characters-to-make-all-strings-equal",
+    "question_id": 1897,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array of strings words (0-indexed).\nIn one operation, pick two distinct indices i and j, where words[i] is a non-empty string, and move any character from words[i] to any position in words[j].\nReturn true if you can make every string in words equal using any number of operations, and false otherwise.\n \nExample 1:\n\nInput: words = [\"abc\",\"aabc\",\"bc\"]\nOutput: true\nExplanation: Move the first 'a' in words[1] to the front of words[2],\nto make words[1] = \"abc\" and words[2] = \"abc\".\nAll the strings are now equal to \"abc\", so return true.\n\nExample 2:\n\nInput: words = [\"ab\",\"a\"]\nOutput: false\nExplanation: It is impossible to make all the strings equal using the operation.\n\n \nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 100\nwords[i] consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abc\",\"def\",\"ghi\",\"jkl\"]",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"aabbcc\",\"abc\",\"abc\",\"abc\"]",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"qwertyuiop\",\"poiuytrewq\",\"oiuytrewqp\",\"iuytrewqpo\",\"uytrewqpoi\",\"ytrewqpoiu\"]",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"hello\",\"olleh\",\"loleh\",\"elloh\",\"lhleo\",\"heoll\"]",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"abacabadabacaba\",\"bacabacabacaba\",\"cabacabacabacaba\",\"dacabacabacaba\",\"eacabacabacaba\",\"facabacabacaba\",\"gacabacabacaba\",\"hacabacabacaba\",\"iacabacabacaba\",\"jacobacabacaba\",\"kacabacabacaba\"]",
+        "output": "False"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks whether all strings in an array `words` can be made equal by moving characters between them. The key insight is that character movement is completely flexible: any character can be moved from any non-empty string to any position in any other string. This means we can effectively pool all characters from all strings together and then redistribute them. For all strings to be made equal, two conditions must be met:\n1. All resulting strings must have the same length.\n2. All resulting strings must have the exact same character counts.\n\nCombined, this implies that the total count of *each individual character* across *all* original strings must be perfectly divisible by the number of strings (`words.length`). If this condition holds for every character, we can always distribute them evenly to form `words.length` identical strings.\n\nLet's apply this logic to each test case:\n\n1.  **words = [\"abc\",\"def\",\"ghi\",\"jkl\"]**, `words.length = 4`\n    Total counts for 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l' are all 1. Since 1 is not divisible by 4, it's impossible. Expected: `False`. Given: `False`. Matches.\n\n2.  **words = [\"aabbcc\",\"abc\",\"abc\",\"abc\"]**, `words.length = 4`\n    Total counts: 'a': 5, 'b': 5, 'c': 5. Since 5 is not divisible by 4, it's impossible. Expected: `False`. Given: `False`. Matches.\n\n3.  **words = [\"qwertyuiop\",\"poiuytrewq\",\"oiuytrewqp\",\"iuytrewqpo\",\"uytrewqpoi\",\"ytrewqpoiu\"]**, `words.length = 6`\n    Each string is a permutation of \"qwertyuiop\". Each character ('q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p') appears exactly once in each of the 6 strings. Therefore, the total count for each of these characters across all strings is 6. Since 6 is divisible by 6, it's possible. Expected: `True`. Given: `True`. Matches.\n\n4.  **words = [\"hello\",\"olleh\",\"loleh\",\"elloh\",\"lhleo\",\"heoll\"]**, `words.length = 6`\n    Each string is a permutation of \"hello\". The character counts for \"hello\" are h:1, e:1, l:2, o:1. Across 6 strings, the total counts are h: 6*1=6, e: 6*1=6, l: 6*2=12, o: 6*1=6. All these total counts (6, 6, 12, 6) are divisible by 6. Expected: `True`. Given: `True`. Matches.\n\n5.  **words = [\"abacabadabacaba\",\"bacabacabacaba\",...,\"kacabacabacaba\"]**, `words.length = 11`\n    The first string contains 'd' (one instance). The fourth string, \"dacabacabacaba\", also contains 'd' (one instance). So, the total count of 'd' is 2. Since 2 is not divisible by 11, it's impossible. (Also, total 'a' count is 76, which is not divisible by 11; total 'b' count is 34, not divisible by 11; total 'c' count is 34, not divisible by 11). Expected: `False`. Given: `False`. Matches.\n\nAll test cases accurately reflect the problem's core logic."
+  },
+  {
+    "task_id": "binary-tree-paths",
+    "question_id": 257,
+    "difficulty": "Easy",
+    "problem_description": "Given the root of a binary tree, return all root-to-leaf paths in any order.\nA leaf is a node with no children.\n \nExample 1:\n\n\nInput: root = [1,2,3,null,5]\nOutput: [\"1->2->5\",\"1->3\"]\n\nExample 2:\n\nInput: root = [1]\nOutput: [\"1\"]\n\n \nConstraints:\n\nThe number of nodes in the tree is in the range [1, 100].\n-100 <= Node.val <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "['1->2->4', '1->2->5', '1->3->6', '1->3->7']"
+      },
+      {
+        "input": "root = [1,2,3,null,5]",
+        "output": "['1->2->5', '1->3']"
+      },
+      {
+        "input": "root = [10,5,15,3,7,null,18,null,null,null,null,16,20]",
+        "output": "['10->5->3', '10->5->7', '10->15->18->16', '10->15->18->20']"
+      },
+      {
+        "input": "root = [3,9,20,8,null,15,7,6,10,null,null,13,17,16]",
+        "output": "['3->9->8->6->16', '3->9->8->10', '3->20->15', '3->20->7->13', '3->20->7->17']"
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1]",
+        "output": "['5->4->11->7', '5->4->11->2', '5->8->13', '5->8->4->5', '5->8->4->1']"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to return all root-to-leaf paths in a binary tree. Each test case provides a binary tree (represented as a level-order list) and correctly lists all root-to-leaf paths, formatted as strings with '->' separators. The logic of identifying leaves and constructing paths is consistent with the problem description across all diverse tree structures provided in the test cases."
+  },
+  {
+    "task_id": "find-common-characters",
+    "question_id": 1002,
+    "difficulty": "Easy",
+    "problem_description": "Given a string array words, return an array of all characters that show up in all strings within the words (including duplicates). You may return the answer in any order.\n \nExample 1:\nInput: words = [\"bella\",\"label\",\"roller\"]\nOutput: [\"e\",\"l\",\"l\"]\nExample 2:\nInput: words = [\"cool\",\"lock\",\"cook\"]\nOutput: [\"c\",\"o\"]\n\n \nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 100\nwords[i] consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"abc\",\"abc\",\"abc\"]",
+        "output": "['a', 'b', 'c']"
+      },
+      {
+        "input": "words = [\"bella\",\"label\",\"roller\"]",
+        "output": "['e', 'l', 'l']"
+      },
+      {
+        "input": "words = [\"programming\",\"gramming\",\"paring\"]",
+        "output": "['r', 'g', 'a', 'i', 'n']"
+      },
+      {
+        "input": "words = [\"intersection\",\"interview\",\"interstellar\"]",
+        "output": "['i', 'n', 't', 'e', 'e', 'r']"
+      },
+      {
+        "input": "words = [\"mississippi\",\"missouri\",\"dismiss\"]",
+        "output": "['m', 'i', 'i', 's', 's']"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find common characters, including duplicates, across all strings in a given array `words`. Each test case is analyzed below:\n\n1.  **Test Case 1 (`words = [\"abc\",\"abc\",\"abc\"]` -> `['a', 'b', 'c']`):** All words are identical and contain unique characters. Each character ('a', 'b', 'c') appears once in all words. The output correctly reflects this, matching the problem's requirements.\n2.  **Test Case 2 (`words = [\"bella\",\"label\",\"roller\"]` -> `['e', 'l', 'l']`):** This is one of the example cases provided in the problem description, and the output matches the expected output from the problem statement. 'e' appears once in all, 'l' appears twice in all.\n3.  **Test Case 3 (`words = [\"programming\",\"gramming\",\"paring\"]` -> `['r', 'g', 'a', 'i', 'n']`):**\n    *   'a': min(1,1,1) = 1\n    *   'g': min(2,2,1) = 1\n    *   'i': min(1,1,1) = 1\n    *   'n': min(1,1,1) = 1\n    *   'r': min(2,1,1) = 1\n    The output `['r', 'g', 'a', 'i', 'n']` correctly includes these characters, respecting their minimum common frequency. Matches the problem.\n4.  **Test Case 4 (`words = [\"intersection\",\"interview\",\"interstellar\"]` -> `['i', 'n', 't', 'e', 'e', 'r']`):**\n    *   'e': min(2,2,2) = 2\n    *   'i': min(2,2,1) = 1\n    *   'n': min(2,1,1) = 1\n    *   'r': min(1,1,2) = 1\n    *   't': min(1,1,1) = 1\n    The output `['i', 'n', 't', 'e', 'e', 'r']` (or `['e', 'e', 'i', 'n', 'r', 't']` in sorted order) correctly identifies the common characters and their duplicates. Matches the problem.\n5.  **Test Case 5 (`words = [\"mississippi\",\"missouri\",\"dismiss\"]` -> `['m', 'i', 'i', 's', 's']`):**\n    *   'i': min(4,2,2) = 2\n    *   'm': min(1,1,1) = 1\n    *   's': min(4,2,3) = 2\n    The output `['m', 'i', 'i', 's', 's']` (or `['i', 'i', 'm', 's', 's']` in sorted order) correctly lists the common characters with their minimum frequencies across all words. Matches the problem.\n\nAll provided test cases accurately represent the problem description, covering various scenarios including duplicates and different character distributions."
+  },
+  {
+    "task_id": "count-items-matching-a-rule",
+    "question_id": 1773,
+    "difficulty": "Easy",
+    "problem_description": "You are given an array items, where each items[i] = [typei, colori, namei] describes the type, color, and name of the ith item. You are also given a rule represented by two strings, ruleKey and ruleValue.\nThe ith item is said to match the rule if one of the following is true:\n\nruleKey == \"type\" and ruleValue == typei.\nruleKey == \"color\" and ruleValue == colori.\nruleKey == \"name\" and ruleValue == namei.\n\nReturn the number of items that match the given rule.\n \nExample 1:\n\nInput: items = [[\"phone\",\"blue\",\"pixel\"],[\"computer\",\"silver\",\"lenovo\"],[\"phone\",\"gold\",\"iphone\"]], ruleKey = \"color\", ruleValue = \"silver\"\nOutput: 1\nExplanation: There is only one item matching the given rule, which is [\"computer\",\"silver\",\"lenovo\"].\n\nExample 2:\n\nInput: items = [[\"phone\",\"blue\",\"pixel\"],[\"computer\",\"silver\",\"phone\"],[\"phone\",\"gold\",\"iphone\"]], ruleKey = \"type\", ruleValue = \"phone\"\nOutput: 2\nExplanation: There are only two items matching the given rule, which are [\"phone\",\"blue\",\"pixel\"] and [\"phone\",\"gold\",\"iphone\"]. Note that the item [\"computer\",\"silver\",\"phone\"] does not match.\n \nConstraints:\n\n1 <= items.length <= 104\n1 <= typei.length, colori.length, namei.length, ruleValue.length <= 10\nruleKey is equal to either \"type\", \"color\", or \"name\".\nAll strings consist only of lowercase letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "items = [[\"car\",\"red\",\"ferrari\"],[\"bike\",\"blue\",\"harley\"],[\"car\",\"green\",\"lambo\"]], ruleKey = \"color\", ruleValue = \"red\"",
+        "output": "1"
+      },
+      {
+        "input": "items = [[\"phone\",\"blue\",\"pixel\"],[\"computer\",\"silver\",\"phone\"],[\"phone\",\"gold\",\"iphone\"]], ruleKey = \"type\", ruleValue = \"phone\"",
+        "output": "2"
+      },
+      {
+        "input": "items = [[\"television\",\"black\",\"samsung\"],[\"television\",\"silver\",\"lg\"],[\"television\",\"gray\",\"tcl\"],[\"television\",\"black\",\"sony\"],[\"television\",\"red\",\"panasonic\"]], ruleKey = \"type\", ruleValue = \"television\"",
+        "output": "5"
+      },
+      {
+        "input": "items = [[\"phone\",\"blue\",\"pixel\"],[\"phone\",\"blue\",\"galaxy\"],[\"phone\",\"blue\",\"nokia\"],[\"phone\",\"blue\",\"oneplus\"],[\"phone\",\"blue\",\"google\"],[\"phone\",\"blue\",\"xiaomi\"],[\"phone\",\"blue\",\"htc\"]], ruleKey = \"name\", ruleValue = \"google\"",
+        "output": "1"
+      },
+      {
+        "input": "items = [[\"smartwatch\",\"silver\",\"apple\"],[\"smartwatch\",\"gold\",\"rolex\"],[\"bracelet\",\"silver\",\"tissot\"],[\"pendant\",\"gold\",\"omega\"],[\"bracelet\",\"silver\",\"casio\"]], ruleKey = \"name\", ruleValue = \"silver\"",
+        "output": "0"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "All provided test cases adhere to the problem description. Each test case provides an array of items (each item being [type, color, name]), a ruleKey (either 'type', 'color', or 'name'), and a ruleValue. The expected output is the count of items that match the rule based on the specified ruleKey and ruleValue. The logic for determining the output in each test case correctly follows the rules outlined in the problem description, covering various scenarios like single matches, multiple matches, all matches, and no matches."
+  },
+  {
+    "task_id": "replace-all-digits-with-characters",
+    "question_id": 1844,
+    "difficulty": "Easy",
+    "problem_description": "You are given a 0-indexed string s that has lowercase English letters in its even indices and digits in its odd indices.\nYou must perform an operation shift(c, x), where c is a character and x is a digit, that returns the xth character after c.\n\nFor example, shift('a', 5) = 'f' and shift('x', 0) = 'x'.\n\nFor every odd index i, you want to replace the digit s[i] with the result of the shift(s[i-1], s[i]) operation.\nReturn s after replacing all digits. It is guaranteed that shift(s[i-1], s[i]) will never exceed 'z'.\nNote that shift(c, x) is not a preloaded function, but an operation to be implemented as part of the solution.\n \nExample 1:\n\nInput: s = \"a1c1e1\"\nOutput: \"abcdef\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('c',1) = 'd'\n- s[5] -> shift('e',1) = 'f'\nExample 2:\n\nInput: s = \"a1b2c3d4e\"\nOutput: \"abbdcfdhe\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('b',2) = 'd'\n- s[5] -> shift('c',3) = 'f'\n- s[7] -> shift('d',4) = 'h'\n \nConstraints:\n\n1 <= s.length <= 100\ns consists only of lowercase English letters and digits.\nshift(s[i-1], s[i]) <= 'z' for all odd indices i.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"x1y2z3a4b5c6d7e8f9g0\"",
+        "output": "xyy{z}aebgcidkemfogg"
+      },
+      {
+        "input": "s = \"x5y5z5\"",
+        "output": "x}y~z"
+      },
+      {
+        "input": "s = \"m1n2o3p4q5r6s7t8u9v0w1x2y3z4\"",
+        "output": "mnnporptqvrxszt|u~vvwxxzy|z~"
+      },
+      {
+        "input": "s = \"q2w3e4r5t6y7u8i9o0p1a2s3d4f5g6h7j8k9l0z1x2c3v4b5n6m7\"",
+        "output": "qswzeirwtzyu}iroopqacsvdhfkgmhojrktllz{xzcfvzbgntmt"
+      },
+      {
+        "input": "s = \"n4m3l2k1j0i9h8g7f6e5d4c3b2a1z0y9x8w7v6u5t4s3r2q1p0\"",
+        "output": "nrmplnkljjirhpgnflejdhcfbdabzzyxw~v|uztxsvrtqrpp"
+      }
+    ],
+    "judge_array": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem description states a crucial guarantee: 'It is guaranteed that shift(s[i-1], s[i]) will never exceed 'z'.'\nThis implies that any input string `s` for which `shift(s[i-1], s[i])` results in a character beyond 'z' (i.e., with an ASCII value greater than that of 'z') is considered an invalid input according to the problem's constraints. Test cases should only provide valid inputs.\n\nUpon analyzing the provided test cases, multiple instances of `shift` operations produce characters exceeding 'z':\n\n1.  **Test Case 1 (`s = \"x1y2z3a4b5c6d7e8f9g0\"`):**\n    *   `shift('y', 2)` results in 'y' + 2 = '{' (ASCII 123), which is greater than 'z' (ASCII 122).\n    *   `shift('z', 3)` results in 'z' + 3 = '}' (ASCII 125), also greater than 'z'.\n2.  **Test Case 2 (`s = \"x5y5z5\"`):**\n    *   `shift('x', 5)` results in 'x' + 5 = '}' (ASCII 125).\n    *   `shift('y', 5)` results in 'y' + 5 = '~' (ASCII 126).\n    *   `shift('z', 5)` results in 'z' + 5 = DEL (ASCII 127).\n3.  **Test Case 3 (`s = \"m1n2o3p4q5r6s7t8u9v0w1x2y3z4\"`):**\n    *   `shift('t', 8)` results in 't' + 8 = '|' (ASCII 124).\n    *   `shift('u', 9)` results in 'u' + 9 = '~' (ASCII 126).\n    *   `shift('y', 3)` results in 'y' + 3 = '|' (ASCII 124).\n    *   `shift('z', 4)` results in 'z' + 4 = '~' (ASCII 126).\n4.  **Test Case 4 (`s = \"q2w3e4r5t6y7u8i9o0p1a2s3d4f5g6h7j8k9l0z1x2c3v4b5n6m7\"`):**\n    *   `shift('y', 7)` results in 'y' + 7 = '€' (ASCII 128).\n    *   `shift('u', 8)` results in 'u' + 8 = '}' (ASCII 125).\n5.  **Test Case 5 (`s = \"n4m3l2k1j0i9h8g7f6e5d4c3b2a1z0y9x8w7v6u5t4s3r2q1p0\"`):**\n    *   `shift('y', 9)` results in 'y' + 9 = '‚' (ASCII 130).\n    *   `shift('x', 8)` results in 'x' + 8 = '€' (ASCII 128).\n    *   `shift('w', 7)` results in 'w' + 7 = '~' (ASCII 126).\n    *   `shift('v', 6)` results in 'v' + 6 = '|' (ASCII 124).\n\nSince all provided test cases include input strings that lead to character shifts exceeding 'z', they violate the explicit guarantee given in the problem description regarding valid inputs. Therefore, these test cases do not correspond to the problem as strictly defined by its constraints and guarantees."
+  }
+]

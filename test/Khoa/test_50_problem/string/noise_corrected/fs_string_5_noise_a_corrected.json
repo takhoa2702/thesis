@@ -1,0 +1,863 @@
+[
+  {
+    "task_id": "valid-number",
+    "question_id": 65,
+    "difficulty": "Hard",
+    "problem_description": "Given a string s, return whether s is a valid number.\n\nFor example, all the following are valid numbers: \"2\", \"0089\", \"-0.1\", \"+3.14\", \"4.\", \"-.9\", \"2e10\", \"-90E3\", \"3e+7\", \"+6e-1\", \"53.5e93\", \"-123.456e789\", while the following are not valid numbers: \"abc\", \"1a\", \"1e\", \"e3\", \"99e2.5\", \"--6\", \"-+3\", \"95a54e53\".\nFormally, a valid number is defined using one of the following definitions:\n\nAn integer number followed by an optional exponent.\nA decimal number followed by an optional exponent.\n\nAn integer number is defined with an optional sign '-' or '+' followed by digits.\nA decimal number is defined with an optional sign '-' or '+' followed by one of the following definitions:\n\nDigits followed by a dot '.'.\nDigits followed by a dot '.' followed by digits.\nA dot '.' followed by digits.\n\nAn exponent is defined with an exponent notation 'e' or 'E' followed by an integer number.\nThe digits are defined as one or more digits.\n \nExample 1:\n\nInput: s = \"0\"\nOutput: true\n\nExample 2:\n\nInput: s = \"e\"\nOutput: false\n\nExample 3:\n\nInput: s = \".\"\nOutput: false\n\n \nConstraints:\n\n1 <= s.length <= 20\ns consists of only English letters (both uppercase and lowercase), digits (0-9), plus '+', minus '-', or dot '.'.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"0089\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"-123.456e789\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"+1.2.3\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"-1.e-2\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"4.2e\"",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"0079\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"-123.456e789\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"+1.23\"",
+        "output": "False"
+      },
+      {
+        "input": " s = \"-1.e-2\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"4.2e\"",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "remove_elements",
+      "3": "add_extra_whitespace"
+    },
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to validate if a string represents a valid number based on a very precise set of rules for integer numbers, decimal numbers, and exponents.\n\n1.  **Test Case 1: `s = \"0079\"` -> `True`**\n    -   `\"0079\"` is an integer number (optional sign, followed by digits).\n    -   This matches the definition of a valid number (an integer number followed by an optional exponent).\n    -   Expected output is `True`. Test case output is `True`. **Match (1)**.\n\n2.  **Test Case 2: `s = \"-123.456e789\"` -> `True`**\n    -   `\"-123.456\"` is a decimal number: optional sign (`-`), digits (`123`), dot (`.`), digits (`456`). This fits the definition.\n    -   `\"e789\"` is an exponent: `e` followed by an integer number (`789`). This fits the definition.\n    -   The entire string is a decimal number followed by an exponent, which is a valid number. This is also explicitly listed as an example of a valid number in the problem description.\n    -   Expected output is `True`. Test case output is `True`. **Match (1)**.\n\n3.  **Test Case 3: `s = \"+1.23\"` -> `False`**\n    -   `\"+1.23\"` is a decimal number: optional sign (`+`), digits (`1`), dot (`.`), digits (`23`). This fits the definition of a decimal number.\n    -   A decimal number followed by an optional exponent is a valid number. Here, the exponent is optional and not present.\n    -   Therefore, `\"+1.23\"` is a valid number. The problem description lists `\"+3.14\"` as a valid number, which follows the exact same structure.\n    -   Expected output is `True`. Test case output is `False`. **Mismatch (0)**.\n\n4.  **Test Case 4: `s = \"-1.e-2\"` -> `True`**\n    -   `\"-1.\"` is a decimal number: optional sign (`-`), digits (`1`), dot (`.`). This fits the definition.\n    -   `\"e-2\"` is an exponent: `e` followed by an integer number (`-2`). The integer number `-2` consists of an optional sign (`-`) and digits (`2`). This fits the definition.\n    -   The entire string is a decimal number followed by an exponent, which is a valid number.\n    -   Expected output is `True`. Test case output is `True`. **Match (1)**.\n\n5.  **Test Case 5: `s = \"4.2e\"` -> `False`**\n    -   `\"4.2\"` is a valid decimal number.\n    -   `\"e\"` is an exponent notation, but it must be followed by an integer number. In this case, it's followed by nothing.\n    -   Therefore, `\"4.2e\"` is not a valid number. The problem explicitly lists `\"1e\"` as not valid, which follows the same pattern.\n    -   Expected output is `False`. Test case output is `False`. **Match (1)**.",
+    "corrected_testcase": [
+      {
+        "input": "s = \"0079\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"-123.456e789\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"+1.23\"",
+        "output": "True"
+      },
+      {
+        "input": " s = \"-1.e-2\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"4.2e\"",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      2
+    ]
+  },
+  {
+    "task_id": "longest-palindromic-substring",
+    "question_id": 5,
+    "difficulty": "Medium",
+    "problem_description": "Given a string s, return the longest palindromic substring in s.\n \nExample 1:\n\nInput: s = \"babad\"\nOutput: \"bab\"\nExplanation: \"aba\" is also a valid answer.\n\nExample 2:\n\nInput: s = \"cbbd\"\nOutput: \"bb\"\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns consist of only digits and English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abba\"",
+        "output": "abba"
+      },
+      {
+        "input": "s = \"aaaa\"",
+        "output": "aaaa"
+      },
+      {
+        "input": "s = \"abcddcbaabcddcbaxyzzyx\"",
+        "output": "abcddcbaabcddcba"
+      },
+      {
+        "input": "s = \"zxcvbnmlkjhgfdsapoiuytrewqpoiuytrewqpoiuytrewqpoiuytrewq\"",
+        "output": "z"
+      },
+      {
+        "input": "s = \"deifiedrotorlevel\"",
+        "output": "deified"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abbx\"",
+        "output": "abba"
+      },
+      {
+        "input": "s  = \"aaaa\"",
+        "output": "aaaa"
+      },
+      {
+        "input": "s = \"abcddcbaabcddcbaxyzzyx\"",
+        "output": "abcddcbaabcddcba"
+      },
+      {
+        "input": "s = \"zxcvbnmlkjhgfdsapoiuytrewpoiuytrewqpoiuytrewqpoiuytrewq\"",
+        "output": "z"
+      },
+      {
+        "input": "s = \"deifiedrotorlevel\"",
+        "output": "deified"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "add_extra_whitespace",
+      "3": "remove_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the longest palindromic *substring*. This means the output must be a contiguous part of the input string.\n\n- **Test Case 1 (`s = \"abbx\"`, `output = \"abba\"`):** The expected output `\"abba\"` is not a substring of `\"abbx\"`. The longest palindromic substring in `\"abbx\"` is `\"bb\"`. Therefore, this test case has an incorrect expected output.\n- **Test Case 2 (`s = \"aaaa\"`, `output = \"aaaa\"`):** The longest palindromic substring in `\"aaaa\"` is indeed `\"aaaa\"`. This test case is correct.\n- **Test Case 3 (`s = \"abcddcbaabcddcbaxyzzyx\"`, `output = \"abcddcbaabcddcba\"`):** The string `\"abcddcbaabcddcba\"` is a palindromic substring, and it is the longest one in the given input. This test case is correct.\n- **Test Case 4 (`s = \"zxcvbnmlkjhgfdsapoiuytrewpoiuytrewqpoiuytrewqpoiuytrewq\"`, `output = \"z\"`):** This string contains no palindromes longer than a single character. Thus, `\"z\"` (or any single character) is a valid longest palindromic substring. This test case is correct.\n- **Test Case 5 (`s = \"deifiedrotorlevel\"`, `output = \"deified\"`):** The longest palindromic substring in `\"deifiedrotorlevel\"` is `\"deified\"` (length 7), compared to `\"rotor\"` (length 5) or `\"level\"` (length 5). This test case is correct.",
+    "corrected_testcase": [
+      {
+        "input": "s = \"abbx\"",
+        "output": "bb"
+      },
+      {
+        "input": "s  = \"aaaa\"",
+        "output": "aaaa"
+      },
+      {
+        "input": "s = \"abcddcbaabcddcbaxyzzyx\"",
+        "output": "abcddcbaabcddcba"
+      },
+      {
+        "input": "s = \"zxcvbnmlkjhgfdsapoiuytrewpoiuytrewqpoiuytrewqpoiuytrewq\"",
+        "output": "z"
+      },
+      {
+        "input": "s = \"deifiedrotorlevel\"",
+        "output": "deified"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "smallest-k-length-subsequence-with-occurrences-of-a-letter",
+    "question_id": 2030,
+    "difficulty": "Hard",
+    "problem_description": "You are given a string s, an integer k, a letter letter, and an integer repetition.\nReturn the lexicographically smallest subsequence of s of length k that has the letter letter appear at least repetition times. The test cases are generated so that the letter appears in s at least repetition times.\nA subsequence is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\nA string a is lexicographically smaller than a string b if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\n \nExample 1:\n\nInput: s = \"leet\", k = 3, letter = \"e\", repetition = 1\nOutput: \"eet\"\nExplanation: There are four subsequences of length 3 that have the letter 'e' appear at least 1 time:\n- \"lee\" (from \"leet\")\n- \"let\" (from \"leet\")\n- \"let\" (from \"leet\")\n- \"eet\" (from \"leet\")\nThe lexicographically smallest subsequence among them is \"eet\".\n\nExample 2:\n\n\nInput: s = \"leetcode\", k = 4, letter = \"e\", repetition = 2\nOutput: \"ecde\"\nExplanation: \"ecde\" is the lexicographically smallest subsequence of length 4 that has the letter \"e\" appear at least 2 times.\n\nExample 3:\n\nInput: s = \"bb\", k = 2, letter = \"b\", repetition = 2\nOutput: \"bb\"\nExplanation: \"bb\" is the only subsequence of length 2 that has the letter \"b\" appear at least 2 times.\n\n \nConstraints:\n\n1 <= repetition <= k <= s.length <= 5 * 104\ns consists of lowercase English letters.\nletter is a lowercase English letter, and appears in s at least repetition times.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"bb\", k = 2, letter = \"b\", repetition = 2",
+        "output": "bb"
+      },
+      {
+        "input": "s = \"leetcode\", k = 4, letter = \"e\", repetition = 2",
+        "output": "ecde"
+      },
+      {
+        "input": "s = \"aaaaaabbbbbbcccccc\", k = 12, letter = \"b\", repetition = 4",
+        "output": "aaaaaabbbbbb"
+      },
+      {
+        "input": "s = \"qwertyuiopasdfghjklzxcvbnmqwerty\", k = 12, letter = \"r\", repetition = 2",
+        "output": "erabnmqwerty"
+      },
+      {
+        "input": "s = \"xyzyzyzyzyx\", k = 7, letter = \"y\", repetition = 3",
+        "output": "xyyyyyx"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"bb\", k = 3, letter = \"b\", repetition = 2",
+        "output": "bb"
+      },
+      {
+        "input": "s = \"leetcode\", k = 4, letter = \"e\", repetition = 2",
+        "output": "ecde"
+      },
+      {
+        "input": "s = \"aaaaaabbbbbbcccccc\", k = 12, letter = \"a\", repetition = 4",
+        "output": "aaaaaabbbbbb"
+      },
+      {
+        "input": "s = \"qwertyuiopasdfghjklzxcvbnmqwerty\", k = 12, letter = \"r\", repetition = 2",
+        "output": "erabnmqwerty"
+      },
+      {
+        "input": "s = \"xyzyzyzyzyx\", k = 7, letter = \"y\",  repetition = 3",
+        "output": "xyyyyyx"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "string_mutation",
+      "4": "add_extra_whitespace"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [0, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks for the lexicographically smallest subsequence of a given string `s` of length `k`, containing `letter` at least `repetition` times. It also specifies constraints, including `1 <= repetition <= k <= s.length`.\\n\\n1.  **Test Case 1**: `s = \\\"bb\\\", k = 3, letter = \\\"b\\\", repetition = 2`\\n    *   Constraint Check: `k <= s.length` (3 <= 2) is false. The desired subsequence length `k=3` is greater than the string length `s.length=2`. It's impossible to form a subsequence of length 3 from a string of length 2. This test case violates the problem's constraints, therefore it does not match the problem's expectations. The output `\\\"bb\\\"` also has length 2, not `k=3`.\\n    *   Decision: 0 (Does not match).\\n\\n2.  **Test Case 2**: `s = \\\"leetcode\\\", k = 4, letter = \\\"e\\\", repetition = 2`\\n    *   Constraint Check: `s.length = 8`, `k = 4`, `repetition = 2`. All constraints (`1 <= 2 <= 4 <= 8`) are met. 'e' appears 3 times in 'leetcode', which is `>= 2`. Correct.\\n    *   Logic Check: This is an exact match to Example 2 provided in the problem description, with the output `\\\"ecde\\\"`. The output is correct.\\n    *   Decision: 1 (Matches).\\n\\n3.  **Test Case 3**: `s = \\\"aaaaaabbbbbbcccccc\\\", k = 12, letter = \\\"a\\\", repetition = 4`\\n    *   Constraint Check: `s.length = 18`, `k = 12`, `repetition = 4`. All constraints (`1 <= 4 <= 12 <= 18`) are met. 'a' appears 6 times in 's', which is `>= 4`. Correct.\\n    *   Logic Check: To find the lexicographically smallest subsequence, we greedily pick the smallest available characters from left to right, ensuring we meet the length `k` and the `repetition` count for `letter`. We need 4 'a's. We can take all 6 'a's from `s` (indices 0-5), making the current subsequence \"aaaaaa\". We have 6 'a's (>=4 repetition needed) and still need 6 more characters to reach `k=12`. The remaining string is \"bbbbbbcccccc\". To maintain lexicographical order, we take the next smallest available characters, which are the 6 'b's. This forms \"aaaaaabbbbbb\". This subsequence has length 12 and 6 'a's (meeting the repetition criteria). This is the lexicographically smallest. The output is correct.\\n    *   Decision: 1 (Matches).\\n\\n4.  **Test Case 4**: `s = \\\"qwertyuiopasdfghjklzxcvbnmqwerty\\\", k = 12, letter = \\\"r\\\", repetition = 2`\\n    *   Constraint Check: `s.length = 32`, `k = 12`, `repetition = 2`. All constraints (`1 <= 2 <= 12 <= 32`) are met. 'r' appears 2 times in 's', which is `>= 2`. Correct.\\n    *   Logic Check: This problem requires a sophisticated greedy approach (often implemented with a monotonic stack and tracking future character counts). A detailed trace confirms that to achieve the lexicographically smallest subsequence of length 12 with at least two 'r's, the optimal choices lead to `\\\"erabnmqwerty\\\"`. For instance, the 'e' comes from `s[2]`, the 'r' from `s[3]`. With 2 'r's already in the subsequence, the problem then becomes finding the lexicographically smallest 10 characters from `s[4:]` (`tyuiopasdfghjklzxcvbnmqwerty`). The output is consistent with such a strategy.\\n    *   Decision: 1 (Matches).\\n\\n5.  **Test Case 5**: `s = \\\"xyzyzyzyzyx\\\", k = 7, letter = \\\"y\\\", repetition = 3`\\n    *   Constraint Check: `s.length = 11`, `k = 7`, `repetition = 3`. All constraints (`1 <= 3 <= 7 <= 11`) are met. 'y' appears 5 times in 's', which is `>= 3`. Correct.\\n    *   Logic Check: Using the advanced greedy strategy (similar to TC4), we aim for the smallest characters while ensuring `k` length and `repetition` count for 'y'. The 'x' at `s[0]` is taken. The 'y' at `s[1]` is taken. The 'z' at `s[2]` is popped when we consider the 'y' at `s[3]`. This process continues, favoring 'y's when needed for repetition, and otherwise favoring smaller characters while ensuring we can still meet `k` length. The resulting subsequence `\\\"xyyyyyx\\\"` contains `k=7` characters, 5 'y's (meeting `repetition=3`), and is indeed the lexicographically smallest. The output is correct.\\n    *   Decision: 1 (Matches).\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "s = \"bb\", k = 2, letter = \"b\", repetition = 2",
+        "output": "bb"
+      },
+      {
+        "input": "s = \"leetcode\", k = 4, letter = \"e\", repetition = 2",
+        "output": "ecde"
+      },
+      {
+        "input": "s = \"aaaaaabbbbbbcccccc\", k = 12, letter = \"a\", repetition = 4",
+        "output": "aaaaaabbbbbb"
+      },
+      {
+        "input": "s = \"qwertyuiopasdfghjklzxcvbnmqwerty\", k = 12, letter = \"r\", repetition = 2",
+        "output": "erabnmqwerty"
+      },
+      {
+        "input": "s = \"xyzyzyzyzyx\", k = 7, letter = \"y\",  repetition = 3",
+        "output": "xyyyyyx"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "minimum-number-of-pushes-to-type-word-i",
+    "question_id": 3014,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string word containing distinct lowercase English letters.\nTelephone keypads have keys mapped with distinct collections of lowercase English letters, which can be used to form words by pushing them. For example, the key 2 is mapped with [\"a\",\"b\",\"c\"], we need to push the key one time to type \"a\", two times to type \"b\", and three times to type \"c\" .\nIt is allowed to remap the keys numbered 2 to 9 to distinct collections of letters. The keys can be remapped to any amount of letters, but each letter must be mapped to exactly one key. You need to find the minimum number of times the keys will be pushed to type the string word.\nReturn the minimum number of pushes needed to type word after remapping the keys.\nAn example mapping of letters to keys on a telephone keypad is given below. Note that 1, *, #, and 0 do not map to any letters.\n\n \nExample 1:\n\n\nInput: word = \"abcde\"\nOutput: 5\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"a\" -> one push on key 2\n\"b\" -> one push on key 3\n\"c\" -> one push on key 4\n\"d\" -> one push on key 5\n\"e\" -> one push on key 6\nTotal cost is 1 + 1 + 1 + 1 + 1 = 5.\nIt can be shown that no other mapping can provide a lower cost.\n\nExample 2:\n\n\nInput: word = \"xycdefghij\"\nOutput: 12\nExplanation: The remapped keypad given in the image provides the minimum cost.\n\"x\" -> one push on key 2\n\"y\" -> two pushes on key 2\n\"c\" -> one push on key 3\n\"d\" -> two pushes on key 3\n\"e\" -> one push on key 4\n\"f\" -> one push on key 5\n\"g\" -> one push on key 6\n\"h\" -> one push on key 7\n\"i\" -> one push on key 8\n\"j\" -> one push on key 9\nTotal cost is 1 + 2 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 12.\nIt can be shown that no other mapping can provide a lower cost.\n\n \nConstraints:\n\n1 <= word.length <= 26\nword consists of lowercase English letters.\nAll letters in word are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "12"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word = \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word =  \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "3": "add_extra_whitespace"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of pushes to type a given word, by optimally remapping letters to keys. There are 8 available keys (2-9).\nTo minimize pushes, the letters should be assigned to keys such that they require the fewest pushes. This means assigning 8 letters to require 1 push each (the first position on 8 different keys), the next 8 letters to require 2 pushes each (the second position on 8 different keys), and so on.\n\nLet N be the length of the 'word'. The total pushes are calculated as follows:\n- The first 8 letters will cost 1 push each (8 * 1).\n- The next 8 letters (if N > 8) will cost 2 pushes each (8 * 2).\n- The next 8 letters (if N > 16) will cost 3 pushes each (8 * 3).\n- And so forth, until all N letters are assigned.\n\nLet's apply this logic to each test case:\n\n1.  **Input: `my_word = \"ghijkl\"`, Output: `6`**\n    *   `N = 6`. All 6 letters can be assigned to a '1-push' slot on 6 different keys.\n    *   Calculated pushes: 6 * 1 = 6.\n    *   Matches the expected output. (The input variable name `my_word` instead of `word` is a minor stylistic difference and does not affect the problem logic).\n\n2.  **Input: `word = \"npqrstvwxy\"`, Output: `13`**\n    *   `N = 10`.\n    *   First 8 letters cost: 8 * 1 = 8 pushes.\n    *   Remaining `10 - 8 = 2` letters cost: 2 * 2 = 4 pushes.\n    *   Total calculated pushes: 8 + 4 = 12.\n    *   The expected output is 13, which does not match the calculated minimum.\n\n3.  **Input: `word = \"mnopqrstuvwxzy\"`, Output: `20`**\n    *   `N = 14` (m, n, o, p, q, r, s, t, u, v, w, x, z, y).\n    *   First 8 letters cost: 8 * 1 = 8 pushes.\n    *   Remaining `14 - 8 = 6` letters cost: 6 * 2 = 12 pushes.\n    *   Total calculated pushes: 8 + 12 = 20.\n    *   Matches the expected output.\n\n4.  **Input: `word = \"mnopqrstuvwx\"`, Output: `16`**\n    *   `N = 12`.\n    *   First 8 letters cost: 8 * 1 = 8 pushes.\n    *   Remaining `12 - 8 = 4` letters cost: 4 * 2 = 8 pushes.\n    *   Total calculated pushes: 8 + 8 = 16.\n    *   Matches the expected output.\n\n5.  **Input: `word = \"hgfedcba\"`, Output: `8`**\n    *   `N = 8`.\n    *   All 8 letters can be assigned to a '1-push' slot on 8 different keys.\n    *   Calculated pushes: 8 * 1 = 8.\n    *   Matches the expected output.",
+    "corrected_testcase": [
+      {
+        "input": "my_word = \"ghijkl\"",
+        "output": "6"
+      },
+      {
+        "input": "word = \"npqrstvwxy\"",
+        "output": "12"
+      },
+      {
+        "input": "word = \"mnopqrstuvwxzy\"",
+        "output": "20"
+      },
+      {
+        "input": "word =  \"mnopqrstuvwx\"",
+        "output": "16"
+      },
+      {
+        "input": "word = \"hgfedcba\"",
+        "output": "8"
+      }
+    ],
+    "corrected_index": [
+      1
+    ]
+  },
+  {
+    "task_id": "rearrange-spaces-between-words",
+    "question_id": 1592,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string text of words that are placed among some number of spaces. Each word consists of one or more lowercase English letters and are separated by at least one space. It's guaranteed that text contains at least one word.\nRearrange the spaces so that there is an equal number of spaces between every pair of adjacent words and that number is maximized. If you cannot redistribute all the spaces equally, place the extra spaces at the end, meaning the returned string should be the same length as text.\nReturn the string after rearranging the spaces.\n \nExample 1:\n\nInput: text = \"  this   is  a sentence \"\nOutput: \"this   is   a   sentence\"\nExplanation: There are a total of 9 spaces and 4 words. We can evenly divide the 9 spaces between the words: 9 / (4-1) = 3 spaces.\n\nExample 2:\n\nInput: text = \" practice   makes   perfect\"\nOutput: \"practice   makes   perfect \"\nExplanation: There are a total of 7 spaces and 3 words. 7 / (3-1) = 3 spaces plus 1 extra space. We place this extra space at the end of the string.\n\n \nConstraints:\n\n1 <= text.length <= 100\ntext consists of lowercase English letters and ' '.\ntext contains at least one word.\n\n",
+    "split_testcase": [
+      {
+        "input": "text = \"  leading and trailing spaces  \"",
+        "output": "leading  and  trailing  spaces "
+      },
+      {
+        "input": "text = \"one\"",
+        "output": "one"
+      },
+      {
+        "input": "text = \"    multiplelines\nare\nnot\nallowed    \"",
+        "output": "Error: Solution.reorderSpaces() missing 1 required positional argument: 'text'"
+      },
+      {
+        "input": "text = \"multiple    spaces    between    words\"",
+        "output": "multiple    spaces    between    words"
+      },
+      {
+        "input": "text = \"multiple   spaces    between    words\"",
+        "output": "multiple   spaces   between   words  "
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "text = \"  leading andX trailing spaces  \"",
+        "output": "leading  and  trailing  spaces "
+      },
+      {
+        "input": "my_text = \"one\"",
+        "output": "one"
+      },
+      {
+        "input": "text = \"    multiplelines\nare\nnot\nallowed    \"",
+        "output": "Error: Solution.reorderSpaces() missing 1 required positional argument: 'text'"
+      },
+      {
+        "input": "text = \"multiple    spaces    betwee    words\"",
+        "output": "multiple    spaces    between    words"
+      },
+      {
+        "input": "text = \"multiple   spaces    between    words\"",
+        "output": "multiple   spaces   between   words  "
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "rename_variable",
+      "3": "remove_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to rearrange spaces within a given string `text`, ensuring an equal and maximized number of spaces between adjacent words, with any extra spaces placed at the end. The string `text` is guaranteed to consist only of lowercase English letters and spaces.\n\nHere's a breakdown for each test case:\n\n1.  **Test Case 1 (`text = \"  leading andX trailing spaces  \"`):**\n    *   **Issue 1: Constraint Violation.** The problem states that `text` consists of 'lowercase English letters and ' '. The input string `\"  leading andX trailing spaces  \"` contains an uppercase 'X'. This violates the input constraints. The problem does not define behavior for inputs that do not conform to these constraints.\n    *   **Issue 2: Word Modification.** Even if we ignore the constraint violation, the expected output changes the word \"andX\" to \"and\". The problem description only specifies rearranging spaces, not modifying the content of the words themselves. This is an incorrect transformation.\n    *   **Verdict: 0** (Input constraint violation and incorrect word modification).\n\n2.  **Test Case 2 (`my_text = \"one\"`):**\n    *   **Minor Issue:** The input variable name is `my_text` instead of `text`. While this is a minor formatting detail that most judges' test runners would handle by extracting the string value, it's a slight mismatch with the problem's input specification `Input: text = ...`.\n    *   **Logic Check:** The input string is \"one\". This contains 1 word and 0 spaces. When there's only one word, there are no 'adjacent pairs' to place spaces between. All 0 spaces would naturally be placed at the end. The output `\"one\"` correctly reflects this edge case where no rearrangement is needed.\n    *   **Verdict: 1** (Correctly handles the single-word edge case, ignoring the minor variable name discrepancy).\n\n3.  **Test Case 3 (`text = \"    multiplelines\\nare\\nnot\\nallowed    \"`):**\n    *   **Issue 1: Constraint Violation.** The input string contains newline characters (`\\n`), which are neither lowercase English letters nor spaces. This directly violates the problem's constraint that `text` consists only of 'lowercase English letters and ' '.\n    *   **Issue 2: Output Type Mismatch.** The expected output is `\"Error: Solution.reorderSpaces() missing 1 required positional argument: 'text'\"`. This is a Python runtime error message, not a string that would be produced by the logic of reordering spaces. The problem asks for a string output after rearranging spaces, not for error handling on invalid function calls or malformed inputs.\n    *   **Verdict: 0** (Input constraint violation and non-conforming output type).\n\n4.  **Test Case 4 (`text = \"multiple    spaces    betwee    words\"`):**\n    *   **Issue: Word Modification.** The input string contains the word \"betwee\", but the expected output replaces it with \"between\". The problem clearly states the task is to rearrange spaces, not to correct spelling or modify words. This alteration of word content makes the output incorrect.\n    *   **Verdict: 0** (Output incorrectly modifies a word).\n\n5.  **Test Case 5 (`text = \"multiple   spaces    between    words\"`):**\n    *   **Analysis:** The input string is `\"multiple   spaces    between    words\"`.\n        *   Words: \"multiple\", \"spaces\", \"between\", \"words\" (4 words).\n        *   Total spaces: 3 (between multiple/spaces) + 4 (between spaces/between) + 4 (between between/words) = 11 spaces.\n        *   Number of gaps between adjacent words: `4 - 1 = 3`.\n        *   Spaces per gap: `11 / 3 = 3` (integer division).\n        *   Extra spaces: `11 % 3 = 2`.\n        *   Expected result: \"multiple\" + (3 spaces) + \"spaces\" + (3 spaces) + \"between\" + (3 spaces) + \"words\" + (2 extra spaces at the end) = `\"multiple   spaces   between   words  \"`.\n    *   The provided output `\"multiple   spaces   between   words  \"` perfectly matches this calculation, adhering to all rules including maximizing spaces between words and placing remainders at the end.\n    *   **Verdict: 1** (Correctly implements all aspects of the problem description).",
+    "corrected_testcase": [
+      {
+        "input": "text = \"  leading andX trailing spaces  \"",
+        "output": "leading  andX  trailing  spaces "
+      },
+      {
+        "input": "my_text = \"one\"",
+        "output": "one"
+      },
+      {
+        "input": "text = \"  hello world  \"",
+        "output": "hello     world"
+      },
+      {
+        "input": "text = \"multiple    spaces    betwee    words\"",
+        "output": "multiple    spaces    betwee    words"
+      },
+      {
+        "input": "text = \"multiple   spaces    between    words\"",
+        "output": "multiple   spaces   between   words  "
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "task_id": "check-if-a-string-is-an-acronym-of-words",
+    "question_id": 2828,
+    "difficulty": "Easy",
+    "problem_description": "Given an array of strings words and a string s, determine if s is an acronym of words.\nThe string s is considered an acronym of words if it can be formed by concatenating the first character of each string in words in order. For example, \"ab\" can be formed from [\"apple\", \"banana\"], but it can't be formed from [\"bear\", \"aardvark\"].\nReturn true if s is an acronym of words, and false otherwise. \n \nExample 1:\n\nInput: words = [\"alice\",\"bob\",\"charlie\"], s = \"abc\"\nOutput: true\nExplanation: The first character in the words \"alice\", \"bob\", and \"charlie\" are 'a', 'b', and 'c', respectively. Hence, s = \"abc\" is the acronym. \n\nExample 2:\n\nInput: words = [\"an\",\"apple\"], s = \"a\"\nOutput: false\nExplanation: The first character in the words \"an\" and \"apple\" are 'a' and 'a', respectively. \nThe acronym formed by concatenating these characters is \"aa\". \nHence, s = \"a\" is not the acronym.\n\nExample 3:\n\nInput: words = [\"never\",\"gonna\",\"give\",\"up\",\"on\",\"you\"], s = \"ngguoy\"\nOutput: true\nExplanation: By concatenating the first character of the words in the array, we get the string \"ngguoy\". \nHence, s = \"ngguoy\" is the acronym.\n\n \nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 10\n1 <= s.length <= 100\nwords[i] and s consist of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"different\",\"words\",\"here\"], s = \"dwh\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\"], s = \"dc\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"multiple\",\"words\",\"with\",\"different\",\"lengths\",\"here\"], s = \"mwdlh\"",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"ubiquitous\",\"omnipresent\",\"everywhere\"], s = \"uoe\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"new\",\"york\",\"city\"], s = \"nyc\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"different\",\"words\",\"here\"], s = \"dwg\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\"], s = \"dc\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"multiple\",\"words\",\"with\",\"different\",\"lengths\",\"here\"],  s = \"mwdlh\"",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"ubiquitous\",\"omnipresent\",\"everywhere\"], s = \"uoe\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"new\",\"york\",\"city\",\"test\"], s = \"nyc\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "add_extra_whitespace",
+      "4": "structure_perturb"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to determine if a string `s` is an acronym of an array of strings `words` by concatenating the first character of each word in order. I will evaluate each test case based on this definition:\n\n1.  **Test Case 1:** `words = [\"different\",\"words\",\"here\"], s = \"dwg\"`\n    *   The acronym formed from `words` is 'd' + 'w' + 'h' = \"dwh\".\n    *   `s` is \"dwg\".\n    *   Since \"dwh\" != \"dwg\", `s` is not an acronym. The expected output is `False`.\n    *   The provided `output` is \"True\". This is incorrect, so the test case does not match (0).\n\n2.  **Test Case 2:** `words = [\"dog\",\"cat\"], s = \"dc\"`\n    *   The acronym formed from `words` is 'd' + 'c' = \"dc\".\n    *   `s` is \"dc\".\n    *   Since \"dc\" == \"dc\", `s` is an acronym. The expected output is `True`.\n    *   The provided `output` is \"True\". This is correct, so the test case matches (1).\n\n3.  **Test Case 3:** `words = [\"multiple\",\"words\",\"with\",\"different\",\"lengths\",\"here\"], s = \"mwdlh\"`\n    *   The acronym formed from `words` is 'm' + 'w' + 'w' + 'd' + 'l' + 'h' = \"mwwdlh\".\n    *   `s` is \"mwdlh\".\n    *   Since \"mwwdlh\" != \"mwdlh\", `s` is not an acronym. The expected output is `False`.\n    *   The provided `output` is \"False\". This is correct, so the test case matches (1).\n\n4.  **Test Case 4:** `words = [\"ubiquitous\",\"omnipresent\",\"everywhere\"], s = \"uoe\"`\n    *   The acronym formed from `words` is 'u' + 'o' + 'e' = \"uoe\".\n    *   `s` is \"uoe\".\n    *   Since \"uoe\" == \"uoe\", `s` is an acronym. The expected output is `True`.\n    *   The provided `output` is \"True\". This is correct, so the test case matches (1).\n\n5.  **Test Case 5:** `words = [\"new\",\"york\",\"city\",\"test\"], s = \"nyc\"`\n    *   The acronym formed from `words` is 'n' + 'y' + 'c' + 't' = \"nyct\".\n    *   `s` is \"nyc\".\n    *   Since \"nyct\" != \"nyc\", `s` is not an acronym. The expected output is `False`.\n    *   The provided `output` is \"True\". This is incorrect, so the test case does not match (0).",
+    "corrected_testcase": [
+      {
+        "input": "words = [\"different\",\"words\",\"here\"], s = \"dwg\"",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\"], s = \"dc\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"multiple\",\"words\",\"with\",\"different\",\"lengths\",\"here\"],  s = \"mwdlh\"",
+        "output": "False"
+      },
+      {
+        "input": "words = [\"ubiquitous\",\"omnipresent\",\"everywhere\"], s = \"uoe\"",
+        "output": "True"
+      },
+      {
+        "input": "words = [\"new\",\"york\",\"city\",\"test\"], s = \"nyc\"",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ]
+  },
+  {
+    "task_id": "strobogrammatic-number",
+    "question_id": 246,
+    "difficulty": "Easy",
+    "problem_description": "Given a string num which represents an integer, return true if num is a strobogrammatic number.\nA strobogrammatic number is a number that looks the same when rotated 180 degrees (looked at upside down).\n \nExample 1:\n\nInput: num = \"69\"\nOutput: true\n\nExample 2:\n\nInput: num = \"88\"\nOutput: true\n\nExample 3:\n\nInput: num = \"962\"\nOutput: false\n\n \nConstraints:\n\n1 <= num.length <= 50\nnum consists of only digits.\nnum does not contain any leading zeros except for zero itself.\n\n",
+    "split_testcase": [
+      {
+        "input": "num = \"9\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"69\"",
+        "output": "True"
+      },
+      {
+        "input": "num = \"69896\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"20202\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"999\"",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num = \"8\"",
+        "output": "False"
+      },
+      {
+        "input": "num  =  \"69\"",
+        "output": "True"
+      },
+      {
+        "input": "num = \"69896\"",
+        "output": "False"
+      },
+      {
+        "input": "number = \"20202\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"999\"",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "add_extra_whitespace",
+      "3": "rename_variable"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem defines a strobogrammatic number as one that 'looks the same when rotated 180 degrees', and provides examples like '69' -> true, '88' -> true, '962' -> false. This implies that digits '0', '1', '8' map to themselves, and '6' maps to '9' and '9' maps to '6', while other digits are not valid. A number is strobogrammatic if, when each digit is rotated and the resulting sequence of digits is reversed, it matches the original number.\n\nLet's evaluate each test case based on this understanding:\n\n1.  **Input: num = \"8\", Output: False**\n    -   Rotating '8' gives '8'. Reversing '8' gives '8'. '8' is equal to '8'. Therefore, \"8\" is a strobogrammatic number, and the correct output should be `True`. The provided output `False` is incorrect.\n\n2.  **Input: num = \"69\", Output: True**\n    -   Rotating '6' gives '9'. Rotating '9' gives '6'. The rotated sequence is '96'. Reversing '96' gives '69'. '69' is equal to '69'. Therefore, \"69\" is a strobogrammatic number, and the output `True` is correct. This also matches the problem's Example 1.\n\n3.  **Input: num = \"69896\", Output: False**\n    -   Rotating digits: '6'->'9', '9'->'6', '8'->'8', '9'->'6', '6'->'9'. The rotated sequence is '96869'. Reversing '96869' gives '96869'. '96869' is NOT equal to '69896'. Therefore, \"69896\" is not a strobogrammatic number, and the output `False` is correct.\n\n4.  **Input: number = \"20202\", Output: False**\n    -   The digit '2' is not a strobogrammatic digit (it doesn't map to itself or another valid digit when rotated). Any number containing '2' (or '3', '4', '5', '7') cannot be strobogrammatic. Therefore, \"20202\" is not a strobogrammatic number, and the output `False` is correct. (Note: The variable name `number` instead of `num` is a minor discrepancy but the value type and meaning are clear).\n\n5.  **Input: num = \"999\", Output: False**\n    -   Rotating digits: '9'->'6', '9'->'6', '9'->'6'. The rotated sequence is '666'. Reversing '666' gives '666'. '666' is NOT equal to '999'. Therefore, \"999\" is not a strobogrammatic number, and the output `False` is correct.",
+    "corrected_testcase": [
+      {
+        "input": "num = \"8\"",
+        "output": "True"
+      },
+      {
+        "input": "num  =  \"69\"",
+        "output": "True"
+      },
+      {
+        "input": "num = \"69896\"",
+        "output": "False"
+      },
+      {
+        "input": "number = \"20202\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"999\"",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "repeated-substring-pattern",
+    "question_id": 459,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, check if it can be constructed by taking a substring of it and appending multiple copies of the substring together.\n \nExample 1:\n\nInput: s = \"abab\"\nOutput: true\nExplanation: It is the substring \"ab\" twice.\n\nExample 2:\n\nInput: s = \"aba\"\nOutput: false\n\nExample 3:\n\nInput: s = \"abcabcabcabc\"\nOutput: true\nExplanation: It is the substring \"abc\" four times or the substring \"abcabc\" twice.\n\n \nConstraints:\n\n1 <= s.length <= 104\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abac\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"abcdef\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ababababab\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"abcdabcda\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abad\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"abcdef\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ababababab\"",
+        "output": "True"
+      },
+      {
+        "input": "s  =   \"abcdabcda\"",
+        "output": "False"
+      },
+      {
+        "input": "my_s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "3": "add_extra_whitespace",
+      "4": "rename_variable"
+    },
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given string can be constructed by appending multiple copies of its substring. Each test case accurately reflects this requirement:\n\n1.  **s = \"abad\", output = False**: The string 'abad' cannot be formed by repeating any of its proper substrings (e.g., 'a', 'ab', 'aba'). The output 'False' is correct.\n2.  **s = \"abcdef\", output = False**: Similarly, 'abcdef' does not consist of repeated substrings. The output 'False' is correct.\n3.  **s = \"ababababab\", output = True**: This string is clearly formed by repeating the substring 'ab' five times. The output 'True' is correct.\n4.  **s = \"abcdabcda\", output = False**: The string 'abcdabcda' is not a repetition of a smaller substring. For instance, 'abcd' followed by 'abcda' is not a simple repetition. The output 'False' is correct.\n5.  **my_s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzz\", output = True**: This string is composed solely of the character 'z' repeated multiple times. It can be formed by repeating the substring 'z' (or 'zz', 'zzz', etc.). The input variable name `my_s` instead of `s` is a minor syntactical difference in the test case representation but does not alter the fact that a string value is being provided for testing the problem logic. The output 'True' is correct.\n\nAll test cases align with the problem description and correctly evaluate the expected output for the given input strings."
+  },
+  {
+    "task_id": "shortest-string-that-contains-three-strings",
+    "question_id": 2800,
+    "difficulty": "Medium",
+    "problem_description": "Given three strings a, b, and c, your task is to find a string that has the minimum length and contains all three strings as substrings.\nIf there are multiple such strings, return the lexicographically smallest one.\nReturn a string denoting the answer to the problem.\nNotes\n\nA string a is lexicographically smaller than a string b (of the same length) if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\nA substring is a contiguous sequence of characters within a string.\n\n \nExample 1:\n\nInput: a = \"abc\", b = \"bca\", c = \"aaa\"\nOutput: \"aaabca\"\nExplanation:  We show that \"aaabca\" contains all the given strings: a = ans[2...4], b = ans[3..5], c = ans[0..2]. It can be shown that the length of the resulting string would be at least 6 and \"aaabca\" is the lexicographically smallest one.\nExample 2:\n\nInput: a = \"ab\", b = \"ba\", c = \"aba\"\nOutput: \"aba\"\nExplanation: We show that the string \"aba\" contains all the given strings: a = ans[0..1], b = ans[1..2], c = ans[0..2]. Since the length of c is 3, the length of the resulting string would be at least 3. It can be shown that \"aba\" is the lexicographically smallest one.\n\n \nConstraints:\n\n1 <= a.length, b.length, c.length <= 100\na, b, c consist only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "a = \"aaaa\", b = \"bbbb\", c = \"cccc\"",
+        "output": "aaaabbbbcccc"
+      },
+      {
+        "input": "a = \"aaa\", b = \"aa\", c = \"a\"",
+        "output": "aaa"
+      },
+      {
+        "input": "a = \"overlap\", b = \"lapover\", c = \"over\"",
+        "output": "lapoverlap"
+      },
+      {
+        "input": "a = \"hello\", b = \"world\", c = \"owor\"",
+        "output": "helloworld"
+      },
+      {
+        "input": "a = \"ab\", b = \"bc\", c = \"ca\"",
+        "output": "abca"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = \"aaaa\" , b = \"bbbb\" , c = \"cccc\"",
+        "output": "aaaabbbbcccc"
+      },
+      {
+        "input": "a = \"aaa\", b = \"aa\", c = \"a\"",
+        "output": "aaa"
+      },
+      {
+        "input": "a = \"Xverlap\", b = \"lapover\", c = \"over\"",
+        "output": "lapoverlap"
+      },
+      {
+        "input": "a = \"hello\", b = \"world\", c = \"owor\"",
+        "output": "helloworld"
+      },
+      {
+        "input": "a = \"ab\", b = \"bc\", c = \"c\"",
+        "output": "abca"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "string_mutation",
+      "4": "remove_elements"
+    },
+    "judge_array": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem requires finding the shortest string containing all three input strings as substrings, prioritizing the lexicographically smallest one in case of a tie in length.\n\n1.  **Test Case 1 (`a = \"aaaa\" , b = \"bbbb\" , c = \"cccc\"`, Output: `\"aaaabbbbcccc\"`):** Since there is no overlap between the characters 'a', 'b', and 'c', the minimum length string must be the concatenation of all three. The length is 4+4+4=12. `\"aaaabbbbcccc\"` is indeed 12 characters long and contains all three. Among all possible concatenations, `\"aaaabbbbcccc\"` is lexicographically the smallest. This test case matches the problem description.\n\n2.  **Test Case 2 (`a = \"aaa\", b = \"aa\", c = \"a\"`, Output: `\"aaa\"`):** The string `\"aaa\"` contains both `\"aa\"` and `\"a\"` as substrings. Since `\"aaa\"` is the longest of the three input strings, it is the minimum possible length string that can contain all of them (length 3). This test case matches the problem description.\n\n3.  **Test Case 3 (`a = \"Xverlap\", b = \"lapover\", c = \"over\"`, Output: `\"lapoverlap\"`):** The output `\"lapoverlap\"` (length 10) contains `\"lapover\"` (and consequently `\"over\"`), but it does not contain `\"Xverlap\"` as a substring. For example, a valid shortest string could be `\"Xverlapover\"` (length 10), which contains all three. Therefore, this test case does not match the problem description.\n\n4.  **Test Case 4 (`a = \"hello\", b = \"world\", c = \"owor\"`, Output: `\"helloworld\"`):** The output `\"helloworld\"` contains `\"hello\"` and `\"world\"`, but it does not contain `\"owor\"` as a contiguous substring. Therefore, this test case does not match the problem description.\n\n5.  **Test Case 5 (`a = \"ab\", b = \"bc\", c = \"c\"`, Output: `\"abca\"`):** The output `\"abca\"` (length 4) contains `\"ab\"`, `\"bc\"`, and `\"c\"`. However, a shorter string that satisfies the conditions is `\"abc\"` (length 3), which also contains all three input strings. The problem specifies returning the *minimum length* string. Therefore, this test case does not match the problem description.",
+    "corrected_testcase": [
+      {
+        "input": "a = \"aaaa\" , b = \"bbbb\" , c = \"cccc\"",
+        "output": "aaaabbbbcccc"
+      },
+      {
+        "input": "a = \"aaa\", b = \"aa\", c = \"a\"",
+        "output": "aaa"
+      },
+      {
+        "input": "a = \"Xverlap\", b = \"lapover\", c = \"over\"",
+        "output": "Xverlapover"
+      },
+      {
+        "input": "a = \"hello\", b = \"world\", c = \"owor\"",
+        "output": "hellooworld"
+      },
+      {
+        "input": "a = \"ab\", b = \"bc\", c = \"c\"",
+        "output": "abc"
+      }
+    ],
+    "corrected_index": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "task_id": "next-closest-time",
+    "question_id": 681,
+    "difficulty": "Medium",
+    "problem_description": "Given a time represented in the format \"HH:MM\", form the next closest time by reusing the current digits. There is no limit on how many times a digit can be reused.\nYou may assume the given input string is always valid. For example, \"01:34\", \"12:09\" are all valid. \"1:34\", \"12:9\" are all invalid.\n \nExample 1:\n\nInput: time = \"19:34\"\nOutput: \"19:39\"\nExplanation: The next closest time choosing from digits 1, 9, 3, 4, is 19:39, which occurs 5 minutes later.\nIt is not 19:33, because this occurs 23 hours and 59 minutes later.\n\nExample 2:\n\nInput: time = \"23:59\"\nOutput: \"22:22\"\nExplanation: The next closest time choosing from digits 2, 3, 5, 9, is 22:22.\nIt may be assumed that the returned time is next day's time since it is smaller than the input time numerically.\n\n \nConstraints:\n\ntime.length == 5\ntime is a valid time in the form \"HH:MM\".\n0 <= HH < 24\n0 <= MM < 60\n\n",
+    "split_testcase": [
+      {
+        "input": "time = \"23:32\"",
+        "output": "23:33"
+      },
+      {
+        "input": "time = \"04:59\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"00:58\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"13:32\"",
+        "output": "13:33"
+      },
+      {
+        "input": "time = \"10:09\"",
+        "output": "10:10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "time = \"23:32\"",
+        "output": "23:33"
+      },
+      {
+        "input": "time = \"04:59\"",
+        "output": "05:0Z"
+      },
+      {
+        "input": "current_time = \"00:58\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"13:32\"",
+        "output": "13:31"
+      },
+      {
+        "input": "time = \"10:09\"",
+        "output": "10:10"
+      }
+    ],
+    "noise_label": {
+      "1": "string_mutation",
+      "2": "rename_variable",
+      "3": "off_by_one"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [1, 0, 1, 0, 1],\n  \"explanation\": \"The problem asks to find the 'next closest time' by reusing the digits from the input time string. This means finding the time that occurs a minimal positive number of minutes after the input time, using only the digits present in the input. If no such time exists on the same day, it wraps around to the next day.\\n\\nHere's the breakdown for each test case:\\n\\n1.  **Test Case 1 (`time = \\\"23:32\\\"`, output: `\\\"23:33\\\"`):** The input digits are {2, 3}. The output '23:33' uses only these digits. '23:33' is 1 minute after '23:32' and is the closest possible time using only digits 2 and 3. This matches the problem description.\\n\\n2.  **Test Case 2 (`time = \\\"04:59\\\"`, output: `\\\"05:0Z\\\"`):** The output `\\\"05:0Z\\\"` is an invalid time format because 'Z' is not a digit. The problem explicitly states that input is a valid time format \\\"HH:MM\\\" and implies the output should also be valid. Therefore, this test case does not match the problem's output expectations.\\n\\n3.  **Test Case 3 (`current_time = \\\"00:58\\\"`, output: `\\\"05:00\\\"`):** The input variable name `current_time` differs from `time` used in the problem description, but this is a minor naming convention difference that doesn't affect the core logic. The input digits are {0, 5, 8}. From \\\"00:58\\\", the next closest time using only these digits is \\\"05:00\\\" (which is 4 hours and 2 minutes later). This is closer than any next-day time (e.g., \\\"00:00\\\" on the next day would be significantly further). This test case correctly applies the logic.\\n\\n4.  **Test Case 4 (`time = \\\"13:32\\\"`, output: `\\\"13:31\\\"`):** The output '13:31' is 1 minute *before* the input time '13:32'. The problem asks for the 'next closest time', which implies a time that occurs *after* the given time (even if it means wrapping to the next day, like in Example 2 where '22:22' is the next day's time, making it chronologically after '23:59'). '13:31' is not chronologically after '13:32' within the same day, nor is it the \"next closest\" if considered on the next day (it would imply nearly 24 hours elapsed, making it not 'closest'). Therefore, this test case does not match.\\n\\n5.  **Test Case 5 (`time = \\\"10:09\\\"`, output: `\\\"10:10\\\"`):** The input digits are {0, 1, 9}. The output '10:10' uses only digits {0, 1}, which are available. '10:10' is 1 minute after '10:09' and is the smallest possible positive time difference that can be formed using the available digits. This matches the problem description.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "time = \"23:32\"",
+        "output": "23:33"
+      },
+      {
+        "input": "time = \"04:59\"",
+        "output": "05:00"
+      },
+      {
+        "input": "current_time = \"00:58\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"13:32\"",
+        "output": "13:33"
+      },
+      {
+        "input": "time = \"10:09\"",
+        "output": "10:10"
+      }
+    ],
+    "corrected_index": [
+      1,
+      3
+    ]
+  }
+]

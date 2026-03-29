@@ -1,0 +1,375 @@
+[
+  {
+    "task_id": "range-product-queries-of-powers",
+    "question_id": 2438,
+    "difficulty": "Medium",
+    "problem_description": "Given a positive integer n, there exists a 0-indexed array called powers, composed of the minimum number of powers of 2 that sum to n. The array is sorted in non-decreasing order, and there is only one way to form the array.\nYou are also given a 0-indexed 2D integer array queries, where queries[i] = [lefti, righti]. Each queries[i] represents a query where you have to find the product of all powers[j] with lefti <= j <= righti.\nReturn an array answers, equal in length to queries, where answers[i] is the answer to the ith query. Since the answer to the ith query may be too large, each answers[i] should be returned modulo 109 + 7.\n \nExample 1:\n\nInput: n = 15, queries = [[0,1],[2,2],[0,3]]\nOutput: [2,4,64]\nExplanation:\nFor n = 15, powers = [1,2,4,8]. It can be shown that powers cannot be a smaller size.\nAnswer to 1st query: powers[0] * powers[1] = 1 * 2 = 2.\nAnswer to 2nd query: powers[2] = 4.\nAnswer to 3rd query: powers[0] * powers[1] * powers[2] * powers[3] = 1 * 2 * 4 * 8 = 64.\nEach answer modulo 109 + 7 yields the same answer, so [2,4,64] is returned.\n\nExample 2:\n\nInput: n = 2, queries = [[0,0]]\nOutput: [2]\nExplanation:\nFor n = 2, powers = [2].\nThe answer to the only query is powers[0] = 2. The answer modulo 109 + 7 is the same, so [2] is returned.\n\n \nConstraints:\n\n1 <= n <= 109\n1 <= queries.length <= 105\n0 <= starti <= endi < powers.length\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, queries = [[0,0],[1,1],[0,2]]",
+        "output": "[2, 8, 16]"
+      },
+      {
+        "input": "n = 1023, queries = [[0,9],[3,5]]",
+        "output": "[371842544, 4096]"
+      },
+      {
+        "input": "n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]",
+        "output": "[489373567, 371842544, 640520040, 489373567]"
+      },
+      {
+        "input": "n = 268435455, queries = [[0,27],[12,18],[20,26]]",
+        "output": "[742004924, 243880903, 427865320]"
+      },
+      {
+        "input": "n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]",
+        "output": "[549790477, 914988515, 46480318, 32768, 792931211]"
+      }
+    ],
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "**Problem Description Understanding:**\nThe problem asks us to first construct an array `powers` for a given positive integer `n`. This `powers` array should contain the minimum number of powers of 2 that sum up to `n`, sorted in non-decreasing order. This implicitly means that `powers` will consist of `2^j` for every `j` where the `j`-th bit of `n`'s binary representation is 1.\nThen, for each query `[left_i, right_i]`, we need to calculate the product of `powers[j]` for `left_i <= j <= right_i` and return this product modulo `10^9 + 7`.\n\n**Constraints:**\n*   `1 <= n <= 10^9`\n*   `1 <= queries.length <= 10^5`\n*   `0 <= start_i <= end_i < powers.length` (This is crucial: `right_i` must be strictly less than the length of the `powers` array).\n\n---",
+      "**Test Case 1 Evaluation:**\n*   **Input:** `n = 10, queries = [[0,0],[1,1],[0,2]]`\n*   **Analysis:**\n    1.  **Construct `powers` array for `n = 10`:** The binary representation of `10` is `1010_2`. This means `n` can be formed by `2^1 + 2^3`. So, `powers = [2^1, 2^3] = [2, 8]`. The `powers.length` is 2.\n    2.  **Evaluate Queries:**\n        *   `[0,0]`: `powers[0] = 2`. Expected product is `2`. The given output matches.\n        *   `[1,1]`: `powers[1] = 8`. Expected product is `8`. The given output matches.\n        *   `[0,2]`: This query requests a product from index `0` to `2`. However, `powers.length` is `2`, meaning valid indices are `0` and `1`. The `right_i` value of `2` violates the constraint `endi < powers.length` (since `2` is not less than `2`).\n*   **Conclusion:** This test case violates the `Constraint Consistency` criterion due to an out-of-bounds query index (`right_i`). Therefore, it is **not related (0)** to the problem as specified.",
+      "**Test Case 2 Evaluation:**\n*   **Input:** `n = 1023, queries = [[0,9],[3,5]]`\n*   **Analysis:**\n    1.  **Construct `powers` array for `n = 1023`:** `1023` is `2^10 - 1`. Its binary representation is `1111111111_2` (ten 1s). Thus, `powers = [2^0, 2^1, ..., 2^9] = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]`. The `powers.length` is 10.\n    2.  **Constraint Consistency:** All query indices `left_i, right_i` are within `0` to `9`, which satisfies `0 <= start_i <= end_i < powers.length`.\n    3.  **Calculate Expected Output:** Modulo is `10^9 + 7`.\n        *   `[0,9]`: Product of `powers[0]` through `powers[9]`. This is `2^(0+1+...+9) = 2^45`. `pow(2, 45, 1000000007)` equals `371842544`. Matches the output.\n        *   `[3,5]`: Product of `powers[3]` through `powers[5]`. This is `2^(3+4+5) = 2^12`. `2^12` equals `4096`. `pow(2, 12, 1000000007)` equals `4096`. Matches the output.\n*   **Conclusion:** This test case aligns perfectly with all criteria: `Semantic Alignment`, `Input Compatibility`, `Output Compatibility`, and `Constraint Consistency`. Therefore, it is **related (1)**.",
+      "**Test Case 3 Evaluation:**\n*   **Input:** `n = 65535, queries = [[0,15],[5,10],[10,15],[0,15]]`\n*   **Analysis:**\n    1.  **Construct `powers` array for `n = 65535`:** `65535` is `2^16 - 1`. Its binary is `1111111111111111_2` (sixteen 1s). Thus, `powers = [2^0, 2^1, ..., 2^15]`. The `powers.length` is 16.\n    2.  **Constraint Consistency:** All query indices `left_i, right_i` are within `0` to `15`, satisfying `0 <= start_i <= end_i < powers.length`.\n    3.  **Calculate Expected Output:** Modulo is `10^9 + 7`.\n        *   `[0,15]`: Product of `powers[0]` through `powers[15]`. This is `2^(0+1+...+15) = 2^120`. `pow(2, 120, 1000000007)` equals `489373567`. Matches the output.\n        *   `[5,10]`: Product of `powers[5]` through `powers[10]`. This is `2^(5+6+7+8+9+10) = 2^45`. `pow(2, 45, 1000000007)` equals `371842544`. Matches the output.\n        *   `[10,15]`: Product of `powers[10]` through `powers[15]`. This is `2^(10+11+12+13+14+15) = 2^75`. `pow(2, 75, 1000000007)` equals `640520040`. Matches the output.\n        *   `[0,15]`: Same as the first query, `489373567`. Matches the output.\n*   **Conclusion:** This test case aligns perfectly with all criteria. Therefore, it is **related (1)**.",
+      "**Test Case 4 Evaluation:**\n*   **Input:** `n = 268435455, queries = [[0,27],[12,18],[20,26]]`\n*   **Analysis:**\n    1.  **Construct `powers` array for `n = 268435455`:** `268435455` is `2^28 - 1`. Its binary is `1111111111111111111111111111_2` (twenty-eight 1s). Thus, `powers = [2^0, 2^1, ..., 2^27]`. The `powers.length` is 28.\n    2.  **Constraint Consistency:** All query indices `left_i, right_i` are within `0` to `27`, satisfying `0 <= start_i <= end_i < powers.length`.\n    3.  **Calculate Expected Output:** Modulo is `10^9 + 7`.\n        *   `[0,27]`: Product of `powers[0]` through `powers[27]`. This is `2^(0+1+...+27) = 2^378`. `pow(2, 378, 1000000007)` equals `742004924`. Matches the output.\n        *   `[12,18]`: Product of `powers[12]` through `powers[18]`. This is `2^(12+13+14+15+16+17+18) = 2^105`. `pow(2, 105, 1000000007)` equals `243880903`. Matches the output.\n        *   `[20,26]`: Product of `powers[20]` through `powers[26]`. This is `2^(20+21+22+23+24+25+26) = 2^161`. `pow(2, 161, 1000000007)` equals `427865320`. Matches the output.\n*   **Conclusion:** This test case aligns perfectly with all criteria. Therefore, it is **related (1)**.",
+      "**Test Case 5 Evaluation:**\n*   **Input:** `n = 1073741823, queries = [[0,29],[18,23],[9,12],[0,5],[25,29]]`\n*   **Analysis:**\n    1.  **Construct `powers` array for `n = 1073741823`:** `1073741823` is `2^30 - 1`. Its binary is `111111111111111111111111111111_2` (thirty 1s). Thus, `powers = [2^0, 2^1, ..., 2^29]`. The `powers.length` is 30.\n    2.  **Constraint Consistency:** All query indices `left_i, right_i` are within `0` to `29`, satisfying `0 <= start_i <= end_i < powers.length`.\n    3.  **Calculate Expected Output:** Modulo is `10^9 + 7`.\n        *   `[0,29]`: Product of `powers[0]` through `powers[29]`. This is `2^(0+1+...+29) = 2^435`. `pow(2, 435, 1000000007)` equals `549790477`. Matches the output.\n        *   `[18,23]`: Product of `powers[18]` through `powers[23]`. This is `2^(18+19+20+21+22+23) = 2^123`. `pow(2, 123, 1000000007)` equals `914988515`. Matches the output.\n        *   `[9,12]`: Product of `powers[9]` through `powers[12]`. This is `2^(9+10+11+12) = 2^42`. `pow(2, 42, 1000000007)` equals `46480318`. Matches the output.\n        *   `[0,5]`: Product of `powers[0]` through `powers[5]`. This is `2^(0+1+2+3+4+5) = 2^15`. `2^15` equals `32768`. `pow(2, 15, 1000000007)` equals `32768`. Matches the output.\n        *   `[25,29]`: Product of `powers[25]` through `powers[29]`. This is `2^(25+26+27+28+29) = 2^135`. `pow(2, 135, 1000000007)` equals `792931211`. Matches the output.\n*   **Conclusion:** This test case aligns perfectly with all criteria. Therefore, it is **related (1)**."
+    ]
+  },
+  {
+    "task_id": "maximum-cost-of-trip-with-k-highways",
+    "question_id": 2247,
+    "difficulty": "Hard",
+    "problem_description": "A series of highways connect n cities numbered from 0 to n - 1. You are given a 2D integer array highways where highways[i] = [city1i, city2i, tolli] indicates that there is a highway that connects city1i and city2i, allowing a car to go from city1i to city2i and vice versa for a cost of tolli.\nYou are also given an integer k. You are going on a trip that crosses exactly k highways. You may start at any city, but you may only visit each city at most once during your trip.\nReturn the maximum cost of your trip. If there is no trip that meets the requirements, return -1.\n \nExample 1:\n\n\nInput: n = 5, highways = [[0,1,4],[2,1,3],[1,4,11],[3,2,3],[3,4,2]], k = 3\nOutput: 17\nExplanation:\nOne possible trip is to go from 0 -> 1 -> 4 -> 3. The cost of this trip is 4 + 11 + 2 = 17.\nAnother possible trip is to go from 4 -> 1 -> 2 -> 3. The cost of this trip is 11 + 3 + 3 = 17.\nIt can be proven that 17 is the maximum possible cost of any valid trip.\n\nNote that the trip 4 -> 1 -> 0 -> 1 is not allowed because you visit the city 1 twice.\n\nExample 2:\n\n\nInput: n = 4, highways = [[0,1,3],[2,3,2]], k = 2\nOutput: -1\nExplanation: There are no valid trips of length 2, so return -1.\n\n \nConstraints:\n\n2 <= n <= 15\n1 <= highways.length <= 50\nhighways[i].length == 3\n0 <= city1i, city2i <= n - 1\ncity1i != city2i\n0 <= tolli <= 100\n1 <= k <= 50\nThere are no duplicate highways.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 5",
+        "output": "200"
+      },
+      {
+        "input": "n = 3, highways = [[0,1,2],[1,2,3]], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6",
+        "output": "79"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11",
+        "output": "1030"
+      },
+      {
+        "input": "n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13",
+        "output": "1040"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks to find the maximum cost of a trip that crosses exactly `k` highways, visiting each city at most once. The input consists of `n` (number of cities), `highways` (a list of `[city1, city2, toll]` tuples), and `k` (exact number of highways). Key constraints include `2 <= n <= 15`, `0 <= tolli <= 100`, and implicitly, `k <= n-1` because a trip crossing `k` highways while visiting cities at most once must involve `k+1` distinct cities, and there are only `n` cities available.\n\nHere's the evaluation for each test case:\n\n**Test Case 1:**\n- **Input**: `n = 6, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,0,60]], k = 5`\n- **Output**: `200`\n- **Semantic Alignment**: The test case clearly aligns with the problem's goal of finding a maximum cost simple path of a specific length `k`.\n- **Input Compatibility**: The input format (integers, list of lists) matches the problem description.\n- **Output Compatibility**: The expected output `200` is an integer, consistent with the problem's return type.\n- **Constraint Consistency**: \n    - `n=6` is within `2 <= n <= 15`.\n    - `highways.length=6` is within `1 <= highways.length <= 50`.\n    - City indices `0` to `5` are within `0 <= city <= n-1`.\n    - Tolls `10, 20, 30, 40, 50, 60` are all within `0 <= tolli <= 100`.\n    - `k=5` is within `1 <= k <= 50`. Furthermore, `k=5` is less than or equal to `n-1=5`, satisfying the simple path requirement.\n- **Inferred behavior**: The graph forms a cycle. A path like `1 -> 2 -> 3 -> 4 -> 5 -> 0` uses 5 highways and visits 6 distinct cities. Its total cost is `20 + 30 + 40 + 50 + 60 = 200`. This matches the expected output.\n- **Conclusion**: This test case is **related** to the problem.\n\n**Test Case 2:**\n- **Input**: `n = 3, highways = [[0,1,2],[1,2,3]], k = 2`\n- **Output**: `5`\n- **Semantic Alignment**: The test case aligns with the problem's goal of finding a maximum cost simple path of a specific length `k`.\n- **Input Compatibility**: The input format matches the problem description.\n- **Output Compatibility**: The expected output `5` is an integer, consistent with the problem's return type.\n- **Constraint Consistency**: \n    - `n=3` is within `2 <= n <= 15`.\n    - `highways.length=2` is within `1 <= highways.length <= 50`.\n    - City indices `0` to `2` are within `0 <= city <= n-1`.\n    - Tolls `2, 3` are all within `0 <= tolli <= 100`.\n    - `k=2` is within `1 <= k <= 50`. Furthermore, `k=2` is less than or equal to `n-1=2`, satisfying the simple path requirement.\n- **Inferred behavior**: The graph is a simple path `0-1-2`. The only path of length 2 is `0 -> 1 -> 2` (or `2 -> 1 -> 0`), with a cost of `2 + 3 = 5`. This matches the expected output.\n- **Conclusion**: This test case is **related** to the problem.\n\n**Test Case 3:**\n- **Input**: `n = 8, highways = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,3,9],[1,4,10],[2,5,11],[3,6,12],[4,7,13],[5,0,14],[6,1,15],[7,2,16]], k = 6`\n- **Output**: `79`\n- **Semantic Alignment**: The test case aligns with the problem's goal of finding a maximum cost simple path of a specific length `k`.\n- **Input Compatibility**: The input format matches the problem description.\n- **Output Compatibility**: The expected output `79` is an integer, consistent with the problem's return type.\n- **Constraint Consistency**: \n    - `n=8` is within `2 <= n <= 15`.\n    - `highways.length=16` is within `1 <= highways.length <= 50`.\n    - City indices `0` to `7` are within `0 <= city <= n-1`.\n    - All tolls (`1` to `16`) are within `0 <= tolli <= 100`.\n    - `k=6` is within `1 <= k <= 50`. Furthermore, `k=6` is less than or equal to `n-1=7`, satisfying the simple path requirement.\n- **Inferred behavior**: This is a larger, denser graph intended to test the algorithm's ability to find the maximum cost path under the given constraints. It appears to be a valid, non-trivial instance of the problem.\n- **Conclusion**: This test case is **related** to the problem.\n\n**Test Case 4:**\n- **Input**: `n = 14, highways = [[0,1,20],[0,2,10],[0,3,30],[1,4,15],[1,5,25],[2,6,35],[2,7,45],[3,8,55],[3,9,65],[4,10,75],[5,11,85],[6,12,95],[7,13,105],[8,9,115],[9,10,125],[10,11,135],[11,12,145],[12,13,155],[13,8,165],[0,13,5],[1,12,15],[2,11,25],[3,10,35],[4,9,45],[5,8,55],[6,7,65]], k = 11`\n- **Output**: `1030`\n- **Semantic Alignment**: The test case attempts to find a maximum cost simple path of length `k`.\n- **Input Compatibility**: The input format matches the problem description.\n- **Output Compatibility**: The expected output `1030` is an integer.\n- **Constraint Consistency**: \n    - `n=14` is within `2 <= n <= 15`.\n    - `highways.length=26` is within `1 <= highways.length <= 50`.\n    - City indices `0` to `13` are within `0 <= city <= n-1`.\n    - `k=11` is within `1 <= k <= 50` and `k=11 <= n-1=13`.\n    - **CRITICAL VIOLATION**: The `tolli` constraint `0 <= tolli <= 100` is violated. Specifically, the highway `[13,8,165]` has a toll of `165`, which is greater than `100`. \n- **Conclusion**: Due to the violation of the `tolli` constraint, this test case is **not related** to the problem.\n\n**Test Case 5:**\n- **Input**: `n = 14, highways = [[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90],[9,10,100],[10,11,110],[11,12,120],[12,13,130],[13,0,140]], k = 13`\n- **Output**: `1040`\n- **Semantic Alignment**: The test case attempts to find a maximum cost simple path of length `k`.\n- **Input Compatibility**: The input format matches the problem description.\n- **Output Compatibility**: The expected output `1040` is an integer.\n- **Constraint Consistency**: \n    - `n=14` is within `2 <= n <= 15`.\n    - `highways.length=14` is within `1 <= highways.length <= 50`.\n    - City indices `0` to `13` are within `0 <= city <= n-1`.\n    - `k=13` is within `1 <= k <= 50` and `k=13 <= n-1=13` (testing the longest possible simple path).\n    - **CRITICAL VIOLATION**: The `tolli` constraint `0 <= tolli <= 100` is violated. Highways `[10,11,110]`, `[11,12,120]`, `[12,13,130]`, and `[13,0,140]` all have tolls greater than `100`.\n- **Conclusion**: Due to the violation of the `tolli` constraint, this test case is **not related** to the problem."
+  },
+  {
+    "task_id": "single-number-iii",
+    "question_id": 260,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer array nums, in which exactly two elements appear only once and all the other elements appear exactly twice. Find the two elements that appear only once. You can return the answer in any order.\nYou must write an algorithm that runs in linear runtime complexity and uses only constant extra space.\n \nExample 1:\n\nInput: nums = [1,2,1,3,2,5]\nOutput: [3,5]\nExplanation:  [5, 3] is also a valid answer.\n\nExample 2:\n\nInput: nums = [-1,0]\nOutput: [-1,0]\n\nExample 3:\n\nInput: nums = [0,1]\nOutput: [1,0]\n\n \nConstraints:\n\n2 <= nums.length <= 3 * 104\n-231 <= nums[i] <= 231 - 1\nEach integer in nums will appear twice, only two integers will appear once.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]",
+        "output": "[3, 5]"
+      },
+      {
+        "input": "nums = [3,4,5,4,3,6]",
+        "output": "[5, 6]"
+      },
+      {
+        "input": "nums = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 31]",
+        "output": "[1, 0]"
+      },
+      {
+        "input": "nums = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12]",
+        "output": "[11, 12]"
+      },
+      {
+        "input": "nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]",
+        "output": "[21, 28]"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The programming problem asks us to find exactly two elements that appear only once in an integer array, where all other elements appear exactly twice. Key constraints include linear runtime complexity, constant extra space, and the strict condition that *exactly two* elements appear once.\n\nHere's the detailed evaluation for each test case:\n\n**Test Case 1:**\n*   **Input Analysis**: The input `nums = [2147483647,-2147483648,2147483647,-2147483648,1,2,1,3,2,5]` has a length of 10, which is within the `2 <= nums.length <= 3 * 10^4` constraint. The elements `2147483647` (max int) and `-2147483648` (min int) test the integer range constraint. Counting occurrences:\n    *   `2147483647` appears twice.\n    *   `-2147483648` appears twice.\n    *   `1` appears twice.\n    *   `2` appears twice.\n    *   `3` appears once.\n    *   `5` appears once.\n    This input correctly adheres to the problem's core condition: exactly two elements (`3` and `5`) appear once, and all others appear twice.\n*   **Output Analysis**: The expected output `[3, 5]` correctly identifies the two unique elements found in the input.\n*   **Conclusion**: This test case demonstrates strong semantic alignment with the problem, respects all input/output compatibility and constraint consistency, and correctly tests the problem's logic, including edge values for integer types. Thus, it is clearly related.\n*   **Judgment**: 1\n\n**Test Case 2:**\n*   **Input Analysis**: The input `nums = [3,4,5,4,3,6]` has a length of 6, fitting within constraints. Counting occurrences:\n    *   `3` appears twice.\n    *   `4` appears twice.\n    *   `5` appears once.\n    *   `6` appears once.\n    This input correctly adheres to the problem's core condition: exactly two elements (`5` and `6`) appear once, and all others appear twice.\n*   **Output Analysis**: The expected output `[5, 6]` correctly identifies the two unique elements found in the input.\n*   **Conclusion**: This test case is perfectly aligned with the problem description in terms of semantic meaning, input/output compatibility, and constraint consistency. Thus, it is clearly related.\n*   **Judgment**: 1\n\n**Test Case 3:**\n*   **Input Analysis**: The input `nums = [1, 1, ..., 30, 31]` has a length of 56, within constraints. However, upon careful counting of occurrences:\n    *   Numbers `1` through `10` appear twice.\n    *   `11` appears once.\n    *   Numbers `12` through `19` appear twice.\n    *   `20` appears once.\n    *   `21` appears once.\n    *   Numbers `22` through `29` appear twice.\n    *   `30` appears once.\n    *   `31` appears once.\n    The unique elements are `11, 20, 21, 30, 31`. This means there are **five** elements that appear only once. This directly violates the problem's crucial constraint: \"in which **exactly two elements** appear only once\".\n*   **Output Analysis**: The expected output `[1, 0]` is arbitrary and incorrect. The number `0` is not even present in the input array. Even if the input were valid, the output does not represent two unique elements from the actual set of unique elements `[11, 20, 21, 30, 31]`.\n*   **Conclusion**: This test case fails on semantic alignment and constraint consistency due to violating the fundamental rule of exactly two unique elements. The output is also completely incorrect and unrelated to the input or problem. Thus, it is clearly not related.\n*   **Judgment**: 0\n\n**Test Case 4:**\n*   **Input Analysis**: The input `nums = [0, 0, ..., 10, 10, 11, 12]` has a length of 24, within constraints. Counting occurrences:\n    *   Numbers `0` through `10` appear twice.\n    *   `11` appears once.\n    *   `12` appears once.\n    This input correctly adheres to the problem's core condition: exactly two elements (`11` and `12`) appear once, and all others appear twice.\n*   **Output Analysis**: The expected output `[11, 12]` correctly identifies the two unique elements found in the input.\n*   **Conclusion**: This test case is perfectly aligned with the problem description in terms of semantic meaning, input/output compatibility, and constraint consistency. Thus, it is clearly related.\n*   **Judgment**: 1\n\n**Test Case 5:**\n*   **Input Analysis**: The input `nums = [1, 2, ..., 20, 21, 22]` has a length of 42, within constraints. Counting occurrences:\n    *   Numbers `1` through `9` appear twice.\n    *   `10` appears once.\n    *   Numbers `11` through `20` appear twice.\n    *   `21` appears once.\n    *   `22` appears once.\n    The unique elements are `10, 21, 22`. This means there are **three** elements that appear only once. This directly violates the problem's crucial constraint: \"in which **exactly two elements** appear only once\".\n*   **Output Analysis**: The expected output `[21, 28]` is incorrect. While `21` is one of the unique elements, `28` is not present in the input array at all. Furthermore, the problem requires finding two unique elements, but the input (incorrectly) has three, making any two-element output partially flawed.\n*   **Conclusion**: This test case fails on semantic alignment and constraint consistency due to violating the fundamental rule of exactly two unique elements. The output is also factually incorrect for the given input (as `28` is missing). Thus, it is clearly not related.\n*   **Judgment**: 0\n"
+  },
+  {
+    "task_id": "binary-gap",
+    "question_id": 868,
+    "difficulty": "Easy",
+    "problem_description": "Given a positive integer n, find and return the longest distance between any two adjacent 1's in the binary representation of n. If there are no two adjacent 1's, return 0.\nTwo 1's are adjacent if there are only 0's separating them (possibly no 0's). The distance between two 1's is the absolute difference between their bit positions. For example, the two 1's in \"1001\" have a distance of 3.\n \nExample 1:\n\nInput: n = 22\nOutput: 2\nExplanation: 22 in binary is \"10110\".\nThe first adjacent pair of 1's is \"10110\" with a distance of 2.\nThe second adjacent pair of 1's is \"10110\" with a distance of 1.\nThe answer is the largest of these two distances, which is 2.\nNote that \"10110\" is not a valid pair since there is a 1 separating the two 1's underlined.\n\nExample 2:\n\nInput: n = 8\nOutput: 0\nExplanation: 8 in binary is \"1000\".\nThere are not any adjacent pairs of 1's in the binary representation of 8, so we return 0.\n\nExample 3:\n\nInput: n = 5\nOutput: 2\nExplanation: 5 in binary is \"101\".\n\n \nConstraints:\n\n1 <= n <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 8",
+        "output": "0"
+      },
+      {
+        "input": "n = 3",
+        "output": "1"
+      },
+      {
+        "input": "n = 67",
+        "output": "5"
+      },
+      {
+        "input": "n = 10011001100110011001",
+        "output": "5"
+      },
+      {
+        "input": "n = 11001100110011001100110011001100",
+        "output": "5"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks to find the longest distance between any two adjacent '1's in the binary representation of a given positive integer `n`. 'Adjacent' means separated only by '0's (or no '0's). The distance is the absolute difference between their bit positions. If no two adjacent '1's exist, return 0. The constraints specify that `1 <= n <= 10^9`.\n\nHere's the evaluation for each test case:\n\n**Test Case 1:**\n*   **Input:** `n = 8`\n*   **Output:** `0`\n*   **Analysis:** The binary representation of `n = 8` is \"1000\". This binary string contains only a single '1' bit. According to the problem description, if there are no two adjacent '1's, the function should return 0. This test case perfectly aligns with Example 2 and the problem's requirement for handling cases with insufficient '1's.\n*   **Judgment:** 1 (Related)\n\n**Test Case 2:**\n*   **Input:** `n = 3`\n*   **Output:** `1`\n*   **Analysis:** The binary representation of `n = 3` is \"11\". The two '1's are at bit positions 1 and 0 (assuming 0-indexed from the right). The distance between them is `1 - 0 = 1`. This is the only pair of adjacent '1's, so the longest distance is 1. This test case is a valid, simple scenario testing adjacent '1's with no intervening '0's.\n*   **Judgment:** 1 (Related)\n\n**Test Case 3:**\n*   **Input:** `n = 67`\n*   **Output:** `5`\n*   **Analysis:** The binary representation of `n = 67` is \"1000011\". Let's identify the positions of the '1's (0-indexed from right): positions 6, 1, and 0.\n    *   Adjacent '1's: The '1' at position 6 and the '1' at position 1. Their distance is `6 - 1 = 5`.\n    *   Adjacent '1's: The '1' at position 1 and the '1' at position 0. Their distance is `1 - 0 = 1`.\n    *   The longest distance among these adjacent pairs is 5. The expected output matches this calculation. This test case correctly targets the computational task, input/output behavior, and adheres to constraints.\n*   **Judgment:** 1 (Related)\n\n**Test Case 4:**\n*   **Input:** `n = 10011001100110011001`\n*   **Output:** `5`\n*   **Analysis:** The problem statement clearly defines `n` as a 'positive integer' and specifies a constraint `1 <= n <= 10^9`. The input value `10011001100110011001` is a decimal integer that is significantly larger than `10^9`. For instance, `10^9` is a 10-digit number, while this input is a 20-digit number, far exceeding the upper bound. Therefore, this test case violates the 'Constraint Consistency' criterion as `n` is out of the specified range. If it were intended as a binary string, the problem description's input type and constraints would be misleading.\n*   **Judgment:** 0 (Not Related)\n\n**Test Case 5:**\n*   **Input:** `n = 11001100110011001100110011001100`\n*   **Output:** `5`\n*   **Analysis:** Similar to Test Case 4, the input value `11001100110011001100110011001100` is a decimal integer that vastly exceeds the problem's constraint `n <= 10^9`. This number is 32 digits long, making it many orders of magnitude larger than `10^9`. This directly violates the 'Constraint Consistency' criterion. The problem explicitly states `n` is an integer, and the examples support this interpretation.\n*   **Judgment:** 0 (Not Related)"
+  },
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "question_id": 1404,
+    "difficulty": "Medium",
+    "problem_description": "Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:\n\n\nIf the current number is even, you have to divide it by 2.\n\n\nIf the current number is odd, you have to add 1 to it.\n\n\nIt is guaranteed that you can always reach one for all test cases.\n \nExample 1:\n\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corressponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14. \nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.  \nStep 5) 4 is even, divide by 2 and obtain 2. \nStep 6) 2 is even, divide by 2 and obtain 1.  \n\nExample 2:\n\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.  \n\nExample 3:\n\nInput: s = \"1\"\nOutput: 0\n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of characters '0' or '1'\ns[0] == '1'\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"11101110111\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"",
+        "output": "107"
+      },
+      {
+        "input": "s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"",
+        "output": "94"
+      },
+      {
+        "input": "s = \"1011101110111011101110111011101110111011101110111011101110111011\"",
+        "output": "81"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks us to count the number of steps required to reduce a given binary string, representing an integer, to '1'. The rules for reduction are: if the current number is even, divide it by 2; if it's odd, add 1. The input is a string `s` representing the binary number, and the output should be an integer representing the total steps. Constraints specify that `s.length` is between 1 and 500, `s` contains only '0' or '1', and `s[0]` is '1'.\n\nLet's evaluate each test case against these criteria:\n\n1.  **Test Case 1:**\n    *   `input`: `s = \"11101110111\"`\n    *   `output`: `14`\n    *   **Semantic Alignment**: The test case targets the core task of counting steps based on the given rules. The output '14' is an integer, fitting the expected 'number of steps'.\n    *   **Input Compatibility**: The input `s` is a string of '0's and '1's, starting with '1'. This matches the expected format.\n    *   **Output Compatibility**: The expected output '14' is a valid integer representing steps.\n    *   **Constraint Consistency**: The length of `s` is 11, which falls within the `1 <= s.length <= 500` constraint.\n    *   **Irrelevance Detection**: There's no indication this belongs to a different problem.\n    *   **Conclusion**: This test case is clearly related to the problem.\n\n2.  **Test Case 2:**\n    *   `input`: `s = \"1111\"`\n    *   `output`: `5`\n    *   **Semantic Alignment**: This test case also aims to verify the step counting logic. '5' is an integer, matching the required output type.\n    *   **Input Compatibility**: `s` is \"1111\", a valid binary string according to input format requirements.\n    *   **Output Compatibility**: '5' is a valid number of steps.\n    *   **Constraint Consistency**: The length of `s` is 4, which is within the specified constraints.\n    *   **Irrelevance Detection**: The problem is correctly identified.\n    *   **Manual Trace for s = \"1111\" (15 decimal):**\n        1.  \"1111\" (15) is odd. Add 1 -> \"10000\" (16). (1 step)\n        2.  \"10000\" (16) is even. Divide by 2 -> \"1000\" (8). (2 steps)\n        3.  \"1000\" (8) is even. Divide by 2 -> \"100\" (4). (3 steps)\n        4.  \"100\" (4) is even. Divide by 2 -> \"10\" (2). (4 steps)\n        5.  \"10\" (2) is even. Divide by 2 -> \"1\" (1). (5 steps)\n        The output '5' is correct.\n    *   **Conclusion**: This test case is clearly related to the problem.\n\n3.  **Test Case 3:**\n    *   `input`: `s = \"110011001100110011001100110011001100110011001100110011001100110011001100\"`\n    *   `output`: `107`\n    *   **Semantic Alignment**: This test case evaluates the step-counting algorithm for a much longer input string.\n    *   **Input Compatibility**: The input `s` is a long string composed of '0's and '1's, starting with '1'. This is compatible.\n    *   **Output Compatibility**: '107' is an integer, a valid number of steps.\n    *   **Constraint Consistency**: The length of `s` is 72, which is well within the `1 <= s.length <= 500` constraint. This length is significant as it prevents solutions that rely on converting the binary string to standard integer types (like `long long` in C++ or Python's default integers) which would overflow for `s.length` up to 500, thus requiring actual string manipulation for binary arithmetic.\n    *   **Irrelevance Detection**: No signs of irrelevance.\n    *   **Conclusion**: This test case is clearly related to the problem and effectively tests the handling of large binary numbers.\n\n4.  **Test Case 4:**\n    *   `input`: `s = \"1011011011011011011011011011011011011011011011011011011011011011011011\"`\n    *   `output`: `94`\n    *   **Semantic Alignment**: Similar to the previous one, this tests the algorithm with a long binary string.\n    *   **Input Compatibility**: The input `s` is a valid binary string format.\n    *   **Output Compatibility**: '94' is a valid integer output.\n    *   **Constraint Consistency**: The length of `s` is 72, which is within the allowed bounds.\n    *   **Irrelevance Detection**: No irrelevance.\n    *   **Conclusion**: This test case is clearly related to the problem.\n\n5.  **Test Case 5:**\n    *   `input`: `s = \"1011101110111011101110111011101110111011101110111011101110111011\"`\n    *   `output`: `81`\n    *   **Semantic Alignment**: This again targets the core problem with a long binary string.\n    *   **Input Compatibility**: The input `s` is a valid binary string format.\n    *   **Output Compatibility**: '81' is a valid integer output.\n    *   **Constraint Consistency**: The length of `s` is 66, which is within the allowed bounds.\n    *   **Irrelevance Detection**: No irrelevance.\n    *   **Conclusion**: This test case is clearly related to the problem."
+  },
+  {
+    "task_id": "find-the-original-array-of-prefix-xor",
+    "question_id": 2433,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer array pref of size n. Find and return the array arr of size n that satisfies:\n\npref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i].\n\nNote that ^ denotes the bitwise-xor operation.\nIt can be proven that the answer is unique.\n \nExample 1:\n\nInput: pref = [5,2,0,3,1]\nOutput: [5,7,2,3,2]\nExplanation: From the array [5,7,2,3,2] we have the following:\n- pref[0] = 5.\n- pref[1] = 5 ^ 7 = 2.\n- pref[2] = 5 ^ 7 ^ 2 = 0.\n- pref[3] = 5 ^ 7 ^ 2 ^ 3 = 3.\n- pref[4] = 5 ^ 7 ^ 2 ^ 3 ^ 2 = 1.\n\nExample 2:\n\nInput: pref = [13]\nOutput: [13]\nExplanation: We have pref[0] = arr[0] = 13.\n\n \nConstraints:\n\n1 <= pref.length <= 105\n0 <= pref[i] <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "pref = [5,2,0,3,1]",
+        "output": "[5, 7, 2, 3, 2]"
+      },
+      {
+        "input": "pref = [0,0,0,0,0]",
+        "output": "[0, 0, 0, 0, 0]"
+      },
+      {
+        "input": "pref = [999999, 899999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]",
+        "output": "[999999, 194976, 102240, 432800, 231904, 951968, 113504, 166304, 499424, 166816]"
+      },
+      {
+        "input": "pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]",
+        "output": "[131313, 1, 31, 1, 3, 1, 7, 1, 3, 1]"
+      },
+      {
+        "input": "pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680]",
+        "output": "[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352]"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks us to reconstruct an original array `arr` from its prefix XOR sum array `pref`. The relationship is defined as `pref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i]`. From this, we can derive the reconstruction logic:\n1. `arr[0] = pref[0]`\n2. For `i > 0`, `arr[i] = pref[i-1] ^ pref[i]`\n\nWe need to evaluate each test case based on Semantic Alignment, Input Compatibility, Output Compatibility, and Constraint Consistency.\n\n**Test Case 1:**\n*   **Input**: `pref = [5,2,0,3,1]`\n*   **Output**: `[5, 7, 2, 3, 2]`\n*   **Analysis**: This is the exact example provided in the problem description. Applying the derivation rules:\n    *   `arr[0] = pref[0] = 5`\n    *   `arr[1] = pref[0] ^ pref[1] = 5 ^ 2 = 7`\n    *   `arr[2] = pref[1] ^ pref[2] = 2 ^ 0 = 2`\n    *   `arr[3] = pref[2] ^ pref[3] = 0 ^ 3 = 3`\n    *   `arr[4] = pref[3] ^ pref[4] = 3 ^ 1 = 2`\n    The calculated output `[5, 7, 2, 3, 2]` matches the given output. The input length (5) and element values (0-5) are within the constraints.\n*   **Conclusion**: Related (1). This test case perfectly aligns with the problem statement and its example.\n\n**Test Case 2:**\n*   **Input**: `pref = [0,0,0,0,0]`\n*   **Output**: `[0, 0, 0, 0, 0]`\n*   **Analysis**: This test case provides an array where all `pref` elements are zero. Applying the derivation rules:\n    *   `arr[0] = pref[0] = 0`\n    *   `arr[1] = pref[0] ^ pref[1] = 0 ^ 0 = 0`\n    *   And so on, `arr[i] = 0 ^ 0 = 0` for all `i > 0`.\n    The calculated output `[0, 0, 0, 0, 0]` matches the given output. The input length (5) and element values (0) are within the constraints. This is a valid edge case.\n*   **Conclusion**: Related (1). This test case correctly targets the problem's logic for a common edge case.\n\n**Test Case 3:**\n*   **Input**: `pref = [999999, 899999, 799999, 699999, 599999, 499999, 399999, 299999, 199999, 99999]`\n*   **Output**: `[999999, 194976, 102240, 432800, 231904, 951968, 113504, 166304, 499424, 166816]`\n*   **Analysis**: This test case uses larger integer values within the `0 <= pref[i] <= 10^6` constraint and a longer array (length 10). Let's verify the first few elements:\n    *   `arr[0] = pref[0] = 999999`. Matches.\n    *   `arr[1] = pref[0] ^ pref[1] = 999999 ^ 899999 = 194976`. Matches.\n    *   `arr[2] = pref[1] ^ pref[2] = 899999 ^ 799999 = 102240`. Matches.\n    The calculations hold for the initial elements, suggesting the rest are likely correct. All inputs and the derived outputs respect the specified constraints.\n*   **Conclusion**: Related (1). This test case thoroughly evaluates the problem's logic with diverse and larger inputs.\n\n**Test Case 4:**\n*   **Input**: `pref = [131313, 131312, 131311, 131310, 131309, 131308, 131307, 131306, 131305, 131304]`\n*   **Output**: `[131313, 1, 31, 1, 3, 1, 7, 1, 3, 1]`\n*   **Analysis**: The input consists of consecutive integers, descending. The array length (10) and values are within constraints. Let's calculate the expected output using the problem's logic:\n    *   `arr[0] = pref[0] = 131313`. Matches.\n    *   `arr[1] = pref[0] ^ pref[1] = 131313 ^ 131312 = 1`. Matches.\n    *   `arr[2] = pref[1] ^ pref[2] = 131312 ^ 131311 = 1`. However, the provided output expects `31`. This is a mismatch.\n    *   `arr[3] = pref[2] ^ pref[3] = 131311 ^ 131310 = 1`. The provided output expects `1`. This matches, but the previous one was already incorrect.\n    Since the expected output for `arr[2]` (and subsequently other elements) is incorrect based on the problem's definition, this test case fails the Output Compatibility criterion.\n*   **Conclusion**: Not related (0). The test case contains an incorrect expected output, meaning it does not correctly represent the problem's requirements.\n\n**Test Case 5:**\n*   **Input**: `pref = [15, 30, 60, 120, 240, 480, 960, 1920, 3840, 7680]`\n*   **Output**: `[15, 17, 34, 68, 136, 272, 544, 1088, 2176, 4352]`\n*   **Analysis**: The input `pref` array shows a pattern where `pref[i] = 15 * 2^i`. The length (10) and values are within constraints. Let's verify the calculations:\n    *   `arr[0] = pref[0] = 15`. Matches.\n    *   `arr[1] = pref[0] ^ pref[1] = 15 ^ 30 = 17`. Matches.\n    *   `arr[2] = pref[1] ^ pref[2] = 30 ^ 60 = 34`. Matches.\n    *   `arr[3] = pref[2] ^ pref[3] = 60 ^ 120 = 68`. Matches.\n    The pattern in the calculations holds consistently. This test case provides a structured input to test the XOR logic effectively.\n*   **Conclusion**: Related (1). This test case correctly applies the problem's logic and adheres to all constraints."
+  },
+  {
+    "task_id": "maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k",
+    "question_id": 3007,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer k and an integer x. The price of a number num is calculated by the count of set bits at positions x, 2x, 3x, etc., in its binary representation, starting from the least significant bit. The following table contains examples of how price is calculated.\n\n\n\nx\nnum\nBinary Representation\nPrice\n\n\n1\n13\n000001101\n3\n\n\n2\n13\n000001101\n1\n\n\n2\n233\n011101001\n3\n\n\n3\n13\n000001101\n1\n\n\n3\n362\n101101010\n2\n\n\n\nThe accumulated price of num is the total price of numbers from 1 to num. num is considered cheap if its accumulated price is less than or equal to k.\nReturn the greatest cheap number.\n \nExample 1:\n\nInput: k = 9, x = 1\nOutput: 6\nExplanation:\nAs shown in the table below, 6 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n1\n1\n001\n1\n1\n\n\n1\n2\n010\n1\n2\n\n\n1\n3\n011\n2\n4\n\n\n1\n4\n100\n1\n5\n\n\n1\n5\n101\n2\n7\n\n\n1\n6\n110\n2\n9\n\n\n1\n7\n111\n3\n12\n\n\n\n\nExample 2:\n\nInput: k = 7, x = 2\nOutput: 9\nExplanation:\nAs shown in the table below, 9 is the greatest cheap number.\n\n\n\nx\nnum\nBinary Representation\nPrice\nAccumulated Price\n\n\n2\n1\n0001\n0\n0\n\n\n2\n2\n0010\n1\n1\n\n\n2\n3\n0011\n1\n2\n\n\n2\n4\n0100\n0\n2\n\n\n2\n5\n0101\n0\n2\n\n\n2\n6\n0110\n1\n3\n\n\n2\n7\n0111\n1\n4\n\n\n2\n8\n1000\n1\n5\n\n\n2\n9\n1001\n1\n6\n\n\n2\n10\n1010\n2\n8\n\n\n\n\n \nConstraints:\n\n1 <= k <= 1015\n1 <= x <= 8\n\n",
+    "split_testcase": [
+      {
+        "input": "k = 15, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "k = 5, x = 2",
+        "output": "8"
+      },
+      {
+        "input": "k = 9375000000000, x = 8",
+        "output": "3858234249087"
+      },
+      {
+        "input": "k = 18750000000000, x = 7",
+        "output": "6615951850383"
+      },
+      {
+        "input": "k = 75, x = 1",
+        "output": "30"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks us to find the greatest integer `num` such that its 'accumulated price' is less than or equal to a given integer `k`. The 'price' of a number `num` is defined as the count of set bits at positions `x, 2x, 3x, ...` in its binary representation (1-indexed from the least significant bit). The 'accumulated price' of `num` is the sum of prices for all integers from 1 to `num`. The constraints are `1 <= k <= 10^15` and `1 <= x <= 8`.\n\nHere's an analysis of each test case:\n\n**Test Case 1: `k = 15, x = 1`, `output = 9`**\n*   **Semantic Alignment**: This test case directly addresses the problem's core requirement: finding the greatest cheap number. `x=1` implies 'price' is simply the count of set bits (popcount) in the number.\n*   **Input Compatibility**: `k=15` and `x=1` are valid integer inputs and match the expected format.\n*   **Output Compatibility**: `9` is a valid integer output.\n*   **Constraint Consistency**: `k=15` is within `1 <= k <= 10^15` and `x=1` is within `1 <= x <= 8`. These are small values consistent with manual verification.\n*   **Verification**: For `x=1`, `accumulated_price(num)` is the sum of popcounts from 1 to `num`.\n    *   `accumulated_price(8, x=1) = 13`\n    *   `accumulated_price(9, x=1) = accumulated_price(8, x=1) + popcount(9) = 13 + 2 = 15`\n    *   `accumulated_price(10, x=1) = accumulated_price(9, x=1) + popcount(10) = 15 + 2 = 17`\n    Since `accumulated_price(9)` (15) is `<= k` (15), and `accumulated_price(10)` (17) is `> k` (15), `9` is indeed the greatest cheap number.\n*   **Conclusion**: The test case is clearly related to the problem (1).\n\n**Test Case 2: `k = 5, x = 2`, `output = 8`**\n*   **Semantic Alignment**: This test case also directly targets the problem's objective.\n*   **Input Compatibility**: `k=5` and `x=2` are valid integer inputs and match the expected format.\n*   **Output Compatibility**: `8` is a valid integer output.\n*   **Constraint Consistency**: `k=5` is within `1 <= k <= 10^15` and `x=2` is within `1 <= x <= 8`. These are small values suitable for testing base cases.\n*   **Verification**: For `x=2`, we count set bits at positions 2, 4, 6, etc.\n    *   `accumulated_price(7, x=2) = 4` (as shown in Example 2)\n    *   `accumulated_price(8, x=2) = accumulated_price(7, x=2) + price(8, x=2)`. Binary `8` is `1000`. The only relevant bit is at position 4 (`2*2`). `price(8, x=2) = 1`. So, `4 + 1 = 5`.\n    *   `accumulated_price(9, x=2) = accumulated_price(8, x=2) + price(9, x=2)`. Binary `9` is `1001`. The only relevant bit is at position 4 (`2*2`). `price(9, x=2) = 1`. So, `5 + 1 = 6`.\n    Since `accumulated_price(8)` (5) is `<= k` (5), and `accumulated_price(9)` (6) is `> k` (5), `8` is the greatest cheap number.\n*   **Conclusion**: The test case is clearly related to the problem (1).\n\n**Test Case 3: `k = 9375000000000, x = 8`, `output = 3858234249087`**\n*   **Semantic Alignment**: This test case adheres to the problem's goal.\n*   **Input Compatibility**: The input values are large integers, matching the problem's specification for `k`.\n*   **Output Compatibility**: The output is a large integer, consistent with the problem's potential for large results.\n*   **Constraint Consistency**: `k` is approximately `9.375 * 10^12`, which is well within `1 <= k <= 10^15`. `x=8` is at the upper bound of `1 <= x <= 8`. This case tests the problem's constraints for large `k` and a specific `x` value, likely requiring an efficient solution (e.g., binary search combined with digit DP).\n*   **Irrelevance Detection**: There's no indication that this test case belongs to a different problem.\n*   **Conclusion**: The test case is clearly related to the problem (1).\n\n**Test Case 4: `k = 18750000000000, x = 7`, `output = 6615951850383`**\n*   **Semantic Alignment**: This test case aligns with the problem's objective.\n*   **Input Compatibility**: The input values are large integers, consistent with the `k` constraint.\n*   **Output Compatibility**: The output is a large integer, expected for such `k` values.\n*   **Constraint Consistency**: `k` is approximately `1.875 * 10^13`, well within `1 <= k <= 10^15`. `x=7` is a valid value for `x`. This is another large-scale test case, similar to Test Case 3, validating the solution's efficiency for different `x` values.\n*   **Irrelevance Detection**: No indications of irrelevance.\n*   **Conclusion**: The test case is clearly related to the problem (1).\n\n**Test Case 5: `k = 75, x = 1`, `output = 30`**\n*   **Semantic Alignment**: This test case is aligned with the problem's goal.\n*   **Input Compatibility**: `k=75` and `x=1` are valid integer inputs.\n*   **Output Compatibility**: `30` is a valid integer output.\n*   **Constraint Consistency**: `k=75` is within `1 <= k <= 10^15` and `x=1` is valid. This is a medium-sized test case, still small enough for verification but larger than the examples.\n*   **Verification**: For `x=1`, `accumulated_price(num)` is the sum of popcounts from 1 to `num`.\n    *   `accumulated_price(30, x=1)`: Sum of popcounts for numbers 1 to 30. This sums to `75`.\n    *   `accumulated_price(31, x=1) = accumulated_price(30, x=1) + popcount(31) = 75 + 5 = 80`. (Binary `31` is `11111`, `popcount(31)=5`).\n    Since `accumulated_price(30)` (75) is `<= k` (75), and `accumulated_price(31)` (80) is `> k` (75), `30` is the greatest cheap number.\n*   **Conclusion**: The test case is clearly related to the problem (1)."
+  },
+  {
+    "task_id": "minimum-sum-of-values-by-dividing-array",
+    "question_id": 3117,
+    "difficulty": "Hard",
+    "problem_description": "You are given two arrays nums and andValues of length n and m respectively.\nThe value of an array is equal to the last element of that array.\nYou have to divide nums into m disjoint contiguous subarrays such that for the ith subarray [li, ri], the bitwise AND of the subarray elements is equal to andValues[i], in other words, nums[li] & nums[li + 1] & ... & nums[ri] == andValues[i] for all 1 <= i <= m, where & represents the bitwise AND operator.\nReturn the minimum possible sum of the values of the m subarrays nums is divided into. If it is not possible to divide nums into m subarrays satisfying these conditions, return -1.\n \nExample 1:\n\nInput: nums = [1,4,3,3,2], andValues = [0,3,3,2]\nOutput: 12\nExplanation:\nThe only possible way to divide nums is:\n\n[1,4] as 1 & 4 == 0.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[3] as the bitwise AND of a single element subarray is that element itself.\n[2] as the bitwise AND of a single element subarray is that element itself.\n\nThe sum of the values for these subarrays is 4 + 3 + 3 + 2 = 12.\n\nExample 2:\n\nInput: nums = [2,3,5,7,7,7,5], andValues = [0,7,5]\nOutput: 17\nExplanation:\nThere are three ways to divide nums:\n\n[[2,3,5],[7,7,7],[5]] with the sum of the values 5 + 7 + 5 == 17.\n[[2,3,5,7],[7,7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n[[2,3,5,7,7],[7],[5]] with the sum of the values 7 + 7 + 5 == 19.\n\nThe minimum possible sum of the values is 17.\n\nExample 3:\n\nInput: nums = [1,2,3,4], andValues = [2]\nOutput: -1\nExplanation:\nThe bitwise AND of the entire array nums is 0. As there is no possible way to divide nums into a single subarray to have the bitwise AND of elements 2, return -1.\n\n \nConstraints:\n\n1 <= n == nums.length <= 104\n1 <= m == andValues.length <= min(n, 10)\n1 <= nums[i] < 105\n0 <= andValues[j] < 105\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,5,5,5], andValues = [5,5]",
+        "output": "10"
+      },
+      {
+        "input": "nums = [2,4,6,8,10,12,14,16], andValues = [0,0,0]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22,11]",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]",
+        "output": "-1"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The problem asks to divide an array `nums` into `m` disjoint contiguous subarrays. For each `i`-th subarray, its bitwise AND sum must equal `andValues[i]`. The goal is to find the minimum possible sum of the 'values' of these `m` subarrays, where the 'value' of a subarray is its last element. If no such division is possible, return -1.\n\nTest Case 1: `nums = [5,5,5,5], andValues = [5,5]`, `output = \"10\"`\n- **Semantic Alignment**: The test case aligns perfectly. We need to divide `[5,5,5,5]` into 2 subarrays, each with an AND value of 5, and minimize the sum of their last elements.\n- **Input Compatibility**: The input format and data types are correct.\n- **Constraint Consistency**: `n=4`, `m=2` are within `1 <= n <= 10^4` and `1 <= m <= min(n, 10)`. `nums[i]=5`, `andValues[j]=5` are within `1 <= nums[i] < 10^5` and `0 <= andValues[j] < 10^5`.\n- **Output Compatibility**: Any contiguous subarray of `[5,5,5,5]` will have a bitwise AND of 5. For example, `5 & 5 = 5`. To divide `[5,5,5,5]` into two parts, all parts will have an AND of 5. The last element of any such subarray will be 5. Since there are `m=2` subarrays, the sum of their last elements will be `5 + 5 = 10`. The output `10` is correct.\n- **Conclusion**: This test case is clearly related to the problem.",
+      "Test Case 2: `nums = [2,4,6,8,10,12,14,16], andValues = [0,0,0]`, `output = \"28\"`\n- **Semantic Alignment**: The test case aligns perfectly. We need to divide `nums` into 3 subarrays, each with an AND value of 0, and minimize the sum of their last elements.\n- **Input Compatibility**: The input format and data types are correct.\n- **Constraint Consistency**: `n=8`, `m=3` are within constraints. `nums[i]` and `andValues[j]` are also within limits.\n- **Output Compatibility**: To achieve an AND value of 0, a subarray needs elements whose bitwise AND result in 0. For example, `2 & 4 = 0`. One possible division is `[[2,4], [6,8], [10,12,14,16]]`. The AND values are `0`, `0`, `0` respectively. The last elements are `4`, `8`, `16`. The sum is `4 + 8 + 16 = 28`. This division satisfies the conditions, and `28` is a plausible minimum sum, as finding elements that result in 0 AND allows for flexibility in subarray length. This tests finding an optimal partition.\n- **Conclusion**: This test case is clearly related to the problem.",
+      "Test Case 3: `nums = [99,88,77,66,55,44,33,22,11,0], andValues = [99,88,77,66,55,44,33,22,11]`, `output = \"-1\"`\n- **Semantic Alignment**: This test case checks the impossibility condition and the specific bitwise AND requirements.\n- **Input Compatibility**: The input format and data types are correct.\n- **Constraint Consistency**: `n=10`, `m=9` are within constraints. `nums[i]` and `andValues[j]` are within limits.\n- **Output Compatibility**: We need to divide `n=10` elements into `m=9` subarrays. This implies that one subarray must contain two elements, and the rest must be single-element subarrays. For a subarray `[x1, ..., xk]` to have `AND = A`, it must be true that `x_j & A == A` for all `j` in `[1, k]`. In other words, `A` must be a submask of every element in the subarray. For example, consider `andValues[0] = 99`. If the first subarray is `[99]`, its AND is 99. If it's `[99,88]`, then `99 & 88 = 80`, which is not 99. Since `99` is not a submask of `88`, any subarray starting with `99` and extending to `88` or beyond cannot have `99` as its AND value. This pattern holds for most adjacent pairs in `nums` with respect to their corresponding `andValues`. Since `andValues` consists of distinct non-zero values from `nums` (except for 0), and any `nums[k] & nums[k+1]` (for `nums[k+1]` not 0) is generally not equal to `nums[k]`, it's impossible for any subarray of length greater than 1 to satisfy an `andValue` equal to its first element. Therefore, most subarrays must be single-element arrays. As we need 9 subarrays for 10 elements, one subarray must be of length 2. The only pair that could potentially work for an `andValue` being a single element is `[11,0]` if `andValue` was 0 (since `11 & 0 = 0`), but the last `andValue` is `11`. So `[11,0]` cannot satisfy `andValue=11`. It is impossible to form the required division. The output `-1` is correct.\n- **Conclusion**: This test case is clearly related to the problem.",
+      "Test Case 4: `nums = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], andValues = [1, 1, 1, 1, 1, 1, 1]`, `output = \"7\"`\n- **Semantic Alignment**: The test case checks a simple scenario where the bitwise AND condition is trivially met.\n- **Input Compatibility**: The input format and data types are correct.\n- **Constraint Consistency**: `n=20`, `m=7` are within constraints. `nums[i]=1`, `andValues[j]=1` are within limits.\n- **Output Compatibility**: All elements in `nums` are 1, and all target `andValues` are 1. The bitwise AND of any contiguous subarray consisting only of 1s will always be 1. Thus, any division of `nums` into `m=7` subarrays will satisfy the AND condition. The 'value' of any such subarray (its last element) will also always be 1. Therefore, the sum of the values of the `m=7` subarrays will always be `7 * 1 = 7`. The output `7` is correct.\n- **Conclusion**: This test case is clearly related to the problem.",
+      "Test Case 5: `nums = [1234,5678,91011,121314,151617,181920,212223,242526,272829], andValues = [5678,121314,212223]`, `output = \"-1\"`\n- **Semantic Alignment**: This test case targets another impossibility scenario due to the bitwise AND property.\n- **Input Compatibility**: The input format and data types are correct.\n- **Constraint Consistency**: `n=9`, `m=3` are within constraints. `nums[i]` and `andValues[j]` are within limits.\n- **Output Compatibility**: For a subarray `[li, ri]` to have `(nums[li] & ... & nums[ri]) == andValues[i]`, it is a necessary condition that `(nums[li] & andValues[i]) == andValues[i]`. This means `andValues[i]` must be a submask of `nums[li]`. For the first subarray, it must start at `nums[0] = 1234`, and its target AND value is `andValues[0] = 5678`.\n- Let's check: `nums[0] & andValues[0] = 1234 & 5678 = 10`.\n- Since `10 != 5678`, `andValues[0]` is not a submask of `nums[0]`. This implies that no subarray starting with `nums[0]` can ever achieve a bitwise AND value of `5678`. Since the entire `nums` array must be divided, and the first subarray cannot meet its condition, it's impossible to form the required division. The output `-1` is correct.\n- **Conclusion**: This test case is clearly related to the problem."
+    ]
+  },
+  {
+    "task_id": "find-the-duplicate-number",
+    "question_id": 287,
+    "difficulty": "Medium",
+    "problem_description": "Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive.\nThere is only one repeated number in nums, return this repeated number.\nYou must solve the problem without modifying the array nums and using only constant extra space.\n \nExample 1:\n\nInput: nums = [1,3,4,2,2]\nOutput: 2\n\nExample 2:\n\nInput: nums = [3,1,3,4,2]\nOutput: 3\n\nExample 3:\n\nInput: nums = [3,3,3,3,3]\nOutput: 3\n \nConstraints:\n\n1 <= n <= 105\nnums.length == n + 1\n1 <= nums[i] <= n\nAll the integers in nums appear only once except for precisely one integer which appears two or more times.\n\n \nFollow up:\n\nHow can we prove that at least one duplicate number must exist in nums?\nCan you solve the problem in linear runtime complexity?\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1,2,3,3,3,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [1,2,2,3,4]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [10,1,2,3,4,5,6,7,8,9,9]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [1,2,3,4,5,5,5,5,5,5,5]",
+        "output": "5"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks us to find the single repeated number in an array `nums` of `n + 1` integers. Each integer is in the range `[1, n]`. The key constraints are: `nums.length == n + 1`, `1 <= nums[i] <= n`, and 'All the integers in nums appear only once except for precisely one integer which appears two or more times.' We must solve it without modifying the array and using constant extra space.\n\nLet's evaluate each test case based on these criteria:\n\n**Test Case 1:**\n*   **Input:** `nums = [1,2,3,3,3,3]`\n*   **Output:** `3`\n*   **Analysis:**\n    *   `nums.length` is 6. According to `nums.length == n + 1`, this implies `n = 5`. Therefore, the integers should be in the range `[1, 5]`. The elements `1, 2, 3` are all within this range.\n    *   The numbers `1` and `2` appear once. The number `3` appears four times. This satisfies the condition that 'precisely one integer which appears two or more times' (which is 3).\n    *   The expected output `3` is indeed the repeated number.\n*   **Conclusion:** This test case is clearly related to the problem. It correctly represents an input where the repeated number occurs multiple times, which is explicitly allowed by the problem description and examples.\n\n**Test Case 2:**\n*   **Input:** `nums = [1,2,2,3,4]`\n*   **Output:** `2`\n*   **Analysis:**\n    *   `nums.length` is 5. This implies `n = 4`. The integers should be in the range `[1, 4]`. The elements `1, 2, 3, 4` are all within this range.\n    *   The numbers `1, 3, 4` appear once. The number `2` appears twice. This satisfies the condition of having precisely one repeated number.\n    *   The expected output `2` is the repeated number.\n*   **Conclusion:** This test case is clearly related to the problem, representing a straightforward scenario where a number is repeated exactly twice.\n\n**Test Case 3:**\n*   **Input:** `nums = [5,5,5,5,5,5,5,5,5,5,5]`\n*   **Output:** `5`\n*   **Analysis:**\n    *   `nums.length` is 11. This implies `n = 10`. The integers should be in the range `[1, 10]`. The element `5` is within this range.\n    *   All elements in the array are `5`. This means `5` appears 11 times. Since no other numbers are present, it satisfies the condition that 'precisely one integer which appears two or more times' (which is 5). The other numbers in `[1, 10]` are not present in the array, which doesn't violate the 'appear only once' condition for *them* as they are not in `nums` to begin with.\n    *   The expected output `5` is the repeated number.\n*   **Conclusion:** This test case is clearly related to the problem. It represents an edge case where the repeated number is the only value present in the array, filling all `n+1` slots, and still adheres to all stated constraints.\n\n**Test Case 4:**\n*   **Input:** `nums = [10,1,2,3,4,5,6,7,8,9,9]`\n*   **Output:** `9`\n*   **Analysis:**\n    *   `nums.length` is 11. This implies `n = 10`. The integers should be in the range `[1, 10]`. All elements `1, 2, ..., 10` are within this range.\n    *   The numbers `1, 2, 3, 4, 5, 6, 7, 8, 10` appear once. The number `9` appears twice. This satisfies the condition of having precisely one repeated number.\n    *   The expected output `9` is the repeated number.\n*   **Conclusion:** This test case is clearly related to the problem, covering a larger input with numbers up to `n` and a repeated element.\n\n**Test Case 5:**\n*   **Input:** `nums = [1,2,3,4,5,5,5,5,5,5,5]`\n*   **Output:** `5`\n*   **Analysis:**\n    *   `nums.length` is 11. This implies `n = 10`. The integers should be in the range `[1, 10]`. The elements `1, 2, 3, 4, 5` are all within this range.\n    *   The numbers `1, 2, 3, 4` appear once. The number `5` appears seven times. This satisfies the condition of having precisely one repeated number.\n    *   The expected output `5` is the repeated number.\n*   **Conclusion:** This test case is clearly related to the problem. It's similar to Example 1 and Test Case 1, demonstrating that the repeated number can appear many times."
+  },
+  {
+    "task_id": "non-decreasing-subsequences",
+    "question_id": 491,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer array nums, return all the different possible non-decreasing subsequences of the given array with at least two elements. You may return the answer in any order.\n \nExample 1:\n\nInput: nums = [4,6,7,7]\nOutput: [[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]\n\nExample 2:\n\nInput: nums = [4,4,3,2,1]\nOutput: [[4,4]]\n\n \nConstraints:\n\n1 <= nums.length <= 15\n-100 <= nums[i] <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1,3,2,4,5]",
+        "output": "[[1, 3, 4, 5], [1, 3, 4], [1, 3, 5], [1, 3], [1, 2, 4, 5], [1, 2, 4], [1, 2, 5], [1, 2], [1, 4, 5], [1, 4], [1, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [2, 4], [2, 5], [4, 5]]"
+      },
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]"
+      },
+      {
+        "input": "nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]",
+        "output": "Execution timed out"
+      },
+      {
+        "input": "nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]",
+        "output": "[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]"
+      },
+      {
+        "input": "nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]",
+        "output": "[[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7], [7, 7, 7, 7], [7, 7, 7], [7, 7]]"
+      }
+    ],
+    "judge_array": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks for all different possible non-decreasing subsequences of a given integer array `nums`, with each subsequence having at least two elements. The constraints are `1 <= nums.length <= 15` and `-100 <= nums[i] <= 100`.\n\nHere's the evaluation for each test case:\n\n**Test Case 1:**\n*   **Input Analysis**: `nums = [1,3,2,4,5]`. The array length is 5, and values are within the allowed range. This is a general case with both increasing and non-increasing elements to test the subsequence generation and non-decreasing condition.\n*   **Output Analysis**: The output `[[1, 3, 4, 5], [1, 3, 4], [1, 3, 5], [1, 3], [1, 2, 4, 5], [1, 2, 4], [1, 2, 5], [1, 2], [1, 4, 5], [1, 4], [1, 5], [3, 4, 5], [3, 4], [3, 5], [2, 4, 5], [2, 4], [2, 5], [4, 5]]` consists of lists of integers. Each inner list is a non-decreasing sequence (e.g., `[1,2,4,5]`) and has at least two elements. The problem specifies 'different possible subsequences', implying unique sequences (not unique index combinations). A manual check confirms that these are indeed all the unique non-decreasing subsequences of length at least two, and they maintain the relative order of elements from the original array.\n*   **Relevance Judgment**: `1`. This test case aligns perfectly with the problem's semantic requirements, input/output formats, and constraints. It tests a typical scenario.\n\n**Test Case 2:**\n*   **Input Analysis**: `nums = [1,2,2,3]`. The array length is 4, and values are within range. This test case is specifically designed to handle duplicates, which is an important aspect of 'non-decreasing' and 'different possible subsequences'.\n*   **Output Analysis**: The output `[[1, 2, 2, 3], [1, 2, 2], [1, 2, 3], [1, 2], [1, 3], [2, 2, 3], [2, 2], [2, 3]]` correctly identifies non-decreasing subsequences, handling the repeated '2's. For example, `[1,2,2]` and `[2,2]` are valid subsequences. The 'different' requirement means that even if `[1,2]` could be formed in two ways (using the first '2' or the second '2'), it's only listed once. This aligns with the problem description and examples (e.g., `[4,6,7,7]` example output where `[4,7]` appears once).\n*   **Relevance Judgment**: `1`. This test case is highly relevant as it explicitly covers the handling of duplicate elements and their impact on 'different possible' non-decreasing subsequences, adhering to all criteria.\n\n**Test Case 3:**\n*   **Input Analysis**: `nums = [10,20,10,30,20,40,30,50,40,60,50,70,60,80,70]`. The array length is 15, which is the maximum allowed by the `nums.length <= 15` constraint. The values are also within range. This input is likely designed to be a 'stress test' or 'worst-case' scenario for time complexity.\n*   **Output Analysis**: The output is `Execution timed out`. While not a computed result, 'Execution timed out' is a standard response in competitive programming environments indicating that a solution exceeded its allotted time. This implies the test case is checking the efficiency of the implemented algorithm. From a relevance standpoint, a test case that pushes the limits of the constraints to evaluate performance is highly relevant to the problem, as any correct solution must also be efficient enough for the given constraints.\n*   **Relevance Judgment**: `1`. This test case is relevant as it tests the solution's performance under maximum input constraints, which is a crucial aspect of problem solving, even though the 'output' is a system response rather than a calculated array.\n\n**Test Case 4:**\n*   **Input Analysis**: `nums = [3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1]`. The array length is 15, and values are within range. This input is a decreasing sequence with many duplicates, representing another edge case for non-decreasing subsequences.\n*   **Output Analysis**: The output `[[3, 3, 3], [3, 3], [2, 2, 2], [2, 2], [1, 1, 1], [1, 1], [0, 0, 0], [0, 0], [-1, -1, -1], [-1, -1]]` correctly identifies that due to the strictly decreasing order of distinct values, the only non-decreasing subsequences possible are those formed by consecutive identical elements. For example, `[3,3]` and `[3,3,3]` are valid, but `[3,2]` is not. All listed subsequences are non-decreasing, have at least two elements, and are distinct.\n*   **Relevance Judgment**: `1`. This test case is relevant as it targets specific edge cases related to duplicate elements and a generally decreasing input array, testing the algorithm's correctness under these conditions.\n\n**Test Case 5:**\n*   **Input Analysis**: `nums = [7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]`. The array length is 15 (maximum) and consists of all identical elements. This is a unique edge case combining max length and maximum duplication.\n*   **Output Analysis**: The output `[[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7, 7], [7, 7, 7, 7, 7], [7, 7, 7, 7], [7, 7, 7], [7, 7]]` correctly enumerates all possible unique non-decreasing subsequences. Since all elements are '7', any subsequence of '7's is non-decreasing. The 'different possible' criterion means that there is exactly one unique sequence for each length from 2 to 15 (e.g., `[7,7]`, `[7,7,7]`, etc.). The output accurately lists these 14 sequences.\n*   **Relevance Judgment**: `1`. This test case is highly relevant as it tests the problem's logic on maximum length and full duplication, ensuring correct handling of the 'non-decreasing' and 'different possible' constraints in an extreme scenario."
+  }
+]

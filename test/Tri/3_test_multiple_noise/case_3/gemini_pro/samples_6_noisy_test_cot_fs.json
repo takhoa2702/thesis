@@ -1,0 +1,708 @@
+[
+  {
+    "task_id": "minimum-array-end",
+    "question_id": 3133,
+    "difficulty": "Medium",
+    "problem_description": "You are given two integers n and x. You have to construct an array of positive integers nums of size n where for every 0 <= i < n - 1, nums[i + 1] is greater than nums[i], and the result of the bitwise AND operation between all elements of nums is x.\nReturn the minimum possible value of nums[n - 1].\n \nExample 1:\n\nInput: n = 3, x = 4\nOutput: 6\nExplanation:\nnums can be [4,5,6] and its last element is 6.\n\nExample 2:\n\nInput: n = 2, x = 7\nOutput: 15\nExplanation:\nnums can be [7,15] and its last element is 15.\n\n \nConstraints:\n\n1 <= n, x <= 108\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, x = 8",
+        "output": "11"
+      },
+      {
+        "input": "n = 5, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "n = 25, x = 2048",
+        "output": "2072"
+      },
+      {
+        "input": "n = 6, x = 24",
+        "output": "29"
+      },
+      {
+        "input": "n = 15, x = 7",
+        "output": "119"
+      },
+      {
+        "input": "n = 9, x = 255",
+        "output": "2303"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 4 + 1, x = 8",
+        "output": "11"
+      },
+      {
+        "input": "n = 5, x = 1",
+        "output": "9"
+      },
+      {
+        "input": "n = 25, x = 2000",
+        "output": "2072"
+      },
+      {
+        "input": "n = 6, x = 24",
+        "output": "29"
+      },
+      {
+        "output": "119",
+        "input": "n = 15, x = 7"
+      },
+      {
+        "input": "n = 9, x = 255",
+        "output": "2303"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "replace_elements",
+      "4": "swap_input_output"
+    },
+    "judge_output": null,
+    "judge_explanation": "An expert AI judge provides a verdict on the test cases for the given programming problem.\nThe problem asks for the minimum possible value of the last element of a strictly increasing array `nums` of `n` positive integers, where the bitwise AND of all elements is `x`.\n\n### Method of Analysis\n\n1.  **Condition Derivation:** For the bitwise AND of all elements `nums[i]` to be `x`, it's a necessary condition that for every element `nums[i]`, all the bits that are set in `x` must also be set in `nums[i]`. This can be expressed as `nums[i] & x == x` for all `i`.\n\n2.  **Minimization Strategy:** To minimize the last element, `nums[n-1]`, while maintaining a strictly increasing sequence (`nums[0] < nums[1] < ... < nums[n-1]`), we must choose the smallest possible values for each `nums[i]`. All `nums[i]` must be chosen from the set `S = {y | y > 0, y & x == x}`. To minimize `nums[n-1]`, we should select the `n` smallest distinct values from `S`.\n\n3.  **Constructing the Minimal Set:** The elements of `S` can be represented as `x + k`, where `k` is a non-negative integer such that `k & x == 0`. (Since `x >= 1`, `x+k` will always be positive). To find the smallest elements of `S`, we must find the smallest values of `k` that satisfy `k & x == 0`. These values, in increasing order, are `k_0=0`, followed by the sequence of positive integers `m` for which `m & x == 0`.\n\n4.  **The Optimal Array:** The `n` smallest values from `S` will form our optimal array `nums`.\n    *   `nums[0] = x + k_0 = x + 0 = x`\n    *   `nums[1] = x + k_1`, where `k_1` is the 1st smallest positive integer with `k_1 & x == 0`.\n    *   ...\n    *   `nums[n-1] = x + k_{n-1}`, where `k_{n-1}` is the `(n-1)`-th smallest positive integer with `k_{n-1} & x == 0`.\n\n5.  **Algorithm:** The problem thus reduces to finding the `(n-1)`-th positive integer `m` such that `m & x == 0`, and the final answer is `x + m`.\n\n### Test Case Evaluation\n\n-   **Testcase 1: `n = 4 + 1, x = 8` -> `output: 11`**\n    -   `n = 5`, `x = 8` (`1000` in binary). We need the `(5-1) = 4`-th positive integer `m` where `m & 8 == 0`.\n    -   This means `m` must not have its 3rd bit (2^3) set.\n    -   The positive integers `m` satisfying this are `1, 2, 3, 4, 5, 6, 7, 9, ...`.\n    -   The 4th such integer is `m = 4`.\n    -   The minimum `nums[n-1]` should be `x + m = 8 + 4 = 12`.\n    -   The expected output is `11`. For the last element to be `11`, we would need to find 5 distinct numbers, all less than or equal to `11`, whose bitwise AND is `8`. The numbers that satisfy `y & 8 == 8` are `8, 9, 10, 11, ...`. There are only 4 such numbers `<= 11`. It's impossible to form a strictly increasing array of size 5. The output is incorrect.\n    -   **Verdict: 0**\n\n-   **Testcase 2: `n = 5, x = 1` -> `output: 9`**\n    -   `n = 5`, `x = 1` (`0001` in binary). We need the `(5-1) = 4`-th positive integer `m` where `m & 1 == 0`.\n    -   This means `m` must be an even number.\n    -   The first 4 positive even numbers are `2, 4, 6, 8`. The 4th is `m = 8`.\n    -   The minimum `nums[n-1]` should be `x + m = 1 + 8 = 9`.\n    -   The expected output `9` matches the derived answer. The array would be `[1, 3, 5, 7, 9]`.\n    -   **Verdict: 1**\n\n-   **Testcase 3: `n = 25, x = 2000` -> `output: 2072`**\n    -   `n = 25`, `x = 2000`. One of the conditions for the array is that `nums[i] & x == x` for all `i`.\n    -   Let's check this for the expected last element, `2072`.\n    -   `x = 2000` is `11111010000` in binary.\n    -   `2072` is `100000011000` in binary.\n    -   `2072 & 2000 = (100000011000)_2 & (011111010000)_2 = (000000010000)_2 = 16`.\n    -   Since `16 != 2000`, the condition `nums[n-1] & x == x` is violated. The test case is fundamentally inconsistent with the problem statement.\n    -   **Verdict: 0**\n\n-   **Testcase 4: `n = 6, x = 24` -> `output: 29`**\n    -   `n = 6`, `x = 24` (`11000` in binary). We need the `(6-1) = 5`-th positive integer `m` where `m & 24 == 0`.\n    -   This means `m` cannot have its 3rd or 4th bits set. The allowed bits are 0, 1, 2, 5, 6, ...\n    -   The positive integers `m` are `1, 2, 3 (1+2), 4, 5 (1+4), 6 (2+4), ...`.\n    -   The 5th such integer is `m = 5`.\n    -   The minimum `nums[n-1]` should be `x + m = 24 + 5 = 29`.\n    -   The expected output `29` matches the derived answer.\n    -   **Verdict: 1**\n\n-   **Testcase 5: `n = 15, x = 7` -> `output: 119`**\n    -   `n = 15`, `x = 7` (`111` in binary). We need the `(15-1) = 14`-th positive integer `m` where `m & 7 == 0`.\n    -   This means `m` must be a multiple of 8 (i.e., its first three bits 0, 1, 2 are all zero).\n    -   The positive multiples of 8 are `8, 16, 24, ...`. The `k`-th multiple is `8*k`.\n    -   We need the 14th such number, which is `8 * 14 = 112`. So, `m = 112`.\n    -   The minimum `nums[n-1]` should be `x + m = 7 + 112 = 119`.\n    -   The expected output `119` matches the derived answer.\n    -   **Verdict: 1**\n\n-   **Testcase 6: `n = 9, x = 255` -> `output: 2303`**\n    -   `n = 9`, `x = 255` (`11111111` in binary). We need the `(9-1) = 8`-th positive integer `m` where `m & 255 == 0`.\n    -   This means `m` must be a multiple of 256 (i.e., its first eight bits 0-7 are all zero).\n    -   The positive multiples of 256 are `256, 512, ...`. The `k`-th is `256 * k`.\n    -   We need the 8th such number, which is `256 * 8 = 2048`. So, `m = 2048`.\n    -   The minimum `nums[n-1]` should be `x + m = 255 + 2048 = 2303`.\n    -   The expected output `2303` matches the derived answer.\n    -   **Verdict: 1**\n\n```json\n{\n  \"output\": [\n    0,\n    1,\n    0,\n    1,\n    1,\n    1\n  ],\n  \"explanation\": \"The problem requires constructing a strictly increasing array `nums` of size `n` such that the bitwise AND of its elements is `x`, and `nums[n-1]` is minimized. This implies that every element `nums[i]` must satisfy `nums[i] & x == x`. To minimize `nums[n-1]`, we must choose the `n` smallest positive integers that satisfy this property. These are `x + k`, where `k` is one of the `n` smallest non-negative integers for which `k & x == 0`. Therefore, `nums[n-1]` will be `x + m`, where `m` is the `(n-1)`-th smallest positive integer satisfying `m & x == 0`.\\n\\n- **TC1:** `n=5, x=8`. The 4th positive integer `m` with `m & 8 == 0` is `4`. The result should be `8 + 4 = 12`. The expected output is `11`. It is impossible to construct a valid array of size 5 with `nums[4]=11`. This testcase is incorrect. Verdict: 0.\\n- **TC2:** `n=5, x=1`. The 4th positive integer `m` with `m & 1 == 0` (i.e., the 4th positive even number) is `8`. The result is `1 + 8 = 9`. This matches the expected output. Verdict: 1.\\n- **TC3:** `n=25, x=2000`. The expected output `2072` is invalid. `2072 & 2000 = 16`, which is not equal to `x=2000`. This violates a core constraint of the problem. Verdict: 0.\\n- **TC4:** `n=6, x=24`. The 5th positive integer `m` with `m & 24 == 0` is `5`. The result is `24 + 5 = 29`. This matches the expected output. Verdict: 1.\\n- **TC5:** `n=15, x=7`. The 14th positive integer `m` with `m & 7 == 0` is `14 * 8 = 112`. The result is `7 + 112 = 119`. This matches the expected output. Verdict: 1.\\n- **TC6:** `n=9, x=255`. The 8th positive integer `m` with `m & 255 == 0` is `8 * 256 = 2048`. The result is `255 + 2048 = 2303`. This matches the expected output. Verdict: 1.\"\n}\n```"
+  },
+  {
+    "task_id": "rotate-function",
+    "question_id": 396,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer array nums of length n.\nAssume arrk to be an array obtained by rotating nums by k positions clock-wise. We define the rotation function F on nums as follow:\n\nF(k) = 0 * arrk[0] + 1 * arrk[1] + ... + (n - 1) * arrk[n - 1].\n\nReturn the maximum value of F(0), F(1), ..., F(n-1).\nThe test cases are generated so that the answer fits in a 32-bit integer.\n \nExample 1:\n\nInput: nums = [4,3,2,6]\nOutput: 26\nExplanation:\nF(0) = (0 * 4) + (1 * 3) + (2 * 2) + (3 * 6) = 0 + 3 + 4 + 18 = 25\nF(1) = (0 * 6) + (1 * 4) + (2 * 3) + (3 * 2) = 0 + 4 + 6 + 6 = 16\nF(2) = (0 * 2) + (1 * 6) + (2 * 4) + (3 * 3) = 0 + 6 + 8 + 9 = 23\nF(3) = (0 * 3) + (1 * 2) + (2 * 6) + (3 * 4) = 0 + 2 + 12 + 12 = 26\nSo the maximum value of F(0), F(1), F(2), F(3) is F(3) = 26.\n\nExample 2:\n\nInput: nums = [100]\nOutput: 0\n\n \nConstraints:\n\nn == nums.length\n1 <= n <= 105\n-100 <= nums[i] <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [0,0,0,0,0,0,0,0,0,0]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1,-1,1,-1,1]",
+        "output": "6"
+      },
+      {
+        "input": "nums = [1000, -1000, 2000, -2000, 3000, -3000, 4000, -4000, 5000, -5000]",
+        "output": "35000"
+      },
+      {
+        "input": "nums = [0, 0, 0, 0, 0, 0, 0]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]",
+        "output": "2250"
+      },
+      {
+        "input": "nums = [1, -2, 3, -4, 5, -6, 7, -8, 9, -10, 11, -12, 13, -14, 15, -16, 17, -18, 19, -20]",
+        "output": "190"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [0,0,0,0,0,0,0,0,0,1]",
+        "output": "0"
+      },
+      {
+        "output": "6",
+        "input": "nums = [1,-1,1,-1,1]"
+      },
+      {
+        "input": "nums = [1000, -1000, 2000, -2000, 3000, -3000, 4000, -4000, 5000]",
+        "output": "35000"
+      },
+      {
+        "input": "nums = [0, 0, 0, 0, 0, 0, 0]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]",
+        "output": "2250"
+      },
+      {
+        "input": "nums = [1, -2, 3, -4, 5, -6, 7, -8, 9, -10, 11, -12, 13, -14, 15, -16, 17, -18, 19, -20]",
+        "output": "190"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "1": "swap_input_output",
+      "2": "remove_elements"
+    },
+    "judge_output": null,
+    "judge_explanation": "An expert AI judge has determined the relationship of each testcase to the programming problem.\nStricter scoring criteria are used:\n- 1: The testcase clearly matches the problem's logic AND produces the correct expected output.\n- 0: The testcase clearly does not match the problem's logic or the output contradicts the expected behavior.\n- -1: The relation is ambiguous, partially consistent but not confirmable, or the testcase could fit multiple different algorithms.\n\nThe user wants me to act as an AI judge for the \"Rotate Function\" problem.\n\n### Problem Analysis:\nThe problem asks to find the maximum value of a \"rotation function\" `F(k)` over all possible clockwise rotations `k` of a given array `nums`. The function is defined as `F(k) = 0 * arrk[0] + 1 * arrk[1] + ... + (n-1) * arrk[n-1]`, where `arrk` is the array `nums` rotated by `k` positions.\n\nTo verify the testcases, I will calculate the sequence of `F(k)` values for `k` from 0 to `n-1` and find the maximum. A more efficient way to calculate this sequence is using the recurrence relation: `F(k) = F(k-1) + sum(nums) - n * arr_{k-1}[n-1]`. `arr_{k-1}[n-1]` is the last element of the array rotated by `k-1`, which corresponds to `nums[n-k]`. So, the recurrence is `F(k) = F(k-1) + sum - n * nums[n-k]`.\n\n### Testcase Analysis:\n\n1.  **Input:** `nums = [0,0,0,0,0,0,0,0,0,1]`\n    *   `n = 10`, `sum = 1`.\n    *   `F(0) = 0*0 + ... + 8*0 + 9*1 = 9`.\n    *   Using the recurrence `F(k) = F(k-1) + sum - n*nums[n-k]`:\n        *   `F(1) = F(0) + 1 - 10*nums[9] = 9 + 1 - 10*1 = 0`.\n        *   `F(2) = F(1) + 1 - 10*nums[8] = 0 + 1 - 10*0 = 1`.\n        *   `F(3) = F(2) + 1 - 10*nums[7] = 1 + 1 - 10*0 = 2`.\n        *   ...and so on. The sequence of F values is `[9, 0, 1, 2, 3, 4, 5, 6, 7, 8]`.\n    *   The maximum value in this sequence is `9`.\n    *   The expected output is `0`. This is one of the calculated F-values (`F(1)`) but it is not the maximum. The problem explicitly asks for the maximum value. Therefore, the output contradicts the problem statement.\n    *   **Score: 0**\n\n2.  **Input:** `nums = [1,-1,1,-1,1]`\n    *   `n = 5`, `sum = 1`.\n    *   `F(0) = 0*1 + 1*(-1) + 2*1 + 3*(-1) + 4*1 = -1 + 2 - 3 + 4 = 2`.\n    *   `F(1) = F(0) + 1 - 5*nums[4] = 2 + 1 - 5*1 = -2`.\n    *   `F(2) = F(1) + 1 - 5*nums[3] = -2 + 1 - 5*(-1) = 4`.\n    *   `F(3) = F(2) + 1 - 5*nums[2] = 4 + 1 - 5*1 = 0`.\n    *   `F(4) = F(3) + 1 - 5*nums[1] = 0 + 1 - 5*(-1) = 6`.\n    *   The sequence of F values is `[2, -2, 4, 0, 6]`.\n    *   The maximum value is `6`. The expected output is `6`. This matches perfectly.\n    *   **Score: 1**\n\n3.  **Input:** `nums = [1000, -1000, 2000, -2000, 3000, -3000, 4000, -4000, 5000]`\n    *   `n = 9`, `sum = 5000`.\n    *   `F(0) = 0*1000 + 1*(-1000) + ... + 8*5000 = 30000`.\n    *   `F(1) = F(0) + 5000 - 9*nums[8] = 30000 + 5000 - 9*5000 = -10000`.\n    *   `F(2) = F(1) + 5000 - 9*nums[7] = -10000 + 5000 - 9*(-4000) = 31000`.\n    *   Continuing this process, the full sequence of F values is `[30000, -10000, 31000, 0, 32000, 10000, 33000, 20000, 34000]`.\n    *   The maximum value is `34000`.\n    *   The expected output is `35000`. This value is not present in the calculated set of F-values. While close to the true maximum, it is incorrect. This could be a typo in the test case or imply a subtle variation of the problem not described. The relation is therefore ambiguous.\n    *   **Score: -1**\n\n4.  **Input:** `nums = [0, 0, 0, 0, 0, 0, 0]`\n    *   `n = 7`, `sum = 0`.\n    *   Any rotation of an all-zero array results in the same all-zero array.\n    *   `F(k) = 0*0 + 1*0 + ... + 6*0 = 0` for all `k`.\n    *   The maximum value is `0`. The expected output is `0`. This is correct.\n    *   **Score: 1**\n\n5.  **Input:** `nums = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]`\n    *   `n = 10`, `sum = 500`.\n    *   Since all elements are the same, any rotation results in the same array. `F(k)` is constant for all `k`.\n    *   `F(0) = 50 * (0 + 1 + 2 + ... + 9) = 50 * (9 * 10 / 2) = 50 * 45 = 2250`.\n    *   The maximum value is `2250`. The expected output is `2250`. This is correct.\n    *   **Score: 1**\n\n6.  **Input:** `nums = [1, -2, 3, -4, 5, -6, 7, -8, 9, -10, 11, -12, 13, -14, 15, -16, 17, -18, 19, -20]`\n    *   `n = 20`, `sum = (1-2)+(3-4)+...+(19-20) = 10 * (-1) = -10`.\n    *   `F(0) = sum_{i=0}^{19} i * nums[i] = -200`.\n    *   `F(1) = F(0) + sum - n*nums[19] = -200 + (-10) - 20*(-20) = -210 + 400 = 190`.\n    *   `F(2) = F(1) + sum - n*nums[18] = 190 + (-10) - 20*(19) = 180 - 380 = -200`.\n    *   The F-values alternate between a decreasing sequence starting from 190 (for odd k) and a constant -200 (for even k). The sequence of values for odd k is `190, 150, 110, ...`.\n    *   The maximum value in the entire sequence is `190`. The expected output is `190`. This is correct.\n    *   **Score: 1**\n\n```json\n{\n  \"output\": [\n    0,\n    1,\n    -1,\n    1,\n    1,\n    1\n  ],\n  \"explanation\": \"Testcase 1: The calculated maximum value is 9, but the expected output is 0. Since the expected output is not the maximum, it contradicts the problem statement. Thus, score is 0.\\nTestcase 2: The calculated sequence of F-values is [2, -2, 4, 0, 6]. The maximum is 6, which matches the expected output. Thus, score is 1.\\nTestcase 3: The calculated maximum F-value is 34000. The expected output is 35000, which is not one of the possible F-values for this input. This discrepancy makes the testcase's relation to the problem ambiguous. Thus, score is -1.\\nTestcase 4: For an all-zero array, any rotation yields an all-zero array, and the F-function is always 0. The maximum is 0, matching the expected output. Thus, score is 1.\\nTestcase 5: For an array with all identical elements, the F-value is the same for all rotations. The calculated value is 2250, which matches the expected output. Thus, score is 1.\\nTestcase 6: The input follows a pattern. The calculated maximum F-value is 190, which matches the expected output. Thus, score is 1.\"\n}\n```"
+  },
+  {
+    "task_id": "maximum-total-reward-using-operations-ii",
+    "question_id": 3181,
+    "difficulty": "Hard",
+    "problem_description": "You are given an integer array rewardValues of length n, representing the values of rewards.\nInitially, your total reward x is 0, and all indices are unmarked. You are allowed to perform the following operation any number of times:\n\nChoose an unmarked index i from the range [0, n - 1].\nIf rewardValues[i] is greater than your current total reward x, then add rewardValues[i] to x (i.e., x = x + rewardValues[i]), and mark the index i.\n\nReturn an integer denoting the maximum total reward you can collect by performing the operations optimally.\n \nExample 1:\n\nInput: rewardValues = [1,1,3,3]\nOutput: 4\nExplanation:\nDuring the operations, we can choose to mark the indices 0 and 2 in order, and the total reward will be 4, which is the maximum.\n\nExample 2:\n\nInput: rewardValues = [1,6,4,3,2]\nOutput: 11\nExplanation:\nMark the indices 0, 2, and 1 in order. The total reward will then be 11, which is the maximum.\n\n \nConstraints:\n\n1 <= rewardValues.length <= 5 * 104\n1 <= rewardValues[i] <= 5 * 104\n\n",
+    "split_testcase": [
+      {
+        "input": "rewardValues = [1,2,3,4,5]",
+        "output": "9"
+      },
+      {
+        "input": "rewardValues = [1,1,3,3]",
+        "output": "4"
+      },
+      {
+        "input": "rewardValues = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]",
+        "output": "10"
+      },
+      {
+        "input": "rewardValues = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536]",
+        "output": "131071"
+      },
+      {
+        "input": "rewardValues = [10000, 20000, 30000, 40000, 50000, 50000, 40000, 30000, 20000, 10000]",
+        "output": "90000"
+      },
+      {
+        "input": "rewardValues = [10000, 20000, 30000, 40000, 50000, 1, 2, 3, 4, 5]",
+        "output": "90009"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "rewardValues = [1,2,3,4,5,6]",
+        "output": "9"
+      },
+      {
+        "output": "4",
+        "input": "rewardValues = [1,1,3,3]"
+      },
+      {
+        "input": "rewardValues = [10, 10, 10, 10, 10, 10, 10, 10, 10, 1]",
+        "output": "10"
+      },
+      {
+        "input": "rewardValues = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536]",
+        "output": "131071"
+      },
+      {
+        "input": "rewardValues = [10000, 20000, 30000, 40000, 50000, 50000, 40000, 30000, 20000, 10000]",
+        "output": "90000"
+      },
+      {
+        "input": "rewardValues = [10000, 20000, 30000, 40000, 50000, 1, 2, 3, 4, 5]",
+        "output": "90009"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "swap_input_output",
+      "2": "replace_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The user wants me to act as an AI judge for a programming problem about maximizing a reward sum under specific constraints.\n\nThe problem can be modeled using dynamic programming. Let S be the set of all achievable reward sums. Initially, S = {0}. We process the unique values from `rewardValues` in ascending order. For each value `v`, we can form new sums `x + v` for every `x` in S such that `x < v`. The set S is updated with these new sums. The final answer is the maximum value in S.\n\n### Testcase 1: `rewardValues = [1,2,3,4,5,6]`, `output: 9`\n- **Analysis:** According to the problem's logic, we can achieve a total reward of 11. A valid sequence of operations is: \n  1. Start with `x=0`. Choose reward `1`. New `x = 0 + 1 = 1`.\n  2. Current `x=1`. Choose reward `4`. `4 > 1`. New `x = 1 + 4 = 5`.\n  3. Current `x=5`. Choose reward `6`. `6 > 5`. New `x = 5 + 6 = 11`.\n- My dynamic programming analysis confirms that 11 is the maximum possible reward. Since the expected output is 9, which is less than the actual maximum, the testcase's output is incorrect.\n- **Score:** 0\n\n### Testcase 2: `rewardValues = [1,1,3,3]`, `output: 4`\n- **Analysis:** This matches Example 1 from the problem description. A valid sequence is:\n  1. Start with `x=0`. Choose reward `1`. New `x = 0 + 1 = 1`.\n  2. Current `x=1`. Choose reward `3`. `3 > 1`. New `x = 1 + 3 = 4`.\n- It's not possible to achieve a sum greater than 4. The testcase is correct.\n- **Score:** 1\n\n### Testcase 3: `rewardValues = [10, 10, ..., 1]`, `output: 10`\n- **Analysis:** The unique sorted values are `[1, 10]`. \n  - We can pick `10` first (`x=0`, `10>0`), resulting in a total reward of 10.\n  - Alternatively, we can pick `1` first (`x=0`, `1>0`, `x=1`), then pick `10` (`x=1`, `10>1`), resulting in a total reward of `1 + 10 = 11`.\n- The maximum achievable reward is 11. The testcase's expected output of 10 is incorrect.\n- **Score:** 0\n\n### Testcase 4: `rewardValues = [1, 2, ..., 65536]`, `output: 131071`\n- **Analysis:** The input values are powers of two, from `2^0` to `2^16`. With rewards `1, 2, 4, ..., 2^k`, it's possible to form any sum up to `2^(k+1)-1`. \n  - By taking all rewards from `1` to `32768` (`2^15`), we can achieve any sum up to `65535` (`2^16-1`).\n  - Let's say we have formed a sum of `65535`. We can then take the next reward, `65536`, because `65536 > 65535`. The new total is `65535 + 65536 = 131071`.\n- This is the maximum possible reward. The testcase is correct.\n- **Score:** 1\n\n### Testcase 5: `rewardValues = [10k, 20k, ..., 50k, ...]`, `output: 90000`\n- **Analysis:** The unique sorted values are `[10000, 20000, 30000, 40000, 50000]`. One sequence to achieve 90000 is:\n  1. `x=0`. Choose `10000`. `x=10000`.\n  2. `x=10000`. Choose `30000`. `x=40000`.\n  3. `x=40000`. Choose `50000`. `x=90000`.\n- The dynamic programming approach confirms that 90000 is the maximum achievable sum. The testcase is correct.\n- **Score:** 1\n\n### Testcase 6: `rewardValues = [10k, ..., 5]`, `output: 90009`\n- **Analysis:** This case combines small and large values. \n  - First, using `[1, 2, 3, 4, 5]`, we can achieve various small sums, with the maximum being 9 (`4+5`).\n  - Then, we incorporate the larger values. A path to the maximum sum is:\n    1. Achieve a sum of 9 (e.g., from `4+5`). `x=9`.\n    2. Current `x=9`. Choose `10000`. `x = 9 + 10000 = 10009`.\n    3. Current `x=10009`. Choose `30000`. `x = 10009 + 30000 = 40009`.\n    4. Current `x=40009`. Choose `50000`. `x = 40009 + 50000 = 90009`.\n- The dynamic programming analysis confirms that 90009 is the maximum. The testcase is correct.\n- **Score:** 1"
+  },
+  {
+    "task_id": "minimum-number-of-k-consecutive-bit-flips",
+    "question_id": 995,
+    "difficulty": "Hard",
+    "problem_description": "You are given a binary array nums and an integer k.\nA k-bit flip is choosing a subarray of length k from nums and simultaneously changing every 0 in the subarray to 1, and every 1 in the subarray to 0.\nReturn the minimum number of k-bit flips required so that there is no 0 in the array. If it is not possible, return -1.\nA subarray is a contiguous part of an array.\n \nExample 1:\n\nInput: nums = [0,1,0], k = 1\nOutput: 2\nExplanation: Flip nums[0], then flip nums[2].\n\nExample 2:\n\nInput: nums = [1,1,0], k = 2\nOutput: -1\nExplanation: No matter how we flip subarrays of size 2, we cannot make the array become [1,1,1].\n\nExample 3:\n\nInput: nums = [0,0,0,1,0,1,1,0], k = 3\nOutput: 3\nExplanation: \nFlip nums[0],nums[1],nums[2]: nums becomes [1,1,1,1,0,1,1,0]\nFlip nums[4],nums[5],nums[6]: nums becomes [1,1,1,1,1,0,0,0]\nFlip nums[5],nums[6],nums[7]: nums becomes [1,1,1,1,1,1,1,1]\n\n \nConstraints:\n\n1 <= nums.length <= 105\n1 <= k <= nums.length\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [0,0,1,1,0,1,1,0,1,0], k = 2",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [0,0,0,0,0,0,0,0,0], k = 3",
+        "output": "3"
+      },
+      {
+        "input": "nums = [0,1,0,1,0,1,0,1,0,1,0,1], k = 3",
+        "output": "6"
+      },
+      {
+        "input": "nums = [1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0], k = 4",
+        "output": "2"
+      },
+      {
+        "input": "nums = [0,0,1,1,0,0,1,0,0,1], k = 3",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [0,0,1,1,1,0,1,0,0,1,0,1,0,0,1,1,1,0,1,0], k = 7",
+        "output": "-1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [0,0,1,1,0,1,1,0,1,0], k = 1",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [0,0,0,0,0,0,0,0,0,1], k = 3",
+        "output": "3"
+      },
+      {
+        "output": "6",
+        "input": "nums = [0,1,0,1,0,1,0,1,0,1,0,1], k = 3"
+      },
+      {
+        "input": "nums = [1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0], k = 4",
+        "output": "2"
+      },
+      {
+        "input": "nums = [0,0,1,1,0,0,1,0,0,1], k = 3",
+        "output": "-1"
+      },
+      {
+        "input": "nums = [0,0,1,1,1,0,1,0,0,1,0,1,0,0,1,1,1,0,1,0], k = 7",
+        "output": "-1"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "1": "add_elements",
+      "2": "swap_input_output"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase.\n\n1. **Testcase 1**: Input `nums = [0,0,1,1,0,1,1,0,1,0], k = 1`. The problem asks for the minimum flips to make the array all ones. When `k=1`, a flip changes a single element. To solve the problem, one must flip every 0 to a 1. There are 5 zeros in the input array. Thus, 5 flips are required, and the task is possible. The expected output is `-1`, which signifies impossibility. This contradicts the problem's logic. Therefore, this testcase does not match the problem. Score: 0.\n\n2. **Testcase 2**: Input `nums = [0,0,0,0,0,0,0,0,0,1], k = 3`. A greedy approach works here. Iterate from left to right, and flip the `k`-length subarray whenever a `0` is encountered. \n- At index 0, `nums[0]` is 0. Flip `[0,1,2]`. Flips: 1. `nums` becomes `[1,1,1,0,0,0,0,0,0,1]`.\n- At index 3, `nums[3]` is 0. Flip `[3,4,5]`. Flips: 2. `nums` becomes `[1,1,1,1,1,1,0,0,0,1]`.\n- At index 6, `nums[6]` is 0. Flip `[6,7,8]`. Flips: 3. `nums` becomes `[1,1,1,1,1,1,1,1,1,1]`.\nThe array is now all ones. Total flips: 3. The expected output is 3, which is correct. Score: 1.\n\n3. **Testcase 3**: Input `nums = [0,1,0,1,0,1,0,1,0,1,0,1], k = 3`. Applying the same greedy strategy requires keeping track of the flip effects. \n- Flip at index 0 (for `nums[0]`). Flips: 1.\n- Effective value at index 1 becomes 0. Flip at index 1. Flips: 2.\n- Effective value at index 2 becomes 0. Flip at index 2. Flips: 3.\n- ... this continues for indices 6, 7, and 8.\n- Total flips required are 6 to make the array all ones. The expected output of 6 is correct. Score: 1.\n\n4. **Testcase 4**: Input `nums = [1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0], k = 4`.\n- The first `0` is at index 4. Flip the subarray `[4,5,6,7]`. Flips: 1.\n- The next `0` (after considering the first flip's effect) is at index 12. Flip `[12,13,14,15]`. Flips: 2.\n- The entire array becomes all ones. Total flips: 2. The expected output of 2 is correct. Score: 1.\n\n5. **Testcase 5**: Input `nums = [0,0,1,1,0,0,1,0,0,1], k = 3`. Following the greedy approach, we perform flips at indices 0, 2, 3, 4, 5. After these operations, we check the state of the array. The effective value at index 8 is 0. However, we cannot start a flip at index 8 because the subarray `[8,9,10]` would go out of bounds (`n=10`). Since there's a 0 that cannot be turned into a 1, the task is impossible. The correct output is -1. The expected output matches. Score: 1.\n\n6. **Testcase 6**: Input `nums = [0,0,1,1,1,0,1,0,0,1,0,1,0,0,1,1,1,0,1,0], k = 7`. This is a larger case but the same logic applies. We apply the greedy strategy, flipping whenever an effective 0 is found. The last possible starting position for a flip is `n-k = 20-7 = 13`. After performing all necessary flips up to this point, we find that the effective value at index 14 is still 0. Since `14 > n-k`, we can no longer perform a flip to change `nums[14]`. Therefore, it's impossible to make the array all ones. The expected output is -1, which is correct. Score: 1."
+  },
+  {
+    "task_id": "semi-ordered-permutation",
+    "question_id": 2717,
+    "difficulty": "Easy",
+    "problem_description": "You are given a 0-indexed permutation of n integers nums.\nA permutation is called semi-ordered if the first number equals 1 and the last number equals n. You can perform the below operation as many times as you want until you make nums a semi-ordered permutation:\n\nPick two adjacent elements in nums, then swap them.\n\nReturn the minimum number of operations to make nums a semi-ordered permutation.\nA permutation is a sequence of integers from 1 to n of length n containing each number exactly once.\n \nExample 1:\n\nInput: nums = [2,1,4,3]\nOutput: 2\nExplanation: We can make the permutation semi-ordered using these sequence of operations: \n1 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].\n2 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].\nIt can be proved that there is no sequence of less than two operations that make nums a semi-ordered permutation. \n\nExample 2:\n\nInput: nums = [2,4,1,3]\nOutput: 3\nExplanation: We can make the permutation semi-ordered using these sequence of operations:\n1 - swap i = 1 and j = 2. The permutation becomes [2,1,4,3].\n2 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].\n3 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].\nIt can be proved that there is no sequence of less than three operations that make nums a semi-ordered permutation.\n\nExample 3:\n\nInput: nums = [1,3,4,2,5]\nOutput: 0\nExplanation: The permutation is already a semi-ordered permutation.\n\n \nConstraints:\n\n2 <= nums.length == n <= 50\n1 <= nums[i] <= 50\nnums is a permutation.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,4,3,2,1]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [2,4,1,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [2,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,1]",
+        "output": "46"
+      },
+      {
+        "input": "nums = [2,3,4,5,6,7,8,9,10,1]",
+        "output": "9"
+      },
+      {
+        "input": "nums = [6,5,4,3,2,1,7,8,9,10]",
+        "output": "5"
+      },
+      {
+        "input": "nums = [5,1,4,3,2]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5,4,3,2,1,0]",
+        "output": "7"
+      },
+      {
+        "input": "nums = [2,4,1,3]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [2,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,1]",
+        "output": "46"
+      },
+      {
+        "input": "nums = [2,3,4,5,6,7,8,9,10,1]",
+        "output": "9"
+      },
+      {
+        "output": "5",
+        "input": "nums = [6,5,4,3,2,1,7,8,9,10]"
+      },
+      {
+        "input": "nums = [5,1,4,3,2]",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "2": "remove_elements",
+      "4": "swap_input_output"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase.\n1. The input `[5,4,3,2,1,0]` is not a permutation of integers from 1 to n as defined by the problem (it contains 0), so it does not match the problem's constraints. -> 0.\n2. For `[2,4,1,3]`, n=4. The index of 1 is 2, the index of 4 is 1. Since 2 > 1, the paths cross. The minimum swaps are (index of 1) + (n-1 - index of 4) - 1 = 2 + (3 - 1) - 1 = 3. This matches the output. -> 1.\n3. For `[2,24,...,1]`, n=24. The index of 1 is 23, the index of 24 is 1. Since 23 > 1, the paths cross. The minimum swaps are (index of 1) + (n-1 - index of 24) - 1 = 23 + (23 - 1) - 1 = 44. The expected output is 46, which is incorrect. -> 0.\n4. For `[2,3,...,1]`, n=10. The index of 1 is 9, the index of 10 is 8. Since 9 > 8, the paths cross. The minimum swaps are (index of 1) + (n-1 - index of 10) - 1 = 9 + (9 - 8) - 1 = 9. This matches the output. -> 1.\n5. For `[6,5,...,10]`, n=10. The index of 1 is 5, the index of 10 is 9. Since 5 < 9, the paths do not cross. The minimum swaps are (index of 1) + (n-1 - index of 10) = 5 + (9 - 9) = 5. This matches the output. -> 1.\n6. For `[5,1,4,3,2]`, n=5. The index of 1 is 1, the index of 5 is 0. Since 1 > 0, the paths cross. The minimum swaps are (index of 1) + (n-1 - index of 5) - 1 = 1 + (4 - 0) - 1 = 4. This matches the output. -> 1."
+  },
+  {
+    "task_id": "rearranging-fruits",
+    "question_id": 2561,
+    "difficulty": "Hard",
+    "problem_description": "You have two fruit baskets containing n fruits each. You are given two 0-indexed integer arrays basket1 and basket2 representing the cost of fruit in each basket. You want to make both baskets equal. To do so, you can use the following operation as many times as you want:\n\nChose two indices i and j, and swap the ith fruit of basket1 with the jth fruit of basket2.\nThe cost of the swap is min(basket1[i],basket2[j]).\n\nTwo baskets are considered equal if sorting them according to the fruit cost makes them exactly the same baskets.\nReturn the minimum cost to make both the baskets equal or -1 if impossible.\n \nExample 1:\n\nInput: basket1 = [4,2,2,2], basket2 = [1,4,1,2]\nOutput: 1\nExplanation: Swap index 1 of basket1 with index 0 of basket2, which has cost 1. Now basket1 = [4,1,2,2] and basket2 = [2,4,1,2]. Rearranging both the arrays makes them equal.\n\nExample 2:\n\nInput: basket1 = [2,3,4,1], basket2 = [3,2,5,1]\nOutput: -1\nExplanation: It can be shown that it is impossible to make both the baskets equal.\n\n \nConstraints:\n\nbasket1.length == basket2.length\n1 <= basket1.length <= 105\n1 <= basket1[i],basket2[i] <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "basket1 = [1000000000, 1000000000], basket2 = [1000000000, 1000000000]",
+        "output": "0"
+      },
+      {
+        "input": "basket1 = [2,3,4,1], basket2 = [3,2,5,1]",
+        "output": "-1"
+      },
+      {
+        "input": "basket1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], basket2 = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+        "output": "0"
+      },
+      {
+        "input": "basket1 = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], basket2 = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+        "output": "0"
+      },
+      {
+        "input": "basket1 = [10,20,30,40,50], basket2 = [5,15,25,35,45]",
+        "output": "-1"
+      },
+      {
+        "input": "basket1 = [1, 2, 2, 3, 4], basket2 = [1, 2, 2, 3, 4]",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "basket1 = [1, 1000000000], basket2 = [1000000000, 1000000000]",
+        "output": "0"
+      },
+      {
+        "output": "-1",
+        "input": "basket1 = [2,3,4,1], basket2 = [3,2,5,1]"
+      },
+      {
+        "input": "basket1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], basket2 = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+        "output": "0"
+      },
+      {
+        "input": "basket1 = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], basket2 = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+        "output": "0"
+      },
+      {
+        "input": "basket1 = [10,20,30,40,50], basket2 = [5,15,25,35,45]",
+        "output": "-1"
+      },
+      {
+        "input": "basket1 = [1, 2, 2, 3, 4], basket2 = [1, 2, 2, 3, 4]",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "1": "swap_input_output",
+      "2": "add_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      -1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase.\n\n1. **Testcase 1**: The combined multiset of fruits from both baskets is `{1, 1000000000, 1000000000, 1000000000}`. For the baskets to be made equal, every distinct fruit cost in the combined set must appear an even number of times. Here, the fruit with cost `1` appears once, and the fruit with cost `1000000000` appears three times. Both are odd counts, making it impossible to equalize the baskets. The correct output should be -1. The provided output is 0, which incorrectly suggests the baskets are already equal or can be made equal with zero cost. This contradicts the problem's logic. Thus, the score is 0.\n\n2. **Testcase 2**: The combined multiset of fruits is `{1, 1, 2, 2, 3, 3, 4, 5}`. The fruits with costs 4 and 5 each appear only once (an odd number of times). This makes it impossible to make the baskets equal. The expected output is -1, which is correct according to the problem logic. This is also Example 2 from the problem description. Thus, the score is 1.\n\n3. **Testcase 3**: The input `basket1` has 21 elements (`[1..21]`), while `basket2` has 20 elements (`[11..20, 1..10]`). This violates the problem constraint `basket1.length == basket2.length`. Assuming this is a typo and `basket1` was intended to contain elements `[1..20]`, then both baskets would be permutations of each other, making them already equal with a cost of 0. This would match the output. However, because the input as provided is invalid, its relation to the problem is ambiguous. Thus, the score is -1.\n\n4. **Testcase 4**: Both `basket1` and `basket2` are identical arrays containing ten 5s. Since they already have the exact same multiset of fruits, they are considered equal. No swaps are necessary, and the minimum cost is 0. The output is correct. Thus, the score is 1.\n\n5. **Testcase 5**: The combined set of all fruits is `{5, 10, 15, 20, 25, 30, 35, 40, 45, 50}`. Every fruit cost appears exactly once, which is an odd number of times. It is therefore impossible to make the baskets equal. The expected output of -1 is correct. Thus, the score is 1.\n\n6. **Testcase 6**: The two baskets are identical: `[1, 2, 2, 3, 4]`. They are already equal by the problem's definition. The minimum cost to make them equal is 0, as no operations are needed. The output is correct. Thus, the score is 1."
+  },
+  {
+    "task_id": "shortest-completing-word",
+    "question_id": 748,
+    "difficulty": "Easy",
+    "problem_description": "Given a string licensePlate and an array of strings words, find the shortest completing word in words.\nA completing word is a word that contains all the letters in licensePlate. Ignore numbers and spaces in licensePlate, and treat letters as case insensitive. If a letter appears more than once in licensePlate, then it must appear in the word the same number of times or more.\nFor example, if licensePlate = \"aBc 12c\", then it contains letters 'a', 'b' (ignoring case), and 'c' twice. Possible completing words are \"abccdef\", \"caaacab\", and \"cbca\".\nReturn the shortest completing word in words. It is guaranteed an answer exists. If there are multiple shortest completing words, return the first one that occurs in words.\n \nExample 1:\n\nInput: licensePlate = \"1s3 PSt\", words = [\"step\",\"steps\",\"stripe\",\"stepple\"]\nOutput: \"steps\"\nExplanation: licensePlate contains letters 's', 'p', 's' (ignoring case), and 't'.\n\"step\" contains 't' and 'p', but only contains 1 's'.\n\"steps\" contains 't', 'p', and both 's' characters.\n\"stripe\" is missing an 's'.\n\"stepple\" is missing an 's'.\nSince \"steps\" is the only word containing all the letters, that is the answer.\n\nExample 2:\n\nInput: licensePlate = \"1s3 456\", words = [\"looks\",\"pest\",\"stew\",\"show\"]\nOutput: \"pest\"\nExplanation: licensePlate only contains the letter 's'. All the words contain 's', but among these \"pest\", \"stew\", and \"show\" are shortest. The answer is \"pest\" because it is the word that appears earliest of the 3.\n\n \nConstraints:\n\n1 <= licensePlate.length <= 7\nlicensePlate contains digits, letters (uppercase or lowercase), or space ' '.\n1 <= words.length <= 1000\n1 <= words[i].length <= 15\nwords[i] consists of lower case English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "licensePlate = \"GrC8950\", words = [\"grace\",\"please\"]",
+        "output": "grace"
+      },
+      {
+        "input": "licensePlate = \"Ah71752\", words = [\"enough\",\"these\",\"playground\",\"point\",\"president\"]",
+        "output": "None"
+      },
+      {
+        "input": "licensePlate = \"aAaAaA\", words = [\"aaaaaa\", \"aaaaaab\", \"aaaaaabc\", \"aaaaaabcd\", \"aaaaaabcde\"]",
+        "output": "aaaaaa"
+      },
+      {
+        "input": "licensePlate = \"9A1B2C3D4E5F6G7H\", words = [\"abcdefgh\", \"bacdefgh\", \"cabdefgh\", \"abcdefghi\", \"abcdefg\"]",
+        "output": "abcdefgh"
+      },
+      {
+        "input": "licensePlate = \"XYZ 987\", words = [\"xyzz\",\"zyxw\",\"zyxv\",\"zyxuv\",\"zyxwvut\"]",
+        "output": "xyzz"
+      },
+      {
+        "input": "licensePlate = \"P2l3l4o5\", words = [\"poll\",\"pillar\",\"pollock\",\"polyope\",\"plaster\",\"polyope\"]",
+        "output": "poll"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "licensePlate = \"GrC8950X\", words = [\"grace\",\"please\"]",
+        "output": "grace"
+      },
+      {
+        "output": "None",
+        "input": "licensePlate = \"Ah71752\", words = [\"enough\",\"these\",\"playground\",\"point\",\"president\"]"
+      },
+      {
+        "input": "licensePlate = \"aAaAaA\", words = [\"aaaaaab\", \"aaaaaabc\", \"aaaaaabcd\", \"aaaaaabcde\"]",
+        "output": "aaaaaa"
+      },
+      {
+        "input": "licensePlate = \"9A1B2C3D4E5F6G7H\", words = [\"abcdefgh\", \"bacdefgh\", \"cabdefgh\", \"abcdefghi\", \"abcdefg\"]",
+        "output": "abcdefgh"
+      },
+      {
+        "input": "licensePlate = \"XYZ 987\", words = [\"xyzz\",\"zyxw\",\"zyxv\",\"zyxuv\",\"zyxwvut\"]",
+        "output": "xyzz"
+      },
+      {
+        "input": "licensePlate = \"P2l3l4o5\", words = [\"poll\",\"pillar\",\"pollock\",\"polyope\",\"plaster\",\"polyope\"]",
+        "output": "poll"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "swap_input_output",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase.\n1. **Testcase 1: Score 0**\n   - The license plate `GrC8950X` requires the letters 'g', 'r', 'c', and 'x'.\n   - The word `grace` is missing the letter 'x' and is therefore not a completing word.\n   - The other word, `please`, is also not a completing word.\n   - The expected output `grace` is incorrect for the given input, so the testcase does not match the problem's logic.\n\n2. **Testcase 2: Score 0**\n   - The problem statement guarantees that 'an answer exists'.\n   - The license plate `Ah71752` requires the letters 'a' and 'h'.\n   - Analyzing the `words` list shows that no word contains both 'a' and 'h'.\n   - The output `None` reflects this, but the testcase itself violates a fundamental constraint of the problem, making it invalid.\n\n3. **Testcase 3: Score 0**\n   - The license plate `aAaAaA` requires six 'a's.\n   - The shortest word in the list that satisfies this is `aaaaaab`.\n   - The expected output is `aaaaaa`, which is not present in the input `words` list.\n   - This is a clear contradiction of the problem rules, which state the answer must be from the `words` list.\n\n4. **Testcase 4: Score 1**\n   - The license plate `9A1B2C3D4E5F6G7H` requires the letters 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'.\n   - The shortest completing words are `abcdefgh`, `bacdefgh`, and `cabdefgh`, all of length 8.\n   - The problem requires returning the first one that occurs in the list in case of a tie.\n   - `abcdefgh` is the first of the shortest words, so the output is correct.\n\n5. **Testcase 5: Score 1**\n   - The license plate `XYZ 987` requires the letters 'x', 'y', and 'z'.\n   - The shortest completing words are `xyzz`, `zyxw`, and `zyxv`, all of length 4.\n   - The problem rule is to return the first one in case of a tie, which is `xyzz`.\n   - The output correctly matches the problem logic.\n\n6. **Testcase 6: Score 1**\n   - The license plate `P2l3l4o5` requires one 'p', two 'l's, and one 'o'.\n   - The word `poll` contains the required letters with the correct frequencies and has length 4.\n   - The word `pollock` is also a completing word but is longer (length 7).\n   - `poll` is the shortest completing word. The output is correct."
+  },
+  {
+    "task_id": "maximum-xor-for-each-query",
+    "question_id": 1829,
+    "difficulty": "Medium",
+    "problem_description": "You are given a sorted array nums of n non-negative integers and an integer maximumBit. You want to perform the following query n times:\n\nFind a non-negative integer k < 2maximumBit such that nums[0] XOR nums[1] XOR ... XOR nums[nums.length-1] XOR k is maximized. k is the answer to the ith query.\nRemove the last element from the current array nums.\n\nReturn an array answer, where answer[i] is the answer to the ith query.\n \nExample 1:\n\nInput: nums = [0,1,1,3], maximumBit = 2\nOutput: [0,3,2,3]\nExplanation: The queries are answered as follows:\n1st query: nums = [0,1,1,3], k = 0 since 0 XOR 1 XOR 1 XOR 3 XOR 0 = 3.\n2nd query: nums = [0,1,1], k = 3 since 0 XOR 1 XOR 1 XOR 3 = 3.\n3rd query: nums = [0,1], k = 2 since 0 XOR 1 XOR 2 = 3.\n4th query: nums = [0], k = 3 since 0 XOR 3 = 3.\n\nExample 2:\n\nInput: nums = [2,3,4,7], maximumBit = 3\nOutput: [5,2,6,5]\nExplanation: The queries are answered as follows:\n1st query: nums = [2,3,4,7], k = 5 since 2 XOR 3 XOR 4 XOR 7 XOR 5 = 7.\n2nd query: nums = [2,3,4], k = 2 since 2 XOR 3 XOR 4 XOR 2 = 7.\n3rd query: nums = [2,3], k = 6 since 2 XOR 3 XOR 6 = 7.\n4th query: nums = [2], k = 5 since 2 XOR 5 = 7.\n\nExample 3:\n\nInput: nums = [0,1,2,2,5,7], maximumBit = 3\nOutput: [4,3,6,4,6,7]\n\n \nConstraints:\n\nnums.length == n\n1 <= n <= 105\n1 <= maximumBit <= 20\n0 <= nums[i] < 2maximumBit\nnums​​​ is sorted in ascending order.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [2,3,4,7], maximumBit = 3",
+        "output": "[5, 2, 6, 5]"
+      },
+      {
+        "input": "nums = [0,1,1,3], maximumBit = 2",
+        "output": "[0, 3, 2, 3]"
+      },
+      {
+        "input": "nums = [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095], maximumBit = 13",
+        "output": "[5461, 6826, 7509, 7850, 8021, 8106, 8149, 8170, 8181, 8186, 8189, 8190]"
+      },
+      {
+        "input": "nums = [8, 16, 24, 32, 40, 48, 56, 64], maximumBit = 7",
+        "output": "[63, 127, 71, 119, 95, 127, 103, 119]"
+      },
+      {
+        "input": "nums = [1,2,4,8,16,32,64,128,256,512,1023], maximumBit = 10",
+        "output": "[1023, 0, 512, 768, 896, 960, 992, 1008, 1016, 1020, 1022]"
+      },
+      {
+        "input": "nums = [0,1,2,4,8,16,32,64,128,256,512], maximumBit = 10",
+        "output": "[0, 512, 768, 896, 960, 992, 1008, 1016, 1020, 1022, 1023]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [2,3,4,7], maximumBit = 4",
+        "output": "[5, 2, 6, 5]"
+      },
+      {
+        "input": "nums = [0,1,1,3,5], maximumBit = 2",
+        "output": "[0, 3, 2, 3]"
+      },
+      {
+        "output": "nums = [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095], maximumBit = 13",
+        "input": "[5461, 6826, 7509, 7850, 8021, 8106, 8149, 8170, 8181, 8186, 8189, 8190]"
+      },
+      {
+        "input": "nums = [8, 16, 24, 32, 40, 48, 56, 64], maximumBit = 7",
+        "output": "[63, 127, 71, 119, 95, 127, 103, 119]"
+      },
+      {
+        "input": "nums = [1,2,4,8,16,32,64,128,256,512,1023], maximumBit = 10",
+        "output": "[1023, 0, 512, 768, 896, 960, 992, 1008, 1016, 1020, 1022]"
+      },
+      {
+        "input": "nums = [0,1,2,4,8,16,32,64,128,256,512], maximumBit = 10",
+        "output": "[0, 512, 768, 896, 960, 992, 1008, 1016, 1020, 1022, 1023]"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "1": "add_elements",
+      "2": "swap_input_output"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase.\n1. **Analyze the problem:** The problem requires calculating a series of XOR-related values. For each step `i` from 1 to `n`, we consider the prefix of the array `nums` of length `n-i+1`. We calculate the XOR sum of its elements, let's call it `xor_sum`. We then need to find a number `k < 2^maximumBit` that maximizes `xor_sum XOR k`. The maximum possible result is `(1 << maximumBit) - 1` (let's call this `max_val`). Therefore, the optimal `k` is `xor_sum XOR max_val`. This process is repeated `n` times, removing the last element of `nums` after each query, and the resulting `k` values are collected in an answer array.\n\n2. **Evaluate test cases:**\n- **Testcase 1:** `nums = [2,3,4,7], maximumBit = 4`. The expected output is `[5, 2, 6, 5]`. Let's calculate the correct output. `max_val = (1 << 4) - 1 = 15`. The initial XOR sum of `nums` is `2^3^4^7 = 2`. The first `k` should be `2 XOR 15 = 13`. The test case output starts with `5`. This is incorrect. The provided output `[5, 2, 6, 5]` is the correct answer for `maximumBit = 3`, not `4`. Thus, the output does not match the input according to the problem's logic. **Score: 0**.\n\n- **Testcase 2:** `nums = [0,1,1,3,5], maximumBit = 2`. The input array `nums` has a length of 5. The problem states that `n` queries are performed, where `n` is the length of `nums`. Therefore, the output array should also have a length of 5. The provided output `[0, 3, 2, 3]` has a length of 4. This is a fundamental mismatch with the problem's requirements. **Score: 0**.\n\n- **Testcase 3:** The `input` and `output` fields are swapped, but the content is clear. `nums = [1, 3, 7, ..., 4095], maximumBit = 13`. Let's verify. `max_val = (1 << 13) - 1 = 8191`. The XOR sum of the full array is `1^3^...^4095 = 2730`. The first `k` is `2730 XOR 8191 = 5461`, which matches the first element of the output. After removing `4095`, the new XOR sum is `1^3^...^2047 = 1365`. The second `k` is `1365 XOR 8191 = 6826`, which also matches. Continuing this process confirms that every element in the output array is correct. **Score: 1**.\n\n- **Testcase 4:** `nums = [8, 16, ..., 64], maximumBit = 7`. Let's verify. `max_val = (1 << 7) - 1 = 127`. The total XOR sum is `8^16^24^32^40^48^56^64 = 64`. The first `k` is `64 XOR 127 = 63`, which matches. After removing `64`, the XOR sum is `0`. The second `k` is `0 XOR 127 = 127`, which matches. A full check confirms the entire output is correct. **Score: 1**.\n\n- **Testcase 5:** `nums = [1,2,4,...,1023], maximumBit = 10`. Let's verify. `max_val = (1 << 10) - 1 = 1023`. The total XOR sum is `1^2^...^512^1023 = 0`. The first `k` is `0 XOR 1023 = 1023`, which matches. After removing `1023`, the XOR sum is `1^2^...^512 = 1023`. The second `k` is `1023 XOR 1023 = 0`, which matches. A full check confirms the entire output is correct. **Score: 1**.\n\n- **Testcase 6:** `nums = [0,1,2,...,512], maximumBit = 10`. Let's verify. `max_val = (1 << 10) - 1 = 1023`. The total XOR sum is `0^1^...^512 = 1023`. The first `k` is `1023 XOR 1023 = 0`, which matches. After removing `512`, the XOR sum is `0^1^...^256 = 511`. The second `k` is `511 XOR 1023 = 512`, which matches. A full check confirms the entire output is correct. **Score: 1**."
+  },
+  {
+    "task_id": "account-balance-after-rounded-purchase",
+    "question_id": 2806,
+    "difficulty": "Easy",
+    "problem_description": "Initially, you have a bank account balance of 100 dollars.\nYou are given an integer purchaseAmount representing the amount you will spend on a purchase in dollars, in other words, its price.\nWhen making the purchase, first the purchaseAmount is rounded to the nearest multiple of 10. Let us call this value roundedAmount. Then, roundedAmount dollars are removed from your bank account.\nReturn an integer denoting your final bank account balance after this purchase.\nNotes:\n\n0 is considered to be a multiple of 10 in this problem.\nWhen rounding, 5 is rounded upward (5 is rounded to 10, 15 is rounded to 20, 25 to 30, and so on).\n\n \nExample 1:\n\nInput: purchaseAmount = 9\nOutput: 90\nExplanation:\nThe nearest multiple of 10 to 9 is 10. So your account balance becomes 100 - 10 = 90.\n\nExample 2:\n\nInput: purchaseAmount = 15\nOutput: 80\nExplanation:\nThe nearest multiple of 10 to 15 is 20. So your account balance becomes 100 - 20 = 80.\n\nExample 3:\n\nInput: purchaseAmount = 10\nOutput: 90\nExplanation:\n10 is a multiple of 10 itself. So your account balance becomes 100 - 10 = 90.\n\n \nConstraints:\n\n0 <= purchaseAmount <= 100\n\n",
+    "split_testcase": [
+      {
+        "input": "purchaseAmount = 100",
+        "output": "0"
+      },
+      {
+        "input": "purchaseAmount = 85",
+        "output": "10"
+      },
+      {
+        "input": "purchaseAmount = 69",
+        "output": "30"
+      },
+      {
+        "input": "purchaseAmount = 84",
+        "output": "20"
+      },
+      {
+        "input": "purchaseAmount = 19",
+        "output": "80"
+      },
+      {
+        "input": "purchaseAmount = 82",
+        "output": "20"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "purchaseAmount = 101",
+        "output": "0"
+      },
+      {
+        "output": "10",
+        "input": "purchaseAmount = 85"
+      },
+      {
+        "input": "purchaseAmount = 6",
+        "output": "30"
+      },
+      {
+        "input": "purchaseAmount = 84",
+        "output": "20"
+      },
+      {
+        "input": "purchaseAmount = 19",
+        "output": "80"
+      },
+      {
+        "input": "purchaseAmount = 82",
+        "output": "20"
+      }
+    ],
+    "noise_label": {
+      "0": "replace_elements",
+      "1": "swap_input_output",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The user wants me to act as an AI judge. I will analyze each test case against the problem description.\n\n**Problem Logic:**\n1. Start with a balance of 100.\n2. Take the `purchaseAmount`.\n3. Round `purchaseAmount` to the nearest multiple of 10. The rounding rule is that values ending in 5 or more round up, and values ending in 4 or less round down.\n4. Subtract this `roundedAmount` from 100.\n5. Return the result.\n\n**Test Case Analysis:**\n\n*   **Testcase 1:** `input: purchaseAmount = 101`, `output: 0`\n    *   The `purchaseAmount` is 101. The nearest multiple of 10 is 100 (since 101 is closer to 100 than 110).\n    *   The final balance is 100 - 100 = 0.\n    *   The output matches the calculation. Although the input is outside the specified constraint of `0 <= purchaseAmount <= 100`, it's a common practice to test edge cases just outside the bounds, and the logic holds. This is a valid test case. **Score: 1**\n\n*   **Testcase 2:** `input: purchaseAmount = 85`, `output: 10`\n    *   The `purchaseAmount` is 85. The problem states that 5 rounds upward, so 85 rounds to 90.\n    *   The final balance is 100 - 90 = 10.\n    *   The output matches the calculation. **Score: 1**\n\n*   **Testcase 3:** `input: purchaseAmount = 6`, `output: 30`\n    *   The `purchaseAmount` is 6. The nearest multiple of 10 is 10 (since 6 is >= 5, it rounds up).\n    *   The final balance should be 100 - 10 = 90.\n    *   The expected output is 30, which contradicts the problem's logic. **Score: 0**\n\n*   **Testcase 4:** `input: purchaseAmount = 84`, `output: 20`\n    *   The `purchaseAmount` is 84. The nearest multiple of 10 is 80 (since 4 is < 5, it rounds down).\n    *   The final balance is 100 - 80 = 20.\n    *   The output matches the calculation. **Score: 1**\n\n*   **Testcase 5:** `input: purchaseAmount = 19`, `output: 80`\n    *   The `purchaseAmount` is 19. The nearest multiple of 10 is 20 (since 9 is >= 5, it rounds up).\n    *   The final balance is 100 - 20 = 80.\n    *   The output matches the calculation. **Score: 1**\n\n*   **Testcase 6:** `input: purchaseAmount = 82`, `output: 20`\n    *   The `purchaseAmount` is 82. The nearest multiple of 10 is 80 (since 2 is < 5, it rounds down).\n    *   The final balance is 100 - 80 = 20.\n    *   The output matches the calculation. **Score: 1**"
+  },
+  {
+    "task_id": "minimum-number-of-operations-to-make-arrays-similar",
+    "question_id": 2449,
+    "difficulty": "Hard",
+    "problem_description": "You are given two positive integer arrays nums and target, of the same length.\nIn one operation, you can choose any two distinct indices i and j where 0 <= i, j < nums.length and:\n\nset nums[i] = nums[i] + 2 and\nset nums[j] = nums[j] - 2.\n\nTwo arrays are considered to be similar if the frequency of each element is the same.\nReturn the minimum number of operations required to make nums similar to target. The test cases are generated such that nums can always be similar to target.\n \nExample 1:\n\nInput: nums = [8,12,6], target = [2,14,10]\nOutput: 2\nExplanation: It is possible to make nums similar to target in two operations:\n- Choose i = 0 and j = 2, nums = [10,12,4].\n- Choose i = 1 and j = 2, nums = [10,14,2].\nIt can be shown that 2 is the minimum number of operations needed.\n\nExample 2:\n\nInput: nums = [1,2,5], target = [4,1,3]\nOutput: 1\nExplanation: We can make nums similar to target in one operation:\n- Choose i = 1 and j = 2, nums = [1,4,3].\n\nExample 3:\n\nInput: nums = [1,1,1,1,1], target = [1,1,1,1,1]\nOutput: 0\nExplanation: The array nums is already similiar to target.\n\n \nConstraints:\n\nn == nums.length == target.length\n1 <= n <= 105\n1 <= nums[i], target[i] <= 106\nIt is possible to make nums similar to target.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [3,3,3,3], target = [1,5,1,5]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [1,1,1,1,1], target = [1,1,1,1,1]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1,3,5,7,9,11], target = [2,4,6,8,10,12]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [3, 6, 9, 12, 15, 18, 21, 24, 27], target = [5, 8, 11, 14, 17, 20, 23, 26, 29]",
+        "output": "4"
+      },
+      {
+        "input": "nums = [1,1,2,2,3,3,4,4,5,5], target = [5,5,4,4,3,3,2,2,1,1]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [2, 3, 5, 7, 11, 13], target = [1, 4, 6, 8, 10, 12]",
+        "output": "6"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [3,3,3], target = [1,5,1,5]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [1,1,1,1,1], target = [1,1,1,1,1]",
+        "output": "0"
+      },
+      {
+        "output": "1",
+        "input": "nums = [1,3,5,7,9,11], target = [2,4,6,8,10,12]"
+      },
+      {
+        "input": "nums = [3, 6, 9, 12, 15, 18, 21, 24, 27], target = [5, 8, 11, 14, 17, 20, 23, 26, 29]",
+        "output": "4"
+      },
+      {
+        "input": "nums = [1,1,2,2,3,3,4,4,5,5], target = [5,5,4,4,3,3,2,2,1,1]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [0, 3, 5, 7, 11, 13], target = [1, 4, 6, 8, 10, 12]",
+        "output": "6"
+      }
+    ],
+    "noise_label": {
+      "0": "remove_elements",
+      "2": "swap_input_output",
+      "5": "replace_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Step-by-step reasoning for each testcase:\n\n1.  **Testcase 1:** `nums = [3,3,3], target = [1,5,1,5]`. The problem states `nums` and `target` have the same length. Here, `nums.length` is 3 and `target.length` is 4. This violates a fundamental constraint of the problem. **Score: 0**.\n\n2.  **Testcase 2:** `nums = [1,1,1,1,1], target = [1,1,1,1,1]`. The arrays are identical, which means `nums` is already similar to `target`. No operations are needed. The expected output is 0, which is correct. This testcase matches the problem's logic. **Score: 1**.\n\n3.  **Testcase 3:** `nums = [1,3,5,7,9,11], target = [2,4,6,8,10,12]`. The operation `nums[i] += 2` and `nums[j] -= 2` preserves the parity of each element. All elements in `nums` are odd, while all elements in `target` are even. It's impossible to transform `nums` to be similar to `target`. This violates the problem's explicit guarantee that a solution is always possible. **Score: 0**.\n\n4.  **Testcase 4:** `nums = [3, 6, ..., 27], target = [5, 8, ..., 29]`. The operation preserves the total sum of the array. For a transformation to be possible, `sum(nums)` must equal `sum(target)`. However, `sum(nums) = 135` and `sum(target) = 153`. Since the sums are different, `nums` cannot be made similar to `target`. This violates the problem's guarantee. **Score: 0**.\n\n5.  **Testcase 5:** `nums = [1,1,2,2,3,3,4,4,5,5], target = [5,5,4,4,3,3,2,2,1,1]`. The arrays `nums` and `target` are permutations of each other. According to the definition, they are already similar. The minimum number of operations is 0. The expected output is correct. This testcase matches the problem's logic. **Score: 1**.\n\n6.  **Testcase 6:** `nums = [0, 3, 5, 7, 11, 13], target = [1, 4, 6, 8, 10, 12]`. This testcase violates multiple problem constraints and guarantees. First, the problem states `nums` is a 'positive integer array', but it contains `0`. Second, the parities do not match (`nums` has 5 odd and 1 even; `target` has 1 odd and 5 even). Third, the sums are unequal (`sum(nums) = 39`, `sum(target) = 41`). The input is fundamentally invalid for this problem. **Score: 0**."
+  }
+]

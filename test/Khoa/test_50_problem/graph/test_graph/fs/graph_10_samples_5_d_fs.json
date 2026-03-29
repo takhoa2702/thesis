@@ -1,0 +1,320 @@
+[
+  {
+    "task_id": "most-stones-removed-with-same-row-or-column",
+    "question_id": 947,
+    "difficulty": "Medium",
+    "problem_description": "On a 2D plane, we place n stones at some integer coordinate points. Each coordinate point may have at most one stone.\nA stone can be removed if it shares either the same row or the same column as another stone that has not been removed.\nGiven an array stones of length n where stones[i] = [xi, yi] represents the location of the ith stone, return the largest possible number of stones that can be removed.\n \nExample 1:\n\nInput: stones = [[0,0],[0,1],[1,0],[1,2],[2,1],[2,2]]\nOutput: 5\nExplanation: One way to remove 5 stones is as follows:\n1. Remove stone [2,2] because it shares the same row as [2,1].\n2. Remove stone [2,1] because it shares the same column as [0,1].\n3. Remove stone [1,2] because it shares the same row as [1,0].\n4. Remove stone [1,0] because it shares the same column as [0,0].\n5. Remove stone [0,1] because it shares the same row as [0,0].\nStone [0,0] cannot be removed since it does not share a row/column with another stone still on the plane.\n\nExample 2:\n\nInput: stones = [[0,0],[0,2],[1,1],[2,0],[2,2]]\nOutput: 3\nExplanation: One way to make 3 moves is as follows:\n1. Remove stone [2,2] because it shares the same row as [2,0].\n2. Remove stone [2,0] because it shares the same column as [0,0].\n3. Remove stone [0,2] because it shares the same row as [0,0].\nStones [0,0] and [1,1] cannot be removed since they do not share a row/column with another stone still on the plane.\n\nExample 3:\n\nInput: stones = [[0,0]]\nOutput: 0\nExplanation: [0,0] is the only stone on the plane, so you cannot remove it.\n\n \nConstraints:\n\n1 <= stones.length <= 1000\n0 <= xi, yi <= 104\nNo two stones are at the same coordinate point.\n\n",
+    "split_testcase": [
+      {
+        "input": "stones = [[4,8],[4,4],[4,4],[9,2],[3,8],[8,0],[7,5],[0,8],[5,7],[6,9],[3,0],[4,7],[8,5],[5,9],[7,4],[6,0],[6,4],[4,2],[6,3]]",
+        "output": "18"
+      },
+      {
+        "input": "stones = [[0,0],[0,2],[1,1],[2,0],[2,2]]",
+        "output": "3"
+      },
+      {
+        "input": "stones = [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,0]]",
+        "output": "31"
+      },
+      {
+        "input": "stones = [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,3],[3,4],[3,5],[4,3],[4,4],[4,5],[5,3],[5,4],[5,5]]",
+        "output": "16"
+      },
+      {
+        "input": "stones = [[0,0],[1,1],[2,2],[3,3],[4,4],[0,4],[4,0],[0,2],[2,0],[2,4],[4,2],[0,3],[3,0],[3,4],[4,3]]",
+        "output": "13"
+      }
+    ],
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the largest possible number of stones that can be removed. A stone can be removed if it shares either the same row or the same column as another stone that has not been removed. This problem is typically solved by identifying connected components of stones; for each connected component, all but one stone can be removed. Therefore, the maximum number of removable stones is `(Total number of stones) - (Number of connected components)`.\n\nTest Case 1: The input `stones = [[4,8],[4,4],[4,4],[9,2],[3,8],[8,0],[7,5],[0,8],[5,7],[6,9],[3,0],[4,7],[8,5],[5,9],[7,4],[6,0],[6,4],[4,2],[6,3]]` contains duplicate coordinates `[4,4],[4,4]`. The problem constraints explicitly state: 'No two stones are at the same coordinate point.' This test case violates a fundamental input constraint, making it clearly not related.\n\nTest Case 2: The input `stones = [[0,0],[0,2],[1,1],[2,0],[2,2]]` and output `3` perfectly match Example 2 provided in the problem description. All input constraints are satisfied. There are 5 stones. The stones `(0,0), (0,2), (2,0), (2,2)` form one connected component (e.g., (0,0) shares row with (0,2), (0,2) shares column with (2,2), etc.). The stone `(1,1)` is isolated as it doesn't share a row or column with any other given stone. Thus, there are 2 connected components. The number of removable stones is `5 - 2 = 3`. This test case is clearly related.\n\nTest Case 3: The input `stones = [[0,0],[1,1],...,[15,0]]` contains 32 unique stones. All coordinates are within the specified range. By tracing the connections (e.g., `(0,0)` connects to `(0,1)` by row, `(0,1)` connects to `(1,1)` by column, and so on, eventually connecting `(15,15)` to `(15,0)` and `(15,0)` to `(0,0)`), it can be determined that all 32 stones form a single connected component. Therefore, the largest number of removable stones is `32 - 1 = 31`. The output `31` is correct. This test case is clearly related.\n\nTest Case 4: The input `stones = [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,3],[3,4],[3,5],[4,3],[4,4],[4,5],[5,3],[5,4],[5,5]]` contains 18 unique stones. These stones can be analyzed as two separate 3x3 grids. The first set of 9 stones (coordinates involving rows/cols 0, 1, 2) forms one interconnected component. The second set of 9 stones (coordinates involving rows/cols 3, 4, 5) forms another interconnected component. There are no shared rows or columns between these two sets, so they form two distinct connected components. With 18 total stones and 2 components, the number of removable stones is `18 - 2 = 16`. The output `16` is correct. This test case is clearly related.\n\nTest Case 5: The input `stones = [[0,0],[1,1],[2,2],[3,3],[4,4],[0,4],[4,0],[0,2],[2,0],[2,4],[4,2],[0,3],[3,0],[3,4],[4,3]]` contains 15 unique stones. All coordinates are within the valid range. Upon analyzing the connections, it is found that the stone `[1,1]` is isolated, as it does not share any row or column with any other stone in the input set. All other 14 stones are interconnected and form a single large connected component. Therefore, there are 2 connected components in total (one of size 14, and one of size 1 for `[1,1]`). The largest number of removable stones is `15 - 2 = 13`. The output `13` is correct. This test case is clearly related."
+  },
+  {
+    "task_id": "satisfiability-of-equality-equations",
+    "question_id": 990,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings equations that represent relationships between variables where each string equations[i] is of length 4 and takes one of two different forms: \"xi==yi\" or \"xi!=yi\".Here, xi and yi are lowercase letters (not necessarily different) that represent one-letter variable names.\nReturn true if it is possible to assign integers to variable names so as to satisfy all the given equations, or false otherwise.\n \nExample 1:\n\nInput: equations = [\"a==b\",\"b!=a\"]\nOutput: false\nExplanation: If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.\n\nExample 2:\n\nInput: equations = [\"b==a\",\"a==b\"]\nOutput: true\nExplanation: We could assign a = 1 and b = 1 to satisfy both equations.\n\n \nConstraints:\n\n1 <= equations.length <= 500\nequations[i].length == 4\nequations[i][0] is a lowercase letter.\nequations[i][1] is either '=' or '!'.\nequations[i][2] is '='.\nequations[i][3] is a lowercase letter.\n\n",
+    "split_testcase": [
+      {
+        "input": "equations = [\"a!=a\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"a==b\", \"b==c\", \"c!=d\", \"d==e\", \"e==f\", \"f!=a\"]",
+        "output": "True"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==u\",\"u==v\",\"v==w\",\"w==x\",\"x==y\",\"y==z\",\"z==m\",\"m!=n\"]",
+        "output": "False"
+      },
+      {
+        "input": "equations = [\"m==n\",\"n==o\",\"o==p\",\"p==q\",\"q==r\",\"r==s\",\"s==t\",\"t==m\",\"m!=o\"]",
+        "output": "False"
+      }
+    ],
+    "judge_output": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks for a boolean return value, specifically indicated by examples such as 'Output: false' and 'Output: true' (lowercase, without quotes, suggesting boolean literals or lowercase string representations). All provided test cases output string literals with capitalized first letters, e.g., '\"False\"' or '\"True\"'. This constitutes an output format incompatibility, similar to how 'Example 2 Test Case 3' was judged 0 for 'Output type does not match boolean requirement' when the problem expected a boolean but received the string '\"true\"'.\n\nFor Test Case 1 (Input: 'equations = [\"a!=a\"]', Output: '\"False\"'): The input is valid. Semantically, 'a!=a' is a contradiction, so the problem correctly evaluates to 'false'. However, the output '\"False\"' (capital 'F' string) does not match the expected lowercase 'false'.\n\nFor Test Case 2 (Input: 'equations = [\"a==b\",\"c==d\",\"e==f\",\"g==h\"]', Output: '\"True\"'): The input is valid. Semantically, these independent equality groups can be satisfied (e.g., by assigning unique values to each group), so the problem correctly evaluates to 'true'. However, the output '\"True\"' (capital 'T' string) does not match the expected lowercase 'true'.\n\nFor Test Case 3 (Input: 'equations = [\"a==b\", \"b==c\", \"c!=d\", \"d==e\", \"e==f\", \"f!=a\"]', Output: '\"True\"'): The input is valid. Semantically, the equations imply 'a==b==c' and 'd==e==f'. The inequalities 'c!=d' and 'f!=a' both resolve to requiring the first group of variables to be distinct from the second group, which is satisfiable. Thus, the problem correctly evaluates to 'true'. However, the output '\"True\"' (capital 'T' string) does not match the expected lowercase 'true'.\n\nFor Test Case 4 (Input: 'equations = [\"m==n\", ..., \"z==m\", \"m!=n\"]', Output: '\"False\"'): The input is valid. Semantically, the chain of equalities 'm==n==...==z' combined with 'z==m' implies all these variables must be equal. This directly contradicts the final equation 'm!=n'. Therefore, it's impossible to satisfy all equations, and the problem correctly evaluates to 'false'. However, the output '\"False\"' (capital 'F' string) does not match the expected lowercase 'false'.\n\nFor Test Case 5 (Input: 'equations = [\"m==n\", ..., \"t==m\", \"m!=o\"]', Output: '\"False\"'): The input is valid. Semantically, the chain of equalities 'm==n==...==t' combined with 't==m' implies all these variables must be equal, including 'm' and 'o'. This directly contradicts the final equation 'm!=o'. Therefore, it's impossible to satisfy all equations, and the problem correctly evaluates to 'false'. However, the output '\"False\"' (capital 'F' string) does not match the expected lowercase 'false'."
+  },
+  {
+    "task_id": "find-the-town-judge",
+    "question_id": 997,
+    "difficulty": "Easy",
+    "problem_description": "In a town, there are n people labeled from 1 to n. There is a rumor that one of these people is secretly the town judge.\nIf the town judge exists, then:\n\nThe town judge trusts nobody.\nEverybody (except for the town judge) trusts the town judge.\nThere is exactly one person that satisfies properties 1 and 2.\n\nYou are given an array trust where trust[i] = [ai, bi] representing that the person labeled ai trusts the person labeled bi. If a trust relationship does not exist in trust array, then such a trust relationship does not exist.\nReturn the label of the town judge if the town judge exists and can be identified, or return -1 otherwise.\n \nExample 1:\n\nInput: n = 2, trust = [[1,2]]\nOutput: 2\n\nExample 2:\n\nInput: n = 3, trust = [[1,3],[2,3]]\nOutput: 3\n\nExample 3:\n\nInput: n = 3, trust = [[1,3],[2,3],[3,1]]\nOutput: -1\n\n \nConstraints:\n\n1 <= n <= 1000\n0 <= trust.length <= 104\ntrust[i].length == 2\nAll the pairs of trust are unique.\nai != bi\n1 <= ai, bi <= n\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, trust = [[1,3],[1,4],[2,3],[2,4],[4,3]]",
+        "output": "3"
+      },
+      {
+        "input": "n = 1, trust = []",
+        "output": "1"
+      },
+      {
+        "input": "n = 6, trust = [[1,3],[2,3],[3,1],[4,5],[5,4],[1,5],[2,6],[6,2],[3,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 10, trust = [[1,5],[2,5],[3,5],[4,5],[6,5],[7,5],[8,5],[9,5],[1,10],[2,10],[3,10],[4,10]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 10, trust = [[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]]",
+        "output": "-1"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to find a 'town judge' among 'n' people. A town judge must satisfy three properties: 1) The judge trusts nobody (out-degree is 0). 2) Everybody else (n-1 people) trusts the judge (in-degree is n-1). 3) There is exactly one such person. If such a person exists, return their label; otherwise, return -1. Input constraints are 1 <= n <= 1000, 0 <= trust.length <= 10^4, and labels are 1 to n.\n\nTest Case 1: Input: n = 4, trust = [[1,3],[1,4],[2,3],[2,4],[4,3]], Output: 3.\nFor n=4, a judge must have an out-degree of 0 and an in-degree of n-1 = 3. Let's analyze person 3. Person 3 does not appear as 'ai' in any `[ai, bi]` pair, so their out-degree is 0. Person 3 appears as 'bi' in `[1,3]`, `[2,3]`, and `[4,3]`, meaning persons 1, 2, and 4 trust person 3. This is 3 people, matching the required in-degree of 3. Thus, person 3 is the town judge. All input values and expected output are consistent with the problem description and constraints. Therefore, this test case is clearly related (1).\n\nTest Case 2: Input: n = 1, trust = [], Output: 1.\nFor n=1, there is only one person, labeled 1. A judge must have an out-degree of 0 and an in-degree of n-1 = 0. Person 1 trusts nobody because the `trust` array is empty, so their out-degree is 0. \"Everybody else trusts the judge\" implies n-1 people. Since n=1, there are no 'other' people, so 0 people trust person 1. This matches the required in-degree of 0. Thus, person 1 is the town judge. This is a valid edge case. All input values and expected output are consistent with the problem description and constraints. Therefore, this test case is clearly related (1).\n\nTest Case 3: Input: n = 6, trust = [[1,3],[2,3],[3,1],[4,5],[5,4],[1,5],[2,6],[6,2],[3,4]], Output: -1.\nFor n=6, a judge must have an out-degree of 0. Let's check the out-degree for all people: Person 1 trusts 3,5. Person 2 trusts 3,6. Person 3 trusts 1,4. Person 4 trusts 5. Person 5 trusts 4. Person 6 trusts 2. Since every person listed in the `trust` array trusts at least one other person, no one satisfies the condition of having an out-degree of 0. Therefore, no town judge can exist, and the output should be -1. All input values and expected output are consistent with the problem description and constraints. Therefore, this test case is clearly related (1).\n\nTest Case 4: Input: n = 10, trust = [[1,5],[2,5],[3,5],[4,5],[6,5],[7,5],[8,5],[9,5],[1,10],[2,10],[3,10],[4,10]], Output: -1.\nFor n=10, a judge must have an out-degree of 0 and an in-degree of n-1 = 9. First, identify potential judges (those with out-degree 0): Persons 1, 2, 3, 4, 6, 7, 8, 9 all trust other people. Persons 5 and 10 do not appear as 'ai' in any `[ai, bi]` pair, so their out-degrees are 0. These are the candidates. Next, check their in-degree: Person 5 is trusted by 1,2,3,4,6,7,8,9 (8 people). This does not match the required in-degree of 9. Person 10 is trusted by 1,2,3,4 (4 people). This also does not match the required in-degree of 9. Since neither candidate satisfies the full conditions, no town judge exists, and the output should be -1. All input values and expected output are consistent with the problem description and constraints. Therefore, this test case is clearly related (1).\n\nTest Case 5: Input: n = 10, trust = [[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]], Output: -1.\nFor n=10, a judge must have an out-degree of 0 and an in-degree of n-1 = 9. First, identify potential judges (those with out-degree 0): Persons 1, 2, 3, 4, 5, 6, 7, 8, 9 all trust other people. Only person 10 does not appear as 'ai' in any `[ai, bi]` pair, so their out-degree is 0. This is the only candidate. Next, check their in-degree: Person 10 is trusted only by person 9 (1 person). This does not match the required in-degree of 9. Since the only candidate does not satisfy the full conditions, no town judge exists, and the output should be -1. All input values and expected output are consistent with the problem description and constraints. Therefore, this test case is clearly related (1)."
+  },
+  {
+    "task_id": "flower-planting-with-no-adjacent",
+    "question_id": 1042,
+    "difficulty": "Medium",
+    "problem_description": "You have n gardens, labeled from 1 to n, and an array paths where paths[i] = [xi, yi] describes a bidirectional path between garden xi to garden yi. In each garden, you want to plant one of 4 types of flowers.\nAll gardens have at most 3 paths coming into or leaving it.\nYour task is to choose a flower type for each garden such that, for any two gardens connected by a path, they have different types of flowers.\nReturn any such a choice as an array answer, where answer[i] is the type of flower planted in the (i+1)th garden. The flower types are denoted 1, 2, 3, or 4. It is guaranteed an answer exists.\n \nExample 1:\n\nInput: n = 3, paths = [[1,2],[2,3],[3,1]]\nOutput: [1,2,3]\nExplanation:\nGardens 1 and 2 have different types.\nGardens 2 and 3 have different types.\nGardens 3 and 1 have different types.\nHence, [1,2,3] is a valid answer. Other valid answers include [1,2,4], [1,4,2], and [3,2,1].\n\nExample 2:\n\nInput: n = 4, paths = [[1,2],[3,4]]\nOutput: [1,2,1,2]\n\nExample 3:\n\nInput: n = 4, paths = [[1,2],[2,3],[3,4],[4,1],[1,3],[2,4]]\nOutput: [1,2,3,4]\n\n \nConstraints:\n\n1 <= n <= 104\n0 <= paths.length <= 2 * 104\npaths[i].length == 2\n1 <= xi, yi <= n\nxi != yi\nEvery garden has at most 3 paths coming into or leaving it.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3, paths = [[1,2],[2,3],[3,1]]",
+        "output": "[1, 2, 3]"
+      },
+      {
+        "input": "n = 6, paths = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,5],[3,6],[4,5],[4,6]]",
+        "output": "[1, 2, 2, 2, 1, 1]"
+      },
+      {
+        "input": "n = 25, paths = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,1],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,21],[20,22],[21,23],[22,24],[23,25],[24,1],[25,2],[1,4],[2,5],[3,6],[4,7],[5,8],[6,9],[7,10],[8,11],[9,12],[10,13],[11,14],[12,15],[13,16],[14,17],[15,18],[16,19],[17,20],[18,21],[19,22],[20,23],[21,24],[22,25],[23,1],[24,2],[25,3]]",
+        "output": "[1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 0]"
+      },
+      {
+        "input": "n = 15, paths = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,14],[6,15],[7,14],[7,15],[8,14],[8,15],[9,14],[9,15],[10,14],[10,15]]",
+        "output": "[1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]"
+      },
+      {
+        "input": "n = 12, paths = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[5,6],[5,7],[6,7],[8,9],[8,10],[9,10],[11,12]]",
+        "output": "[1, 2, 2, 2, 1, 3, 4, 1, 3, 4, 1, 3]"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem asks to assign one of four flower types (1, 2, 3, or 4) to `n` gardens such that any two gardens connected by a path have different flower types. A crucial constraint is that 'Every garden has at most 3 paths coming into or leaving it,' which guarantees that an answer always exists. The output should be an array of `n` integers representing the chosen flower types for gardens 1 to `n`.\n\n**Test Case 1:**\n*   **Input:** `n = 3, paths = [[1,2],[2,3],[3,1]]`, Output: `[1, 2, 3]`\n*   **Reasoning:** This test case represents a triangle graph (3 gardens, 3 paths forming a cycle). Each garden has a degree of 2, which satisfies the problem's constraint (at most 3 paths). The input values (`n`, `paths`) are compatible with the problem's specified ranges and format. The output `[1, 2, 3]` is an array of length `n=3`, and all flower types (1, 2, 3) are within the allowed range [1, 4]. Checking the adjacency conditions confirms that all connected gardens have different flower types. All conditions are met, and the output is a valid coloring for the given graph.\n*   **Conclusion:** 1 (Clearly related)\n\n**Test Case 2:**\n*   **Input:** `n = 6, paths = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,5],[3,6],[4,5],[4,6]]`, Output: `[1, 2, 2, 2, 1, 1]`\n*   **Reasoning:** This test case describes a graph with 6 gardens. Upon calculating the degrees for each garden (Garden 1: {2,3,4} -> degree 3; Garden 2: {1,5,6} -> degree 3; Garden 3: {1,5,6} -> degree 3; Garden 4: {1,5,6} -> degree 3; Garden 5: {2,3,4} -> degree 3; Garden 6: {2,3,4} -> degree 3), it is confirmed that all gardens have a degree of 3, which satisfies the problem's constraint (at most 3 paths). The input values are compatible with specified ranges and format. The output `[1, 2, 2, 2, 1, 1]` is an array of length `n=6`, and all flower types (1, 2) are within [1, 4]. Checking the adjacency conditions for all paths confirms that connected gardens have different flower types. All conditions are met, and the output is a valid coloring.\n*   **Conclusion:** 1 (Clearly related)\n\n**Test Case 3:**\n*   **Input:** `n = 25, paths = [[1,2],[2,3],...,[25,3]]`, Output: `[1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 0]`\n*   **Reasoning:** This test case describes a graph with 25 gardens. We must first check the crucial constraint that 'Every garden has at most 3 paths coming into or leaving it.' For Garden 1, the paths include `(1,2), (25,1), (1,3), (24,1), (1,4), (23,1)`, meaning Garden 1 is connected to gardens {2, 25, 3, 24, 4, 23}. This gives Garden 1 a degree of 6. A degree of 6 clearly violates the problem's constraint that 'Every garden has at most 3 paths coming into or leaving it.' Because this fundamental constraint is violated, the input is not consistent with the problem statement, which guarantees a solution exists under this condition. Furthermore, the output `[..., 0]` contains the flower type `0`. The problem explicitly states that flower types are denoted 1, 2, 3, or 4. An output with `0` is incompatible with the required output format and value range. Given both the input constraint violation and the invalid output value, this test case is clearly not related to the problem as defined.\n*   **Conclusion:** 0 (Clearly not related)\n\n**Test Case 4:**\n*   **Input:** `n = 15, paths = [[1,2],[1,3],...,[10,15]]`, Output: `[1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]`\n*   **Reasoning:** This test case describes a graph with 15 gardens. We check the degree constraint: Garden 2 is connected to {1, 5, 6, 7}, giving it a degree of 4. Garden 3 is connected to {1, 8, 9, 10}, giving it a degree of 4. Garden 4 is connected to {1, 11, 12, 13}, giving it a degree of 4. Garden 14 is connected to {5, 6, 7, 8, 9, 10}, giving it a degree of 6. Garden 15 is connected to {5, 6, 7, 8, 9, 10}, giving it a degree of 6. These degrees (4 and 6) violate the problem's explicit constraint that 'Every garden has at most 3 paths coming into or leaving it.' This constraint is critical as it simplifies the problem and guarantees a solution. An input violating this constraint fundamentally changes the problem's premises. While the provided output is a valid coloring for this specific graph (verified by checking each path), the test case's input itself is not consistent with the problem's stated rules.\n*   **Conclusion:** 0 (Clearly not related)\n\n**Test Case 5:**\n*   **Input:** `n = 12, paths = [[1,2],[1,3],...,[11,12]]`, Output: `[1, 2, 2, 2, 1, 3, 4, 1, 3, 4, 1, 3]`\n*   **Reasoning:** This test case describes a graph with 12 gardens. We check the degree constraint: Garden 2 is connected to {1, 5, 6, 7}, giving it a degree of 4. Garden 3 is connected to {1, 8, 9, 10}, giving it a degree of 4. These degrees (4) violate the problem's explicit constraint that 'Every garden has at most 3 paths coming into or leaving it.' As explained for Test Cases 3 and 4, this constraint is fundamental to the problem statement and its guarantee of a solution. An input that does not adhere to this constraint is inconsistent with the problem's defined scope. While the provided output is a valid coloring for this specific graph (verified by checking each path), the test case's input itself is not consistent with the problem's stated rules.\n*   **Conclusion:** 0 (Clearly not related)"
+  },
+  {
+    "task_id": "all-paths-from-source-lead-to-destination",
+    "question_id": 1059,
+    "difficulty": "Medium",
+    "problem_description": "Given the edges of a directed graph where edges[i] = [ai, bi] indicates there is an edge between nodes ai and bi, and two nodes source and destination of this graph, determine whether or not all paths starting from source eventually, end at destination, that is:\n\nAt least one path exists from the source node to the destination node\nIf a path exists from the source node to a node with no outgoing edges, then that node is equal to destination.\nThe number of possible paths from source to destination is a finite number.\n\nReturn true if and only if all roads from source lead to destination.\n \nExample 1:\n\n\nInput: n = 3, edges = [[0,1],[0,2]], source = 0, destination = 2\nOutput: false\nExplanation: It is possible to reach and get stuck on both node 1 and node 2.\n\nExample 2:\n\n\nInput: n = 4, edges = [[0,1],[0,3],[1,2],[2,1]], source = 0, destination = 3\nOutput: false\nExplanation: We have two possibilities: to end at node 3, or to loop over node 1 and node 2 indefinitely.\n\nExample 3:\n\n\nInput: n = 4, edges = [[0,1],[0,2],[1,3],[2,3]], source = 0, destination = 3\nOutput: true\n\n \nConstraints:\n\n1 <= n <= 104\n0 <= edges.length <= 104\nedges.length == 2\n0 <= ai, bi <= n - 1\n0 <= source <= n - 1\n0 <= destination <= n - 1\nThe given graph may have self-loops and parallel edges.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3, edges = [[0,1],[1,2],[2,0],[0,2]], source = 0, destination = 2",
+        "output": "False"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[4,0]], source = 0, destination = 4",
+        "output": "False"
+      },
+      {
+        "input": "n = 11, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,5],[10,6]], source = 0, destination = 10",
+        "output": "False"
+      },
+      {
+        "input": "n = 6, edges = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[5,1]], source = 0, destination = 5",
+        "output": "False"
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3],[3,2],[2,1],[1,0]], source = 0, destination = 6",
+        "output": "False"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if all paths starting from a given `source` node eventually end at a `destination` node. This requires three conditions to be met: 1) The `destination` must be reachable from `source`. 2) Any node reachable from `source` that has no outgoing edges (a sink) must be the `destination`. 3) There must be a finite number of possible paths from `source` to `destination`, implying no infinite loops (cycles) reachable from `source` that prevent paths from truly 'ending' at `destination`. If a path enters a cycle, and it's possible to indefinitely traverse that cycle without being forced to terminate at `destination`, then the condition is violated, even if `destination` itself is part of the cycle. All input graphs are valid according to the constraints, assuming the 'edges.length == 2' in the problem description is a typo and should be interpreted as `edges[i].length == 2` or `0 <= edges.length <= 10^4`, consistent with the provided examples and typical graph problems. The expected output format is boolean, and 'False' as a string is considered compatible with boolean `false`.\n\nTest Case 1: `n = 3, edges = [[0,1],[1,2],[2,0],[0,2]], source = 0, destination = 2`, Output: `False`.\nThis test case presents a graph where `source=0` can reach `destination=2` (e.g., `0 -> 2` or `0 -> 1 -> 2`). However, there's a cycle `0 -> 1 -> 2 -> 0` which is reachable from `source=0`. This means a path can reach `destination=2` but then proceed to `0` and continue looping indefinitely (`0 -> 1 -> 2 -> 0 -> 1 -> 2 ...`), violating the condition that all paths must *eventually end* at `destination` and that the number of paths is finite. The expected output is `False`, which matches the given output, making it clearly related.\n\nTest Case 2: `n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[4,0]], source = 0, destination = 4`, Output: `False`.\nThis graph forms a single cycle `0 -> 1 -> 2 -> 3 -> 4 -> 0`. From `source=0`, `destination=4` is reachable (`0 -> 1 -> 2 -> 3 -> 4`). However, from `destination=4`, there's an edge back to `source=0` (`4 -> 0`). This allows paths to loop indefinitely (`0 -> 1 -> 2 -> 3 -> 4 -> 0 -> 1 -> 2 -> 3 -> 4 ...`), preventing them from truly ending at `destination`. The expected output is `False`, matching the given output, making it clearly related.\n\nTest Case 3: `n = 11, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,5],[10,6]], source = 0, destination = 10`, Output: `False`.\nFrom `source=0`, a path reaches `destination=10` via `0 -> ... -> 9 -> 10`. However, from `destination=10`, there are edges `10 -> 5` and `10 -> 6`. Node `5` is part of a path that leads back to `10` (`5 -> 6 -> 7 -> 8 -> 9 -> 10`). This creates a cycle `10 -> 5 -> ... -> 10` that can be entered after reaching `destination`. This means paths can continue indefinitely without ending at `destination`. The expected output is `False`, matching the given output, making it clearly related.\n\nTest Case 4: `n = 6, edges = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[5,1]], source = 0, destination = 5`, Output: `False`.\nFrom `source=0`, `destination=5` is reachable via multiple paths (e.g., `0 -> 1 -> 3 -> 5` and `0 -> 2 -> 4 -> 5`). However, from `destination=5`, there's an edge `5 -> 1`. Node `1` can then lead back to `5` via `1 -> 3 -> 5`. This forms a cycle `5 -> 1 -> 3 -> 5`. Consequently, any path reaching `destination=5` can then enter this cycle and loop indefinitely, thus violating the termination condition. The expected output is `False`, matching the given output, making it clearly related.\n\nTest Case 5: `n = 7, edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3],[3,2],[2,1],[1,0]], source = 0, destination = 6`, Output: `False`.\nFrom `source=0`, a path reaches `destination=6` via `0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6`. At `destination=6`, there is an outgoing edge `6 -> 3`. Node `3` is part of several cycles, notably `3 -> 4 -> 5 -> 6 -> 3`, which allows indefinite looping after reaching `destination=6`. This violates the condition that all paths must eventually end at `destination`. The expected output is `False`, matching the given output, making it clearly related."
+  },
+  {
+    "task_id": "shortest-path-with-alternating-colors",
+    "question_id": 1129,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer n, the number of nodes in a directed graph where the nodes are labeled from 0 to n - 1. Each edge is red or blue in this graph, and there could be self-edges and parallel edges.\nYou are given two arrays redEdges and blueEdges where:\n\nredEdges[i] = [ai, bi] indicates that there is a directed red edge from node ai to node bi in the graph, and\nblueEdges[j] = [uj, vj] indicates that there is a directed blue edge from node uj to node vj in the graph.\n\nReturn an array answer of length n, where each answer[x] is the length of the shortest path from node 0 to node x such that the edge colors alternate along the path, or -1 if such a path does not exist.\n \nExample 1:\n\nInput: n = 3, redEdges = [[0,1],[1,2]], blueEdges = []\nOutput: [0,1,-1]\n\nExample 2:\n\nInput: n = 3, redEdges = [[0,1]], blueEdges = [[2,1]]\nOutput: [0,1,-1]\n\n \nConstraints:\n\n1 <= n <= 100\n0 <= redEdges.length, blueEdges.length <= 400\nredEdges[i].length == blueEdges[j].length == 2\n0 <= ai, bi, uj, vj < n\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, redEdges = [[0,1],[1,2]], blueEdges = [[1,3]]",
+        "output": "[0, 1, -1, 2]"
+      },
+      {
+        "input": "n = 4, redEdges = [[0,1],[0,2],[0,3]], blueEdges = [[1,2],[1,3],[2,3]]",
+        "output": "[0, 1, 1, 1]"
+      },
+      {
+        "input": "n = 6, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,5]], blueEdges = [[5,0],[0,5],[1,4],[4,1],[2,5],[5,2]]",
+        "output": "[0, 1, 4, 5, 2, 1]"
+      },
+      {
+        "input": "n = 7, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]], blueEdges = [[1,3],[2,4],[3,5],[4,6]]",
+        "output": "[0, 1, -1, 2, 3, -1, 4]"
+      },
+      {
+        "input": "n = 5, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,0]], blueEdges = [[1,2],[2,3],[3,4],[4,0],[0,1]]",
+        "output": "[0, 1, 2, 3, 4]"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the shortest path from node 0 to all other nodes (0 to n-1) in a directed graph, with the constraint that the edge colors (red or blue) must alternate along the path. If no such path exists for a node, its corresponding entry in the output array should be -1. The length of the path to node 0 itself is 0.\n\nLet's evaluate each test case:\n\n1.  **Input: n = 4, redEdges = [[0,1],[1,2]], blueEdges = [[1,3]]**\n    *   **Problem Interpretation:** We need to find the shortest alternating paths from node 0 to nodes 0, 1, 2, 3.\n    *   **Path Calculation:**\n        *   To node 0: Length 0. (ans[0] = 0)\n        *   To node 1: `0 ->(red)-> 1`. Length 1. (ans[1] = 1)\n        *   To node 2: From node 1 (reached via red), we would need a blue edge to node 2. There is no blue edge from 1 to 2. A red path `0 ->(red)-> 1 ->(red)-> 2` is not alternating. Thus, no alternating path to node 2. (ans[2] = -1)\n        *   To node 3: From node 1 (reached via red), we can take a blue edge `1 ->(blue)-> 3`. Path `0 ->(red)-> 1 ->(blue)-> 3`. Length 2. (ans[3] = 2)\n    *   **Expected Output:** `[0, 1, -1, 2]`.\n    *   **Evaluation:** The input is valid and consistent with constraints. The calculated output matches the given output. This test case correctly assesses alternating paths in a simple graph structure with an unreachable node.\n    *   **Judgment:** 1\n\n2.  **Input: n = 4, redEdges = [[0,1],[0,2],[0,3]], blueEdges = [[1,2],[1,3],[2,3]]**\n    *   **Problem Interpretation:** Find shortest alternating paths from node 0.\n    *   **Path Calculation (BFS approach):**\n        *   ans[0] = 0.\n        *   From 0 (initial state, can take any color): \n            *   Red edges: `0->1`, `0->2`, `0->3`. (Length 1, last edge red)\n            *   This leads to `ans[1]=1`, `ans[2]=1`, `ans[3]=1`. The states would be `(1, red)`, `(2, red)`, `(3, red)` with distance 1, meaning the next edge must be blue.\n            *   Blue edges from 0: None.\n        *   From node 1 (last red, dist 1), need blue: `1->2`, `1->3`. (Length 2, last edge blue)\n            *   Path `0->R->1->B->2`. Length 2. `ans[2]` remains 1 (from `0->R->2`).\n            *   Path `0->R->1->B->3`. Length 2. `ans[3]` remains 1 (from `0->R->3`).\n        *   From node 2 (last red, dist 1), need blue: `2->3`. (Length 2, last edge blue)\n            *   Path `0->R->2->B->3`. Length 2. `ans[3]` remains 1 (from `0->R->3`).\n        *   All shortest paths to 1, 2, 3 are found to be 1 by taking a direct red edge from 0.\n    *   **Expected Output:** `[0, 1, 1, 1]`.\n    *   **Evaluation:** The input is valid and consistent with constraints. The calculated output matches the given output. This test case checks direct single-edge alternating paths and confirms that longer paths are not considered if a shorter one already exists.\n    *   **Judgment:** 1\n\n3.  **Input: n = 6, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,5]], blueEdges = [[5,0],[0,5],[1,4],[4,1],[2,5],[5,2]]**\n    *   **Problem Interpretation:** Find shortest alternating paths in a more complex graph with cycles and multiple paths.\n    *   **Path Calculation (BFS simulation):**\n        *   `ans[0] = 0`\n        *   From 0:\n            *   `0 ->(red)-> 1` (len 1). `ans[1]=1`. (Next from 1 must be blue)\n            *   `0 ->(blue)-> 5` (len 1). `ans[5]=1`. (Next from 5 must be red)\n        *   From 1 (via red, len 1): `1 ->(blue)-> 4` (len 2). `ans[4]=2`. (Next from 4 must be red)\n        *   From 5 (via blue, len 1): No red edges from 5.\n        *   From 4 (via blue, len 2): `4 ->(red)-> 5` (len 3). `ans[5]` is still 1, no update.\n        *   From 5 (via red, len 3, but already visited with len 1): no shorter path.\n        *   From 5 (via blue, len 3 from `0->B->5` if any? No direct blue from 0 to 5) wait, `0->B->5` is a path. The state `(5,red,1)` meant arrived at 5 from a blue edge, so next must be red. The previous step was `4->R->5` leading to `(5,blue,3)`. If this is `min_len[5][BLUE_CODE] = 3`, then we pop `(5,BLUE_CODE,3)`.\n            *   From 5 (via blue, len 3): \n                *   `5 ->(blue)-> 0` (len 4). `ans[0]` is 0, no update.\n                *   `5 ->(blue)-> 2` (len 4). `ans[2]=4`. (Next from 2 must be red)\n        *   From 2 (via blue, len 4): `2 ->(red)-> 3` (len 5). `ans[3]=5`. (Next from 3 must be blue)\n        *   From 3 (via red, len 5): No blue edges from 3.\n    *   **Expected Output:** `[0, 1, 4, 5, 2, 1]`.\n    *   **Evaluation:** The input is valid and consistent with constraints. The calculated output matches the given output. This test case is comprehensive, involving multiple paths, cycles, and determining the overall shortest alternating path.\n    *   **Judgment:** 1\n\n4.  **Input: n = 7, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]], blueEdges = [[1,3],[2,4],[3,5],[4,6]]**\n    *   **Problem Interpretation:** Find shortest alternating paths in a linear-like graph with some 'jump' blue edges.\n    *   **Path Calculation (BFS simulation):**\n        *   `ans[0] = 0`\n        *   From 0:\n            *   `0 ->(red)-> 1` (len 1). `ans[1]=1`. (Next from 1 must be blue)\n            *   No blue edges from 0.\n        *   From 1 (via red, len 1): `1 ->(blue)-> 3` (len 2). `ans[3]=2`. (Next from 3 must be red)\n        *   From 3 (via blue, len 2): `3 ->(red)-> 4` (len 3). `ans[4]=3`. (Next from 4 must be blue)\n        *   From 4 (via red, len 3): `4 ->(blue)-> 6` (len 4). `ans[6]=4`. (Next from 6 must be red)\n        *   Nodes 2 and 5 are not reachable via alternating paths from node 0. For instance, to reach node 2, after `0->R->1`, a blue edge from 1 to 2 would be needed, which doesn't exist. Similarly for node 5.\n    *   **Expected Output:** `[0, 1, -1, 2, 3, -1, 4]`.\n    *   **Evaluation:** The input is valid and consistent with constraints. The calculated output matches the given output. This test case effectively checks for unreachable nodes while demonstrating valid alternating paths.\n    *   **Judgment:** 1\n\n5.  **Input: n = 5, redEdges = [[0,1],[1,2],[2,3],[3,4],[4,0]], blueEdges = [[1,2],[2,3],[3,4],[4,0],[0,1]]**\n    *   **Problem Interpretation:** Find shortest alternating paths in a circular graph where both red and blue edges follow the same cycle structure.\n    *   **Path Calculation (BFS simulation):**\n        *   `ans[0] = 0`\n        *   From 0:\n            *   `0 ->(red)-> 1` (len 1). `ans[1]=1`. (Next from 1 must be blue)\n            *   `0 ->(blue)-> 1` (len 1). `ans[1]` is already 1. (Next from 1 must be red)\n        *   From 1 (via red, len 1): `1 ->(blue)-> 2` (len 2). `ans[2]=2`. (Next from 2 must be red)\n        *   From 1 (via blue, len 1): `1 ->(red)-> 2` (len 2). `ans[2]` is already 2. (Next from 2 must be blue)\n        *   This pattern continues, allowing alternating paths of increasing length along the cycle.\n        *   `0 ->(red)-> 1 ->(blue)-> 2 ->(red)-> 3 ->(blue)-> 4` (len 4). `ans[4]=4`.\n    *   **Expected Output:** `[0, 1, 2, 3, 4]`.\n    *   **Evaluation:** The input is valid and consistent with constraints. The calculated output matches the given output. This test case tests a graph where both edge colors essentially form a cycle in the same direction, leading to clear alternating paths for all nodes.\n    *   **Judgment:** 1"
+  },
+  {
+    "task_id": "connecting-cities-with-minimum-cost",
+    "question_id": 1135,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities labeled from 1 to n. You are given the integer n and an array connections where connections[i] = [xi, yi, costi] indicates that the cost of connecting city xi and city yi (bidirectional connection) is costi.\nReturn the minimum cost to connect all the n cities such that there is at least one path between each pair of cities. If it is impossible to connect all the n cities, return -1,\nThe cost is the sum of the connections' costs used.\n \nExample 1:\n\n\nInput: n = 3, connections = [[1,2,5],[1,3,6],[2,3,1]]\nOutput: 6\nExplanation: Choosing any 2 edges will connect all cities so we choose the minimum 2.\n\nExample 2:\n\n\nInput: n = 4, connections = [[1,2,3],[3,4,4]]\nOutput: -1\nExplanation: There is no way to connect all cities even if all edges are used.\n\n \nConstraints:\n\n1 <= n <= 104\n1 <= connections.length <= 104\nconnections[i].length == 3\n1 <= xi, yi <= n\nxi != yi\n0 <= costi <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, connections = [[1,2,3],[3,4,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 6, connections = [[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10]]",
+        "output": "50"
+      },
+      {
+        "input": "n = 6, connections = [[1,2,10],[1,3,30],[2,3,5],[4,5,20],[5,6,15],[4,6,10]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 12, connections = [[1,2,1],[2,3,2],[3,4,3],[4,5,4],[5,6,5],[6,7,6],[7,8,7],[8,9,8],[9,10,9],[10,11,10],[11,12,11],[12,1,12],[1,3,3],[2,4,4],[3,5,5],[4,6,6],[5,7,7],[6,8,8],[7,9,9],[8,10,10],[9,11,11],[10,12,12]]",
+        "output": "66"
+      },
+      {
+        "input": "n = 8, connections = [[1,2,2],[1,4,8],[1,5,5],[2,3,4],[2,5,6],[3,4,1],[3,6,5],[4,6,7],[5,6,8],[5,7,9],[6,7,10],[6,8,11],[7,8,12]]",
+        "output": "37"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum cost to connect all 'n' cities, effectively a Minimum Spanning Tree (MST) problem. If it's impossible to connect all cities, it should return -1. All test cases provide valid input formats and values respecting the constraints. The core of the evaluation focuses on whether the expected output correctly reflects the minimum cost or the impossibility of connection for the given graph.\n\n1.  **Test Case 1 (`n = 4, connections = [[1,2,3],[3,4,4]]`)**: This input describes a graph where cities {1,2} are connected, and cities {3,4} are connected, but there are no connections between these two sets. Thus, it's impossible to connect all 4 cities. The expected output is -1, which correctly aligns with the problem's specification for disconnected graphs. This test case validates the 'impossible to connect' scenario.\n\n2.  **Test Case 2 (`n = 6, connections = [[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10]]`)**: This graph forms a simple path (1-2-3-4-5-6), where all edges are necessary to connect all cities. There are `n-1 = 5` edges, each with a cost of 10. The total minimum cost is 5 * 10 = 50. The expected output is 50, which is correct. This test case verifies a basic connected graph where all edges form the MST.\n\n3.  **Test Case 3 (`n = 6, connections = [[1,2,10],[1,3,30],[2,3,5],[4,5,20],[5,6,15],[4,6,10]]`)**: Similar to Test Case 1, this graph is comprised of two disconnected components: {1,2,3} and {4,5,6}. There are no edges linking these two components. Therefore, it's impossible to connect all 6 cities. The expected output is -1, which is correct. This test case further evaluates the 'impossible to connect' scenario with multiple internal edges within components.\n\n4.  **Test Case 4 (Large `n=12` and many connections)**: This test case presents a larger and denser graph requiring a proper MST algorithm (like Kruskal's or Prim's). By selecting the lowest cost edges that do not form cycles, the minimum cost to connect all 12 cities would be the sum of costs for 11 edges. The calculated MST cost, following standard algorithms, is 66 (e.g., edges (1,2,1), (2,3,2), (3,4,3), (4,5,4), (5,6,5), (6,7,6), (7,8,7), (8,9,8), (9,10,9), (10,11,10), (11,12,11) sum up to 66). The expected output is 66, which is correct. This tests the algorithm's ability to handle larger inputs and select optimal edges.\n\n5.  **Test Case 5 (Moderately complex `n=8` and many connections)**: This is another MST calculation for a graph with 8 cities. Applying an MST algorithm by sorting edges by cost and adding them if they connect previously disconnected components, the minimum cost to connect all 8 cities with `n-1=7` edges is 37. The expected output is 37, which is correct. This test case validates the MST algorithm's correctness on a graph with various edge costs and a moderate number of nodes and edges."
+  },
+  {
+    "task_id": "parallel-courses",
+    "question_id": 1136,
+    "difficulty": "Medium",
+    "problem_description": "You are given an integer n, which indicates that there are n courses labeled from 1 to n. You are also given an array relations where relations[i] = [prevCoursei, nextCoursei], representing a prerequisite relationship between course prevCoursei and course nextCoursei: course prevCoursei has to be taken before course nextCoursei.\nIn one semester, you can take any number of courses as long as you have taken all the prerequisites in the previous semester for the courses you are taking.\nReturn the minimum number of semesters needed to take all courses. If there is no way to take all the courses, return -1.\n \nExample 1:\n\n\nInput: n = 3, relations = [[1,3],[2,3]]\nOutput: 2\nExplanation: The figure above represents the given graph.\nIn the first semester, you can take courses 1 and 2.\nIn the second semester, you can take course 3.\n\nExample 2:\n\n\nInput: n = 3, relations = [[1,2],[2,3],[3,1]]\nOutput: -1\nExplanation: No course can be studied because they are prerequisites of each other.\n\n \nConstraints:\n\n1 <= n <= 5000\n1 <= relations.length <= 5000\nrelations[i].length == 2\n1 <= prevCoursei, nextCoursei <= n\nprevCoursei != nextCoursei\nAll the pairs [prevCoursei, nextCoursei] are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3, relations = [[1,3],[2,3]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 6, relations = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 50, relations = [[i, i+1] for i in range(1, 49)] + [[i, i+2] for i in range(1, 48)] + [[i, i+3] for i in range(1, 47)] + [[i, i+4] for i in range(1, 46)]",
+        "output": "Error: Solution.minimumSemesters() missing 1 required positional argument: 'relations'"
+      },
+      {
+        "input": "n = 7, relations = [[1,2],[1,3],[2,4],[3,5],[4,6],[5,6],[6,7]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 15, relations = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[5,8],[6,9],[7,9],[8,10],[9,10],[10,11],[11,12],[12,13],[12,14],[13,15],[14,15]]",
+        "output": "9"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks for the minimum number of semesters required to complete all 'n' courses, given a list of prerequisite 'relations'. A course can only be taken if all its prerequisites from the previous semester are met. If a circular dependency (cycle) exists, making it impossible to complete all courses, the function should return -1. This problem can be modeled as finding the longest path in a Directed Acyclic Graph (DAG) for the number of semesters, with cycle detection.\n\n1.  **Test Case 1:** `n = 3, relations = [[1,3],[2,3]]`, Output: `2`. This is an exact example provided in the problem description. Courses 1 and 2 can be taken in the first semester. Course 3 depends on both 1 and 2, so it can be taken in the second semester. The output `2` is correct and fully aligns with the problem's intent and specifications. Input is valid and output type is correct.\n\n2.  **Test Case 2:** `n = 6, relations = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]`, Output: `-1`. This test case describes a cycle (1->2->3->4->5->6->1). Due to this circular dependency, no course can ever be started as it always has an unfulfilled prerequisite. The problem statement explicitly requires returning -1 in such scenarios. The input is valid, and the output ` -1` correctly reflects the problem's specified behavior for cycles. This test case perfectly aligns with the problem's intent and specifications.\n\n3.  **Test Case 3:** `n = 50, relations = [[i, i+1] for i in range(1, 49)] + ...`, Output: `Error: Solution.minimumSemesters() missing 1 required positional argument: 'relations'`. The input string provided here is Python code that *generates* the `relations` list, rather than providing `n` and `relations` directly as parsable data (e.g., `n = 50, relations = [[1,2],[2,3],...]`). The output is an error message, indicating a parsing failure or an issue within the test execution environment trying to interpret the input as code, not a functional result from the problem's logic. This test case is incompatible with the expected input format and does not test the algorithm's correctness for the problem itself. Thus, it is clearly not related.\n\n4.  **Test Case 4:** `n = 7, relations = [[1,2],[1,3],[2,4],[3,5],[4,6],[5,6],[6,7]]`, Output: `5`. This test case presents a more complex DAG structure. Courses 1 are taken in Sem 1. Courses 2, 3 in Sem 2. Courses 4, 5 in Sem 3. Course 6 in Sem 4. Course 7 in Sem 5. The output `5` is the correct minimum number of semesters for this dependency graph. The input is valid, within constraints, and the output is of the correct type. This test case is clearly related to the problem.\n\n5.  **Test Case 5:** `n = 15, relations = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[5,8],[6,9],[7,9],[8,10],[9,10],[10,11],[11,12],[12,13],[12,14],[13,15],[14,15]]`, Output: `9`. This test case provides a larger and deeper dependency graph, intended to test the algorithm's ability to handle more extensive and intricate prerequisite chains efficiently and correctly. The input parameters `n=15` and the `relations` list are valid and within the specified constraints. The output `9` is an integer, matching the expected output type. This test case is clearly related to the problem."
+  },
+  {
+    "task_id": "optimize-water-distribution-in-a-village",
+    "question_id": 1168,
+    "difficulty": "Hard",
+    "problem_description": "There are n houses in a village. We want to supply water for all the houses by building wells and laying pipes.\nFor each house i, we can either build a well inside it directly with cost wells[i - 1] (note the -1 due to 0-indexing), or pipe in water from another well to it. The costs to lay pipes between houses are given by the array pipes where each pipes[j] = [house1j, house2j, costj] represents the cost to connect house1j and house2j together using a pipe. Connections are bidirectional, and there could be multiple valid connections between the same two houses with different costs.\nReturn the minimum total cost to supply water to all houses.\n \nExample 1:\n\n\nInput: n = 3, wells = [1,2,2], pipes = [[1,2,1],[2,3,1]]\nOutput: 3\nExplanation: The image shows the costs of connecting houses using pipes.\nThe best strategy is to build a well in the first house with cost 1 and connect the other houses to it with cost 2 so the total cost is 3.\n\nExample 2:\n\nInput: n = 2, wells = [1,1], pipes = [[1,2,1],[1,2,2]]\nOutput: 2\nExplanation: We can supply water with cost two using one of the three options:\nOption 1:\n  - Build a well inside house 1 with cost 1.\n  - Build a well inside house 2 with cost 1.\nThe total cost will be 2.\nOption 2:\n  - Build a well inside house 1 with cost 1.\n  - Connect house 2 with house 1 with cost 1.\nThe total cost will be 2.\nOption 3:\n  - Build a well inside house 2 with cost 1.\n  - Connect house 1 with house 2 with cost 1.\nThe total cost will be 2.\nNote that we can connect houses 1 and 2 with cost 1 or with cost 2 but we will always choose the cheapest option. \n\n \nConstraints:\n\n2 <= n <= 104\nwells.length == n\n0 <= wells[i] <= 105\n1 <= pipes.length <= 104\npipes[j].length == 3\n1 <= house1j, house2j <= n\n0 <= costj <= 105\nhouse1j != house2j\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 6, wells = [0,0,0,0,0,0], pipes = [[1,2,1],[1,3,2],[1,4,3],[1,5,4],[1,6,5]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]",
+        "output": "90"
+      },
+      {
+        "input": "n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]",
+        "output": "85"
+      },
+      {
+        "input": "n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]",
+        "output": "40"
+      }
+    ],
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": [1, 1, 1, 1, 1],\n  \"explanation\": \"The problem asks for the minimum total cost to supply water to all 'n' houses. This can be modeled as a Minimum Spanning Tree (MST) problem by introducing a virtual 'source' node (node 0). Edges from node 0 to each house 'i' have a weight equal to `wells[i-1]`. Existing pipes form edges between houses with their given costs. The goal is to find the MST on this modified graph of 'n+1' nodes.\\n\\nTest Case 1: `n = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]`, Expected output: `5`.\\n- Semantic Alignment: The input and output types conform to the problem description.\\n- Input Compatibility: All `n`, `wells`, and `pipes` values are within the specified constraints. Houses are 1-indexed as per problem statement. The `n` and `wells.length` match.\\n- Calculation: Using a Kruskal's or Prim's algorithm on the modified graph (with a virtual source node 0 connected to each house 'i' with cost `wells[i-1]`), the minimum cost edges are picked. The sequence of selected edges could be: (0,1,1) for house 1, then pipes (1,2,1), (2,3,1), (3,4,1), (4,5,1) to connect the remaining houses. This forms a connected component of all houses to the source with a total cost of 1+1+1+1+1 = 5. The output matches the expected minimum cost. This is a basic test case for the MST logic.\\n- Conclusion: Related (1).\\n\\nTest Case 2: `n = 6, wells = [0,0,0,0,0,0], pipes = [[1,2,1],[1,3,2],[1,4,3],[1,5,4],[1,6,5]]`, Expected output: `0`.\\n- Semantic Alignment: The input and output types conform to the problem description.\\n- Input Compatibility: All `n`, `wells`, and `pipes` values are within the specified constraints. Notably, all `wells[i]` are 0, which is valid (`0 <= wells[i]`).\\n- Calculation: Since all wells cost 0, the cheapest way to supply water to every house is to build a well in each house for free. No pipes are needed. The total cost is 0. The output matches this scenario. This test case checks the edge case where well costs are zero.\\n- Conclusion: Related (1).\\n\\nTest Case 3: `n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]`, Expected output: `90`.\\n- Semantic Alignment: The input and output types conform to the problem description.\\n- Input Compatibility: All `n`, `wells`, and `pipes` values are within the specified constraints. This is a larger test case with more houses and pipes, testing scalability and correctness on a more complex graph structure.\\n- Calculation: Applying an MST algorithm (e.g., Kruskal's by sorting all well-edges (0,i,wells[i-1]) and pipe-edges by cost and adding them if they connect unconnected components) would yield a total cost of 90. A step-by-step trace shows that connecting houses 1-12 linearly with the cheapest pipes (1,2,3), (2,3,4), ..., (11,12,13) and then connecting house 1 to the virtual source via (0,1,2) would result in a total cost of 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 + 13 = 90. The output matches this calculation. This test case verifies the MST logic for a moderately sized graph with a \"chain\" like structure.\\n- Conclusion: Related (1).\\n\\nTest Case 4: `n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]`, Expected output: `85`.\\n- Semantic Alignment: The input and output types conform to the problem description.\\n- Input Compatibility: All `n`, `wells`, and `pipes` values are within the specified constraints. This is a larger and denser graph with varying well and pipe costs, designed to thoroughly test the MST algorithm's ability to pick optimal edges from many choices.\\n- Calculation: Manual calculation is prohibitive due to the number of nodes and edges. However, the input format, values, and output type are perfectly aligned with the problem. This case tests the solution's correctness on a more complex, general graph scenario. Assuming the problem setter calculated the output correctly, this is a relevant and important test.\\n- Conclusion: Related (1).\\n\\nTest Case 5: `n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]`, Expected output: `40`.\\n- Semantic Alignment: The input and output types conform to the problem description.\\n- Input Compatibility: All `n`, `wells`, and `pipes` values are within the specified constraints. All wells have a uniform cost of 5. This specifically challenges the algorithm to choose between building a well (cost 5) or using a pipe with a different cost.\\n- Calculation: When all wells cost 5, any pipe with cost < 5 is generally preferable to building separate wells for both connected houses. Pipes with cost >= 5 need to be evaluated against building a well. A detailed Kruskal's trace leads to the following sequence (costs are cumulative): (1,2,1) -> 1; (2,3,2) -> 1+2=3; (3,4,3) -> 3+3=6; (4,5,4) -> 6+4=10. Houses 1-5 are connected. Now connect this component to the source via a well, e.g., (0,1,5) -> 10+5=15. Then, connect (5,6,5) -> 15+5=20. For houses 7, 8, 9, 10, pipes (6,7,6), (7,8,7), etc., are all more expensive than building a direct well (cost 5). So, build wells for houses 7, 8, 9, 10: (0,7,5) -> 20+5=25; (0,8,5) -> 25+5=30; (0,9,5) -> 30+5=35; (0,10,5) -> 35+5=40. The total cost is 40. The output matches this calculation. This test case is excellent for checking the comparison logic between pipe costs and well costs when they are similar or when pipes are more expensive than wells.\\n- Conclusion: Related (1).\"\n}\n```"
+  }
+]

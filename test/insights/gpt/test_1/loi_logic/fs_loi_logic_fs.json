@@ -1,0 +1,317 @@
+[
+  {
+    "task_id": "shortest-string-that-contains-three-strings",
+    "question_id": 2800,
+    "difficulty": "Medium",
+    "problem_description": "Given three strings a, b, and c, your task is to find a string that has the minimum length and contains all three strings as substrings.\nIf there are multiple such strings, return the lexicographically smallest one.\nReturn a string denoting the answer to the problem.\nNotes\n\nA string a is lexicographically smaller than a string b (of the same length) if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\nA substring is a contiguous sequence of characters within a string.\n\n \nExample 1:\n\nInput: a = \"abc\", b = \"bca\", c = \"aaa\"\nOutput: \"aaabca\"\nExplanation:  We show that \"aaabca\" contains all the given strings: a = ans[2...4], b = ans[3..5], c = ans[0..2]. It can be shown that the length of the resulting string would be at least 6 and \"aaabca\" is the lexicographically smallest one.\nExample 2:\n\nInput: a = \"ab\", b = \"ba\", c = \"aba\"\nOutput: \"aba\"\nExplanation: We show that the string \"aba\" contains all the given strings: a = ans[0..1], b = ans[1..2], c = ans[0..2]. Since the length of c is 3, the length of the resulting string would be at least 3. It can be shown that \"aba\" is the lexicographically smallest one.\n\n \nConstraints:\n\n1 <= a.length, b.length, c.length <= 100\na, b, c consist only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "a = \"aaaa\", b = \"bbbb\", c = \"cccc\"",
+        "output": "aaaabbbbcccc"
+      },
+      {
+        "input": "a = \"aaa\", b = \"aa\", c = \"a\"",
+        "output": "aaa"
+      },
+      {
+        "input": "a = \"overlap\", b = \"lapover\", c = \"over\"",
+        "output": "lapoverlap"
+      },
+      {
+        "input": "a = \"hello\", b = \"world\", c = \"owor\"",
+        "output": "helloworld"
+      },
+      {
+        "input": "a = \"ab\", b = \"bc\", c = \"ca\"",
+        "output": "abca"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "a = \"aaaa\" , b = \"bbbb\" , c = \"cccc\"",
+        "output": "aaaabbbbcccc"
+      },
+      {
+        "input": "a = \"aaa\", b = \"aa\", c = \"a\"",
+        "output": "aaa"
+      },
+      {
+        "input": "a = \"Xverlap\", b = \"lapover\", c = \"over\"",
+        "output": "lapoverlap"
+      },
+      {
+        "input": "a = \"hello\", b = \"world\", c = \"owor\"",
+        "output": "helloworld"
+      },
+      {
+        "input": "a = \"ab\", b = \"bc\", c = \"c\"",
+        "output": "abca"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "2": "string_mutation",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: produce the shortest string that contains a, b, and c as substrings; if multiple shortest strings exist, return the lexicographically smallest. Now analyze each test case:\n\n1) a = aaaa, b = bbbb, c = cccc -> output: aaaabbbbcccc\n- What the case tests: combining three non-overlapping blocks of distinct letters; tie-breaking among permutations of concatenation.\n- Relation to problem: fully aligned. Inputs respect lowercase constraint and substring containment is required.\n- Correctness: No overlaps possible, minimal length = 4+4+4 = 12. Among minimal-length concatenations, starting with 'a' yields lexicographically smallest; given string starts with aaaa then bbbb then cccc, so it is a valid minimal and lexicographically smallest result. Conclusion: related and correct => 1.\n\n2) a = aaa, b = aa, c = a -> output: aaa\n- What the case tests: nested substrings where the longest string already contains the others.\n- Relation to problem: aligned and respects constraints.\n- Correctness: aaa contains aa and a; shortest possible is length 3 (the longest input), and lexicographic tie-break trivial. Conclusion: related and correct => 1.\n\n3) a = Xverlap, b = lapover, c = over -> output: lapoverlap\n- What the case tests: intended to test overlapping merges. However:\n  - Constraint issue: inputs are specified to be lowercase English letters; a contains uppercase 'X', which violates the problem constraints (input incompatibility).\n  - Semantic correctness: lapoverlap does not contain the literal string a = Xverlap (uppercase X is absent), so the provided output does not satisfy the problem requirement for the given input. It appears malformed or a typo (ambiguous intent), but as provided it is inconsistent with both constraints and required substring containment.\n- Conclusion: clearly not a valid test for the stated problem as given => 0.\n\n4) a = hello, b = world, c = owor -> output: helloworld\n- What the case tests: overlap across the boundary between hello and world so that a shorter merged string than simple concatenation is possible.\n- Relation to problem: inputs respect lowercase constraint and the output is a candidate merged string.\n- Correctness: helloworld contains 'hello' (prefix), 'world' (suffix), and 'owor' as a contiguous substring spanning positions 4..7 (o,w,o,r). The length 10 is a plausible minimal merge given these inputs; the output satisfies containment and is consistent with the problem. Conclusion: related and correct => 1.\n\n5) a = ab, b = bc, c = c -> output: abca\n- What the case tests: overlap/merging of short strings; checks minimality and lexicographic tie-break.\n- Relation to problem: inputs valid (lowercase) and output is a candidate string.\n- Correctness: abca does contain all three, but it is not minimal: the string \"abc\" (length 3) already contains ab, bc, and c, so the minimal length is 3 and abca (length 4) is not a correct minimal answer. Thus the provided output is incorrect for the problem specification. Conclusion: related but incorrect output => 0."
+  },
+  {
+    "task_id": "divide-a-string-into-groups-of-size-k",
+    "question_id": 2138,
+    "difficulty": "Easy",
+    "problem_description": "A string s can be partitioned into groups of size k using the following procedure:\n\nThe first group consists of the first k characters of the string, the second group consists of the next k characters of the string, and so on. Each element can be a part of exactly one group.\nFor the last group, if the string does not have k characters remaining, a character fill is used to complete the group.\n\nNote that the partition is done so that after removing the fill character from the last group (if it exists) and concatenating all the groups in order, the resultant string should be s.\nGiven the string s, the size of each group k and the character fill, return a string array denoting the composition of every group s has been divided into, using the above procedure.\n \nExample 1:\n\nInput: s = \"abcdefghi\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\"]\nExplanation:\nThe first 3 characters \"abc\" form the first group.\nThe next 3 characters \"def\" form the second group.\nThe last 3 characters \"ghi\" form the third group.\nSince all groups can be completely filled by characters from the string, we do not need to use fill.\nThus, the groups formed are \"abc\", \"def\", and \"ghi\".\n\nExample 2:\n\nInput: s = \"abcdefghij\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\",\"jxx\"]\nExplanation:\nSimilar to the previous example, we are forming the first three groups \"abc\", \"def\", and \"ghi\".\nFor the last group, we can only use the character 'j' from the string. To complete this group, we add 'x' twice.\nThus, the 4 groups formed are \"abc\", \"def\", \"ghi\", and \"jxx\".\n\n \nConstraints:\n\n1 <= s.length <= 100\ns consists of lowercase English letters only.\n1 <= k <= 100\nfill is a lowercase English letter.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcdefghij\", k = 3, fill = \"x\"",
+        "output": "['abc', 'def', 'ghi', 'jxx']"
+      },
+      {
+        "input": "s = \"abcdefg\", k = 2, fill = \"z\"",
+        "output": "['ab', 'cd', 'ef', 'gz']"
+      },
+      {
+        "input": "s = \"programming\", k = 3, fill = \"w\"",
+        "output": "['pro', 'gra', 'mmi', 'ngw']"
+      },
+      {
+        "input": "s = \"abcd\", k = 4, fill = \"x\"",
+        "output": "['abcd']"
+      },
+      {
+        "input": "s = \"almostfull\", k = 8, fill = \"o\"",
+        "output": "['almostfu', 'lloooooo']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "k = 3, fill = \"x\", s = \"abcdefghij\"",
+        "output": "['abc', 'def', 'ghi', 'jxx']"
+      },
+      {
+        "input": "s = \"abcdefg\", k = 2, fill = \"z\"",
+        "output": "['ab', 'cd', 'ef', 'gz']"
+      },
+      {
+        "input": "s = \"prgramming\", k = 3, fill = \"w\"",
+        "output": "['prg', 'ram', 'min', 'gww']"
+      },
+      {
+        "input": "s = \"abcd\", k = 4, fill = \"x\"",
+        "output": "['abcd']"
+      },
+      {
+        "input": "s = \"almostfull\", k = 7, fill = \"o\"",
+        "output": "['almostf', 'ulooooo']"
+      }
+    ],
+    "noise_label": {
+      "0": "format_shuffle",
+      "2": "remove_elements",
+      "4": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Problem summary: Partition s into consecutive groups of size k. If the final group has fewer than k characters, pad it on the right with the fill character until its length is k. Return the list of groups. Now analyze each test case:\n\n1) Input: k = 3, fill = \"x\", s = \"abcdefghij\"; Output: ['abc', 'def', 'ghi', 'jxx']\n- What the case tests: standard grouping with a final partial group that requires padding.\n- Check vs problem: 'abcdefghij' (length 10) -> groups of 3: 'abc','def','ghi' (9 chars) and leftover 'j' -> pad twice with 'x' -> 'jxx'.\n- Input and output formats are compatible (strings, int k, single-character fill). Representation with single quotes is a minor formatting difference but semantically equivalent.\n- Conclusion: correct and directly matches the problem. => 1\n\n2) Input: s = \"abcdefg\", k = 2, fill = \"z\"; Output: ['ab', 'cd', 'ef', 'gz']\n- What the case tests: even-sized groups with a final single-char remainder.\n- Check vs problem: 'abcdefg' (length 7) -> pairs: 'ab','cd','ef' (6 chars) leftover 'g' -> pad with one 'z' -> 'gz'.\n- Compatible input/output. Correct result. => 1\n\n3) Input: s = \"prgramming\", k = 3, fill = \"w\"; Output: ['prg', 'ram', 'min', 'gww']\n- What the case tests: grouping when string length is not a multiple of k and the string may be an uncommon word spelling; verifies correct grouping and padding.\n- Check vs problem: 'prgramming' has length 10 -> groups of 3: positions 1-3 'prg', 4-6 'ram', 7-9 'min', leftover position 10 'g' -> pad twice with 'w' -> 'gww'.\n- Input and output semantically match the spec. => 1\n\n4) Input: s = \"abcd\", k = 4, fill = \"x\"; Output: ['abcd']\n- What the case tests: exact division where no padding is needed.\n- Check vs problem: length 4, k=4 -> single group 'abcd', no fill required.\n- Valid and correct. => 1\n\n5) Input: s = \"almostfull\", k = 7, fill = \"o\"; Output: ['almostf', 'ulooooo']\n- What the case tests: large k relative to remainder, checks padding of multiple fill characters.\n- Check vs problem: 'almostfull' has length 10 -> first 7 chars 1-7 = 'almostf' (correct). Remaining chars are positions 8-10 = 'u','l','l' -> remainder 'ull' (3 chars). To reach k=7 we need 4 fill characters, so the correct padded last group should be 'ull' + 'oooo' = 'ulloooo' (i.e., 'ulloooo' of length 7). The provided output 'ulooooo' corresponds to 'ul' + five 'o' (only two original chars retained) which does not match the actual remainder of the input string.\n- Therefore the input is compatible but the expected output is incorrect relative to the problem statement, so this test case is not related/correct. => 0"
+  },
+  {
+    "task_id": "alien-dictionary",
+    "question_id": 269,
+    "difficulty": "Hard",
+    "problem_description": "There is a new alien language that uses the English alphabet. However, the order of the letters is unknown to you.\nYou are given a list of strings words from the alien language's dictionary. Now it is claimed that the strings in words are sorted lexicographically by the rules of this new language.\nIf this claim is incorrect, and the given arrangement of string in words cannot correspond to any order of letters, return \"\".\nOtherwise, return a string of the unique letters in the new alien language sorted in lexicographically increasing order by the new language's rules. If there are multiple solutions, return any of them.\n \nExample 1:\n\nInput: words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]\nOutput: \"wertf\"\n\nExample 2:\n\nInput: words = [\"z\",\"x\"]\nOutput: \"zx\"\n\nExample 3:\n\nInput: words = [\"z\",\"x\",\"z\"]\nOutput: \"\"\nExplanation: The order is invalid, so return \"\".\n\n \nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 100\nwords[i] consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+        "output": "wertf"
+      },
+      {
+        "input": "words = [\"abc\",\"ab\"]",
+        "output": ""
+      },
+      {
+        "input": "words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"]",
+        "output": "xyzabcde"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\",\"bird\"]",
+        "output": "adgiortcb"
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"]",
+        "output": "abcdef"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words = [\"wrf\",\"wrt\",\"er\",\"ett\",\"rftt\"]",
+        "output": "wertf"
+      },
+      {
+        "input": "words = [ \"abc\" , \"ab\" ]",
+        "output": ""
+      },
+      {
+        "input": "words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"]",
+        "output": "xyzabcde"
+      },
+      {
+        "input": "words = [\"dog\",\"cat\",\"bird\"]",
+        "output": "Adgiortcb"
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"]",
+        "output": "abcdef"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "1": "add_extra_whitespace",
+      "3": "string_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "Problem summary: infer a valid order of unique lowercase letters from a list of words that are claimed to be sorted in an unknown alien lexicographic order; return a valid ordering string or \"\" if no valid order exists. Test case 1 (words = [\"wrf\",\"wrt\",\"er\",\"ett\",\"rftt\"], output \"wertf\"): Input shape is valid, but the pairwise comparisons imply f < t (from \"wrf\" vs \"wrt\") and w < e (from \"wrt\" vs \"er\") and e < r < t (from subsequent comparisons). The supplied output \"wertf\" places t before f, contradicting f < t, so the output is incorrect for this input. => 0. Test case 2 (words = [\"abc\",\"ab\"], output \"\"): Input is valid and this ordering is invalid because a longer word appears before its proper prefix, so the correct response is indeed \"\". => 1. Test case 3 (words = [\"xyz\",\"xya\",\"xyb\",\"xyc\",\"xyd\",\"xye\"], output \"xyzabcde\"): Input is valid; comparisons give z < a < b < c < d < e, while x and y have no constraints relative to those and can appear before them; the provided ordering respects the derived constraints and includes all unique letters, so it is a valid solution (multiple solutions may exist). => 1. Test case 4 (words = [\"dog\",\"cat\",\"bird\"], output \"Adgiortcb\"): Input words are valid lowercase strings, but the provided output contains an uppercase 'A' and letters/order that are not justified by the lowercase-only constraint and derived ordering; output violates the problem's character constraints and formatting. => 0. Test case 5 (words = [\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"abcdef\"], output \"abcdef\"): Input is valid (each word is a prefix of the next), no conflicting ordering constraints arise, and the output lists the unique lowercase letters; this is a valid ordering (one of many acceptable answers). => 1."
+  },
+  {
+    "task_id": "encode-string-with-shortest-length",
+    "question_id": 471,
+    "difficulty": "Hard",
+    "problem_description": "Given a string s, encode the string such that its encoded length is the shortest.\nThe encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times. k should be a positive integer.\nIf an encoding process does not make the string shorter, then do not encode it. If there are several solutions, return any of them.\n \nExample 1:\n\nInput: s = \"aaa\"\nOutput: \"aaa\"\nExplanation: There is no way to encode it such that it is shorter than the input string, so we do not encode it.\n\nExample 2:\n\nInput: s = \"aaaaa\"\nOutput: \"5[a]\"\nExplanation: \"5[a]\" is shorter than \"aaaaa\" by 1 character.\n\nExample 3:\n\nInput: s = \"aaaaaaaaaa\"\nOutput: \"10[a]\"\nExplanation: \"a9[a]\" or \"9[a]a\" are also valid solutions, both of them have the same length = 5, which is the same as \"10[a]\".\n\n \nConstraints:\n\n1 <= s.length <= 150\ns consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcdabcdabcdabcdabcdabcdabcdabc\"",
+        "output": "abc7[dabc]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabc\"",
+        "output": "7[abc]"
+      },
+      {
+        "input": "s = \"aabbccddeeefffggghhhiiiijjjjkkkkllllmmmmmnnnnnooooo\"",
+        "output": "aabbccddeeefffggghhhiiiijjjjkkkkllll5[m]5[n]5[o]"
+      },
+      {
+        "input": "s = \"xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy\"",
+        "output": "17[xy]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "18[abc]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abcdabcdabcdabcdabcdabcdabcdabc\"",
+        "output": "abc8[dabc]"
+      },
+      {
+        "input": "s = \"abdabcabcabcabcabcabc\"",
+        "output": "7[abc]"
+      },
+      {
+        "input": "s = \"aabbccddeeefffggghhhiiiijjjjkkkkllllmmmmmnnnnnooooo\"",
+        "output": "aabbccddeeefffggghhhiiiijjjjkkkkllll5[m]5[n]5[o]"
+      },
+      {
+        "input": "s = \"xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy\" ",
+        "output": "17[xy]"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "18[abc]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "string_mutation",
+      "3": "add_extra_whitespace"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "Problem summary: produce the shortest encoding of s using k[encoded_string] repeats, only if it makes the string strictly shorter; s is lowercase letters length 1..150. Test case 1: input s = \"abcdabcdabcdabcdabcdabcdabcdabc\". The given output \"abc8[dabc]\" is incorrect: the input equals \"abc\" + 7*\"dabc\" (31 chars), so a valid encoding would be \"abc7[dabc]\" if that were shorter; \"abc8[dabc]\" expands to a different (longer) string and does not match the input. Therefore this test case's output is not related/correct (0). Test case 2: input s = \"abdabcabcabcabcabcabc\". The provided output \"7[abc]\" expands to \"abc\" repeated 7, which does not match the given input (the input begins with \"abd\", not \"abc\"). Thus the output is incorrect for the input and not relevant (0). Test case 3: input is a concatenation of letter runs with counts 2,2,2,2,3,3,3,3,4,4,4,4,5,5,5 for a..o. The proposed output leaves all short runs literal and encodes only the three runs of length 5 as \"5[m]5[n]5[o]\". Encoding runs of length 2,3,4 would not strictly shorten the string (2[x] and 3[x] are longer; 4[x] is equal length and should not be used per rules), so compressing only the 5-length runs is valid and consistent with the problem constraints. The encoding matches the input and makes it shorter, so this case is related/correct (1). Test case 4: input is \"xy\" repeated 17; \"17[xy]\" correctly represents that repetition and is much shorter than the raw string, so it matches the problem (1). Test case 5: input is \"abc\" repeated 18; \"18[abc]\" correctly encodes that repetition and is shorter, so it matches the problem (1)."
+  },
+  {
+    "task_id": "determine-if-string-halves-are-alike",
+    "question_id": 1704,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string s of even length. Split this string into two halves of equal lengths, and let a be the first half and b be the second half.\nTwo strings are alike if they have the same number of vowels ('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'). Notice that s contains uppercase and lowercase letters.\nReturn true if a and b are alike. Otherwise, return false.\n \nExample 1:\n\nInput: s = \"book\"\nOutput: true\nExplanation: a = \"bo\" and b = \"ok\". a has 1 vowel and b has 1 vowel. Therefore, they are alike.\n\nExample 2:\n\nInput: s = \"textbook\"\nOutput: false\nExplanation: a = \"text\" and b = \"book\". a has 1 vowel whereas b has 2. Therefore, they are not alike.\nNotice that the vowel o is counted twice.\n\n \nConstraints:\n\n2 <= s.length <= 1000\ns.length is even.\ns consists of uppercase and lowercase letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"UFO\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"aAeEiIoOuU\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"AEIOUaeiouAEIOUaeiou\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"Supercalifragilisticexpialidociousxyz\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"xyzXYZxyzXYZ\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_string = \"UFO\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"aAeEiIoOuV\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"AEIOUaeiouAEIOUaeiou\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"SupercalifragilisticexpialidociousxyzA\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"xyzXYZxyzXYZ\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "string_mutation",
+      "3": "add_elements"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem: given an even-length string s (variable named s) split into two equal halves and return true iff the two halves contain the same number of vowels (a,e,i,o,u in either case). Inputs must be even-length and consist only of letters; outputs should indicate a boolean result (whether halves are alike). Now evaluate each provided test case:\n\n1) Input: \"my_string = \\\"UFO\\\"\", Output: \"False\" — Judgment: 0\n   - Input issues: the variable is named my_string instead of s and the string \"UFO\" has length 3 (odd), violating the problem constraint that s.length is even. Because the test input does not conform to the required input format/constraints, it is not a valid test for this problem. The expected output is also given as a quoted capitalized \"False\" (a string) rather than an explicit boolean, but the primary incompatibility is the input itself. Therefore this test case is not related.\n\n2) Input: \"s = \\\"aAeEiIoOuV\\\"\", Output: \"True\" — Judgment: 0\n   - Input compatibility: variable named s and length is 10 (even), only letters — input format and constraints are satisfied. Semantic check: split into two halves of length 5: first half = \"aAeEi\" (5 vowels), second half = \"IoOuV\" (4 vowels: I,o,O,u are vowels, V is not). The halves have different vowel counts, so the correct return value is false. The provided expected output is \"True\" which is logically incorrect. Because the test provides a wrong expected result, it is not a correct/valid test case for the problem.\n\n3) Input: \"s = \\\"AEIOUaeiouAEIOUaeiou\\\"\", Output: \"True\" — Judgment: 1\n   - Input compatibility: variable s, length 20 (even), letters only — valid. Semantic check: all characters are vowels; both halves contain 10 vowels each, so the correct boolean answer is true. The provided expected output indicates True (the intended boolean result). This test clearly aligns with the problem's intent and constraints and checks the all-vowels case, so it is a related test case.\n\n4) Input: \"s = \\\"SupercalifragilisticexpialidociousxyzA\\\"\", Output: \"False\" — Judgment: 1\n   - Input compatibility: variable s, length 38 (even) — valid under constraints. Semantic check: splitting and counting vowels yields different counts in the two halves (first half has 8 vowels, second half has 9 vowels), so the correct boolean answer is false. The provided expected output is False (the intended boolean result). This test aligns with the problem and checks behavior on a longer real-word input, so it is related.\n\n5) Input: \"s = \\\"xyzXYZxyzXYZ\\\"\", Output: \"True\" — Judgment: 1\n   - Input compatibility: variable s, length 12 (even), letters only — valid. Semantic check: both halves contain no vowels (0 and 0), so they are alike and the correct answer is true. The provided expected output is True (the intended boolean result). This case tests an all-consonants case and aligns with the problem, so it is related.\n\nNotes on output formatting: the provided expected outputs are capitalized strings (\"True\"/\"False\"). I treated these as representations of the intended boolean answers. I marked cases as related (1) when the input matches the problem constraints and the expected logical boolean result matches the problem's correct result; I marked cases as not related (0) when the input violates constraints or the expected result is logically incorrect."
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "task_id": "sort-items-by-groups-respecting-dependencies",
+    "question_id": 1203,
+    "difficulty": "Hard",
+    "problem_description": "There are n items each belonging to zero or one of m groups where group[i] is the group that the i-th item belongs to and it's equal to -1 if the i-th item belongs to no group. The items and the groups are zero indexed. A group can have no item belonging to it.\nReturn a sorted list of the items such that:\n\nThe items that belong to the same group are next to each other in the sorted list.\nThere are some relations between these items where beforeItems[i] is a list containing all the items that should come before the i-th item in the sorted array (to the left of the i-th item).\n\nReturn any solution if there is more than one solution and return an empty list if there is no solution.\n \nExample 1:\n\n\nInput: n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]\nOutput: [6,3,4,1,5,2,0,7]\n\nExample 2:\n\nInput: n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]\nOutput: []\nExplanation: This is the same as example 1 except that 4 needs to be before 6 in the sorted list.\n\n \nConstraints:\n\n1 <= m <= n <= 3 * 104\ngroup.length == beforeItems.length == n\n-1 <= group[i] <= m - 1\n0 <= beforeItems[i].length <= n - 1\n0 <= beforeItems[i][j] <= n - 1\ni != beforeItems[i][j]\nbeforeItems[i] does not contain duplicates elements.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, m = 2, group = [-1,-1,-1,-1], beforeItems = [[],[2,3],[3],[3]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+        "output": "[6, 3, 4, 5, 2, 0, 7, 1]"
+      },
+      {
+        "input": "n = 10, m = 2, group = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[],[2,3,4],[1,3,5],[2,4,6],[1,5,7],[2,6,8],[3,5,9],[4,6],[5,7],[6,8]]",
+        "output": "[]"
+      },
+      {
+        "input": "n = 30, m = 6, group = [0,0,0,1,1,1,2,2,2,3,3,3,3,4,4,4,4,4,5,5,5,5,5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1], beforeItems = [[1,5,6],[2,9,10],[3,4,11],[7,12,13,14],[15,16,17,18,19],[20,21,22],[23,24],[25,26],[27,28,29],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "n = 16, m = 5, group = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, -1, -1, -1, -1, -1, -1], beforeItems = [[],[2,3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[],[]]",
+        "output": "[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]"
+      }
+    ],
+    "judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires returning a sorted list of items such that items belonging to the same group are adjacent, and all specified precedence constraints (`beforeItems`) are met. An empty list should be returned if no solution exists. \n\n1. **Test Case 1:** The input `beforeItems = [[],[2,3],[3],[3]]` specifies `beforeItems[3] = [3]`. This means item 3 must come before item 3, which directly violates the problem constraint `i != beforeItems[i][j]`. Therefore, this test case uses invalid input, making it not related to testing the problem's logic under valid conditions. Judgment: 0.\n\n2. **Test Case 2:** This test case provides the exact same input as Example 1 in the problem description: `n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]`. The problem's example output is `[6,3,4,1,5,2,0,7]`. The test case's output is `[6, 3, 4, 5, 2, 0, 7, 1]`. Upon checking, the provided output is also a valid solution that satisfies both the group adjacency and item precedence rules. The problem statement explicitly allows returning \"any solution if there is more than one solution.\" Thus, this test case correctly verifies the problem's intent. Judgment: 1.\n\n3. **Test Case 3:** The input has `n = 10` and all items in `group = [-1,...,-1]`, meaning no items share a group. The `beforeItems` array includes dependencies like `beforeItems[1] = [2,3,4]` (item 2 must come before 1) and `beforeItems[2] = [1,3,5]` (item 1 must come before 2). This creates a cycle (1 depends on 2, 2 depends on 1), making a valid topological sort impossible. The expected output `[]` correctly indicates that no solution exists, aligning with the problem's requirements for unsolvable cases. Judgment: 1.\n\n4. **Test Case 4:** The input specifies `n = 30`, but the `group` array provided has a length of 33. This violates the problem constraint `group.length == n`. An input that does not adhere to the specified constraints is considered invalid. The output `Error: list index out of range` also indicates a processing error due to malformed input, not a problem-defined solution or non-solution. Judgment: 0.\n\n5. **Test Case 5:** This test case presents a valid input with `n = 16, m = 5` with defined groups and a complex set of chain-like `beforeItems` dependencies (e.g., `beforeItems[0]=[]`, `beforeItems[2]=[4]`, `beforeItems[4]=[6]`). The output `[14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]` is a valid sorted list where all items belonging to the same group are adjacent (e.g., `0,1` for group 0; `2,3` for group 1; `8,9` for group 4) and all precedence constraints are satisfied (e.g., 14 comes before 12, 12 comes before 10, etc., and 15 comes before 13, etc.). This test case effectively evaluates the solution's ability to handle intricate group and precedence rules. Judgment: 1."
+  },
+  {
+    "task_id": "tree-diameter",
+    "question_id": 1245,
+    "difficulty": "Medium",
+    "problem_description": "The diameter of a tree is the number of edges in the longest path in that tree.\nThere is an undirected tree of n nodes labeled from 0 to n - 1. You are given a 2D array edges where edges.length == n - 1 and edges[i] = [ai, bi] indicates that there is an undirected edge between nodes ai and bi in the tree.\nReturn the diameter of the tree.\n \nExample 1:\n\n\nInput: edges = [[0,1],[0,2]]\nOutput: 2\nExplanation: The longest path of the tree is the path 1 - 0 - 2.\n\nExample 2:\n\n\nInput: edges = [[0,1],[1,2],[2,3],[1,4],[4,5]]\nOutput: 4\nExplanation: The longest path of the tree is the path 3 - 2 - 1 - 4 - 5.\n\n \nConstraints:\n\nn == edges.length + 1\n1 <= n <= 104\n0 <= ai, bi < n\nai != bi\n\n",
+    "split_testcase": [
+      {
+        "input": "edges = [[0,1],[1,2],[1,3],[3,4]]",
+        "output": "3"
+      },
+      {
+        "input": "edges = [[0,1],[0,2]]",
+        "output": "2"
+      },
+      {
+        "input": "edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29]]",
+        "output": "29"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]",
+        "output": "5"
+      },
+      {
+        "input": "edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[1,6],[2,7],[2,8],[2,9],[3,10],[3,11],[3,12],[4,13],[4,14],[4,15],[5,16],[5,17],[5,18],[6,19],[6,20],[6,21],[7,22],[7,23],[7,24],[8,25],[8,26],[8,27],[9,28],[9,29],[9,30],[10,31],[10,32],[10,33],[11,34],[11,35],[11,36],[12,37],[12,38],[12,39],[13,40],[13,41],[13,42],[14,43],[14,44],[14,45],[15,46],[15,47],[15,48]]",
+        "output": "7"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to calculate the diameter of an undirected tree, defined as the number of edges in the longest path. The input is a list of edges, `edges`, and the output should be a single integer representing the diameter. Constraints specify that `n == edges.length + 1`, `1 <= n <= 10^4`, `0 <= ai, bi < n`, and `ai != bi`.\n\nTest Case 1: `input`: \"edges = [[0,1],[1,2],[1,3],[3,4]]\", `output`: \"3\"\n- The input represents a valid tree with 5 nodes (0-4) and 4 edges. The tree structure is 0--1--2, and 1--3--4. The longest path is 2--1--3--4 or 0--1--3--4, both having 3 edges. The output '3' correctly reflects this. All constraints are met. This test case is clearly related.\n\nTest Case 2: `input`: \"edges = [[0,1],[0,2]]\", `output`: \"2\"\n- The input represents a valid tree with 3 nodes (0-2) and 2 edges. This is a star graph 1--0--2. The longest path is 1--0--2, which has 2 edges. The output '2' is correct. All constraints are met. This test case is clearly related and matches one of the examples provided in the problem description.\n\nTest Case 3: `input`: \"edges = [[0,1],[1,2],...,[28,29]]\", `output`: \"29\"\n- The input represents a valid tree with 30 nodes (0-29) and 29 edges. This is a path graph 0--1--2--...--29. The longest path is the path itself, having 29 edges. The output '29' is correct. All constraints are met, including `n` up to 10^4 (here `n=30`). This test case is clearly related and tests a linear tree structure.\n\nTest Case 4: `input`: \"edges = [[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9],[5,10],[5,11]]\", `output`: \"5\"\n- The input represents a valid tree with 12 nodes (0-11) and 11 edges. The tree has a central node 0 connected to 1, 2, 3. Nodes 1, 2, 3 branch out further. For example, node 1 connects to 4, 5, and node 5 connects to 10, 11. The deepest nodes are 4, 6, 7, 8, 9, 10, 11. Tracing paths, a path like 11--5--1--0--2--7 (or similar combinations like 10-5-1-0-3-9) has a length of 5 edges. The output '5' is correct. All constraints are met. This test case is clearly related and evaluates a more complex branching tree structure.\n\nTest Case 5: `input`: \"edges = [[0,1],[0,2],...,[15,48]]\", `output`: \"7\"\n- The input represents a valid tree with 49 nodes (0-48) and 48 edges. This is a larger, multi-level branching tree. Node 0 is connected to 1, 2, 3. Each of these branches further. For instance, 1 is connected to 4, 5, 6; 4 is connected to 13, 14, 15; and 13 is connected to 40, 41, 42. The deepest leaf nodes are 40-48 (at depth 4 from root 0). Nodes like 16-39 are leaves at depth 3. The longest path in this tree would go from one deepest leaf node (e.g., 40) through the root (0) to another deepest or second deepest leaf node in a different branch (e.g., 22, 23, 24 from branch 2-7). A path like 40--13--4--1--0--2--7--22 has 7 edges. The output '7' is correct. All constraints are met. This test case is clearly related and tests a larger, deeper tree structure."
+  },
+  {
+    "task_id": "maximum-candies-you-can-get-from-boxes",
+    "question_id": 1298,
+    "difficulty": "Hard",
+    "problem_description": "You have n boxes labeled from 0 to n - 1. You are given four arrays: status, candies, keys, and containedBoxes where:\n\nstatus[i] is 1 if the ith box is open and 0 if the ith box is closed,\ncandies[i] is the number of candies in the ith box,\nkeys[i] is a list of the labels of the boxes you can open after opening the ith box.\ncontainedBoxes[i] is a list of the boxes you found inside the ith box.\n\nYou are given an integer array initialBoxes that contains the labels of the boxes you initially have. You can take all the candies in any open box and you can use the keys in it to open new boxes and you also can use the boxes you find in it.\nReturn the maximum number of candies you can get following the rules above.\n \nExample 1:\n\nInput: status = [1,0,1,0], candies = [7,5,4,100], keys = [[],[],[1],[]], containedBoxes = [[1,2],[3],[],[]], initialBoxes = [0]\nOutput: 16\nExplanation: You will be initially given box 0. You will find 7 candies in it and boxes 1 and 2.\nBox 1 is closed and you do not have a key for it so you will open box 2. You will find 4 candies and a key to box 1 in box 2.\nIn box 1, you will find 5 candies and box 3 but you will not find a key to box 3 so box 3 will remain closed.\nTotal number of candies collected = 7 + 4 + 5 = 16 candy.\n\nExample 2:\n\nInput: status = [1,0,0,0,0,0], candies = [1,1,1,1,1,1], keys = [[1,2,3,4,5],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5],[],[],[],[],[]], initialBoxes = [0]\nOutput: 6\nExplanation: You have initially box 0. Opening it you can find boxes 1,2,3,4 and 5 and their keys.\nThe total number of candies will be 6.\n\n \nConstraints:\n\nn == status.length == candies.length == keys.length == containedBoxes.length\n1 <= n <= 1000\nstatus[i] is either 0 or 1.\n1 <= candies[i] <= 1000\n0 <= keys[i].length <= n\n0 <= keys[i][j] < n\nAll values of keys[i] are unique.\n0 <= containedBoxes[i].length <= n\n0 <= containedBoxes[i][j] < n\nAll values of containedBoxes[i] are unique.\nEach box is contained in one box at most.\n0 <= initialBoxes.length <= n\n0 <= initialBoxes[i] < n\n\n",
+    "split_testcase": [
+      {
+        "input": "status = [0,0,0], candies = [100,200,300], keys = [[1,2],[0,2],[0,1]], containedBoxes = [[1,2],[0,2],[0,1]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0], candies = [10,20,30], keys = [[1],[2],[]], containedBoxes = [[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80,90,100,110,120], keys = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5,6,7,8,9,10],[11],[],[],[],[],[],[],[],[],[],[]], initialBoxes = [0]",
+        "output": "0"
+      },
+      {
+        "input": "status = [0,1,0,1,0,1,0,1], candies = [10,20,30,40,50,60,70,80], keys = [[2],[3],[4],[5],[6],[7],[],[1]], containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]], initialBoxes = [0,1]",
+        "output": "20"
+      },
+      {
+        "input": "status = [0,0,0,0,0,0,0,0], candies = [10,20,30,40,50,60,70,80], keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]], containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]], initialBoxes = [0]",
+        "output": "0"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks to calculate the maximum number of candies obtainable following a specific set of rules. You start with `initialBoxes`. To collect candies from a box, it must be 'open'. A box can be opened if its `status[i]` is initially 1, or if you acquire a key for it. Opening a box gives you its candies, new keys, and new boxes. The process is iterative: newly acquired boxes might become open (if their status is 1 or you have their key), and opening them might yield more keys/boxes.\n\nI used an iterative simulation strategy to evaluate each test case:\n1. Initialize `total_candies = 0`, `boxes_possessed` (set of boxes you have), `keys_held` (set of keys you possess), and `already_opened` (set of boxes from which you've already collected candies).\n2. Populate `boxes_possessed` with `initialBoxes`.\n3. Loop indefinitely until no new boxes are opened in a complete iteration:\n    a. Set a `can_open_any_box_in_this_iteration` flag to `False`.\n    b. Identify all `box_idx` in `boxes_possessed` that have not been `already_opened` and can now be opened (either `status[box_idx] == 1` or `box_idx` is in `keys_held`). Collect these into a temporary list `boxes_to_process_in_this_iteration`.\n    c. If `boxes_to_process_in_this_iteration` is empty, break the loop.\n    d. For each `box_to_open` in `boxes_to_process_in_this_iteration`:\n        i. Add `box_to_open` to `already_opened`.\n        ii. Add `candies[box_to_open]` to `total_candies`.\n        iii. Add all `keys[box_to_open]` to `keys_held`.\n        iv. Add all `containedBoxes[box_to_open]` to `boxes_possessed`.\n        v. Set `can_open_any_box_in_this_iteration = True`.\n\n**Test Case 1:**\n- Input: `status = [0,0,0]`, `candies = [100,200,300]`, `keys = [[1,2],[0,2],[0,1]]`, `containedBoxes = [[1,2],[0,2],[0,1]]`, `initialBoxes = [0]`\n- Output: `0`\n- Reasoning: You initially have box 0. `status[0]` is 0, meaning it's closed. You have no keys to open it. Since no boxes can be opened, no candies are collected. The computed total candies is 0, which matches the expected output. All inputs are valid and within constraints.\n- Judgment: 1 (Related)\n\n**Test Case 2:**\n- Input: `status = [0,0,0]`, `candies = [10,20,30]`, `keys = [[1],[2],[]]`, `containedBoxes = [[],[],[]]`, `initialBoxes = [0]`\n- Output: `0`\n- Reasoning: Similar to Test Case 1, you initially have box 0. `status[0]` is 0, and you have no key for it. No boxes can be opened, so 0 candies are collected. The computed total candies is 0, matching the expected output. All inputs are valid and within constraints.\n- Judgment: 1 (Related)\n\n**Test Case 3:**\n- Input: `status = [0,...,0]` (12 zeros), `candies = [...]` (12 values), `keys = [[1,...,10],[11],[],...,[]]`, `containedBoxes = [[1,...,10],[11],[],...,[]]`, `initialBoxes = [0]`\n- Output: `0`\n- Reasoning: This is a larger version of Test Case 1 and 2. You start with box 0. `status[0]` is 0, and you have no initial key for box 0. Despite the complex structure of keys and contained boxes, none of them can be accessed because the initial entry point (box 0) cannot be opened. The computed total candies is 0, matching the expected output. All inputs are valid and within constraints.\n- Judgment: 1 (Related)\n\n**Test Case 4:**\n- Input: `status = [0,1,0,1,0,1,0,1]`, `candies = [10,20,30,40,50,60,70,80]`, `keys = [[2],[3],[4],[5],[6],[7],[],[1]]`, `containedBoxes = [[1,3,5,7],[2,4,6],[3,5,7],[4,6],[5,7],[6,7],[],[]]`, `initialBoxes = [0,1]`\n- Output: `20`\n- Reasoning:\n    1. Initially, `boxes_possessed = {0, 1}`. No keys.\n    2. **Iteration 1:**\n        - Box 0: `status[0]=0`, no key for 0. Cannot open.\n        - Box 1: `status[1]=1`. Can open!\n        - `total_candies = 20` (from `candies[1]`)\n        - `keys_held` gets key `3` (from `keys[1]`)\n        - `boxes_possessed` gets boxes `2, 4, 6` (from `containedBoxes[1]`). `boxes_possessed = {0, 1, 2, 4, 6}`.\n    3. **Iteration 2:**\n        - Check `boxes_possessed = {0, 1, 2, 4, 6}` (excluding already opened box 1).\n        - Box 0: `status[0]=0`, no key for 0. Cannot open.\n        - Box 2: `status[2]=0`, no key for 2. Cannot open.\n        - Box 4: `status[4]=0`, no key for 4. Cannot open.\n        - Box 6: `status[6]=0`, no key for 6. Cannot open.\n    4. No new boxes can be opened in Iteration 2. The loop terminates.\n- The computed total candies is 20, which matches the expected output. This test case correctly evaluates a sequence of operations where only one initial box can be opened.\n- Judgment: 1 (Related)\n\n**Test Case 5:**\n- Input: `status = [0,0,0,0,0,0,0,0]`, `candies = [10,20,30,40,50,60,70,80]`, `keys = [[1,2],[3,4],[5,6],[7],[6],[5],[4],[3]]`, `containedBoxes = [[1,3],[2,4],[3,5],[4,6],[5,7],[6,0],[7,1],[0,2]]`, `initialBoxes = [0]`\n- Output: `0`\n- Reasoning: You initially have box 0. `status[0]` is 0, and you have no keys. All other boxes also have `status[i]=0`. Since no box can be opened initially, no candies can be collected, and no keys or new boxes can be acquired. The complex arrangement of keys and contained boxes remains unutilized. The computed total candies is 0, matching the expected output. All inputs are valid and within constraints.\n- Judgment: 1 (Related)"
+  },
+  {
+    "task_id": "get-watched-videos-by-your-friends",
+    "question_id": 1311,
+    "difficulty": "Medium",
+    "problem_description": "There are n people, each person has a unique id between 0 and n-1. Given the arrays watchedVideos and friends, where watchedVideos[i] and friends[i] contain the list of watched videos and the list of friends respectively for the person with id = i.\nLevel 1 of videos are all watched videos by your friends, level 2 of videos are all watched videos by the friends of your friends and so on. In general, the level k of videos are all watched videos by people with the shortest path exactly equal to k with you. Given your id and the level of videos, return the list of videos ordered by their frequencies (increasing). For videos with the same frequency order them alphabetically from least to greatest. \n \nExample 1:\n\n\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 1\nOutput: [\"B\",\"C\"] \nExplanation: \nYou have id = 0 (green color in the figure) and your friends are (yellow color in the figure):\nPerson with id = 1 -> watchedVideos = [\"C\"] \nPerson with id = 2 -> watchedVideos = [\"B\",\"C\"] \nThe frequencies of watchedVideos by your friends are: \nB -> 1 \nC -> 2\n\nExample 2:\n\n\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 2\nOutput: [\"D\"]\nExplanation: \nYou have id = 0 (green color in the figure) and the only friend of your friends is the person with id = 3 (yellow color in the figure).\n\n \nConstraints:\n\nn == watchedVideos.length == friends.length\n2 <= n <= 100\n1 <= watchedVideos[i].length <= 100\n1 <= watchedVideos[i][j].length <= 8\n0 <= friends[i].length < n\n0 <= friends[i][j] < n\n0 <= id < n\n1 <= level < n\nif friends[i] contains j, then friends[j] contains i\n\n",
+    "split_testcase": [
+      {
+        "input": "watchedVideos = [[\"Action\",\"Comedy\"],[\"Action\"],[\"Comedy\",\"Drama\"],[\"Drama\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 3, level = 1",
+        "output": "['Action', 'Comedy', 'Drama']"
+      },
+      {
+        "input": "watchedVideos = [[\"X\",\"Y\"],[\"Y\",\"Z\"],[\"Z\",\"X\"],[\"X\",\"Y\",\"Z\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 1, level = 1",
+        "output": "['Z', 'X', 'Y']"
+      },
+      {
+        "input": "watchedVideos = [[\"Anime\",\"Cartoon\"],[\"Cartoon\",\"Action\"],[\"Action\",\"Adventure\"],[\"Adventure\",\"Comedy\"],[\"Comedy\",\"Anime\"]], friends = [[1,2],[0,3],[0,4],[1,4],[2,3]], id = 1, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Romance\"],[\"Romance\",\"Comedy\"],[\"Romance\"],[\"Comedy\"],[\"Romance\",\"Action\"],[\"Action\",\"Drama\"],[\"Drama\",\"Action\"],[\"Drama\"],[\"Comedy\",\"Romance\"],[\"Romance\",\"Drama\"]], friends = [[1,2,3,4],[0,5,6,7,8,9],[0,9,8],[0,5,7],[0,5,8,9],[1,3,4,6,9],[1,5,9],[1,3,9],[2,4,9],[2,3,4,5,6,7]], id = 5, level = 3",
+        "output": "[]"
+      },
+      {
+        "input": "watchedVideos = [[\"Action\",\"Adventure\"],[\"Sci-Fi\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Thriller\"],[\"Action\",\"Sci-Fi\"],[\"Adventure\",\"Thriller\"],[\"Adventure\",\"Sci-Fi\"],[\"Action\",\"Adventure\"],[\"Action\",\"Thriller\"],[\"Sci-Fi\",\"Adventure\"]], friends = [[1,2,3],[0,4,5],[0,6,7],[0,8,9],[1],[1,2],[2],[2],[3],[3,4]], id = 2, level = 2",
+        "output": "['Action', 'Sci-Fi', 'Thriller']"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The programming problem asks to find all videos watched by people who are exactly 'level' steps away from a given 'id' in a social network, and then return these videos sorted by frequency (ascending) and then alphabetically (ascending) for ties. This requires a Breadth-First Search (BFS) to find individuals at the specified level, followed by video aggregation, frequency counting, and custom sorting.\n\n*   **Test Case 1:** The input provides `id = 3` and `level = 1`. Following the BFS, friends of person 3 are persons 1 and 2, who are exactly 1 level away. Person 1 watched `[\"Action\"]` and person 2 watched `[\"Comedy\",\"Drama\"]`. Combining these gives `[\"Action\", \"Comedy\", \"Drama\"]`. All videos have a frequency of 1. Sorting alphabetically yields `['Action', 'Comedy', 'Drama']`, which correctly matches the expected output. This test case validates the core logic for level 1 and alphabetical sorting.\n\n*   **Test Case 2:** The input provides `id = 1` and `level = 1`. Friends of person 1 are persons 0 and 3. Person 0 watched `[\"X\",\"Y\"]` and person 3 watched `[\"X\",\"Y\",\"Z\"]`. Aggregating these gives `[\"X\", \"Y\", \"X\", \"Y\", \"Z\"]`. The frequencies are `X: 2`, `Y: 2`, `Z: 1`. Sorting by frequency (ascending) places `Z` first. For `X` and `Y` (both frequency 2), sorting alphabetically places `X` before `Y`. The final sorted list `['Z', 'X', 'Y']` matches the expected output. This test case correctly verifies both frequency-based and alphabetical sorting rules.\n\n*   **Test Case 3:** The input provides `id = 1` and `level = 3`. Performing a BFS starting from `id = 1`, it's determined that there are no individuals whose shortest path distance from person 1 is exactly 3. All reachable individuals are found at levels 0, 1, or 2. Consequently, no videos are collected for level 3. The expected output `[]` accurately reflects this scenario, confirming the correct handling of cases where the target level has no participants.\n\n*   **Test Case 4:** This test case involves a larger graph with `n=10`, `id = 5`, and `level = 3`. A BFS from `id = 5` shows that all reachable individuals have a shortest path distance of either 0, 1, or 2. No individuals are found at exactly `level = 3`. Therefore, the list of watched videos at this level should be empty. The expected output `[]` is correct, validating the algorithm's behavior for more complex graph structures and empty result sets for specific levels.\n\n*   **Test Case 5:** The input provides `id = 2` and `level = 2`. A BFS from `id = 2` identifies persons 1 and 3 as being exactly `level = 2` away. Person 1 watched `[\"Sci-Fi\",\"Thriller\"]`, and person 3 watched `[\"Action\",\"Thriller\"]`. Combining these gives `[\"Sci-Fi\", \"Thriller\", \"Action\", \"Thriller\"]`. Frequencies are `Action: 1`, `Sci-Fi: 1`, `Thriller: 2`. Sorting by frequency (ascending) places `Action` and `Sci-Fi` before `Thriller`. Alphabetical sorting for `Action` and `Sci-Fi` places `Action` first. The resulting sorted list `['Action', 'Sci-Fi', 'Thriller']` matches the expected output. This test case comprehensively checks BFS, video aggregation, and the combined frequency-alphabetical sorting logic in a multi-video scenario."
+  },
+  {
+    "task_id": "number-of-operations-to-make-network-connected",
+    "question_id": 1319,
+    "difficulty": "Medium",
+    "problem_description": "There are n computers numbered from 0 to n - 1 connected by ethernet cables connections forming a network where connections[i] = [ai, bi] represents a connection between computers ai and bi. Any computer can reach any other computer directly or indirectly through the network.\nYou are given an initial computer network connections. You can extract certain cables between two directly connected computers, and place them between any pair of disconnected computers to make them directly connected.\nReturn the minimum number of times you need to do this in order to make all the computers connected. If it is not possible, return -1.\n \nExample 1:\n\n\nInput: n = 4, connections = [[0,1],[0,2],[1,2]]\nOutput: 1\nExplanation: Remove cable between computer 1 and 2 and place between computers 1 and 3.\n\nExample 2:\n\n\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]\nOutput: 2\n\nExample 3:\n\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]\nOutput: -1\nExplanation: There are not enough cables.\n\n \nConstraints:\n\n1 <= n <= 105\n1 <= connections.length <= min(n * (n - 1) / 2, 105)\nconnections[i].length == 2\n0 <= ai, bi < n\nai != bi\nThere are no repeated connections.\nNo two computers are connected by more than one cable.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 5, connections = [[0,1],[1,2],[3,4]]",
+        "output": "-1"
+      },
+      {
+        "input": "n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]]",
+        "output": "0"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of cable moves required to connect all 'n' computers in a network. A cable move involves extracting an existing cable and placing it between any two disconnected computers. If it's impossible to connect all computers, return -1.\n\nThe core logic to solve this problem is as follows:\n1.  Determine the number of computers `n` and the total number of existing connections `M` (which is `connections.length`).\n2.  A fully connected network of `n` computers requires at least `n - 1` cables. If `M < n - 1`, it is impossible to connect all computers, regardless of how cables are rearranged. In this scenario, the answer is -1.\n3.  If `M >= n - 1`, it might be possible. We need to find the number of initially connected components, let's call this `C`. This can be found using algorithms like Disjoint Set Union (DSU) or BFS/DFS.\n4.  To connect `C` distinct components into a single connected network, we need `C - 1` additional cables. The problem allows us to reuse redundant cables (cables that are part of a cycle or connect two already-connected components). The number of available redundant cables is `M - (n - C)`. Since we are assured `M >= n - 1`, it implies we have enough redundant cables (`M - (n - C) >= C - 1`) to perform the `C - 1` connections needed. Therefore, the minimum number of moves is `C - 1`.\n\nNow, let's evaluate each test case:\n\n**Test Case 1: n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]], Output: 0**\n*   `n = 10`, `M = connections.length = 9`. \n*   Since `M = n - 1` (9 = 10 - 1), the network already contains the minimum number of edges to form a single connected component (a path graph). \n*   A quick check reveals the graph is indeed a single connected component (0-1-2-3-4-5-6-7-8-9). Thus, the number of connected components `C = 1`.\n*   Minimum moves = `C - 1 = 1 - 1 = 0`. The expected output `0` is correct.\n*   **Judgment: 1** (Clearly related and correct).\n\n**Test Case 2: n = 5, connections = [[0,1],[1,2],[3,4]], Output: -1**\n*   `n = 5`, `M = connections.length = 3`. \n*   The minimum number of cables required to connect 5 computers is `n - 1 = 4`. \n*   Since `M < n - 1` (3 < 4), it is impossible to connect all computers, as there are simply not enough cables, even if they were perfectly arranged. \n*   The problem specifies returning -1 in this scenario. The expected output `-1` is correct.\n*   **Judgment: 1** (Clearly related and correct).\n\n**Test Case 3: n = 10, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[1,3],[2,5],[4,7],[6,8]], Output: 0**\n*   `n = 10`, `M = connections.length = 14`. \n*   `M = 14` is greater than `n - 1 = 9`, so it's potentially possible.\n*   The first 9 connections form a path (0-1-2-...-9), which is already a single connected component. The subsequent 5 connections are redundant, creating cycles within this already connected component.\n*   Since the network is already fully connected, the number of connected components `C = 1`.\n*   Minimum moves = `C - 1 = 1 - 1 = 0`. The expected output `0` is correct.\n*   **Judgment: 1** (Clearly related and correct).\n\n**Test Case 4: n = 20, connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[0,3],[2,5],[4,7],[6,9],[8,11],[10,13],[12,15],[14,17],[16,19]], Output: 0**\n*   `n = 20`, `M = connections.length = 28`. \n*   `M = 28` is greater than `n - 1 = 19`, so it's potentially possible.\n*   The connections describe a network where node 0 connects to 1 and 2, and then chains (`1-3-5-...` and `2-4-6-...`) continue, with additional connections (`0-3`, `2-5`, etc.) forming cycles. This structure ensures that all nodes from 0 to 19 are interconnected. Performing a mental DFS/BFS from node 0 confirms reachability to all other nodes. \n*   Since the network is already fully connected, `C = 1`.\n*   Minimum moves = `C - 1 = 1 - 1 = 0`. The expected output `0` is correct.\n*   **Judgment: 1** (Clearly related and correct).\n\n**Test Case 5: n = 12, connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11]], Output: 0**\n*   `n = 12`, `M = connections.length = 21`. \n*   `M = 21` is greater than `n - 1 = 11`, so it's potentially possible.\n*   The first 11 connections form a path (0-1-2-...-11), which already connects all 12 computers into a single component. The remaining 10 connections are redundant within this already connected component.\n*   Since the network is already fully connected, `C = 1`.\n*   Minimum moves = `C - 1 = 1 - 1 = 0`. The expected output `0` is correct.\n*   **Judgment: 1** (Clearly related and correct)."
+  },
+  {
+    "task_id": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "question_id": 1334,
+    "difficulty": "Medium",
+    "problem_description": "There are n cities numbered from 0 to n-1. Given the array edges where edges[i] = [fromi, toi, weighti] represents a bidirectional and weighted edge between cities fromi and toi, and given the integer distanceThreshold.\nReturn the city with the smallest number of cities that are reachable through some path and whose distance is at most distanceThreshold, If there are multiple such cities, return the city with the greatest number.\nNotice that the distance of a path connecting cities i and j is equal to the sum of the edges' weights along that path.\n \nExample 1:\n\n\nInput: n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4\nOutput: 3\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 4 for each city are:\nCity 0 -> [City 1, City 2] \nCity 1 -> [City 0, City 2, City 3] \nCity 2 -> [City 0, City 1, City 3] \nCity 3 -> [City 1, City 2] \nCities 0 and 3 have 2 neighboring cities at a distanceThreshold = 4, but we have to return city 3 since it has the greatest number.\n\nExample 2:\n\n\nInput: n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2\nOutput: 0\nExplanation: The figure above describes the graph. \nThe neighboring cities at a distanceThreshold = 2 for each city are:\nCity 0 -> [City 1] \nCity 1 -> [City 0, City 4] \nCity 2 -> [City 3, City 4] \nCity 3 -> [City 2, City 4]\nCity 4 -> [City 1, City 2, City 3] \nThe city 0 has 1 neighboring city at a distanceThreshold = 2.\n\n \nConstraints:\n\n2 <= n <= 100\n1 <= edges.length <= n * (n - 1) / 2\nedges[i].length == 3\n0 <= fromi < toi < n\n1 <= weighti, distanceThreshold <= 10^4\nAll pairs (fromi, toi) are distinct.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      },
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3"
+      },
+      {
+        "input": "n = 10, edges = [[0,1,2],[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10",
+        "output": "9"
+      },
+      {
+        "input": "n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20",
+        "output": "8"
+      },
+      {
+        "input": "n = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15",
+        "output": "7"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to find the city with the minimum number of reachable cities within a given distance threshold. In case of a tie, the city with the largest index should be returned. All-pairs shortest paths must be calculated (e.g., Floyd-Warshall or Dijkstra from each node) to determine reachability. The input constraints specify `2 <= n <= 100`, `1 <= edges.length <= n * (n - 1) / 2`, `edges[i].length == 3`, `0 <= fromi < toi < n`, `1 <= weighti, distanceThreshold <= 10^4`, and that all pairs `(fromi, toi)` are distinct.\n\nTest Case 1: Input: n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2, Output: 0. This is one of the example test cases provided in the problem description. All input parameters adhere to the specified constraints. The calculated output for this input matches the expected output (City 0 has 1 reachable city, which is the minimum count, and is the highest index among cities with that count if there were ties, though here it's unique). Hence, it is clearly related. Judgement: 1.\n\nTest Case 2: Input: n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4, Output: 3. This is the other example test case provided in the problem description. All input parameters adhere to the specified constraints. The calculated output for this input matches the expected output (Cities 0 and 3 both have 2 reachable cities, which is the minimum count. Between 0 and 3, city 3 has the greatest number, as per tie-breaking rule). Hence, it is clearly related. Judgement: 1.\n\nTest Case 3: Input: n = 10, edges = [[0,1,2],[1,2,3],[0,3,4],[3,4,5],[4,5,1],[2,5,2],[5,6,3],[6,7,4],[7,8,5],[8,9,6],[0,9,7]], distanceThreshold = 10, Output: 9. The input values `n=10`, `edges.length=11` (which is <= 10*9/2 = 45), weights, and distance threshold are all within the specified constraints. The edge format `[f,t,w]` consistently adheres to `0 <= f < t < n`. This is a valid custom test case designed to test the problem logic for a slightly larger graph. The expected output is a valid city index. Judgement: 1.\n\nTest Case 4: Input: n = 9, edges = [[0,1,5],[0,2,7],[0,3,9],[1,4,11],[1,5,13],[2,5,15],[2,6,17],[3,6,19],[4,7,21],[4,8,23],[5,7,25],[5,8,27],[6,8,29]], distanceThreshold = 20, Output: 8. The input values `n=9`, `edges.length=13` (which is <= 9*8/2 = 36), weights, and distance threshold are all within the specified constraints. The edge format `[f,t,w]` consistently adheres to `0 <= f < t < n`. This is another valid custom test case with a larger graph and varying weights, testing the general logic. The expected output is a valid city index. Judgement: 1.\n\nTest Case 5: Input: n = 8, edges = [[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,0,8],[0,7,9],[1,6,10]], distanceThreshold = 15, Output: 7. This test case violates an input constraint. The problem states `0 <= fromi < toi < n` for each edge. However, the edge `[7,0,8]` has `fromi = 7` and `toi = 0`, which means `fromi` is not less than `toi`. This directly contradicts the `fromi < toi` constraint. Therefore, the input is not compatible with the problem's specifications. Judgement: 0."
+  },
+  {
+    "task_id": "validate-binary-tree-nodes",
+    "question_id": 1361,
+    "difficulty": "Medium",
+    "problem_description": "You have n binary tree nodes numbered from 0 to n - 1 where node i has two children leftChild[i] and rightChild[i], return true if and only if all the given nodes form exactly one valid binary tree.\nIf node i has no left child then leftChild[i] will equal -1, similarly for the right child.\nNote that the nodes have no values and that we only use the node numbers in this problem.\n \nExample 1:\n\n\nInput: n = 4, leftChild = [1,-1,3,-1], rightChild = [2,-1,-1,-1]\nOutput: true\n\nExample 2:\n\n\nInput: n = 4, leftChild = [1,-1,3,-1], rightChild = [2,3,-1,-1]\nOutput: false\n\nExample 3:\n\n\nInput: n = 2, leftChild = [1,0], rightChild = [-1,-1]\nOutput: false\n\n \nConstraints:\n\nn == leftChild.length == rightChild.length\n1 <= n <= 104\n-1 <= leftChild[i], rightChild[i] <= n - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 2, leftChild = [1,0], rightChild = [-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1]",
+        "output": "True"
+      },
+      {
+        "input": "n = 7, leftChild = [1,2,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1]",
+        "output": "False"
+      },
+      {
+        "input": "n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5]",
+        "output": "False"
+      },
+      {
+        "input": "n = 10, leftChild = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0]",
+        "output": "False"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to determine if a given set of `n` nodes with their `leftChild` and `rightChild` arrays form exactly one valid binary tree. A valid binary tree must satisfy several conditions: it must have exactly one root (a node with no incoming edges), every other node must have exactly one parent, there should be no cycles, and all nodes must be connected and reachable from the root. Children values must be valid node indices or -1.\n\n1.  **Test Case 1 (n = 2, leftChild = [1,0], rightChild = [-1,-1], Output: False):**\n    *   **Problem Intent:** Tests for cyclic structures and absence of a root.\n    *   **Test Case Analysis:** Node 0 has child 1, and Node 1 has child 0. This creates a cycle (0 <-> 1). Both nodes have a parent, meaning there is no root (a node with 0 parents). This violates the 'exactly one root' condition and the 'no cycles' condition of a valid binary tree.\n    *   **Relevance:** The input is compatible, and the expected output `False` correctly reflects that this structure is not a valid binary tree. This test case is clearly related.\n\n2.  **Test Case 2 (n = 3, leftChild = [1,-1,-1], rightChild = [2,-1,-1], Output: True):**\n    *   **Problem Intent:** Tests for a simple, valid binary tree structure.\n    *   **Test Case Analysis:** Node 0 has left child 1 and right child 2. Nodes 1 and 2 have no children. Node 0 has no parent. Nodes 1 and 2 each have exactly one parent (Node 0). There are no cycles, and all nodes are connected and reachable from the root (Node 0). This forms a perfect valid binary tree.\n    *   **Relevance:** The input is compatible, and the expected output `True` correctly indicates a valid binary tree. This test case is clearly related.\n\n3.  **Test Case 3 (n = 7, leftChild = [1,2,3,-1,-1,5,6], rightChild = [-1,-1,-1,4,-1,-1,-1], Output: False):**\n    *   **Problem Intent:** Tests for self-loops/cycles, which invalidate a binary tree.\n    *   **Test Case Analysis:** Observe `leftChild[5] = 5` and `leftChild[6] = 6`. This means Node 5 is its own left child, and Node 6 is its own left child. These are self-loops, which constitute cycles. A valid binary tree must be acyclic. Also, Node 0 is the root and forms a path 0->1->2->3->4, but nodes 5 and 6 are disconnected from this main tree structure and also form self-loops.\n    *   **Relevance:** The input is compatible. Although constraints allow `leftChild[i] = i`, such structures inherently break the definition of a 'valid binary tree' due to cycles and potential disconnected components. The expected output `False` is correct. This test case is clearly related.\n\n4.  **Test Case 4 (n = 6, leftChild = [1, -1, 2, 3, -1, -1], rightChild = [-1, -1, -1, 4, -1, 5], Output: False):**\n    *   **Problem Intent:** Tests for multiple instances of self-loops/cycles.\n    *   **Test Case Analysis:** This test case includes multiple self-loops: `leftChild[2] = 2`, `leftChild[3] = 3`, and `rightChild[5] = 5`. Each of these self-loops introduces a cycle, making the structure invalid as a binary tree.\n    *   **Relevance:** The input is compatible, and the expected output `False` is correct due to the presence of multiple cycles. This test case is clearly related.\n\n5.  **Test Case 5 (n = 10, leftChild = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1], rightChild = [-1, -1, -1, -1, -1, -1, -1, -1, -1, 0], Output: False):**\n    *   **Problem Intent:** Tests for a large directed cycle and the absence of a root.\n    *   **Test Case Analysis:** The connections form a long chain: `0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9`. Then, `rightChild[9] = 0` closes the loop, creating a cycle `0 -> 1 -> ... -> 9 -> 0`. In this structure, every node has exactly one parent. Consequently, there is no node with zero parents, meaning there is no root. This violates the 'exactly one root' and 'no cycles' conditions for a valid binary tree.\n    *   **Relevance:** The input is compatible, and the expected output `False` is correct as it's a cyclic structure with no root. This test case is clearly related."
+  },
+  {
+    "task_id": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "question_id": 1368,
+    "difficulty": "Hard",
+    "problem_description": "Given an m x n grid. Each cell of the grid has a sign pointing to the next cell you should visit if you are currently in this cell. The sign of grid[i][j] can be:\n\n1 which means go to the cell to the right. (i.e go from grid[i][j] to grid[i][j + 1])\n2 which means go to the cell to the left. (i.e go from grid[i][j] to grid[i][j - 1])\n3 which means go to the lower cell. (i.e go from grid[i][j] to grid[i + 1][j])\n4 which means go to the upper cell. (i.e go from grid[i][j] to grid[i - 1][j])\n\nNotice that there could be some signs on the cells of the grid that point outside the grid.\nYou will initially start at the upper left cell (0, 0). A valid path in the grid is a path that starts from the upper left cell (0, 0) and ends at the bottom-right cell (m - 1, n - 1) following the signs on the grid. The valid path does not have to be the shortest.\nYou can modify the sign on a cell with cost = 1. You can modify the sign on a cell one time only.\nReturn the minimum cost to make the grid have at least one valid path.\n \nExample 1:\n\n\nInput: grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]]\nOutput: 3\nExplanation: You will start at point (0, 0).\nThe path to (3, 3) is as follows. (0, 0) --> (0, 1) --> (0, 2) --> (0, 3) change the arrow to down with cost = 1 --> (1, 3) --> (1, 2) --> (1, 1) --> (1, 0) change the arrow to down with cost = 1 --> (2, 0) --> (2, 1) --> (2, 2) --> (2, 3) change the arrow to down with cost = 1 --> (3, 3)\nThe total cost = 3.\n\nExample 2:\n\n\nInput: grid = [[1,1,3],[3,2,2],[1,1,4]]\nOutput: 0\nExplanation: You can follow the path from (0, 0) to (2, 2).\n\nExample 3:\n\n\nInput: grid = [[1,2],[4,3]]\nOutput: 1\n\n \nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 100\n1 <= grid[i][j] <= 4\n\n",
+    "split_testcase": [
+      {
+        "input": "grid = [[1,1,1],[1,1,1],[1,1,1]]",
+        "output": "2"
+      },
+      {
+        "input": "grid = [[1,2,3,4],[2,3,4,1],[3,4,1,2],[4,1,2,3]]",
+        "output": "3"
+      },
+      {
+        "input": "grid = [[2,3,4,1,2],[1,2,3,4,1],[4,1,2,3,4],[3,4,1,2,3],[2,1,4,3,1]]",
+        "output": "4"
+      },
+      {
+        "input": "grid = [[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1]]",
+        "output": "6"
+      },
+      {
+        "input": "grid = [[4,1,2,3],[3,4,1,2],[2,3,4,1],[1,2,3,4],[4,3,2,1]]",
+        "output": "4"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum cost to make at least one valid path from the top-left cell (0,0) to the bottom-right cell (m-1, n-1) in a grid. Each cell `grid[i][j]` contains a sign (1 for right, 2 for left, 3 for down, 4 for up) indicating the next cell to visit. Changing a sign costs 1, and each cell can be modified only once. The constraints are 1 <= m, n <= 100 and 1 <= grid[i][j] <= 4. The output should be a single integer representing the minimum cost.\n\nTest Case 1: Input: `grid = [[1,1,1],[1,1,1],[1,1,1]]`, Output: `2`.\n- Semantic Alignment: The problem requires finding a minimum cost path. For a 3x3 grid with all signs pointing right, a path from (0,0) to (2,2) will require at least two changes to go downwards, for example, changing the direction at (0,2) to point down, and at (1,2) to point down to reach (2,2). This would incur a cost of 2, which aligns with the problem's objective. This test case is valid and directly tests the core logic.\n- Input Compatibility: The input is a valid 3x3 2D array of integers, where all values are 1, satisfying `1 <= grid[i][j] <= 4` and `1 <= m, n <= 100`.\n- Output Compatibility: The output `2` is a string representation of an integer, matching the expected output type.\n- Conclusion: Clearly related (1).\n\nTest Case 2: Input: `grid = [[1,2,3,4],[2,3,4,1],[3,4,1,2],[4,1,2,3]]`, Output: `3`.\n- Semantic Alignment: This test case provides a 4x4 grid with a varied mix of all four direction signs. This is a general, non-trivial instance of the problem, designed to test the core pathfinding algorithm (e.g., 0-1 BFS or Dijkstra's) that calculates the minimum cost. It directly corresponds to the problem's requirements.\n- Input Compatibility: The input is a valid 4x4 2D array of integers, with values between 1 and 4, adhering to all constraints.\n- Output Compatibility: The output `3` is an integer string, consistent with the expected format.\n- Conclusion: Clearly related (1).\n\nTest Case 3: Input: `grid = [[2,3,4,1,2],[1,2,3,4,1],[4,1,2,3,4],[3,4,1,2,3],[2,1,4,3,1]]`, Output: `4`.\n- Semantic Alignment: This test case uses a 5x5 grid with a diverse set of signs, representing a larger and more complex scenario than the previous test cases. It is crucial for testing the algorithm's scalability and correctness on bigger inputs, which is relevant to the problem's intent.\n- Input Compatibility: The input is a valid 5x5 2D array of integers, with values between 1 and 4, meeting all constraints.\n- Output Compatibility: The output `4` is an integer string, matching the required format.\n- Conclusion: Clearly related (1).\n\nTest Case 4: Input: `grid = [[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1],[2,3,2,3,2,3,2],[1,4,1,4,1,4,1]]`, Output: `6`.\n- Semantic Alignment: This test case features a 7x7 grid with a repeating pattern of signs. Such patterns can sometimes reveal specific behaviors or edge cases in pathfinding algorithms. It represents a valid, albeit structured, complex input that tests the problem's core requirements.\n- Input Compatibility: The input is a valid 7x7 2D array of integers, with values between 1 and 4, satisfying all constraints.\n- Output Compatibility: The output `6` is an integer string, conforming to the expected format.\n- Conclusion: Clearly related (1).\n\nTest Case 5: Input: `grid = [[4,1,2,3],[3,4,1,2],[2,3,4,1],[1,2,3,4],[4,3,2,1]]`, Output: `4`.\n- Semantic Alignment: This test case provides a 5x4 rectangular grid, explicitly covering the `m x n` aspect where `m` and `n` are different. It tests the general case of the problem for non-square grids, which is important for a complete solution.\n- Input Compatibility: The input is a valid 5x4 2D array of integers, with values between 1 and 4, adhering to all constraints.\n- Output Compatibility: The output `4` is an integer string, matching the expected format.\n- Conclusion: Clearly related (1)."
+  },
+  {
+    "task_id": "frog-position-after-t-seconds",
+    "question_id": 1377,
+    "difficulty": "Hard",
+    "problem_description": "Given an undirected tree consisting of n vertices numbered from 1 to n. A frog starts jumping from vertex 1. In one second, the frog jumps from its current vertex to another unvisited vertex if they are directly connected. The frog can not jump back to a visited vertex. In case the frog can jump to several vertices, it jumps randomly to one of them with the same probability. Otherwise, when the frog can not jump to any unvisited vertex, it jumps forever on the same vertex.\nThe edges of the undirected tree are given in the array edges, where edges[i] = [ai, bi] means that exists an edge connecting the vertices ai and bi.\nReturn the probability that after t seconds the frog is on the vertex target. Answers within 10-5 of the actual answer will be accepted.\n \nExample 1:\n\n\nInput: n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4\nOutput: 0.16666666666666666 \nExplanation: The figure above shows the given graph. The frog starts at vertex 1, jumping with 1/3 probability to the vertex 2 after second 1 and then jumping with 1/2 probability to vertex 4 after second 2. Thus the probability for the frog is on the vertex 4 after 2 seconds is 1/3 * 1/2 = 1/6 = 0.16666666666666666. \n\nExample 2:\n\n\nInput: n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7\nOutput: 0.3333333333333333\nExplanation: The figure above shows the given graph. The frog starts at vertex 1, jumping with 1/3 = 0.3333333333333333 probability to the vertex 7 after second 1. \n\n \nConstraints:\n\n1 <= n <= 100\nedges.length == n - 1\nedges[i].length == 2\n1 <= ai, bi <= n\n1 <= t <= 50\n1 <= target <= n\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], t = 4, target = 10",
+        "output": "0.16666666666666666"
+      },
+      {
+        "input": "n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5",
+        "output": "0.25"
+      },
+      {
+        "input": "n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22",
+        "output": "0.037037037037037035"
+      },
+      {
+        "input": "n = 12, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], t = 4, target = 9",
+        "output": "0.125"
+      },
+      {
+        "input": "n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20",
+        "output": "0.125"
+      }
+    ],
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the probability that a frog, starting at vertex 1, is on a specific `target` vertex after `t` seconds. The frog moves to an unvisited connected vertex with equal probability. If it reaches a vertex and has no unvisited neighbors (i.e., it's a leaf node in the path or all its children have been visited through other paths), it stays on that vertex forever. Otherwise, it must jump to an unvisited neighbor. \n\n**Test Case 1:**\n- **Input:** `n = 10, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10]], t = 4, target = 10`\n- **Analysis:** The shortest path from vertex 1 to vertex 10 is 1 -> 4 -> 10, which takes 2 seconds. The probability of this path is calculated as follows: From vertex 1, there are 3 unvisited neighbors (2, 3, 4), so the probability of jumping to 4 is 1/3. From vertex 4, its parent 1 is visited, and it has 2 unvisited children (9, 10), so the probability of jumping to 10 is 1/2. Thus, the probability of reaching 10 at `t=2` is (1/3) * (1/2) = 1/6. Vertex 10 has only one neighbor (4), which is its parent, meaning it has no unvisited neighbors. Therefore, the frog will stay at vertex 10 indefinitely after `t=2`. Since `t=4` is greater than 2, the frog will still be at vertex 10. The output `0.16666666666666666` (which is 1/6) correctly reflects this.\n- **Conclusion:** 1 (Clearly related)\n\n**Test Case 2:**\n- **Input:** `n = 6, edges = [[1,2],[1,3],[2,4],[2,5],[3,6]], t = 2, target = 5`\n- **Analysis:** The shortest path from vertex 1 to vertex 5 is 1 -> 2 -> 5, taking 2 seconds. The probability of this path: From vertex 1, 2 unvisited neighbors (2, 3), choose 2 (1/2). From vertex 2, parent 1 visited, 2 unvisited children (4, 5), choose 5 (1/2). So, the probability of reaching 5 at `t=2` is (1/2) * (1/2) = 1/4. Vertex 5 has only one neighbor (2), its parent, so it has no unvisited neighbors and the frog will stay there. Since `t=2` is the exact time to reach 5, the frog will be at 5. The output `0.25` (which is 1/4) is correct.\n- **Conclusion:** 1 (Clearly related)\n\n**Test Case 3:**\n- **Input:** `n = 25, edges = [[1,2],[1,3],[1,4],[2,5],[2,6],[2,7],[3,8],[3,9],[3,10],[4,11],[4,12],[4,13],[5,14],[5,15],[6,16],[6,17],[6,18],[7,19],[7,20],[7,21],[8,22],[8,23],[8,24],[9,25]], t = 5, target = 22`\n- **Analysis:** The shortest path from vertex 1 to vertex 22 is 1 -> 3 -> 8 -> 22, taking 3 seconds. The probability of this path: From 1 (3 choices), choose 3 (1/3). From 3 (parent 1 visited, 3 unvisited children 8,9,10), choose 8 (1/3). From 8 (parent 3 visited, 3 unvisited children 22,23,24), choose 22 (1/3). So, the probability of reaching 22 at `t=3` is (1/3) * (1/3) * (1/3) = 1/27. However, vertex 22 has neighbors [8, 23, 24]. Its parent 8 is visited, but 23 and 24 are unvisited children. According to the problem rules, the frog must jump to an unvisited neighbor if available. Thus, at `t=4`, the frog will jump from 22 to either 23 or 24. This means at `t=5`, the frog will no longer be at vertex 22. Therefore, the probability of being at vertex 22 after 5 seconds should be 0. The output `0.037037037037037035` (which is 1/27) is incorrect as it represents the probability of *reaching* 22 at `t=3` and implicitly assumes the frog stops there, which contradicts the problem's movement rules for non-leaf nodes.\n- **Conclusion:** 0 (Clearly not related due to incorrect output based on problem rules)\n\n**Test Case 4:**\n- **Input:** `n = 12, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12]], t = 4, target = 9`\n- **Analysis:** The shortest path from vertex 1 to vertex 9 is 1 -> 2 -> 4 -> 9, taking 3 seconds. The probability of this path: From 1 (2 choices), choose 2 (1/2). From 2 (parent 1 visited, 2 unvisited children 4,5), choose 4 (1/2). From 4 (parent 2 visited, 2 unvisited children 8,9), choose 9 (1/2). So, the probability of reaching 9 at `t=3` is (1/2) * (1/2) * (1/2) = 1/8. Vertex 9 has only one neighbor (4), its parent, so it has no unvisited neighbors and the frog will stay there. Since `t=4` is greater than 3, the frog will still be at vertex 9. The output `0.125` (which is 1/8) is correct.\n- **Conclusion:** 1 (Clearly related)\n\n**Test Case 5:**\n- **Input:** `n = 20, edges = [[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8],[4,9],[5,10],[5,11],[6,12],[6,13],[7,14],[7,15],[8,16],[8,17],[9,18],[9,19],[10,20]], t = 6, target = 20`\n- **Analysis:** The shortest path from vertex 1 to vertex 20 is 1 -> 2 -> 5 -> 10 -> 20, taking 4 seconds. The probability of this path: From 1 (2 choices), choose 2 (1/2). From 2 (parent 1 visited, 2 unvisited children 4,5), choose 5 (1/2). From 5 (parent 2 visited, 2 unvisited children 10,11), choose 10 (1/2). From 10 (parent 5 visited, 1 unvisited child 20), choose 20 (1/1). So, the probability of reaching 20 at `t=4` is (1/2) * (1/2) * (1/2) * (1/1) = 1/8. Vertex 20 has only one neighbor (10), its parent, so it has no unvisited neighbors and the frog will stay there. Since `t=6` is greater than 4, the frog will still be at vertex 20. The output `0.125` (which is 1/8) is correct.\n- **Conclusion:** 1 (Clearly related)"
+  }
+]

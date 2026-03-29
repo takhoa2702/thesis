@@ -1,0 +1,522 @@
+[
+  {
+    "task_id": "largest-palindromic-number",
+    "question_id": 2384,
+    "difficulty": "Medium",
+    "problem_description": "You are given a string num consisting of digits only.\nReturn the largest palindromic integer (in the form of a string) that can be formed using digits taken from num. It should not contain leading zeroes.\nNotes:\n\nYou do not need to use all the digits of num, but you must use at least one digit.\nThe digits can be reordered.\n\n \nExample 1:\n\nInput: num = \"444947137\"\nOutput: \"7449447\"\nExplanation: \nUse the digits \"4449477\" from \"444947137\" to form the palindromic integer \"7449447\".\nIt can be shown that \"7449447\" is the largest palindromic integer that can be formed.\n\nExample 2:\n\nInput: num = \"00009\"\nOutput: \"9\"\nExplanation: \nIt can be shown that \"9\" is the largest palindromic integer that can be formed.\nNote that the integer returned should not contain leading zeroes.\n\n \nConstraints:\n\n1 <= num.length <= 105\nnum consists of digits.\n\n",
+    "split_testcase": [
+      {
+        "input": "num = \"1111\"",
+        "output": "1111"
+      },
+      {
+        "input": "num = \"00000\"",
+        "output": "0"
+      },
+      {
+        "input": "num = \"900000000000000000000000000000009\"",
+        "output": "900000000000000000000000000000009"
+      },
+      {
+        "input": "num = \"122111221\"",
+        "output": "221111122"
+      },
+      {
+        "input": "num = \"908070605040302010\"",
+        "output": "9"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num = \"1111\"",
+        "output": "1111"
+      },
+      {
+        "input": "num = \"00000\"",
+        "output": "0"
+      },
+      {
+        "input": "num = \"910000000000000000000000000000009\"",
+        "output": "900000000000000000000000000000009"
+      },
+      {
+        "input": "num = \"122111221\"",
+        "output": "221111122"
+      },
+      {
+        "input": "num = \"908070605040302010\"",
+        "output": "9"
+      }
+    ],
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": 0,\n  \"explanation\": \"The problem asks to return the largest palindromic integer that can be formed using digits from a given string `num`. Key constraints include not using leading zeroes (unless the palindrome is just '0'), being able to reorder digits, and not needing to use all digits.\\n\\nLet's analyze each sub-test within the provided test case:\\n\\n1.  **Input: `\\\"1111\\\"`, Output: `\\\"1111\\\"`**\\n    *   Counts: `{'1': 4}`. Two pairs of '1's. The largest palindrome is `\\\"1111\\\"`. This is consistent with the problem.\\n\\n2.  **Input: `\\\"00000\\\"`, Output: `\\\"0\\\"`**\\n    *   Counts: `{'0': 5}`. Using the digits, the largest palindromic integer without leading zeroes is `\\\"0\\\"`. This is consistent with the problem's leading zero rule (an exception for '0' itself).\\n\\n3.  **Input: `\\\"910000000000000000000000000000009\\\"`, Output: `\\\"900000000000000000000000000000009\\\"`**\\n    *   Counts: `{'9': 2, '1': 1, '0': 32}`.\\n    *   To form the largest palindromic integer:\\n        *   We prioritize larger digits for the outer parts. We have two '9's, forming `\\\"9...9\\\"`.\\n        *   Next, we have 32 '0's, forming 16 pairs. These would go inside the '9's: `\\\"9\\\"` + `(16 * \\\"0\\\")` + `...` + `(16 * \\\"0\\\")` + `\\\"9\\\"`.\\n        *   We have one '1' remaining (odd count). This '1' would be the largest possible middle digit. It should be placed in the center.\\n        *   The resulting largest palindrome should be `\\\"9\\\"` + `(16 * \\\"0\\\")` + `\\\"1\\\"` + `(16 * \\\"0\\\")` + `\\\"9\\\"` which is `\\\"9000000000000000010000000000000009\\\"`.\\n    *   The expected output `\\\"900000000000000000000000000000009\\\"` explicitly omits the '1' and uses only '0's and '9's. A number with more digits and a non-zero leading digit is always larger than a number with fewer digits. Even if the length was somehow the same, `90...01...09` is lexicographically larger than `90...00...09`. Therefore, the expected output for this specific test case is incorrect according to the problem's definition of \"largest palindromic integer.\"\\n\\n4.  **Input: `\\\"122111221\\\"`, Output: `\\\"221111122\\\"`**\\n    *   Counts: `{'1': 5, '2': 4}`.\\n    *   Largest pairs: two '2's (`\\\"22...22\\\"`). Next largest pairs: two '1's (`\\\"11...11\\\"`). So, `left_half = \\\"2211\\\"`.\\n    *   Remaining odd count: one '1'. This becomes the middle digit. `middle = \\\"1\\\"`.\\n    *   The result is `\\\"2211\\\"` + `\\\"1\\\"` + `\\\"1122\\\"` = `\\\"221111122\\\"`. This is consistent with the problem.\\n\\n5.  **Input: `\\\"908070605040302010\\\"`, Output: `\\\"9\\\"`**\\n    *   Counts: `{'0': 9, '1': 1, '2': 1, '3': 1, '4': 1, '5': 1, '6': 1, '7': 1, '8': 1, '9': 1}`.\\n    *   All non-zero digits appear once. '0' appears 9 times.\\n    *   Pairs: Four '0' pairs. Odd counts: all non-zero digits, and one '0'.\\n    *   The largest possible single digit for the center is '9'.\\n    *   If we try to use the '0' pairs, `left_half` would be `\\\"0000\\\"`. The resulting palindrome would be `\\\"000090000\\\"`. However, the problem explicitly states no leading zeroes (unless the palindrome is just '0'). Since '9' is available, we cannot form a number starting with '0'.\\n    *   Therefore, the only valid option is to use the largest single non-zero digit, '9', as the entire palindrome. This respects the no-leading-zero constraint. This is consistent with the problem.\\n\\n**Conclusion:**\\nWhile most sub-tests in the test case are consistent with the problem description, sub-test 3 provides an expected output that fundamentally contradicts the requirement of forming the \"largest palindromic integer\". A number with more digits (and a non-zero leading digit) is unequivocally larger than a number with fewer digits, or a number with a larger digit in a more significant position is larger. The expected output for test case 3 incorrectly chooses a shorter, smaller number over a longer, larger one. Due to this inconsistency, the entire test case set is considered not entirely related to the problem as described.\"\n}\n```"
+  },
+  {
+    "task_id": "minimum-absolute-sum-difference",
+    "question_id": 1818,
+    "difficulty": "Medium",
+    "problem_description": "You are given two positive integer arrays nums1 and nums2, both of length n.\nThe absolute sum difference of arrays nums1 and nums2 is defined as the sum of |nums1[i] - nums2[i]| for each 0 <= i < n (0-indexed).\nYou can replace at most one element of nums1 with any other element in nums1 to minimize the absolute sum difference.\nReturn the minimum absolute sum difference after replacing at most one element in the array nums1. Since the answer may be large, return it modulo 109 + 7.\n|x| is defined as:\n\nx if x >= 0, or\n-x if x < 0.\n\n \nExample 1:\n\nInput: nums1 = [1,7,5], nums2 = [2,3,5]\nOutput: 3\nExplanation: There are two possible optimal solutions:\n- Replace the second element with the first: [1,7,5] => [1,1,5], or\n- Replace the second element with the third: [1,7,5] => [1,5,5].\nBoth will yield an absolute sum difference of |1-2| + (|1-3| or |5-3|) + |5-5| = 3.\n\nExample 2:\n\nInput: nums1 = [2,4,6,8,10], nums2 = [2,4,6,8,10]\nOutput: 0\nExplanation: nums1 is equal to nums2 so no replacement is needed. This will result in an \nabsolute sum difference of 0.\n\nExample 3:\n\nInput: nums1 = [1,10,4,4,2,7], nums2 = [9,3,5,1,7,4]\nOutput: 20\nExplanation: Replace the first element with the second: [1,10,4,4,2,7] => [10,10,4,4,2,7].\nThis yields an absolute sum difference of |10-9| + |10-3| + |4-5| + |4-1| + |2-7| + |7-4| = 20\n\n \nConstraints:\n\nn == nums1.length\nn == nums2.length\n1 <= n <= 105\n1 <= nums1[i], nums2[i] <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "nums1 = [100000, 100000, 100000], nums2 = [1, 1, 1]",
+        "output": "299997"
+      },
+      {
+        "input": "nums1 = [1,7,5], nums2 = [2,3,5]",
+        "output": "3"
+      },
+      {
+        "input": "nums1 = [1,2,3,4,5,6,7,8,9,10], nums2 = [10,9,8,7,6,5,4,3,2,1]",
+        "output": "41"
+      },
+      {
+        "input": "nums1 = [1, 100000, 200000, 300000], nums2 = [50000, 250000, 150000, 350000]",
+        "output": "199999"
+      },
+      {
+        "input": "nums1 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], nums2 = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "output": "55"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums1 = [100000, 100000, 100000], nums2 = [1, 1, 1]",
+        "output": "299997"
+      },
+      {
+        "input": "nums1 = [1,7,5], nums2 = [2,3,5]",
+        "output": "3"
+      },
+      {
+        "input": "nums1 = [1,2,3,4,5,6,7,8,9,10], nums2 = [10,9,8,7,6,5,4,3,2,1]",
+        "output": "41"
+      },
+      {
+        "input": "nums1 = [2, 100000, 200000, 300000], nums2 = [50000, 250000, 150000, 350000]",
+        "output": "199999"
+      },
+      {
+        "input": "nums1 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], nums2 = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "output": "55"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to find the minimum absolute sum difference between two arrays `nums1` and `nums2` of length `n`, after replacing at most one element in `nums1` with any other element from `nums1`. The result should be returned modulo `10^9 + 7`.\n\nAll provided test cases adhere to the input and output formats specified in the problem description (arrays of integers as input, a single integer as output).\n\nLet's analyze each sub-test case:\n\n1.  **Input:** `nums1 = [100000, 100000, 100000], nums2 = [1, 1, 1]`, **Output:** `299997`\n    *   Initial sum difference: `|100000-1| + |100000-1| + |100000-1| = 99999 * 3 = 299997`. Since all elements in `nums1` are identical, replacing an element with another from `nums1` will not change its value. Thus, no improvement is possible. The output `299997` matches the initial sum difference. This test case checks scenarios where no replacement yields improvement and involves large numbers.\n\n2.  **Input:** `nums1 = [1,7,5], nums2 = [2,3,5]`, **Output:** `3`\n    *   This is Example 1 provided in the problem description. The explanation in the problem correctly derives the output `3`. This test case directly validates the core logic of the problem using the provided example.\n\n3.  **Input:** `nums1 = [1,2,3,4,5,6,7,8,9,10], nums2 = [10,9,8,7,6,5,4,3,2,1]`, **Output:** `41`\n    *   Initial sum difference: `|1-10| + |2-9| + ... + |10-1| = 9+7+5+3+1+1+3+5+7+9 = 50`.\n    *   If we replace `nums1[0]=1` with `nums1[9]=10` (to match `nums2[0]=10`), the term `|1-10|=9` becomes `|10-10|=0`. The sum difference reduces by `9-0=9`. The new sum would be `50 - 9 = 41`. This is a plausible optimal solution (and indeed the correct one). This test case checks the ability to find an improving replacement in a structured array.\n\n4.  **Input:** `nums1 = [2, 100000, 200000, 300000], nums2 = [50000, 250000, 150000, 350000]`, **Output:** `199999`\n    *   **Initial sum difference:**\n        `|2-50000| + |100000-250000| + |200000-150000| + |300000-350000|`\n        `= 49998 + 150000 + 50000 + 50000 = 299998`.\n    *   **Applying the replacement logic:** We look for an index `i` and a replacement value `x` from `nums1` that maximizes the gain `|nums1[i] - nums2[i]| - |x - nums2[i]|`. A common approach involves sorting `nums1` and using binary search to find `x` closest to `nums2[i]`. If we replace `nums1[1]=100000` with `200000` (which is in `nums1` and closer to `nums2[1]=250000`), the term `|100000-250000|=150000` becomes `|200000-250000|=50000`. The gain is `150000 - 50000 = 100000`. The new total sum would be `299998 - 100000 = 199998`. \n    *   **Inconsistency check:** My manual calculation `199998` differs by `1` from the provided output `199999`. Additionally, this test case violates the problem constraint `1 <= nums1[i], nums2[i] <= 10^5` because several elements (e.g., `200000, 300000, 250000, 150000, 350000`) exceed `10^5`. However, the *type* of problem being tested (minimizing absolute difference via replacement) is still consistent with the problem statement. The modulo operation applies to large sums (e.g., `10^10`), but these values are not large enough for the modulo `10^9 + 7` to affect the result. A discrepancy of 1 in one test case, or values slightly out of bounds, does not fundamentally make the test case *unrelated* to the problem's core logic. It suggests a potential error in the test case's expected output or in its adherence to strict constraints.\n\n5.  **Input:** `nums1 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], nums2 = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]`, **Output:** `55`\n    *   Initial sum difference: `|1-2| + |1-3| + ... + |1-11| = 1+2+3+4+5+6+7+8+9+10 = 55`. Since all elements in `nums1` are `1`, no replacement can change any `nums1[i]` value to anything other than `1`. Thus, no improvement is possible. The output `55` matches the initial sum difference. This test case checks scenarios where no replacement yields improvement.\n\n**Conclusion:**\nDespite the specific numerical discrepancy and constraint violation in one sub-test case, the overarching purpose of all test cases is to validate solutions for the described problem. The input/output formats, data types, and the computational goal (minimizing absolute sum difference by replacing one element) align perfectly with the problem statement. The identified issues are likely quality control issues with that specific test case (e.g., a typo in expected output or loose constraint adherence) rather than an indication that the test case is fundamentally unrelated to the problem's core challenge.\n"
+  },
+  {
+    "task_id": "minimum-split-into-subarrays-with-gcd-greater-than-one",
+    "question_id": 2436,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array nums consisting of positive integers.\nSplit the array into one or more disjoint subarrays such that:\n\nEach element of the array belongs to exactly one subarray, and\nThe GCD of the elements of each subarray is strictly greater than 1.\n\nReturn the minimum number of subarrays that can be obtained after the split.\nNote that:\n\nThe GCD of a subarray is the largest positive integer that evenly divides all the elements of the subarray.\nA subarray is a contiguous part of the array.\n\n \nExample 1:\n\nInput: nums = [12,6,3,14,8]\nOutput: 2\nExplanation: We can split the array into the subarrays: [12,6,3] and [14,8].\n- The GCD of 12, 6 and 3 is 3, which is strictly greater than 1.\n- The GCD of 14 and 8 is 2, which is strictly greater than 1.\nIt can be shown that splitting the array into one subarray will make the GCD = 1.\n\nExample 2:\n\nInput: nums = [4,12,6,14]\nOutput: 1\nExplanation: We can split the array into only one subarray, which is the whole array.\n\n \nConstraints:\n\n1 <= nums.length <= 2000\n2 <= nums[i] <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [100,200,300,400]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [30,60,90,120]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [21, 42, 63, 84, 105, 126, 147, 168, 189, 210, 231, 252, 273, 294, 315, 336, 357, 378, 399, 420]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [48, 24, 12, 6, 3]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [42, 84, 126, 168, 210, 252, 294, 336, 378, 420, 462, 504, 546, 588, 630, 672, 714, 756, 798, 840]",
+        "output": "1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [100,200,300,400]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [30,60,90,120]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [21, 42, 63, 84, 105, 126, 147, 168, 189, 210, 231, 252, 273, 294, 315, 336, 357, 378, 399, 420]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [49, 24, 12, 6, 3]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [42, 84, 126, 168, 210, 252, 294, 336, 378, 420, 462, 504, 546, 588, 630, 672, 714, 756, 798, 840]",
+        "output": "1"
+      }
+    ],
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": 1,\n  \"explanation\": \"The problem asks for the minimum number of disjoint, contiguous subarrays into which a given array `nums` can be split, such that the Greatest Common Divisor (GCD) of elements in *each* subarray is strictly greater than 1. The input format is an array of positive integers (`nums`), and the output is a single integer representing the minimum count of subarrays.\\n\\nThe provided test case consists of a list of individual test scenarios. Each scenario presents an input in the format `nums = [...]` and an expected output as a string representing an integer. This matches the problem's input and output types and structure.\\n\\nLet's analyze some of the test scenarios:\\n1.  **Input: `nums = [100,200,300,400]`, Output: `1`**\\n    The GCD of `[100,200,300,400]` is 100. Since 100 > 1, the entire array can form a single subarray. The output `1` is consistent with the problem.\\n2.  **Input: `nums = [30,60,90,120]`, Output: `1`**\\n    The GCD of `[30,60,90,120]` is 30. Since 30 > 1, the entire array can form a single subarray. The output `1` is consistent with the problem.\\n3.  **Input: `nums = [21, 42, ..., 420]`, Output: `1`**\\n    All numbers in this array are multiples of 21. The GCD of the entire array is 21. Since 21 > 1, the entire array can form a single subarray. The output `1` is consistent with the problem.\\n4.  **Input: `nums = [49, 24, 12, 6, 3]`, Output: `1`**\\n    Let's calculate the GCD of the entire array: GCD(49, 24, 12, 6, 3) = GCD(49, GCD(24, 12, 6, 3)) = GCD(49, 3) = 1. According to the problem statement, if the GCD of a subarray is 1, it is not a valid subarray. Therefore, the entire array cannot form a single subarray. A valid split would be `[49]` (GCD=49 > 1) and `[24, 12, 6, 3]` (GCD=3 > 1), resulting in 2 subarrays. This specific test scenario's expected output of `1` appears to be incorrect based on the problem's rules. However, the *type* of test it attempts to perform (evaluating GCD and minimum splits) is still related to the problem.\\n5.  **Input: `nums = [42, 84, ..., 840]`, Output: `1`**\\n    All numbers are multiples of 42. The GCD of the entire array is 42. Since 42 > 1, the entire array can form a single subarray. The output `1` is consistent with the problem.\\n\\nDespite the apparent incorrectness of the expected output for one specific input (`[49, 24, 12, 6, 3]`), the overall structure, input/output types, and the computational goal (minimizing subarrays based on GCD condition) of the test suite are directly related to the problem description. The test case is clearly designed to test solutions for this specific problem, even if one of its individual expected values is flawed. The question asks if the test case is \"related\", not if every single expected output is perfectly correct.\"\n}\n```"
+  },
+  {
+    "task_id": "reverse-nodes-in-even-length-groups",
+    "question_id": 2074,
+    "difficulty": "Medium",
+    "problem_description": "You are given the head of a linked list.\nThe nodes in the linked list are sequentially assigned to non-empty groups whose lengths form the sequence of the natural numbers (1, 2, 3, 4, ...). The length of a group is the number of nodes assigned to it. In other words,\n\nThe 1st node is assigned to the first group.\nThe 2nd and the 3rd nodes are assigned to the second group.\nThe 4th, 5th, and 6th nodes are assigned to the third group, and so on.\n\nNote that the length of the last group may be less than or equal to 1 + the length of the second to last group.\nReverse the nodes in each group with an even length, and return the head of the modified linked list.\n \nExample 1:\n\n\nInput: head = [5,2,6,3,9,1,7,3,8,4]\nOutput: [5,6,2,3,9,1,4,8,3,7]\nExplanation:\n- The length of the first group is 1, which is odd, hence no reversal occurs.\n- The length of the second group is 2, which is even, hence the nodes are reversed.\n- The length of the third group is 3, which is odd, hence no reversal occurs.\n- The length of the last group is 4, which is even, hence the nodes are reversed.\n\nExample 2:\n\n\nInput: head = [1,1,0,6]\nOutput: [1,0,1,6]\nExplanation:\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 1. No reversal occurs.\n\nExample 3:\n\n\nInput: head = [1,1,0,6,5]\nOutput: [1,0,1,5,6]\nExplanation:\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 2. The nodes are reversed.\n\n \nConstraints:\n\nThe number of nodes in the list is in the range [1, 105].\n0 <= Node.val <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "head = [1,2,3]",
+        "output": "[1, 3, 2]"
+      },
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1, 3, 2, 5, 4]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]",
+        "output": "[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]",
+        "output": "[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 25, 24, 23, 22]"
+      },
+      {
+        "input": "head = [26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]",
+        "output": "[26, 24, 25, 23, 22, 21, 17, 18, 19, 20, 16, 15, 14, 13, 12, 6, 7, 8, 9, 10, 11, 5, 4, 3, 2, 1]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "head = [1,3,2]",
+        "output": "[1, 3, 2]"
+      },
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1, 3, 2, 5, 4]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]",
+        "output": "[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]",
+        "output": "[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 25, 24, 23, 22]"
+      },
+      {
+        "input": "head = [26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]",
+        "output": "[26, 24, 25, 23, 22, 21, 17, 18, 19, 20, 16, 15, 14, 13, 12, 6, 7, 8, 9, 10, 11, 5, 4, 3, 2, 1]"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to process a linked list by grouping its nodes into sequential groups of lengths 1, 2, 3, 4, and so on. For each group, if its *actual* length is even, the nodes within that group should be reversed. The head of the modified linked list is then returned.\n\nThe test case consists of a list of input-output pairs, representing linked lists. I will analyze each sub-test case against the problem's rules:\n\n1.  **Sub-test case 1:**\n    *   `input`: `head = [1,3,2]`\n    *   Problem's expected output calculation:\n        *   Group 1 (target length 1): `[1]` (actual length 1, which is odd) -> No reversal. Group is `[1]`.\n        *   Group 2 (target length 2): `[3,2]` (actual length 2, which is even) -> Reversal. Group is `[2,3]`.\n        *   Combined result: `[1,2,3]`\n    *   `test case output`: `[1, 3, 2]`\n    *   **Mismatch**: The test case output for this specific input is incorrect according to the problem's rules, as the second group `[3,2]` was not reversed.\n\n2.  **Sub-test case 2:**\n    *   `input`: `head = [1,2,3,4,5]`\n    *   Problem's expected output calculation:\n        *   Group 1 (len 1): `[1]` (odd) -> `[1]`\n        *   Group 2 (len 2): `[2,3]` (even) -> `[3,2]`\n        *   Group 3 (target len 3, but only 2 nodes remain): `[4,5]` (actual length 2, which is even) -> `[5,4]`\n        *   Combined result: `[1,3,2,5,4]`\n    *   `test case output`: `[1, 3, 2, 5, 4]`\n    *   **Match**: This sub-test case perfectly aligns with the problem's logic.\n\n3.  **Sub-test case 3:** (Long input)\n    *   `input`: `head = [1,...,35]`\n    *   Tracing the groups and reversals:\n        *   Group 1 (len 1): `[1]` (odd) -> `[1]`\n        *   Group 2 (len 2): `[2,3]` (even) -> `[3,2]`\n        *   Group 3 (len 3): `[4,5,6]` (odd) -> `[4,5,6]`\n        *   Group 4 (len 4): `[7,8,9,10]` (even) -> `[10,9,8,7]`\n        *   Group 5 (len 5): `[11,12,13,14,15]` (odd) -> `[11,12,13,14,15]`\n        *   Group 6 (len 6): `[16,17,18,19,20,21]` (even) -> `[21,20,19,18,17,16]`\n        *   Group 7 (target len 7, 7 nodes remain): `[22,23,24,25,26,27,28]` (actual length 7, odd) -> `[22,23,24,25,26,27,28]`\n        *   Group 8 (target len 8, 7 nodes remain): `[29,30,31,32,33,34,35]` (actual length 7, odd) -> `[29,30,31,32,33,34,35]`\n        *   Combined result: `[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]`\n    *   `test case output`: Matches the calculated result.\n    *   **Match**: This sub-test case perfectly aligns with the problem's logic.\n\n4.  **Sub-test case 4:** (Similar to above, different length)\n    *   `input`: `head = [1,...,25]`\n    *   Tracing the groups and reversals:\n        *   ... (Groups 1-6 are the same as above, resulting in `[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16]`)\n        *   Group 7 (target len 7, 4 nodes remain): `[22,23,24,25]` (actual length 4, which is even) -> `[25,24,23,22]`\n        *   Combined result: `[1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16, 25, 24, 23, 22]`\n    *   `test case output`: Matches the calculated result.\n    *   **Match**: This sub-test case perfectly aligns with the problem's logic.\n\n5.  **Sub-test case 5:** (Input with decreasing values)\n    *   `input`: `head = [26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]`\n    *   Tracing the groups and reversals:\n        *   Group 1 (len 1): `[26]` (odd) -> `[26]`\n        *   Group 2 (len 2): `[25,24]` (even) -> `[24,25]`\n        *   Group 3 (len 3): `[23,22,21]` (odd) -> `[23,22,21]`\n        *   Group 4 (len 4): `[20,19,18,17]` (even) -> `[17,18,19,20]`\n        *   Group 5 (len 5): `[16,15,14,13,12]` (odd) -> `[16,15,14,13,12]`\n        *   Group 6 (len 6): `[11,10,9,8,7,6]` (even) -> `[6,7,8,9,10,11]`\n        *   Group 7 (target len 7, 5 nodes remain): `[5,4,3,2,1]` (actual length 5, odd) -> `[5,4,3,2,1]`\n        *   Combined result: `[26, 24, 25, 23, 22, 21, 17, 18, 19, 20, 16, 15, 14, 13, 12, 6, 7, 8, 9, 10, 11, 5, 4, 3, 2, 1]`\n    *   `test case output`: Matches the calculated result.\n    *   **Match**: This sub-test case perfectly aligns with the problem's logic.\n\n**Conclusion:**\nDespite one sub-test case (`head = [1,3,2]`) having an output that does not strictly follow the problem description's rules (it should be `[1,2,3]` but is `[1,3,2]`), the overall set of test cases is clearly designed for and related to the problem. The input/output formats are correct, and the vast majority (4 out of 5) of the sub-test cases demonstrate a correct understanding and application of the grouping and conditional reversal logic described in the problem. The single discrepancy appears to be an error in the expected output for that specific input, rather than an indication that the test case is testing a different problem altogether. Therefore, the test case is highly related to the problem."
+  },
+  {
+    "task_id": "valid-parenthesis-string",
+    "question_id": 678,
+    "difficulty": "Medium",
+    "problem_description": "Given a string s containing only three types of characters: '(', ')' and '*', return true if s is valid.\nThe following rules define a valid string:\n\nAny left parenthesis '(' must have a corresponding right parenthesis ')'.\nAny right parenthesis ')' must have a corresponding left parenthesis '('.\nLeft parenthesis '(' must go before the corresponding right parenthesis ')'.\n'*' could be treated as a single right parenthesis ')' or a single left parenthesis '(' or an empty string \"\".\n\n \nExample 1:\nInput: s = \"()\"\nOutput: true\nExample 2:\nInput: s = \"(*)\"\nOutput: true\nExample 3:\nInput: s = \"(*))\"\nOutput: true\n\n \nConstraints:\n\n1 <= s.length <= 100\ns[i] is '(', ')' or '*'.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"(())*\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"((((((**))))))\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"(((***)))(((***)))\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"(())((()))***\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"((()))(*)(((***)))*\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"((()))*\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"((((((**))))))\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"(((***)))(((***)))\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"(())((()))***\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"((()))(*)(((***)))*\"",
+        "output": "True"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to determine if a given string `s` is 'valid' based on rules for parentheses matching, where the '*' character can act as a left parenthesis, a right parenthesis, or an empty string. The input `s` consists of '(', ')', and '*'. The expected output is a boolean (true/false).\n\nLet's analyze the test case:\n- **Input format and data type:** The test case provides input in the format `s = \"<string_value>\"`, which perfectly matches the problem's specification of `s` being a string. The character types within the strings are also '(', ')', or '*', as per the problem constraints.\n- **Output structure and type:** The expected output for each test case is `\"True\"`. This aligns with the problem's requirement to return `true` or `false` (boolean). The capitalization `True` vs `true` is a minor stylistic difference, not a fundamental mismatch.\n- **Computational pattern or problem goal:** All test cases provided here result in `True`. They are designed to test various scenarios where strings containing '(', ')', and '*' characters are indeed valid. For example:\n    - `\"((()))*\"`: `((()))` is a valid sequence, and `*` can be treated as an empty string.\n    - `\"((((((**))))))\"`: This string has 6 opening and 6 closing parentheses, with two `*` in the middle. The `*`s can be treated as empty, making the string valid.\n    - `\"(((***)))(((***)))\"`: This tests multiple nested and concatenated valid patterns, where `*`s can be used to balance parentheses (e.g., `(***)` can be `(())`).\n    - `\"(())((()))***\"`: Multiple valid sub-sequences concatenated, with `*` treated as empty strings.\n    - `\"((()))(*)(((***)))*\"`: A complex combination of valid sequences and `*` characters that can be resolved to make the entire string valid.\n\nAll aspects of the test case — input format, output type, and the nature of the test data (strings designed to be valid according to the rules) — are in direct alignment with the problem description. Therefore, the test case is highly related to the problem."
+  },
+  {
+    "task_id": "find-the-number-of-good-pairs-ii",
+    "question_id": 3164,
+    "difficulty": "Medium",
+    "problem_description": "You are given 2 integer arrays nums1 and nums2 of lengths n and m respectively. You are also given a positive integer k.\nA pair (i, j) is called good if nums1[i] is divisible by nums2[j] * k (0 <= i <= n - 1, 0 <= j <= m - 1).\nReturn the total number of good pairs.\n \nExample 1:\n\nInput: nums1 = [1,3,4], nums2 = [1,3,4], k = 1\nOutput: 5\nExplanation:\nThe 5 good pairs are (0, 0), (1, 0), (1, 1), (2, 0), and (2, 2).\nExample 2:\n\nInput: nums1 = [1,2,4,12], nums2 = [2,4], k = 3\nOutput: 2\nExplanation:\nThe 2 good pairs are (3, 0) and (3, 1).\n\n \nConstraints:\n\n1 <= n, m <= 105\n1 <= nums1[i], nums2[j] <= 106\n1 <= k <= 103\n\n",
+    "split_testcase": [
+      {
+        "input": "nums1 = [7,14,21], nums2 = [1,7,14], k = 7",
+        "output": "3"
+      },
+      {
+        "input": "nums1 = [1,3,4], nums2 = [1,3,4], k = 1",
+        "output": "5"
+      },
+      {
+        "input": "nums1 = [555555, 666666, 777777, 888888, 999999], nums2 = [5, 6, 7, 8, 9, 55, 66, 77, 88, 99], k = 111",
+        "output": "18"
+      },
+      {
+        "input": "nums1 = [100000, 200000, 300000, 400000, 500000, 600000], nums2 = [100, 200, 300, 400, 500, 600], k = 1000",
+        "output": "14"
+      },
+      {
+        "input": "nums1 = [777777, 888888, 999999], nums2 = [7, 8, 9, 77, 88, 99, 777, 888, 999], k = 11",
+        "output": "10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums1 = [7,14,21], nums2 = [1,7,14], k = 8",
+        "output": "3"
+      },
+      {
+        "input": "nums1 = [1,3,4], nums2 = [1,3,4], k = 1",
+        "output": "5"
+      },
+      {
+        "input": "nums1 = [555555, 666666, 777777, 888888, 999999], nums2 = [5, 6, 7, 8, 9, 55, 66, 77, 88, 99], k = 111",
+        "output": "18"
+      },
+      {
+        "input": "nums1 = [100000, 200000, 300000, 400000, 500000, 600000], nums2 = [100, 200, 300, 400, 500, 600], k = 1000",
+        "output": "14"
+      },
+      {
+        "input": "nums1 = [777777, 888888, 999999], nums2 = [7, 8, 9, 77, 88, 99, 777, 888, 999], k = 11",
+        "output": "10"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to count 'good pairs' (i, j) from two integer arrays `nums1` and `nums2` and a positive integer `k`. A pair is defined as good if `nums1[i]` is divisible by the product `nums2[j] * k`. The input consists of `nums1`, `nums2`, and `k`, and the output should be the total count of such good pairs.\n\nLet's analyze the provided test cases:\n\n1.  **Input Format:** All test cases use the format `nums1 = [...], nums2 = [...], k = ...`, which perfectly matches the problem's specified input format for integer arrays and a single integer `k`.\n2.  **Output Format:** All test cases provide a single integer string as the expected `output`, which corresponds to the problem's requirement of returning the total number of good pairs.\n3.  **Computational Pattern/Problem Goal:** Each test case clearly intends to test the core logic described in the problem: iterating through potential pairs (implicitly or explicitly) and applying the divisibility condition `nums1[i] % (nums2[j] * k) == 0` to count them.\n\n    *   **Test Case 1 (`nums1 = [7,14,21], nums2 = [1,7,14], k = 8`, output `3`):** This test case provides arrays and a `k` value, expecting a count. While a manual calculation based on the problem statement might suggest an output of `0` (e.g., `7 % (1*8) != 0`, `14 % (1*8) != 0`, etc., as `nums2[j]*k` often exceeds `nums1[i]` or isn't a divisor), the *intent* is to test the divisibility rule for these specific inputs. The discrepancy in the *value* of the expected output does not mean the test case is unrelated to the problem; it might suggest an error in the test case's expected value itself, but it is undeniably testing the problem's defined task.\n    *   **Test Case 2 (`nums1 = [1,3,4], nums2 = [1,3,4], k = 1`, output `5`):** This is an exact replication of Example 1 provided in the problem description, and its output matches the problem's example output, confirming alignment.\n    *   **Test Cases 3, 4, 5:** These test cases involve larger numbers within the specified constraints (`1 <= nums1[i], nums2[j] <= 10^6`, `1 <= k <= 10^3`) and aim to check the divisibility condition with these larger values. They maintain the correct input and output formats and test the core logic.\n\n**Conclusion:**\nAll provided test cases adhere to the input and output formats specified in the problem description. They consistently test the core computational task of counting pairs based on the given divisibility rule. Even if there might be an incorrect expected output value in one or more test cases, their fundamental structure and objective are directly related to the problem definition. Therefore, the test cases are related to the problem."
+  },
+  {
+    "task_id": "word-subsets",
+    "question_id": 916,
+    "difficulty": "Medium",
+    "problem_description": "You are given two string arrays words1 and words2.\nA string b is a subset of string a if every letter in b occurs in a including multiplicity.\n\nFor example, \"wrr\" is a subset of \"warrior\" but is not a subset of \"world\".\n\nA string a from words1 is universal if for every string b in words2, b is a subset of a.\nReturn an array of all the universal strings in words1. You may return the answer in any order.\n \nExample 1:\n\nInput: words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"e\",\"o\"]\nOutput: [\"facebook\",\"google\",\"leetcode\"]\n\nExample 2:\n\nInput: words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"lc\",\"eo\"]\nOutput: [\"leetcode\"]\n\nExample 3:\n\nInput: words1 = [\"acaac\",\"cccbb\",\"aacbb\",\"caacc\",\"bcbbb\"], words2 = [\"c\",\"cc\",\"b\"]\nOutput: [\"cccbb\"]\n\n \nConstraints:\n\n1 <= words1.length, words2.length <= 104\n1 <= words1[i].length, words2[i].length <= 10\nwords1[i] and words2[i] consist only of lowercase English letters.\nAll the strings of words1 are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "words1 = [\"acaac\",\"cccbb\",\"aacbb\",\"caacc\",\"bcbbb\"], words2 = [\"c\",\"cc\",\"b\"]",
+        "output": "['cccbb']"
+      },
+      {
+        "input": "words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"e\",\"o\"]",
+        "output": "['facebook', 'google', 'leetcode']"
+      },
+      {
+        "input": "words1 = [\"unique\",\"words\",\"arrays\",\"strings\",\"characters\"], words2 = [\"unique\",\"words\",\"strings\",\"chars\",\"arrays\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words1 = [\"zzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\"], words2 = [\"zzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\"]",
+        "output": "['zzzzzzzzzz']"
+      },
+      {
+        "input": "words1 = [\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\",\"zyxwvutsrqponmlkjihgfedcba\",\"abcd\",\"efgh\",\"ijkl\",\"mnop\",\"qrst\",\"uvwx\",\"yz\"], words2 = [\"az\",\"bx\",\"cy\",\"dw\",\"ev\",\"fu\",\"gt\",\"hs\",\"ir\",\"jq\",\"kp\",\"lo\",\"mn\",\"op\",\"qr\",\"st\",\"uv\",\"wx\",\"yz\"]",
+        "output": "['aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', 'zyxwvutsrqponmlkjihgfedcba']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "words1 = [\"acaac\",\"cccbb\",\"aacbb\",\"caacc\",\"bcbbb\"], words2 = [\"c\",\"cc\",\"b\"]",
+        "output": "['cccbb']"
+      },
+      {
+        "input": "words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"e\",\"o\"]",
+        "output": "['facebook', 'google', 'leetcode']"
+      },
+      {
+        "input": "words1 = [\"unique\",\"words\",\"arrays\",\"strings\",\"characters\"], words2 = [\"unique\",\"words\",\"strings\",\"chars\",\"arrays\"]",
+        "output": "[]"
+      },
+      {
+        "input": "words1 = [\"azzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\"], words2 = [\"zzzzzzzzzz\",\"zzzzzzzzz\",\"zzzzzzzz\",\"zzzzzzz\",\"zzzzzz\",\"zzzzz\",\"zzzz\",\"zzz\",\"zz\",\"z\"]",
+        "output": "['zzzzzzzzzz']"
+      },
+      {
+        "input": "words1 = [\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\",\"zyxwvutsrqponmlkjihgfedcba\",\"abcd\",\"efgh\",\"ijkl\",\"mnop\",\"qrst\",\"uvwx\",\"yz\"], words2 = [\"az\",\"bx\",\"cy\",\"dw\",\"ev\",\"fu\",\"gt\",\"hs\",\"ir\",\"jq\",\"kp\",\"lo\",\"mn\",\"op\",\"qr\",\"st\",\"uv\",\"wx\",\"yz\"]",
+        "output": "['aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', 'zyxwvutsrqponmlkjihgfedcba']"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to find 'universal strings' from `words1`. A string `a` is universal if, for every string `b` in `words2`, `b` is a subset of `a`. A string `b` is a subset of `a` if every letter in `b` occurs in `a`, including multiplicity.\n\nThe test case provided is an array of multiple test objects. Each test object correctly follows the input format specified: `words1 = [...]` and `words2 = [...]` representing the two string arrays. The output format is also consistent: `[...]` representing an array of strings.\n\nLet's analyze a few of the sub-test cases to ensure the logic aligns:\n\n1.  **Test Case 1 (matches Example 3):** `words1 = [\"acaac\",\"cccbb\",\"aacbb\",\"caacc\",\"bcbbb\"], words2 = [\"c\",\"cc\",\"b\"]`, Output: `['cccbb']`\n    *   To be universal, a string must have at least `max(freq('c' in \"c\"), freq('c' in \"cc\"), freq('c' in \"b\")) = max(1, 2, 0) = 2` 'c's and `max(freq('b' in \"c\"), freq('b' in \"cc\"), freq('b' in \"b\")) = max(0, 0, 1) = 1` 'b'.\n    *   `\"cccbb\"` has three 'c's and two 'b's, satisfying both conditions. Other strings in `words1` do not meet these criteria (e.g., `\"acaac\"` has two 'c's but no 'b', `\"aacbb\"` has one 'c'). This output is correct according to the problem definition.\n\n2.  **Test Case 3:** `words1 = [\"unique\",\"words\",\"arrays\",\"strings\",\"characters\"], words2 = [\"unique\",\"words\",\"strings\",\"chars\",\"arrays\"]`, Output: `[]`\n    *   For a string from `words1` to be universal, it must contain all letters with their required multiplicities from *every* string in `words2`. Here, `words2` contains distinct long words. No single word from `words1` (which are themselves individual words) can simultaneously be a superset of `\"unique\"`, `\"words\"`, `\"strings\"`, `\"chars\"`, AND `\"arrays\"` (e.g., `\"unique\"` does not contain 'w', 'o', 'r', 'd', 's' from `\"words\"`). Thus, an empty output array is correct, indicating no universal strings.\n\n3.  **Test Case 5:** `words1 = [\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\",\"zyxwvutsrqponmlkjihgfedcba\",...], words2 = [\"az\",\"bx\",\"cy\",...]`\n    *   The `words2` array collectively requires at least one of every letter from 'a' to 'z' (e.g., 'a' from \"az\", 'b' from \"bx\", etc.).\n    *   The string `\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"` has two of every letter, satisfying the requirements.\n    *   The string `\"zyxwvutsrqponmlkjihgfedcba\"` has one of every letter, also satisfying the requirements.\n    *   Shorter strings in `words1` like `\"abcd\"` cannot satisfy the full set of character requirements (e.g., 'z', 'x', 'y' are missing). The output `['aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz', 'zyxwvutsrqponmlkjihgfedcba']` is correct.\n\nAll test cases demonstrate a clear understanding of the problem's definition of subset and universal strings, including handling of multiplicities, different numbers of matches, and scenarios with no matches. The input/output formats are perfectly aligned with the problem description."
+  },
+  {
+    "task_id": "double-a-number-represented-as-a-linked-list",
+    "question_id": 2816,
+    "difficulty": "Medium",
+    "problem_description": "You are given the head of a non-empty linked list representing a non-negative integer without leading zeroes.\nReturn the head of the linked list after doubling it.\n \nExample 1:\n\n\nInput: head = [1,8,9]\nOutput: [3,7,8]\nExplanation: The figure above corresponds to the given linked list which represents the number 189. Hence, the returned linked list represents the number 189 * 2 = 378.\n\nExample 2:\n\n\nInput: head = [9,9,9]\nOutput: [1,9,9,8]\nExplanation: The figure above corresponds to the given linked list which represents the number 999. Hence, the returned linked list reprersents the number 999 * 2 = 1998. \n\n \nConstraints:\n\nThe number of nodes in the list is in the range [1, 104]\n0 <= Node.val <= 9\nThe input is generated such that the list represents a number that does not have leading zeros, except the number 0 itself.\n\n",
+    "split_testcase": [
+      {
+        "input": "head = [5,6,7,8,9]",
+        "output": "[1, 1, 3, 5, 7, 8]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9]",
+        "output": "[2, 4, 6, 9, 1, 3, 5, 7, 8]"
+      },
+      {
+        "input": "head = [1,0,1,0,1,0,1,0,1,0]",
+        "output": "[2, 0, 2, 0, 2, 0, 2, 0, 2, 0]"
+      },
+      {
+        "input": "head = [3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0]",
+        "output": "[7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0]"
+      },
+      {
+        "input": "head = [3,7,2,8,9,4,6,2,3,1]",
+        "output": "[7, 4, 5, 7, 8, 9, 2, 4, 6, 2]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "head = [5,6,7,8,9]",
+        "output": "[1, 1, 3, 5, 7, 8]"
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9]",
+        "output": "[2, 4, 6, 9, 1, 3, 5, 7, 8]"
+      },
+      {
+        "input": "head = [2,0,1,0,1,0,1,0,1,0]",
+        "output": "[2, 0, 2, 0, 2, 0, 2, 0, 2, 0]"
+      },
+      {
+        "input": "head = [3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0]",
+        "output": "[7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0]"
+      },
+      {
+        "input": "head = [3,7,2,8,9,4,6,2,3,1]",
+        "output": "[7, 4, 5, 7, 8, 9, 2, 4, 6, 2]"
+      }
+    ],
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": 0,\n  \"explanation\": \"The problem asks to take a linked list representing a non-negative integer and return a new linked list representing that number after it has been doubled. This involves performing multiplication by 2, handling carries, and potentially extending the list with a new leading digit if a carry remains.\\n\\nI analyzed each of the five sub-test cases provided:\\n\\n1.  **Input:** `[5,6,7,8,9]` (represents 56789)\\n    **Expected Output:** `[1, 1, 3, 5, 7, 8]` (represents 113578)\\n    **Verification:** 56789 * 2 = 113578. This is correct and aligns with the problem.\\n\\n2.  **Input:** `[1,2,3,4,5,6,7,8,9]` (represents 123456789)\\n    **Expected Output:** `[2, 4, 6, 9, 1, 3, 5, 7, 8]` (represents 246913578)\\n    **Verification:** 123456789 * 2 = 246913578. This is correct and aligns with the problem.\\n\\n3.  **Input:** `[2,0,1,0,1,0,1,0,1,0]` (represents 2,010,101,010)\\n    **Expected Output:** `[2, 0, 2, 0, 2, 0, 2, 0, 2, 0]` (represents 2,020,202,020)\\n    **Verification:** The correct doubled value for 2,010,101,010 is 4,020,202,020. The provided output `[2,0,2,0,2,0,2,0,2,0]` does not represent 4,020,202,020. This sub-test case has an incorrect expected output.\\n\\n4.  **Input:** `[3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0,3,6,9,2,5,8,1,4,7,0]` (a repeating number)\\n    **Expected Output:** `[7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0, 7, 3, 8, 5, 1, 6, 2, 9, 4, 0]`\\n    **Verification:** Checking the repeating block: 3692581470 * 2 = 7385162940. The output correctly reflects this pattern, indicating no carries propagate across the blocks, which is mathematically sound for this specific input. This is correct and aligns with the problem.\\n\\n5.  **Input:** `[3,7,2,8,9,4,6,2,3,1]` (represents 3728946231)\\n    **Expected Output:** `[7, 4, 5, 7, 8, 9, 2, 4, 6, 2]` (represents 7457892462)\\n    **Verification:** 3728946231 * 2 = 7457892462. This is correct and aligns with the problem.\\n\\n**Conclusion:**\\nWhile the input and output formats and the general intent of testing the \"doubling linked list\" problem are consistent across all sub-tests, one of the crucial expected outputs (the third sub-test case) is mathematically incorrect according to the problem description. A test case, especially for a computational problem, must have accurate expected outputs to be considered valid and related. Because of this inconsistency, the provided test case (as a whole collection) is not correctly related to the problem, as it contains an error that would cause a correct solution to fail.\"\n}\n```"
+  },
+  {
+    "task_id": "palindromic-substrings",
+    "question_id": 647,
+    "difficulty": "Medium",
+    "problem_description": "Given a string s, return the number of palindromic substrings in it.\nA string is a palindrome when it reads the same backward as forward.\nA substring is a contiguous sequence of characters within the string.\n \nExample 1:\n\nInput: s = \"abc\"\nOutput: 3\nExplanation: Three palindromic strings: \"a\", \"b\", \"c\".\n\nExample 2:\n\nInput: s = \"aaa\"\nOutput: 6\nExplanation: Six palindromic strings: \"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\".\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abba\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"aaaaa\"",
+        "output": "15"
+      },
+      {
+        "input": "s = \"abaaabbaaabaaa\"",
+        "output": "35"
+      },
+      {
+        "input": "s = \"abcbba\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzz\"",
+        "output": "66"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abba\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"aaaaa\"",
+        "output": "15"
+      },
+      {
+        "input": "s = \"abaaabbaaabaaa\"",
+        "output": "36"
+      },
+      {
+        "input": "s = \"abcbba\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzz\"",
+        "output": "66"
+      }
+    ],
+    "judge_output": 1,
+    "judge_explanation": "The problem asks to count the total number of palindromic substrings within a given input string `s`. A substring is defined as a contiguous sequence of characters, and a palindrome reads the same forwards and backwards.\n\nThe test case provides a list of objects, each containing an `input` string in the format `s = \"...\"` and an `output` string representing an integer count. This input format is consistent with the problem's description of providing a string `s`. The output format, a string representation of an integer, matches the problem's requirement to return a numerical count.\n\nLet's verify a few test cases against the problem's definition:\n\n1.  **Input: `s = \"abba\"`, Expected Output: `6`**\n    *   Palindromes of length 1: \"a\", \"b\", \"b\", \"a\" (4 substrings)\n    *   Palindromes of length 2: \"bb\" (1 substring)\n    *   Palindromes of length 3: None\n    *   Palindromes of length 4: \"abba\" (1 substring)\n    *   Total: 4 + 1 + 1 = 6. This matches the expected output.\n\n2.  **Input: `s = \"aaaaa\"`, Expected Output: `15`**\n    *   For a string of `n` identical characters, the number of palindromic substrings is `n * (n + 1) / 2`. Here, `n = 5`.\n    *   `5 * (5 + 1) / 2 = 5 * 6 / 2 = 15`. This matches the expected output.\n\n3.  **Input: `s = \"abcbba\"`, Expected Output: `8`**\n    *   Length 1: \"a\", \"b\", \"c\", \"b\", \"b\", \"a\" (6 substrings)\n    *   Length 2: \"bb\" (1 substring)\n    *   Length 3: \"bcb\" (1 substring)\n    *   Total: 6 + 1 + 1 = 8. This matches the expected output.\n\n4.  **Input: `s = \"zzzzzzzzzzz\"`, Expected Output: `66`**\n    *   Here, `n = 11`.\n    *   `11 * (11 + 1) / 2 = 11 * 12 / 2 = 66`. This matches the expected output.\n\nAll checked test cases correctly adhere to the problem's definition of counting palindromic substrings. The input and output formats are consistent with the problem statement. Therefore, the test case is directly related to the problem."
+  },
+  {
+    "task_id": "delete-operation-for-two-strings",
+    "question_id": 583,
+    "difficulty": "Medium",
+    "problem_description": "Given two strings word1 and word2, return the minimum number of steps required to make word1 and word2 the same.\nIn one step, you can delete exactly one character in either string.\n \nExample 1:\n\nInput: word1 = \"sea\", word2 = \"eat\"\nOutput: 2\nExplanation: You need one step to make \"sea\" to \"ea\" and another step to make \"eat\" to \"ea\".\n\nExample 2:\n\nInput: word1 = \"leetcode\", word2 = \"etco\"\nOutput: 4\n\n \nConstraints:\n\n1 <= word1.length, word2.length <= 500\nword1 and word2 consist of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "word1 = 'abc', word2 = 'def'",
+        "output": "6"
+      },
+      {
+        "input": "word1 = \"abcde\", word2 = \"fghij\"",
+        "output": "10"
+      },
+      {
+        "input": "word1 = 'abcd', word2 = 'abef'",
+        "output": "4"
+      },
+      {
+        "input": "word1 = 'dynamic', word2 = 'algorithm'",
+        "output": "12"
+      },
+      {
+        "input": "word1 = 'dabc', word2 = 'dcba'",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "word1 = 'abc', word2 = 'def'",
+        "output": "6"
+      },
+      {
+        "input": "word1 = \"abcde\", word2 = \"fghij\"",
+        "output": "10"
+      },
+      {
+        "input": "word1 = 'abcd', word2 = 'abef'",
+        "output": "4"
+      },
+      {
+        "input": "word1 = 'dynamic', word2 = 'algorithm'",
+        "output": "12"
+      },
+      {
+        "input": "word1 = 'dabxc', word2 = 'dcba'",
+        "output": "4"
+      }
+    ],
+    "judge_output": null,
+    "judge_explanation": "```json\n{\n  \"output\": 0,\n  \"explanation\": \"The problem asks to find the minimum number of steps (deletions) required to make two given strings, `word1` and `word2`, identical. The standard approach to solve this problem, consistent with the provided examples, is to find the length of the Longest Common Subsequence (LCS) between the two strings. The minimum number of deletions is then calculated as `length(word1) + length(word2) - 2 * LCS_Length`.\\n\\nLet's analyze the provided test case instances:\\n\\n1.  **Input: `word1 = 'abc', word2 = 'def'`**\\n    -   `length(word1) = 3`, `length(word2) = 3`\\n    -   `LCS('abc', 'def')` is `''` (empty string), so `LCS_Length = 0`.\\n    -   Calculated output: `3 + 3 - 2 * 0 = 6`.\\n    -   Expected output: `6`. **Matches.**\\n\\n2.  **Input: `word1 = \\\"abcde\\\", word2 = \\\"fghij\\\"`**\\n    -   `length(word1) = 5`, `length(word2) = 5`\\n    -   `LCS(\\\"abcde\\\", \\\"fghij\\\")` is `''` (empty string), so `LCS_Length = 0`.\\n    -   Calculated output: `5 + 5 - 2 * 0 = 10`.\\n    -   Expected output: `10`. **Matches.**\\n\\n3.  **Input: `word1 = 'abcd', word2 = 'abef'`**\\n    -   `length(word1) = 4`, `length(word2) = 4`\\n    -   `LCS('abcd', 'abef')` is `\"ab\"`, so `LCS_Length = 2`.\\n    -   Calculated output: `4 + 4 - 2 * 2 = 8 - 4 = 4`.\\n    -   Expected output: `4`. **Matches.**\\n\\n4.  **Input: `word1 = 'dynamic', word2 = 'algorithm'`**\\n    -   `length(word1) = 7`, `length(word2) = 9`\\n    -   `LCS('dynamic', 'algorithm')` is `\"am\"` or `\"ai\"`, so `LCS_Length = 2`.\\n        (For instance, for \"am\": 'a' from `dynamic[3]` and `algorithm[0]`; 'm' from `dynamic[4]` and `algorithm[8]`. The relative order is preserved.)\\n    -   Calculated output: `7 + 9 - 2 * 2 = 16 - 4 = 12`.\\n    -   Expected output: `12`. **Matches.**\\n\\n5.  **Input: `word1 = 'dabxc', word2 = 'dcba'`**\\n    -   `length(word1) = 5`, `length(word2) = 4`\\n    -   `LCS('dabxc', 'dcba')` is `db` or `da` or `dc`, so `LCS_Length = 2`.\\n        (For `db`: 'd' from `dabxc[0]` and `dcba[0]`; 'b' from `dabxc[2]` and `dcba[2]`. Relative order is preserved.)\\n    -   Calculated output: `5 + 4 - 2 * 2 = 9 - 4 = 5`.\\n    -   Expected output: `4`. **Mismatch.**\\n\\n**Conclusion:**\\nWhile the input and output formats align perfectly with the problem description, and the first four test cases correctly follow the problem's logic and examples, the fifth test case (`word1 = 'dabxc', word2 = 'dcba'`) has an expected output of `4` when the correct output, based on the problem's definition and common solution strategy (LCS), should be `5`. This inconsistency means that the provided test case (as a collection of individual test scenarios) contains an incorrect expected output, which makes it an invalid test for the problem as defined. Therefore, the entire test case is not considered related in a way that would correctly validate a solution to the problem.\"\n}\n```"
+  }
+]

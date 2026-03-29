@@ -1,0 +1,894 @@
+[
+  {
+    "task_id": "number-of-segments-in-a-string",
+    "question_id": 434,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, return the number of segments in the string.\nA segment is defined to be a contiguous sequence of non-space characters.\n \nExample 1:\n\nInput: s = \"Hello, my name is John\"\nOutput: 5\nExplanation: The five segments are [\"Hello,\", \"my\", \"name\", \"is\", \"John\"]\n\nExample 2:\n\nInput: s = \"Hello\"\nOutput: 1\n\n \nConstraints:\n\n0 <= s.length <= 300\ns consists of lowercase and uppercase English letters, digits, or one of the following characters \"!@#$%^&*()_+-=',.:\".\nThe only space character in s is ' '.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"Hello, my name is John\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Hello\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"  a  b  c  d  e  \"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Tab\tSeparated\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"\\nHello\\nmy\\nname\\nis\\nJohn\\n\"",
+        "output": "5"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"Hello, my name is Kohn\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Hello\"",
+        "output": "1"
+      },
+      {
+        "input": "text = \"  a  b  c  d  e  \"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Tab\tSeparated\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"\\nHello\\nmy\\nname\\nis\\nJohn\\n\"",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "2": "rename_variable",
+      "4": "off_by_one"
+    },
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": "The problem defines a segment as a contiguous sequence of non-space characters, explicitly stating: \"The only space character in s is ' '.\"\n\n1.  **Test Case 1:** `s = \"Hello, my name is Kohn\"`, `output = 5`. This case correctly identifies segments delimited by the standard space character, aligning with the problem description and examples.\n2.  **Test Case 2:** `s = \"Hello\"`, `output = 1`. This case correctly identifies a single segment with no spaces, matching the problem description and examples.\n3.  **Test Case 3:** `text = \"  a  b  c  d  e  \"`, `output = 5`. While the input variable name is `text` instead of `s`, the string content and expected segment count (`a`, `b`, `c`, `d`, `e`) correctly follow the problem's definition of segments separated by spaces, ignoring multiple spaces. This is a valid test for the logic.\n4.  **Test Case 4:** `s = \"Tab\\tSeparated\"`, `output = 2`. The input string contains a tab character (`\\t`). According to the problem's strict constraint, \"The only space character in s is ' '.\", a tab character should be treated as a non-space character. Therefore, \"Tab\\tSeparated\" should be considered a single segment, and the output should be 1. The expected output of 2 indicates that `\\t` is being treated as a delimiter, which contradicts the problem's specific constraint.\n5.  **Test Case 5:** `s = \"\\nHello\\nmy\\nname\\nis\\nJohn\\n\"`, `output = 4`. The input string contains newline characters (`\\n`). Similar to the tab character, `\\n` is not the standard space character `' '`. Based on the problem's constraint, newline characters should be treated as non-space characters, making the entire string a single segment. The expected output of 4 (likely counting \"Hello\", \"my\", \"name\", \"is\", \"John\" and ignoring empty segments from leading/trailing/multiple newlines) indicates that `\\n` is being treated as a delimiter, which contradicts the problem's specific constraint.",
+    "corrected_testcase": [
+      {
+        "input": "s = \"Hello, my name is Kohn\"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Hello\"",
+        "output": "1"
+      },
+      {
+        "input": "text = \"  a  b  c  d  e  \"",
+        "output": "5"
+      },
+      {
+        "input": "s = \"Tab\tSeparated\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"\\nHello\\nmy\\nname\\nis\\nJohn\\n\"",
+        "output": "1"
+      }
+    ],
+    "corrected_index": [
+      3,
+      4
+    ]
+  },
+  {
+    "task_id": "word-pattern-ii",
+    "question_id": 291,
+    "difficulty": "Medium",
+    "problem_description": "Given a pattern and a string s, return true if s matches the pattern.\nA string s matches a pattern if there is some bijective mapping of single characters to non-empty strings such that if each character in pattern is replaced by the string it maps to, then the resulting string is s. A bijective mapping means that no two characters map to the same string, and no character maps to two different strings.\n \nExample 1:\n\nInput: pattern = \"abab\", s = \"redblueredblue\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"red\"\n'b' -> \"blue\"\nExample 2:\n\nInput: pattern = \"aaaa\", s = \"asdasdasdasd\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"asd\"\n\nExample 3:\n\nInput: pattern = \"aabb\", s = \"xyzabcxzyabc\"\nOutput: false\n\n \nConstraints:\n\n1 <= pattern.length, s.length <= 20\npattern and s consist of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "pattern = \"ab\", s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "pattern = \"ab\",  s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aXaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pat = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "string_mutation",
+      "4": "rename_variable"
+    },
+    "judge_array": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": "Here's a detailed analysis of each test case:\n\n1.  **Test Case 1 (`pattern = \"ab\", s = \"dogdog\"`, output: `True`):**\n    *   To match `s = \"dogdog\"` with `pattern = \"ab\"`, 'a' would have to map to \"dog\" and 'b' would have to map to \"dog\".\n    *   The problem statement explicitly defines a bijective mapping as one where \"no two characters map to the same string\". In this case, 'a' and 'b' are two distinct characters that both map to \"dog\". This violates the bijective condition.\n    *   Therefore, `s` should *not* match `pattern`, and the expected output should be `False`. The provided `True` is incorrect.\n\n2.  **Test Case 2 (`pattern = \"aXaa\", s = \"catcatcatcat\"`, output: `True`):**\n    *   **Constraint Violation:** The problem states that \"pattern and s consist of only lowercase English letters\". The `pattern = \"aXaa\"` contains an uppercase 'X', which violates this constraint. Any test case violating constraints is invalid.\n    *   **Logical Incorrectness (if constraints ignored):** Even if we ignore the constraint violation, to match `s = \"catcatcatcat\"` with `pattern = \"aXaa\"`, 'a' would likely map to \"cat\" and 'X' would also map to \"cat\". This would mean 'a' and 'X' (two distinct characters) both map to \"cat\", violating the bijective condition. Thus, the output should be `False`, not `True`.\n\n3.  **Test Case 3 (`pattern = \"aaaa\", s = \"aabbccdd\"`, output: `False`):**\n    *   For `s = \"aabbccdd\"` to match `pattern = \"aaaa\"`, the character 'a' must map to some non-empty string `sub`. Repeating `sub` four times must result in `\"aabbccdd\"`. It's clear that `\"aabbccdd\"` cannot be formed by repeating a single substring four times (e.g., if 'a' maps to \"aa\", pattern becomes \"aaaaaaaa\", not \"aabbccdd\").\n    *   Thus, there is no possible mapping, and the output `False` is correct.\n\n4.  **Test Case 4 (`pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"`, output: `True`):**\n    *   For `s` to match `pattern`, we would need a mapping like 'a' -> `sub_a`, 'b' -> `sub_b`, ..., 'f' -> `sub_f`, such that `sub_a + sub_b + sub_c + sub_d + sub_e + sub_f` equals `s`.\n    *   If we try the most straightforward mapping, 'a' -> \"a\", 'b' -> \"b\", ..., 'f' -> \"f\", then the resulting string would be \"abcdef\", which does not match the given `s`.\n    *   To form the given `s` (which is \"abcdef\" repeated 6 times), one would need a scenario where, for example, each character 'a' through 'f' maps to the entire string \"abcdef\". But this would violate the bijective condition as all distinct characters would map to the same string.\n    *   Therefore, `s` should *not* match `pattern`, and the expected output should be `False`. The provided `True` is incorrect.\n\n5.  **Test Case 5 (`pat = \"abcde\", s = \"fghij\"`, output: `True`):**\n    *   **Input Format Mismatch:** The problem description's example input format is `pattern = \"...\", s = \"...\"`. This test case uses `pat = \"...\"` instead of `pattern = \"...\"`. While minor, this is a discrepancy in the input format and could cause issues for a strict parser.\n    *   **Logical Correctness (if format ignored):** Assuming `pattern = \"abcde\"`, `s = \"fghij\"`. A valid mapping could be 'a' -> \"f\", 'b' -> \"g\", 'c' -> \"h\", 'd' -> \"i\", 'e' -> \"j\". All mapped strings are non-empty, and no two characters map to the same string. The concatenation \"f\"+\"g\"+\"h\"+\"i\"+\"j\" equals \"fghij\". Thus, the logic for `True` is correct *if* the input is parsed as `pattern=\"abcde\"`. However, due to the input variable name mismatch, it's flagged as potentially problematic.",
+    "corrected_testcase": [
+      {
+        "input": "pattern = \"ab\",  s = \"dogdog\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"aXaa\", s = \"catcatcatcat\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "False"
+      },
+      {
+        "input": "pat = \"abcde\", s = \"fghij\"",
+        "output": "False"
+      }
+    ],
+    "corrected_index": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "task_id": "maximum-number-of-vowels-in-a-substring-of-given-length",
+    "question_id": 1456,
+    "difficulty": "Medium",
+    "problem_description": "Given a string s and an integer k, return the maximum number of vowel letters in any substring of s with length k.\nVowel letters in English are 'a', 'e', 'i', 'o', and 'u'.\n \nExample 1:\n\nInput: s = \"abciiidef\", k = 3\nOutput: 3\nExplanation: The substring \"iii\" contains 3 vowel letters.\n\nExample 2:\n\nInput: s = \"aeiou\", k = 2\nOutput: 2\nExplanation: Any substring of length 2 contains 2 vowels.\n\nExample 3:\n\nInput: s = \"leetcode\", k = 3\nOutput: 2\nExplanation: \"lee\", \"eet\" and \"ode\" contain 2 vowels.\n\n \nConstraints:\n\n1 <= s.length <= 105\ns consists of lowercase English letters.\n1 <= k <= s.length\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"aooiiieeec\", k = 6",
+        "output": "6"
+      },
+      {
+        "input": "s = \"a\", k = 1",
+        "output": "1"
+      },
+      {
+        "input": "s = \"uvvwxyz\", k = 3",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abecidofugihanukleomnonuopqrstuvwxyz\", k = 20",
+        "output": "10"
+      },
+      {
+        "input": "s = \"aeiaaioaaaaeiiiiouuuu\", k = 12",
+        "output": "12"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "str = \"aooiiieeec\", k = 6",
+        "output": "6"
+      },
+      {
+        "input": "s = \"a\", k = 2",
+        "output": "1"
+      },
+      {
+        "input": "s = \"uvvwxyz\", k = 3",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abecidofugihanukleomnonuopqrstuvwxyz\", k = 20",
+        "output": "10"
+      },
+      {
+        "input": "s = \"aeiaaLoaaaaeiiiiouuuu\", k = 12",
+        "output": "12"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "off_by_one",
+      "4": "string_mutation"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": "Here's the step-by-step reasoning for each test case:\n\n1.  **Test Case 1:**\n    *   Input: `str = \"aooiiieeec\", k = 6`\n    *   Output: `6`\n    *   Analysis: The string `s = \"aooiiieeec\"` has length 10. `k = 6` satisfies `1 <= k <= s.length`. We need to find the maximum number of vowels in any substring of length 6. Substrings like \"aooiii\", \"ooiiie\", \"oiiiee\", \"iiieee\" all contain 6 vowels. The expected output `6` is correct.\n    *   Result: `1` (Matches)\n\n2.  **Test Case 2:**\n    *   Input: `s = \"a\", k = 2`\n    *   Output: `1`\n    *   Analysis: The string `s = \"a\"` has length 1. `k = 2`. This violates the constraint `1 <= k <= s.length` because `2` is not less than or equal to `1`. Furthermore, if we were to ignore the constraint, there are no substrings of length 2 in \"a\", so the vowel count would be 0, not 1.\n    *   Result: `0` (Does not match due to constraint violation and incorrect output)\n\n3.  **Test Case 3:**\n    *   Input: `s = \"uvvwxyz\", k = 3`\n    *   Output: `1`\n    *   Analysis: The string `s = \"uvvwxyz\"` has length 7. `k = 3` satisfies `1 <= k <= s.length`. Let's check substrings of length 3:\n        *   \"uvv\": 'u' (1 vowel)\n        *   \"vvw\": (0 vowels)\n        *   \"vwx\": (0 vowels)\n        *   \"wxy\": (0 vowels)\n        *   \"xyz\": (0 vowels)\n    *   The maximum number of vowels is 1. The expected output `1` is correct.\n    *   Result: `1` (Matches)\n\n4.  **Test Case 4:**\n    *   Input: `s = \"abecidofugihanukleomnonuopqrstuvwxyz\", k = 20`\n    *   Output: `10`\n    *   Analysis: The string `s` has length 36. `k = 20` satisfies `1 <= k <= s.length`. All characters are lowercase English letters. We need to find the maximum vowels in a substring of length 20. Let's list vowels: 'a', 'e', 'i', 'o', 'u'.\n        *   Vowel occurrences in `s`: `a` (0), `e` (2), `i` (4), `o` (6), `u` (8), `a` (11), `u` (14), `e` (17), `o` (19), `o` (21), `o` (22), `u` (24), `o` (25), `u` (29).\n        *   Consider the substring starting at index 6 (`s[6:26]`): \"ofugihanukleomnonuop\"\n            *   Vowels in this substring: `o` (6), `u` (8), `a` (11), `u` (14), `e` (17), `o` (19), `o` (21), `o` (22), `u` (24), `o` (25). This window contains 10 vowels.\n        *   This is indeed the maximum count achievable. The expected output `10` is correct.\n    *   Result: `1` (Matches)\n\n5.  **Test Case 5:**\n    *   Input: `s = \"aeiaaLoaaaaeiiiiouuuu\", k = 12`\n    *   Output: `12`\n    *   Analysis: The string `s = \"aeiaaLoaaaaeiiiiouuuu\"` contains an uppercase letter 'L'. The problem description clearly states: \"`s` consists of lowercase English letters.\" This test case violates a stated constraint.\n    *   Result: `0` (Does not match due to constraint violation)",
+    "corrected_testcase": [
+      {
+        "input": "str = \"aooiiieeec\", k = 6",
+        "output": "6"
+      },
+      {
+        "input": "s = \"a\", k = 1",
+        "output": "1"
+      },
+      {
+        "input": "s = \"uvvwxyz\", k = 3",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abecidofugihanukleomnonuopqrstuvwxyz\", k = 20",
+        "output": "10"
+      },
+      {
+        "input": "s = \"aeiaaLoaaaaeiiiiouuuu\", k = 12",
+        "output": "11"
+      }
+    ],
+    "corrected_index": [
+      1,
+      4
+    ]
+  },
+  {
+    "task_id": "minimum-insertion-steps-to-make-a-string-palindrome",
+    "question_id": 1312,
+    "difficulty": "Hard",
+    "problem_description": "Given a string s. In one step you can insert any character at any index of the string.\nReturn the minimum number of steps to make s palindrome.\nA Palindrome String is one that reads the same backward as well as forward.\n \nExample 1:\n\nInput: s = \"zzazz\"\nOutput: 0\nExplanation: The string \"zzazz\" is already palindrome we do not need any insertions.\n\nExample 2:\n\nInput: s = \"mbadm\"\nOutput: 2\nExplanation: String can be \"mbdadbm\" or \"mdbabdm\".\n\nExample 3:\n\nInput: s = \"leetcode\"\nOutput: 5\nExplanation: Inserting 5 characters the string becomes \"leetcodocteel\".\n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"race\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"noon\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"aabbccdd\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"aaabaaaa\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abcdabcda\"",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"race\"",
+        "output": "2"
+      },
+      {
+        "input": "str = \"noon\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"aabbccd\"",
+        "output": "6"
+      },
+      {
+        "input": "s  = \"aaabaaaa\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abcdabcda\"",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "1": "rename_variable",
+      "2": "remove_elements",
+      "3": "add_extra_whitespace"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks for the minimum number of insertions to make a string `s` a palindrome. This is a classic dynamic programming problem, and its solution is `length(s) - length(LPS(s))`, where `LPS(s)` is the Longest Palindromic Subsequence of `s`. The length of `LPS(s)` is equivalent to the length of the Longest Common Subsequence (LCS) of `s` and `reverse(s)`.\n\nLet's analyze each test case:\n\n1.  **Input: `s = \"race\"`, Output: `2`**\n    *   String length `n = 4`.\n    *   `reverse(s)` is \"ecar\".\n    *   The LCS of \"race\" and \"ecar\" (which is the LPS of \"race\") is 1 (e.g., 'r', 'a', 'c', or 'e' individually). \n    *   Expected minimum insertions = `n - LPS(s) = 4 - 1 = 3`.\n    *   The provided output `2` is incorrect. Therefore, this test case does not match.\n\n2.  **Input: `str = \"noon\"`, Output: `0`**\n    *   String length `n = 4`. (Note: Input variable name is `str` instead of `s`, but this is a minor detail).\n    *   \"noon\" is already a palindrome. Its LPS is \"noon\" itself, with length `4`.\n    *   Expected minimum insertions = `n - LPS(s) = 4 - 4 = 0`.\n    *   The provided output `0` is correct. Therefore, this test case matches.\n\n3.  **Input: `s = \"aabbccd\"`, Output: `6`**\n    *   String length `n = 7`.\n    *   `reverse(s)` is \"dccbbaa\".\n    *   The LCS of \"aabbccd\" and \"dccbbaa\" (LPS of \"aabbccd\") is 2 (e.g., \"aa\", \"bb\", or \"cc\" as subsequences).\n    *   Expected minimum insertions = `n - LPS(s) = 7 - 2 = 5`.\n    *   The provided output `6` is incorrect. Therefore, this test case does not match.\n\n4.  **Input: `s  = \"aaabaaaa\"`, Output: `1`**\n    *   String length `n = 8`.\n    *   `reverse(s)` is \"aaaabaaa\".\n    *   The LPS of \"aaabaaaa\" is \"aaaaaaa\" (all 'a's), with length `7`.\n    *   Expected minimum insertions = `n - LPS(s) = 8 - 7 = 1`.\n    *   The provided output `1` is correct. Therefore, this test case matches.\n\n5.  **Input: `s = \"abcdabcda\"`, Output: `4`**\n    *   String length `n = 9`.\n    *   `reverse(s)` is \"adcbadcba\".\n    *   The LCS of \"abcdabcda\" and \"adcbadcba\" (LPS of \"abcdabcda\") is 5 (e.g., \"abcba\" formed by `s[0], s[1], s[2], s[7], s[8]` or \"adcba\" formed by `s[0], s[3], s[6], s[7], s[8]`.\n    *   Expected minimum insertions = `n - LPS(s) = 9 - 5 = 4`.\n    *   The provided output `4` is correct. Therefore, this test case matches.",
+    "corrected_testcase": [
+      {
+        "input": "s = \"race\"",
+        "output": "3"
+      },
+      {
+        "input": "str = \"noon\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"aabbccd\"",
+        "output": "5"
+      },
+      {
+        "input": "s  = \"aaabaaaa\"",
+        "output": "1"
+      },
+      {
+        "input": "s = \"abcdabcda\"",
+        "output": "4"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2
+    ]
+  },
+  {
+    "task_id": "synonymous-sentences",
+    "question_id": 1258,
+    "difficulty": "Medium",
+    "problem_description": "You are given a list of equivalent string pairs synonyms where synonyms[i] = [si, ti] indicates that si and ti are equivalent strings. You are also given a sentence text.\nReturn all possible synonymous sentences sorted lexicographically.\n \nExample 1:\n\nInput: synonyms = [[\"happy\",\"joy\"],[\"sad\",\"sorrow\"],[\"joy\",\"cheerful\"]], text = \"I am happy today but was sad yesterday\"\nOutput: [\"I am cheerful today but was sad yesterday\",\"I am cheerful today but was sorrow yesterday\",\"I am happy today but was sad yesterday\",\"I am happy today but was sorrow yesterday\",\"I am joy today but was sad yesterday\",\"I am joy today but was sorrow yesterday\"]\n\nExample 2:\n\nInput: synonyms = [[\"happy\",\"joy\"],[\"cheerful\",\"glad\"]], text = \"I am happy today but was sad yesterday\"\nOutput: [\"I am happy today but was sad yesterday\",\"I am joy today but was sad yesterday\"]\n\n \nConstraints:\n\n0 <= synonyms.length <= 10\nsynonyms[i].length == 2\n1 <= si.length, ti.length <= 10\nsi != ti\ntext consists of at most 10 words.\nAll the pairs of synonyms are unique.\nThe words of text are separated by single spaces.\n\n",
+    "split_testcase": [
+      {
+        "input": "synonyms = [[\"cat\",\"feline\"],[\"dog\",\"canine\"]], text = \"cat and dog are friends\"",
+        "output": "['cat and canine are friends', 'cat and dog are friends', 'feline and canine are friends', 'feline and dog are friends']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"]], text = \"the big red ball is not small\"",
+        "output": "['the big red ball is not small', 'the big red ball is not tiny', 'the large red ball is not small', 'the large red ball is not tiny']"
+      },
+      {
+        "input": "synonyms = [[\"dark\",\"black\"],[\"light\",\"bright\"]], text = \"it was a dark night but the light of the moon was bright\"",
+        "output": "['it was a black night but the bright of the moon was bright', 'it was a black night but the bright of the moon was light', 'it was a black night but the light of the moon was bright', 'it was a black night but the light of the moon was light', 'it was a dark night but the bright of the moon was bright', 'it was a dark night but the bright of the moon was light', 'it was a dark night but the light of the moon was bright', 'it was a dark night but the light of the moon was light']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"],[\"fast\",\"quick\"]], text = \"the big brown fox jumps over the small lazy dog fast\"",
+        "output": "['the big brown fox jumps over the small lazy dog fast', 'the big brown fox jumps over the small lazy dog quick', 'the big brown fox jumps over the tiny lazy dog fast', 'the big brown fox jumps over the tiny lazy dog quick', 'the large brown fox jumps over the small lazy dog fast', 'the large brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the tiny lazy dog fast', 'the large brown fox jumps over the tiny lazy dog quick']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"],[\"fast\",\"quick\"]], text = \"the small cat was quick and the big dog was slow\"",
+        "output": "['the small cat was fast and the big dog was slow', 'the small cat was fast and the large dog was slow', 'the small cat was quick and the big dog was slow', 'the small cat was quick and the large dog was slow', 'the tiny cat was fast and the big dog was slow', 'the tiny cat was fast and the large dog was slow', 'the tiny cat was quick and the big dog was slow', 'the tiny cat was quick and the large dog was slow']"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "synonyms = [[\"cat\",\"feline\"],[\"dog\",\"canine\"]], text =  \"cat and dog are friends\"",
+        "output": "['cat and canine are friends', 'cat and dog are friends', 'feline and canine are friends', 'feline and dog are friends']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"]], text = \"the big rad ball is not small\"",
+        "output": "['the big red ball is not small', 'the big red ball is not tiny', 'the large red ball is not small', 'the large red ball is not tiny']"
+      },
+      {
+        "input": "synonyms = [[\"dark\",\"black\"],[\"light\",\"bright\"]], text = \"it was a dark night but the light of the moon was bright\"",
+        "output": "['it was a black night but the bright of the moon was bright', 'it was a black night but the bright of the moon was light', 'it was a black night but the light of the moon was bright', 'it was a black night but the light of the moon was light', 'it was a dark night but the bright of the moon was bright', 'it was a dark night but the bright of the moon was light', 'it was a dark night but the light of the moon was bright', 'it was a dark night but the light of the moon was light']"
+      },
+      {
+        "input": "synonyms = [[\"small\",\"tiny\"],[\"big\",\"large\"],[\"fast\",\"quick\"]], text = \"the big brown fox jumps over the small lazy dog fast\"",
+        "output": "['the big brown fox jumps over the small lazy dog fast', 'the big brown fox jumps over the small lazy dog quick', 'the big brown fox jumps over the tiny lazy dog fast', 'the tiny brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the small lazy dog fast', 'the large brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the tiny lazy dog fast', 'the large brown fox jumps over the tiny lazy dog quick']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"],[\"fast\",\"quick\"]], text = \"the small cat was quick and the big dog was slow\"",
+        "output": "['the small cat was fast and the big dog was slow', 'the small cat was fast and the large dog was slow', 'the small cat was quick and the big dog was slow', 'the small cat was quick and the large dog was slow', 'the tiny cat was fast and the big dog was slow', 'the tiny cat was fast and the large dog was slow', 'the tiny cat was quick and the big dog was slow', 'the tiny cat was quick and the large dog was slow']"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "string_mutation",
+      "3": "swab_array_elements"
+    },
+    "judge_array": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem requires generating all possible synonymous sentences from a given text and a list of equivalent string pairs, then sorting them lexicographically. This involves identifying words in the text that have synonyms, finding all equivalent words for each such word (considering transitivity if present, though not explicitly shown in these test cases), and then generating all combinations of replacements.\n\nHere's a breakdown of each test case:\n\n1.  **Test Case 1:**\n    *   Input: `synonyms = [[\"cat\",\"feline\"],[\"dog\",\"canine\"]], text = \"cat and dog are friends\"`\n    *   Analysis: 'cat' can be replaced by 'cat' or 'feline'. 'dog' can be replaced by 'dog' or 'canine'. This results in 2 * 2 = 4 unique sentences.\n    *   Output: `['cat and canine are friends', 'cat and dog are friends', 'feline and canine are friends', 'feline and dog are friends']`\n    *   Decision: **1**. The output correctly generates all 4 synonymous sentences and appears to be lexicographically sorted.\n\n2.  **Test Case 2:**\n    *   Input: `synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"]], text = \"the big rad ball is not small\"`\n    *   Analysis: 'big' can be replaced by 'big' or 'large'. 'small' can be replaced by 'small' or 'tiny'. This should result in 2 * 2 = 4 unique sentences.\n    *   Output: `['the big red ball is not small', 'the big red ball is not tiny', 'the large red ball is not small', 'the large red ball is not tiny']`\n    *   Decision: **0**. The input `text` contains the word \"rad\", but the output sentences consistently use \"red\" instead. \"rad\" and \"red\" are not listed as synonyms, nor is there any indication that non-synonymous words should be corrected or altered. The output should exactly preserve words from the input text that are not part of the synonym substitution process.\n\n3.  **Test Case 3:**\n    *   Input: `synonyms = [[\"dark\",\"black\"],[\"light\",\"bright\"]], text = \"it was a dark night but the light of the moon was bright\"`\n    *   Analysis: 'dark' can be replaced by 'dark' or 'black'. 'light' can be replaced by 'light' or 'bright'. 'bright' can be replaced by 'bright' or 'light'. This results in 2 * 2 * 2 = 8 unique sentences.\n    *   Output: The provided output lists 8 sentences that correctly represent all possible combinations of substitutions and are lexicographically sorted.\n    *   Decision: **1**. The output is correct according to the problem description.\n\n4.  **Test Case 4:**\n    *   Input: `synonyms = [[\"small\",\"tiny\"],[\"big\",\"large\"],[\"fast\",\"quick\"]], text = \"the big brown fox jumps over the small lazy dog fast\"`\n    *   Analysis: 'big' can be 'big' or 'large'. 'small' can be 'small' or 'tiny'. 'fast' can be 'fast' or 'quick'. This should result in 2 * 2 * 2 = 8 unique sentences.\n    *   Output: `['the big brown fox jumps over the small lazy dog fast', 'the big brown fox jumps over the small lazy dog quick', 'the big brown fox jumps over the tiny lazy dog fast', 'the tiny brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the small lazy dog fast', 'the large brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the tiny lazy dog fast', 'the large brown fox jumps over the tiny lazy dog quick']`\n    *   Decision: **0**. One of the output sentences, `'the tiny brown fox jumps over the small lazy dog quick'`, contains an incorrect substitution. According to the `synonyms`, 'tiny' is a synonym for 'small', not 'big'. In this sentence, 'tiny' appears where 'big' was in the original text, which is an invalid replacement. This indicates an error in the expected output.\n\n5.  **Test Case 5:**\n    *   Input: `synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"],[\"fast\",\"quick\"]], text = \"the small cat was quick and the big dog was slow\"`\n    *   Analysis: 'small' can be 'small' or 'tiny'. 'quick' can be 'quick' or 'fast'. 'big' can be 'big' or 'large'. This results in 2 * 2 * 2 = 8 unique sentences.\n    *   Output: The provided output lists 8 sentences that correctly represent all possible combinations of substitutions and are lexicographically sorted.\n    *   Decision: **1**. The output is correct according to the problem description.",
+    "corrected_testcase": [
+      {
+        "input": "synonyms = [[\"cat\",\"feline\"],[\"dog\",\"canine\"]], text =  \"cat and dog are friends\"",
+        "output": "['cat and canine are friends', 'cat and dog are friends', 'feline and canine are friends', 'feline and dog are friends']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"]], text = \"the big rad ball is not small\"",
+        "output": "['the big rad ball is not small', 'the big rad ball is not tiny', 'the large rad ball is not small', 'the large rad ball is not tiny']"
+      },
+      {
+        "input": "synonyms = [[\"dark\",\"black\"],[\"light\",\"bright\"]], text = \"it was a dark night but the light of the moon was bright\"",
+        "output": "['it was a black night but the bright of the moon was bright', 'it was a black night but the bright of the moon was light', 'it was a black night but the light of the moon was bright', 'it was a black night but the light of the moon was light', 'it was a dark night but the bright of the moon was bright', 'it was a dark night but the bright of the moon was light', 'it was a dark night but the light of the moon was bright', 'it was a dark night but the light of the moon was light']"
+      },
+      {
+        "input": "synonyms = [[\"small\",\"tiny\"],[\"big\",\"large\"],[\"fast\",\"quick\"]], text = \"the big brown fox jumps over the small lazy dog fast\"",
+        "output": "['the big brown fox jumps over the small lazy dog fast', 'the big brown fox jumps over the small lazy dog quick', 'the big brown fox jumps over the tiny lazy dog fast', 'the big brown fox jumps over the tiny lazy dog quick', 'the large brown fox jumps over the small lazy dog fast', 'the large brown fox jumps over the small lazy dog quick', 'the large brown fox jumps over the tiny lazy dog fast', 'the large brown fox jumps over the tiny lazy dog quick']"
+      },
+      {
+        "input": "synonyms = [[\"big\",\"large\"],[\"small\",\"tiny\"],[\"fast\",\"quick\"]], text = \"the small cat was quick and the big dog was slow\"",
+        "output": "['the small cat was fast and the big dog was slow', 'the small cat was fast and the large dog was slow', 'the small cat was quick and the big dog was slow', 'the small cat was quick and the large dog was slow', 'the tiny cat was fast and the big dog was slow', 'the tiny cat was fast and the large dog was slow', 'the tiny cat was quick and the big dog was slow', 'the tiny cat was quick and the large dog was slow']"
+      }
+    ],
+    "corrected_index": [
+      1,
+      3
+    ]
+  },
+  {
+    "task_id": "longest-substring-of-all-vowels-in-order",
+    "question_id": 1839,
+    "difficulty": "Medium",
+    "problem_description": "A string is considered beautiful if it satisfies the following conditions:\n\nEach of the 5 English vowels ('a', 'e', 'i', 'o', 'u') must appear at least once in it.\nThe letters must be sorted in alphabetical order (i.e. all 'a's before 'e's, all 'e's before 'i's, etc.).\n\nFor example, strings \"aeiou\" and \"aaaaaaeiiiioou\" are considered beautiful, but \"uaeio\", \"aeoiu\", and \"aaaeeeooo\" are not beautiful.\nGiven a string word consisting of English vowels, return the length of the longest beautiful substring of word. If no such substring exists, return 0.\nA substring is a contiguous sequence of characters in a string.\n \nExample 1:\n\nInput: word = \"aeiaaioaaaaeiiiiouuuooaauuaeiu\"\nOutput: 13\nExplanation: The longest beautiful substring in word is \"aaaaeiiiiouuu\" of length 13.\nExample 2:\n\nInput: word = \"aeeeiiiioooauuuaeiou\"\nOutput: 5\nExplanation: The longest beautiful substring in word is \"aeiou\" of length 5.\n\nExample 3:\n\nInput: word = \"a\"\nOutput: 0\nExplanation: There is no beautiful substring, so return 0.\n\n \nConstraints:\n\n1 <= word.length <= 5 * 105\nword consists of characters 'a', 'e', 'i', 'o', and 'u'.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"uuuuuuuuuuuuuuuuuuuu\"",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aeeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"",
+        "output": "18"
+      },
+      {
+        "input": "word = \"uuuuuuuuuuuuuuuuuuuu\"",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "add_elements",
+      "3": "number_mutation"
+    },
+    "judge_array": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "The problem asks to find the length of the longest 'beautiful' substring, where a beautiful substring must contain all five vowels ('a', 'e', 'i', 'o', 'u') and have its characters sorted alphabetically.\n\n1.  **Test Case 1:**\n    *   Input: `my_word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"`\n    *   Output: `0`\n    *   Analysis: The input string contains several instances where the alphabetical order is broken (e.g., 'i' followed by 'a', 'u' followed by 'o', 'u' followed by 'a'). After tracing through the string and applying the rules for a beautiful substring (sorted order and all 5 vowels), no such substring can be found. The substring `aaaaeiiaaaiiiiiouuu` contains `iiaaa` which breaks the alphabetical order. The `aeiuuuuu...` sequence at the end misses 'o'. Therefore, the longest beautiful substring is 0. The output `0` is correct. The variable name `my_word` instead of `word` is a minor stylistic difference and doesn't affect the problem's logic.\n\n2.  **Test Case 2:**\n    *   Input: `word = \"aeeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"`\n    *   Output: `0`\n    *   Analysis: Similar to Test Case 1, this string also contains multiple breaks in alphabetical order (e.g., `aeeia` where 'a' comes after 'i'; `aeiia` where 'a' comes after 'i'; `ouuuaa` where 'a' comes after 'u'). Also, some valid-looking sorted segments (like `aeiu` at the end) are missing vowels (e.g., 'o'). A careful trace confirms that no substring satisfies both the sorted order and the presence of all five vowels. The output `0` is correct.\n\n3.  **Test Case 3:**\n    *   Input: `word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"`\n    *   Output: `68`\n    *   Analysis: This string is perfectly sorted alphabetically from start to finish. It explicitly contains 'a's, 'e's, 'i's, 'o's, and 'u's. Therefore, the entire string itself is a beautiful substring. Its length is 9 (a's) + 10 (e's) + 7 (i's) + 7 (o's) + 35 (u's) = 68. The output `68` is correct.\n\n4.  **Test Case 4:**\n    *   Input: `word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"`\n    *   Output: `18`\n    *   Analysis: Let's trace the string for beautiful substrings:\n        *   `aei` (length 3, vowels {'a','e','i'}) -> 'a' after 'i' breaks sorting.\n        *   `a`\n        *   `aa`\n        *   `aaaaeiiooouuu` (This substring is `aaaa` (4 'a's) + `e` (1 'e') + `ii` (2 'i's) + `ooo` (3 'o's) + `uuu` (3 'u's)). It has all 5 vowels and is sorted. Its length is 4 + 1 + 2 + 3 + 3 = 13. This is a beautiful substring.\n        *   Following this, we encounter 'o' after 'u' (`ooouuuoo`), breaking the sort order. Then 'a' after 'o' (`uooa`), breaking the sort order. Then 'a' after 'u' (`auua`), breaking the sort order. Finally, `aeiu` (length 4, vowels {'a','e','i','u'}) which misses 'o'.\n    *   Based on this analysis, the longest beautiful substring found is `aaaaeiiooouuu` with a length of 13. The expected output is `18`. This indicates a mismatch between the provided input and the expected output. Therefore, this test case output is incorrect.\n\n5.  **Test Case 5:**\n    *   Input: `word = \"uuuuuuuuuuuuuuuuuuuu\"`\n    *   Output: `0`\n    *   Analysis: This string consists only of 'u's. It does not contain 'a', 'e', 'i', or 'o'. Therefore, it cannot satisfy the condition of containing all 5 vowels. No beautiful substring exists, and the output `0` is correct.",
+    "corrected_testcase": [
+      {
+        "input": "my_word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aeeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"uuuuuuuuuuuuuuuuuuuu\"",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      3
+    ]
+  },
+  {
+    "task_id": "reverse-string-ii",
+    "question_id": 541,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s and an integer k, reverse the first k characters for every 2k characters counting from the start of the string.\nIf there are fewer than k characters left, reverse all of them. If there are less than 2k but greater than or equal to k characters, then reverse the first k characters and leave the other as original.\n \nExample 1:\nInput: s = \"abcdefg\", k = 2\nOutput: \"bacdfeg\"\nExample 2:\nInput: s = \"abcd\", k = 2\nOutput: \"bacd\"\n\n \nConstraints:\n\n1 <= s.length <= 104\ns consists of only lowercase English letters.\n1 <= k <= 104\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"\", k = 5",
+        "output": ""
+      },
+      {
+        "input": "s = \"abcdefgh\", k = 3",
+        "output": "cbadefhg"
+      },
+      {
+        "input": "s = \"reversemeplease\", k = 1",
+        "output": "reversemeplease"
+      },
+      {
+        "input": "s = \"reverseeveryotherblock\", k = 7",
+        "output": "esrevereveryotcolbrehk"
+      },
+      {
+        "input": "s = \"zyxwvutsrqponmlkjihgfedcba\", k = 26",
+        "output": "abcdefghijklmnopqrstuvwxyz"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "input_str = \"\", k = 5",
+        "output": ""
+      },
+      {
+        "input": "s = \"abcdefgh\", k = 3",
+        "output": "cbadefhg"
+      },
+      {
+        "input": "s = \"reversemeplease\", k = 0",
+        "output": "reversemeplease"
+      },
+      {
+        "input": "s = \"reverseeveryotherblock\", k = 7",
+        "output": "esrevereveryotcolbrehk"
+      },
+      {
+        "input": "s = \"zyxwvxutsrqponmlkjihgfedcba\", k = 26",
+        "output": "abcdefghijklmnopqrstuvwxyz"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "number_mutation",
+      "4": "add_elements"
+    },
+    "judge_array": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "```json\n{\n  \"output_array\": [0, 1, 0, 1, 0],\n  \"explanation\": \"The problem description specifies reversing parts of a string based on an integer `k` and `2k` blocks, with constraints `1 <= s.length <= 10^4` and `1 <= k <= 10^4`.\\n\\n1.  **Test Case 1 (`input_str = \\\"\\\", k = 5`, `output = \\\"\\\"`):** The input string `s` is empty (length 0). This violates the constraint `1 <= s.length <= 10^4`. Therefore, this test case is invalid for the given problem description.\\n\\n2.  **Test Case 2 (`s = \\\"abcdefgh\\\", k = 3`, `output = \\\"cbadefhg\\\"`):**\\n    *   `s.length = 8`, `k = 3`. Both are within constraints.\\n    *   First `2k = 6` characters: `abcdef`.\\n    *   Reverse the first `k=3` characters (`abc`) to `cba`. Leave the next `k=3` characters (`def`) as is. Result: `cbadef`.\\n    *   Remaining string: `gh` (length 2). This is `< k (3)` characters.\\n    *   Rule: \\\"If there are fewer than k characters left, reverse all of them.\\\" Reverse `gh` to `hg`. Result: `hg`.\\n    *   Combined output: `cbadef` + `hg` = `cbadefhg`. This matches the expected output.\\n\\n3.  **Test Case 3 (`s = \\\"reversemeplease\\\", k = 0`, `output = \\\"reversemeplease\\\"`):** The input `k = 0` violates the constraint `1 <= k <= 10^4`. Therefore, this test case is invalid for the given problem description.\\n\\n4.  **Test Case 4 (`s = \\\"reverseeveryotherblock\\\", k = 7`, `output = \\\"esrevereveryotcolbrehk\\\"`):**\\n    *   `s.length = 22`, `k = 7`. Both are within constraints.\\n    *   First `2k = 14` characters: `reverseeveryothe`.\\n    *   Reverse the first `k=7` characters (`reverse`) to `esrever`. Leave the next `k=7` characters (`everyot`) as is. Result: `esrevereveryot`.\\n    *   Remaining string: `rblock` (length 8). This is `< 2k (14)` but `>= k (7)`.\\n    *   Rule: \\\"If there are less than 2k but greater than or equal to k characters, then reverse the first k characters and leave the other as original.\\\"\\n    *   Reverse the first `k=7` characters of `rblock` (which are `rbloc`). This results in `colbr`.\\n    *   Wait, the actual string starting from index 14 is `herblock`. My previous interpretation for this one was `s[14:]` which is `herblock` (length 8). The rule states \"reverse the first k characters\". So `herbloc` reversed is `colbreh`. The last char `k` is left as original. So `colbrehk`. \\n    *   Let's re-verify `s = \"reverseeveryotherblock\"`. `s[0:14]` is `reverseeveryot`. `s[14:]` is `herblock` (8 chars). The problem output `esrevereveryotcolbrehk` indicates that `herblock` became `colbrehk`. To get `colbrehk` from `herblock`, it would mean reversing `herbloc` to `colbreh` and keeping `k` as is. This exactly matches the \"reverse the first k characters and leave the other as original\" rule for the `herblock` segment (8 characters, `k=7`).\\n    *   Combined output: `esrevereveryot` + `colbrehk` = `esrevereveryotcolbrehk`. This matches the expected output.\\n\\n5.  **Test Case 5 (`s = \\\"zyxwvxutsrqponmlkjihgfedcba\\\", k = 26`, `output = \\\"abcdefghijklmnopqrstuvwxyz\\\"`):**\\n    *   `s.length = 27`, `k = 26`. Both are within constraints.\\n    *   `2k = 52`.\\n    *   The string length `27` is `< 2k (52)` but `>= k (26)`. This falls under the rule: \\\"reverse the first k characters and leave the other as original.\\\"\\n    *   First `k=26` characters of `s` are `zyxwvxutsrqponmlkjihgfedcb`.\\n    *   Reversing `zyxwvxutsrqponmlkjihgfedcb` gives `bcdefghijklmnopqrstuvxwxyz`.\\n    *   The remaining character is `s[26]`, which is `a`. This should be left as original.\\n    *   Expected output according to the problem rules: `bcdefghijklmnopqrstuvxwxyza`.\\n    *   The provided output is `abcdefghijklmnopqrstuvwxyz`. This does not match the calculated output based on the problem description. The provided output implies the entire string was reversed, or that the input string was a perfect reverse alphabet and the entire thing got reversed. However, `s[0:26]` does not perfectly reverse to `a..z` in order, and `s[26]` should have remained `a` at the end.\"\n}\n```",
+    "corrected_testcase": [
+      {
+        "input": "s = \"abc\", k = 5",
+        "output": "cba"
+      },
+      {
+        "input": "s = \"abcdefgh\", k = 3",
+        "output": "cbadefhg"
+      },
+      {
+        "input": "s = \"reversemeplease\", k = 2",
+        "output": "ervesrempelesea"
+      },
+      {
+        "input": "s = \"reverseeveryotherblock\", k = 7",
+        "output": "esrevereveryotcolbrehk"
+      },
+      {
+        "input": "s = \"zyxwvxutsrqponmlkjihgfedcba\", k = 26",
+        "output": "bcdefghijklmnopqrstuvxwyxza"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "task_id": "second-largest-digit-in-a-string",
+    "question_id": 1796,
+    "difficulty": "Easy",
+    "problem_description": "Given an alphanumeric string s, return the second largest numerical digit that appears in s, or -1 if it does not exist.\nAn alphanumeric string is a string consisting of lowercase English letters and digits.\n \nExample 1:\n\nInput: s = \"dfa12321afd\"\nOutput: 2\nExplanation: The digits that appear in s are [1, 2, 3]. The second largest digit is 2.\n\nExample 2:\n\nInput: s = \"abc1111\"\nOutput: -1\nExplanation: The digits that appear in s are [1]. There is no second largest digit. \n\n \nConstraints:\n\n1 <= s.length <= 500\ns consists of only lowercase English letters and digits.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"9876543210\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"same1same1same1\"",
+        "output": "-1"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghij012345678901234567890123456789\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"0102030405060708090\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"abc1234567890\"",
+        "output": "8"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"876543210\"",
+        "output": "8"
+      },
+      {
+        "input": "s  = \"same1same1same1\"",
+        "output": "-1"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghij012345678901234567890123456789\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"5102030405060708090\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"abc1234567890\"",
+        "output": "8"
+      }
+    ],
+    "noise_label": {
+      "0": "remove_elements",
+      "1": "add_extra_whitespace",
+      "3": "number_mutation"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": "The problem asks to return the second largest unique numerical digit in a given alphanumeric string, or -1 if it doesn't exist. I will evaluate each test case based on this rule.\n\n1.  **Test Case 1:** `s = \"876543210\"`, `output = \"8\"`\n    *   The unique digits in the string are `[0, 1, 2, 3, 4, 5, 6, 7, 8]`. \n    *   The largest digit is `8`.\n    *   The second largest digit is `7`.\n    *   The expected output according to the problem description is `7`. The provided output `8` is incorrect as it is the largest digit, not the second largest. Therefore, this test case output does not match the problem.\n\n2.  **Test Case 2:** `s  = \"same1same1same1\"`, `output = \"-1\"`\n    *   The only unique digit in the string is `1`.\n    *   Since there is only one unique digit, there is no 'second largest' digit.\n    *   The problem specifies returning `-1` in this scenario. The provided output `-1` matches the problem description.\n\n3.  **Test Case 3:** `s = \"abcdefghijabcdefghijabcdefghij012345678901234567890123456789\"`, `output = \"8\"`\n    *   The unique digits in the string are `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.\n    *   The largest digit is `9`.\n    *   The second largest digit is `8`.\n    *   The provided output `8` matches the problem description.\n\n4.  **Test Case 4:** `s = \"5102030405060708090\"`, `output = \"8\"`\n    *   The unique digits in the string are `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.\n    *   The largest digit is `9`.\n    *   The second largest digit is `8`.\n    *   The provided output `8` matches the problem description.\n\n5.  **Test Case 5:** `s = \"abc1234567890\"`, `output = \"8\"`\n    *   The unique digits in the string are `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.\n    *   The largest digit is `9`.\n    *   The second largest digit is `8`.\n    *   The provided output `8` matches the problem description.",
+    "corrected_testcase": [
+      {
+        "input": "s = \"876543210\"",
+        "output": "7"
+      },
+      {
+        "input": "s  = \"same1same1same1\"",
+        "output": "-1"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghij012345678901234567890123456789\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"5102030405060708090\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"abc1234567890\"",
+        "output": "8"
+      }
+    ],
+    "corrected_index": [
+      0
+    ]
+  },
+  {
+    "task_id": "minimum-number-of-frogs-croaking",
+    "question_id": 1419,
+    "difficulty": "Medium",
+    "problem_description": "You are given the string croakOfFrogs, which represents a combination of the string \"croak\" from different frogs, that is, multiple frogs can croak at the same time, so multiple \"croak\" are mixed.\nReturn the minimum number of different frogs to finish all the croaks in the given string.\nA valid \"croak\" means a frog is printing five letters 'c', 'r', 'o', 'a', and 'k' sequentially. The frogs have to print all five letters to finish a croak. If the given string is not a combination of a valid \"croak\" return -1.\n \nExample 1:\n\nInput: croakOfFrogs = \"croakcroak\"\nOutput: 1 \nExplanation: One frog yelling \"croak\" twice.\n\nExample 2:\n\nInput: croakOfFrogs = \"crcoakroak\"\nOutput: 2 \nExplanation: The minimum number of frogs is two. \nThe first frog could yell \"crcoakroak\".\nThe second frog could yell later \"crcoakroak\".\n\nExample 3:\n\nInput: croakOfFrogs = \"croakcrook\"\nOutput: -1\nExplanation: The given string is an invalid combination of \"croak\" from different frogs.\n\n \nConstraints:\n\n1 <= croakOfFrogs.length <= 105\ncroakOfFrogs is either 'c', 'r', 'o', 'a', or 'k'.\n\n",
+    "split_testcase": [
+      {
+        "input": "croakOfFrogs = \"croakcroakcroak\"",
+        "output": "1"
+      },
+      {
+        "input": "croakOfFrogs = \"croak\"",
+        "output": "1"
+      },
+      {
+        "input": "croakOfFrogs = \"ccccroooaaaakkkk\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs = \"croakcroakcrocroakroak\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs = \"crcroakroakroakroakroakroak\"",
+        "output": "-1"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "croakOfFrogs = \"crxakcroakcroak\"",
+        "output": "1"
+      },
+      {
+        "input": "croakOfFrogs = \"croak\"",
+        "output": "1"
+      },
+      {
+        "input": "croakOfFrogs = \"ccccroooaaaakkkk\"",
+        "output": "-1"
+      },
+      {
+        "input": "frogCry = \"croakcroakcrocroakroak\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs =  \"crcroakroakroakroakroakroak\"",
+        "output": "-1"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "3": "rename_variable",
+      "4": "add_extra_whitespace"
+    },
+    "judge_array": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": "I evaluated each test case against the problem description. The problem requires the input string `croakOfFrogs` to consist only of characters 'c', 'r', 'o', 'a', or 'k', and to return the minimum number of frogs for a valid combination of 'croak's, or -1 for an invalid combination.\n\n1.  **Test Case 1 (`\"crxakcroakcroak\"`)**: The problem explicitly states that `croakOfFrogs` is *either* 'c', 'r', 'o', 'a', or 'k'. This input string contains the character 'x', which violates this constraint. Therefore, it's not a valid input according to the problem's specification. The expected output '1' is also incorrect as an invalid input typically wouldn't produce a valid frog count, or would result in -1 if the judge handles constraint violations this way. This test case does not match the problem's input requirements.\n\n2.  **Test Case 2 (`\"croak\"`)**: This is a single, valid 'croak'. One frog is sufficient to produce this string. The output '1' is correct.\n\n3.  **Test Case 3 (`\"ccccroooaaaakkkk\"`)**: Tracing the counts, we have 4 'c's, 1 'r', 3 'o's, 4 'a's, and 4 'k's. For a valid combination of 'croak's, the counts of 'c', 'r', 'o', 'a', and 'k' must be equal at the end, and the sequence must be valid. Here, the counts are not equal (e.g., 4 'c's but only 1 'r'). This makes the string an invalid combination. The output '-1' is correct.\n\n4.  **Test Case 4 (`frogCry = \"croakcroakcrocroakroak\"`)**: The problem description clearly specifies the input variable name as `croakOfFrogs` (e.g., `Input: croakOfFrogs = \"croakcroak\"`). This test case uses `frogCry` as the variable name. This is an input format mismatch. While the content of the string `\"croakcroakcrocroakroak\"` is an invalid combination (e.g., 5 'c's but only 4 'r's, 4 'o's, 4 'a's, 4 'k's, making the output -1 correct for the content), the input variable name itself makes the test case unsuitable for the problem as described.\n\n5.  **Test Case 5 (`\"crcroakroakroakroakroakroak\"`)**: Tracing the characters sequentially: 'c', 'r', 'c', 'r', 'o', 'a', 'k'. At this point, `c=2, r=2, o=1, a=1, k=1`. The next character is 'r'. An 'r' can only appear if there is an unmatched 'c' that has not yet been followed by an 'r'. Here, `r_count` would become 3, but `c_count` is 2. This means an 'r' appears without an available preceding 'c', violating the sequential 'croak' rule. Thus, the string is an invalid combination. The output '-1' is correct.",
+    "corrected_testcase": [
+      {
+        "input": "croakOfFrogs = \"crxakcroakcroak\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs = \"croak\"",
+        "output": "1"
+      },
+      {
+        "input": "croakOfFrogs = \"ccccroooaaaakkkk\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs = \"croakcroakcrocroakroak\"",
+        "output": "-1"
+      },
+      {
+        "input": "croakOfFrogs =  \"crcroakroakroakroakroakroak\"",
+        "output": "-1"
+      }
+    ],
+    "corrected_index": [
+      0,
+      3
+    ]
+  },
+  {
+    "task_id": "furthest-point-from-origin",
+    "question_id": 2833,
+    "difficulty": "Easy",
+    "problem_description": "You are given a string moves of length n consisting only of characters 'L', 'R', and '_'. The string represents your movement on a number line starting from the origin 0.\nIn the ith move, you can choose one of the following directions:\n\nmove to the left if moves[i] = 'L' or moves[i] = '_'\nmove to the right if moves[i] = 'R' or moves[i] = '_'\n\nReturn the distance from the origin of the furthest point you can get to after n moves.\n \nExample 1:\n\nInput: moves = \"L_RL__R\"\nOutput: 3\nExplanation: The furthest point we can reach from the origin 0 is point -3 through the following sequence of moves \"LLRLLLR\".\n\nExample 2:\n\nInput: moves = \"_R__LL_\"\nOutput: 5\nExplanation: The furthest point we can reach from the origin 0 is point -5 through the following sequence of moves \"LRLLLLL\".\n\nExample 3:\n\nInput: moves = \"_______\"\nOutput: 7\nExplanation: The furthest point we can reach from the origin 0 is point 7 through the following sequence of moves \"RRRRRRR\".\n\n \nConstraints:\n\n1 <= moves.length == n <= 50\nmoves consists only of characters 'L', 'R' and '_'.\n\n",
+    "split_testcase": [
+      {
+        "input": "moves = \"________R\"",
+        "output": "9"
+      },
+      {
+        "input": "moves = \"L_RL__R\"",
+        "output": "3"
+      },
+      {
+        "input": "moves = \"RRRRRRRRRRRRRRRRRRRRRRRR\"",
+        "output": "24"
+      },
+      {
+        "input": "moves = \"LRRLRLRLRL\"",
+        "output": "0"
+      },
+      {
+        "input": "moves = \"LLLLLLLRRRR\"",
+        "output": "3"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "moves = \"_______R_\"",
+        "output": "9"
+      },
+      {
+        "input": "moves = \"L_RL__R\"",
+        "output": "3"
+      },
+      {
+        "input": "moves = \"RRRRRRRRRRRRRRRRRRRRRRRR\"",
+        "output": "23"
+      },
+      {
+        "input": "moves = \"LRRLRLRLRL\"",
+        "output": "0"
+      },
+      {
+        "input": "moves = \"LLLLLLLRR_R\"",
+        "output": "3"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "2": "off_by_one",
+      "4": "string_mutation"
+    },
+    "judge_array": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "judge_explanation": "The problem asks to find the maximum absolute distance from the origin achievable after a series of moves. The movement rules are: 'L' moves left (-1), 'R' moves right (+1), and '_' can choose to move either left (-1) or right (+1). To maximize the final distance from the origin, we should always try to move all flexible ('_') steps in the direction that reinforces the majority of fixed ('L' or 'R') steps. If there are equal 'L' and 'R' steps, or none, all flexible steps can go in one direction.\n\nLet `l_count` be the number of 'L's, `r_count` be the number of 'R's, and `u_count` be the number of '_'s. The maximum distance will be `abs(r_count - l_count) + u_count`.\n\nLet's evaluate each test case:\n\n1.  **Input:** `moves = \"_______R_\"`\n    `l_count = 0`, `r_count = 1`, `u_count = 8`.\n    Calculated output: `abs(1 - 0) + 8 = 1 + 8 = 9`.\n    Given output: `9`.\n    **Match: 1**\n\n2.  **Input:** `moves = \"L_RL__R\"`\n    This is Example 1 from the problem description.\n    `l_count = 2`, `r_count = 2`, `u_count = 3`.\n    Calculated output: `abs(2 - 2) + 3 = 0 + 3 = 3`.\n    Given output: `3`.\n    **Match: 1**\n\n3.  **Input:** `moves = \"RRRRRRRRRRRRRRRRRRRRRRRR\"`\n    `l_count = 0`, `r_count = 24`, `u_count = 0`.\n    Calculated output: `abs(24 - 0) + 0 = 24`.\n    Given output: `23`.\n    **Mismatch: 0**. The given output is incorrect.\n\n4.  **Input:** `moves = \"LRRLRLRLRL\"`\n    `l_count = 5`, `r_count = 5`, `u_count = 0`.\n    Calculated output: `abs(5 - 5) + 0 = 0 + 0 = 0`.\n    Given output: `0`.\n    **Match: 1**\n\n5.  **Input:** `moves = \"LLLLLLLRR_R\"`\n    `l_count = 7`, `r_count = 4`, `u_count = 1`.\n    Calculated output: `abs(4 - 7) + 1 = abs(-3) + 1 = 3 + 1 = 4`.\n    Given output: `3`.\n    **Mismatch: 0**. The given output is incorrect.",
+    "corrected_testcase": [
+      {
+        "input": "moves = \"_______R_\"",
+        "output": "9"
+      },
+      {
+        "input": "moves = \"L_RL__R\"",
+        "output": "3"
+      },
+      {
+        "input": "moves = \"RRRRRRRRRRRRRRRRRRRRRRRR\"",
+        "output": "24"
+      },
+      {
+        "input": "moves = \"LRRLRLRLRL\"",
+        "output": "0"
+      },
+      {
+        "input": "moves = \"LLLLLLLRR_R\"",
+        "output": "5"
+      }
+    ],
+    "corrected_index": [
+      2,
+      4
+    ]
+  }
+]

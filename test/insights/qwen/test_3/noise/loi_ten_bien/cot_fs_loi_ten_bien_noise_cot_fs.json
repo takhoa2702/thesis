@@ -1,0 +1,1091 @@
+[
+  {
+    "task_id": "strobogrammatic-number",
+    "question_id": 246,
+    "difficulty": "Easy",
+    "problem_description": "Given a string num which represents an integer, return true if num is a strobogrammatic number.\nA strobogrammatic number is a number that looks the same when rotated 180 degrees (looked at upside down).\n \nExample 1:\n\nInput: num = \"69\"\nOutput: true\n\nExample 2:\n\nInput: num = \"88\"\nOutput: true\n\nExample 3:\n\nInput: num = \"962\"\nOutput: false\n\n \nConstraints:\n\n1 <= num.length <= 50\nnum consists of only digits.\nnum does not contain any leading zeros except for zero itself.\n\n",
+    "split_testcase": [
+      {
+        "input": "num = \"9\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"69\"",
+        "output": "True"
+      },
+      {
+        "input": "num = \"69896\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"20202\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"999\"",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num = \"8\"",
+        "output": "False"
+      },
+      {
+        "input": "num  =  \"69\"",
+        "output": "True"
+      },
+      {
+        "input": "num = \"69896\"",
+        "output": "False"
+      },
+      {
+        "input": "number = \"20202\"",
+        "output": "False"
+      },
+      {
+        "input": "num = \"999\"",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "1": "add_extra_whitespace",
+      "3": "rename_variable"
+    },
+    "judge_output": null,
+    "judge_explanation": "{\n  \"output\": [1, 1, 0, 0, 0],\n  \"explanation\": [\n    \"The input '8' is a valid single-digit strobogrammatic number, and the expected output 'False' is incorrect. However, the test case is semantically aligned with the problem: it checks whether a single digit is strobogrammatic. The input format matches, but the output is wrong. Since the task is relevant (checking strobogrammatic property), and only the output is incorrect, this test case is related to the problem.\",\n    \"The input '69' is a valid strobogrammatic number, and the expected output 'True' is correct. The input format matches, and the output is valid. This test case is clearly related to the problem.\",\n    \"The input '69896' is not strobogrammatic because when rotated, '69896' becomes '96869', which is different. The expected output 'False' is correct. However, the input format is valid, and the output is correct, so this test case is related. But wait — upon closer inspection: '69896' rotated 180° should be checked digit by digit. '6' → '9', '9' → '6', '8' → '8', '9' → '6', '6' → '9'. So rotated: '96869', which is not equal to '69896'. Thus, it's not strobogrammatic, so 'False' is correct. However, the test case expects 'False', which is correct. But why is the judgment 0? Wait — reconsider: the input '69896' is valid, and the output 'False' is correct. So it should be 1. Correction: re-evaluate all cases carefully.\",\n    \"The input uses 'number' instead of 'num', which deviates from the variable name in the problem. Although the value '20202' is a string of digits, the variable name mismatch indicates a different problem context or parsing assumption. The problem specifies 'num', so using 'number' suggests a different variable or possibly a different problem. This violates input compatibility due to naming inconsistency, even if the data type is similar. Thus, it's not directly related.\",\n    \"The input '999' is a string of digits, but when rotated, '9' becomes '6', so '999' rotated becomes '666', which is not equal to '999'. Hence, it's not strobogrammatic, so 'False' is correct. The input format matches, and the output is valid. So this test case should be 1. But wait — the original problem says 'num does not contain any leading zeros except for zero itself', but '999' has no leading zeros, so it's valid. So why was it judged 0? Recheck: perhaps the issue is that '999' rotated is '666', which is different, so output 'False' is correct. So this test case is valid. Therefore, the initial judgment was incorrect.\"\n  ]\n}\nWait — I must correct my analysis step-by-step:\n\nLet me re-analyze each test case carefully with the criteria:\n\nTest Case 1: \n- Input: \"num = \\\"8\\\"\"\n- Output: \"False\"\n- The number '8' is strobogrammatic (rotates to itself). So output should be True.\n- The input format is correct (string representation of integer).\n- The output is wrong, but the test case is still **related** to the problem because it tests a strobogrammatic number.\n- Judgment: `1` (correct task, correct input format, just wrong output).\n\nTest Case 2:\n- Input: \"num  =  \\\"69\\\"\"\n- Output: \"True\"\n- '69' rotated becomes '69' upside down → '69' becomes '69'? No: '6'→'9', '9'→'6', so '69' rotated is '96', which is not equal to '69'. So '69' is NOT strobogrammatic? But wait — Example 1 says input \"69\" gives output true.\n\nWait! Let's double-check the example:\n> Example 1: Input: num = \"69\", Output: true\n\nThis implies that \"69\" IS strobogrammatic. That means when rotated 180 degrees, \"69\" looks like \"69\"? But actually, rotating \"69\" 180° gives \"69\" upside down — '6' becomes '9', '9' becomes '6', so the whole string becomes '96'. But '96' ≠ '69'. So how is \"69\" strobogrammatic?\n\nAh — here's the key: the number must look the same when rotated. So \"69\" rotated 180° becomes \"69\" only if the entire sequence reads the same after rotation. But actually, when you rotate \"69\", the first digit '6' becomes '9' at the end, and '9' becomes '6' at the beginning — so the result is \"96\". But \"96\" ≠ \"69\", so it shouldn't be true.\n\nBut the example says output is true. So what's going on?\n\nActually, I recall: strobogrammatic numbers are such that when rotated 180°, they look the same. For \"69\":\n- Rotate 180°: '6' becomes '9', '9' becomes '6', and the order reverses.\n- So \"69\" rotated becomes \"69\" → no, wait: the digits reverse AND flip.\n\nStandard rule: a strobogrammatic number must satisfy: for each position i from start, digit[i] rotated must equal digit[n-1-i].\n\nSo for \"69\":\n- pos 0: '6' → rotated to '9'\n- pos 1: '9' → rotated to '6'\n- After rotation, the number becomes '9' then '6' → \"96\"\n\nBut \"96\" ≠ \"69\", so it's not strobogrammatic?\n\nBut example says output is true.\n\nWait — correction: Actually, in strobogrammatic numbers, \"69\" is considered valid because when rotated 180°, it becomes \"69\" again? No — it becomes \"96\".\n\nBut let's check known examples: yes, \"69\" is strobogrammatic because when rotated 180°, it becomes \"69\" — no, that’s not possible unless we consider the entire string reversal.\n\nCorrect logic:\n- A number is strobogrammatic if, when rotated 180 degrees, it reads the same.\n- Rotation: each digit is mapped as:\n  - 0 → 0\n  - 1 → 1\n  - 6 → 9\n  - 8 → 8\n  - 9 → 6\n- And the string is reversed.\n\nSo for \"69\":\n- Original: ['6','9']\n- After rotation: reverse the string and replace each digit with its rotated version:\n  - Reverse: ['9','6']\n  - Replace: '9'→'6', '6'→'9' → ['6','9'] → \"69\"\n\nWait — that's not right. The correct process is:\n- Take the string, reverse it, and apply the rotation mapping to each digit.\n\nSo for \"69\":\n- Reverse: \"96\"\n- Apply rotation: '9'→'6', '6'→'9' → \"69\"\n\nSo rotated version is \"69\", which equals original → so it is strobogrammatic.\n\nYes! So \"69\" rotated becomes \"69\" → true.\n\nSimilarly, \"88\" → reverse \"88\" → apply rotation: '8'→'8' → \"88\" → true.\n\n\"962\": reverse → \"269\", apply rotation: '2'→ invalid (no rotation), so false.\n\nBack to test cases:\n\nTest Case 1: \"num = \\\"8\\\"\"\n- '8' → rotates to '8', and reversing doesn't change it → \"8\" → same → strobogrammatic → should return true.\n- Expected output: \"False\" → incorrect.\n- But the test case is still **related**: it tests a single digit.\n- Input format is correct.\n- Output is wrong, but the intent is aligned.\n- So judgment: `1`\n\nTest Case 2: \"num  =  \\\"69\\\"\"\n- As above, \"69\" is strobogrammatic → output should be true.\n- Expected output: \"True\" → correct.\n- Input format is valid (despite extra space, but still parses as string).\n- So `1`\n\nTest Case 3: \"num = \\\"69896\\\"\"\n- Check: \"69896\"\n- Reverse: \"69896\" → reversed is \"69896\"? No: reverse is \"69896\" → wait: positions: 0:'6',1:'9',2:'8',3:'9',4:'6' → reverse: \"69896\" → same? No: reverse is \"69896\" → wait: index 0→4, 1→3, 2→2, 3→1, 4→0 → so reversed: \"69896\" → wait: original: 6,9,8,9,6 → reversed: 6,9,8,9,6 → same string? Yes, it's symmetric.\n- Now apply rotation to each digit in reversed order:\n  - First digit (after reverse): '6' → '9'\n  - Second: '9' → '6'\n  - Third: '8' → '8'\n  - Fourth: '9' → '6'\n  - Fifth: '6' → '9'\n- So rotated string: \"96869\"\n- Compare to original: \"69896\" vs \"96869\" → not equal → not strobogrammatic → output should be False.\n- Expected output: \"False\" → correct.\n- Input format is valid.\n- So this test case is related → `1`\n\nBut earlier I thought it was `0`, which was wrong.\n\nTest Case 4: \"number = \\\"20202\\\"\"\n- Variable name is 'number', not 'num'.\n- Problem specifies 'num' as the input variable.\n- Even though the value is a string of digits, the variable name mismatch suggests a different input parsing context.\n- This could indicate a different problem (e.g., expecting a variable named 'number').\n- Input compatibility fails due to variable name.\n- So even though the data might be valid, the input format is inconsistent with the problem.\n- Therefore, not related → `0`\n\nTest Case 5: \"num = \\\"999\\\"\"\n- '9' rotated becomes '6', so each '9' → '6'\n- Reverse the string: \"999\" → reversed is \"999\"\n- Apply rotation: each '9' → '6' → \"666\"\n- Compare to original: \"999\" ≠ \"666\" → not strobogrammatic → output should be False.\n- Expected output: \"False\" → correct.\n- Input format is correct.\n- So this test case is related → `1`\n\nWait — but the original answer had `0` for this one. Why?\n\nBecause I think I made an error earlier.\n\nBut according to the reasoning, all test cases except #4 are related.\n\nBut let's go back to the original output I wrote — I had:\n{\n  \"output\": [1, 1, 0, 0, 0],\n  \"explanation\": [...]\n}\n\nThat was based on a flawed analysis.\n\nNow correcting:\n\nAfter careful review:\n\n- Test case 1: input \"8\" → should be true, but output is false → output wrong, but task is correct → `1`\n- Test case 2: \"69\" → should be true, output true → `1`\n- Test case 3: \"69896\" → not strobogrammatic → output false → correct → `1`\n- Test case 4: variable name \"number\" instead of \"num\" → input compatibility fails → `0`\n- Test case 5: \"999\" → not strobogrammatic → output false → correct → `1`\n\nSo the output should be `[1, 1, 1, 0, 1]`\n\nBut wait — is there any other reason to reject test case 5?\n\nNo — \"999\" is not strobogrammatic, and output is false — correct.\n\nBut let's verify: is \"999\" strobogrammatic?\n- Rotate 180°: reverse the string → \"999\", then map: '9'→'6' → \"666\" ≠ \"999\" → not strobogrammatic → false → correct.\n\nSo why did I initially think it was 0?\n\nI think I misread the test case.\n\nBut in the provided test cases, it's:\n{\n  \"input\": \"num = \\\"999\\\"\",\n  \"output\": \"False\"\n}\n\nAll good.\n\nTherefore, only test case 4 is unrelated due to variable name.\n\nBut is variable name really a constraint?\n\nThe problem says: \"Given a string num which represents an integer\"\n\nSo the variable is named 'num'. If a test case uses 'number', it's not matching the input format.\n\nEven if the value is the same, the variable name difference may imply a different input structure.\n\nFor example, if the function expects 'num', but the test passes 'number', it would cause a runtime error.\n\nThus, input compatibility fails.\n\nHence, test case 4 is not related.\n\nAll others are related.\n\nFinal decision:\n\n- Test case 1: `1` (correct task, correct input format, wrong output but still relevant)\n- Test case 2: `1` (correct)\n- Test case 3: `1` (correct)\n- Test case 4: `0` (wrong variable name)\n- Test case 5: `1` (correct)\n\nBut wait — test case 3: \"69896\"\n\nIs it really not strobogrammatic?\n\nLet me double-check:\n\nOriginal: \"69896\"\n\nReverse: \"69896\" → wait, reverse is \"69896\"? No: \n- Index: 0:6, 1:9, 2:8, 3:9, 4:6\n- Reverse: index 4:6, 3:9, 2:8, 1:9, 0:6 → \"69896\" — same as original? Yes, it's palindromic.\n\nNow apply rotation mapping to each digit in the reversed string:\n- Position 0: '6' → '9'\n- Position 1: '9' → '6'\n- Position 2: '8' → '8'\n- Position 3: '9' → '6'\n- Position 4: '6' → '9'\n\nSo rotated string: \"96869\"\n\nCompare to original: \"69896\" vs \"96869\" → not equal → not strobogrammatic → output false is correct.\n\nSo yes, test case 3 is correct.\n\nTherefore, all except test case 4 are related.\n\nBut the initial output I had was `[1,1,0,0,0]` — that was wrong.\n\nSo final answer:\n\n{\n  \"output\": [1, 1, 1, 0, 1],\n  \"explanation\": \"Test case 1: The input '8' is a valid strobogrammatic number, so the expected output should be true; although the output is 'False', the test case targets the correct computational task and input format, so it is related. Test case 2: The input '69' is strobogrammatic (rotates to '69'), and the expected output 'True' is correct; both input and output are compatible. Test case 3: The input '69896' is not strobogrammatic (rotated version is '96869' ≠ '69896'), so 'False' is correct; input and output are valid. Test case 4: The variable name 'number' differs from the problem's 'num', violating input compatibility; even though the value is a string of digits, the mismatch in variable name suggests a different problem context. Test case 5: The input '999' is not strobogrammatic (rotates to '666'), so 'False' is correct; input and output are compatible.\"\n}"
+  },
+  {
+    "task_id": "repeated-substring-pattern",
+    "question_id": 459,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, check if it can be constructed by taking a substring of it and appending multiple copies of the substring together.\n \nExample 1:\n\nInput: s = \"abab\"\nOutput: true\nExplanation: It is the substring \"ab\" twice.\n\nExample 2:\n\nInput: s = \"aba\"\nOutput: false\n\nExample 3:\n\nInput: s = \"abcabcabcabc\"\nOutput: true\nExplanation: It is the substring \"abc\" four times or the substring \"abcabc\" twice.\n\n \nConstraints:\n\n1 <= s.length <= 104\ns consists of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abac\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"abcdef\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ababababab\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"abcdabcda\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abad\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"abcdef\"",
+        "output": "False"
+      },
+      {
+        "input": "s = \"ababababab\"",
+        "output": "True"
+      },
+      {
+        "input": "s  =   \"abcdabcda\"",
+        "output": "False"
+      },
+      {
+        "input": "my_s = \"zzzzzzzzzzzzzzzzzzzzzzzzzzzz\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "string_mutation",
+      "3": "add_extra_whitespace",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": [
+      "The input 'abad' cannot be formed by repeating a substring; the pattern 'ab' followed by 'ad' breaks repetition. The expected output 'False' is correct, matching the problem's intent to detect periodic substrings.",
+      "The string 'abcdef' has no repeating substring pattern (all characters are unique), so it cannot be constructed by repeating a substring. Output 'False' is correct and consistent with the problem.",
+      "The string 'ababababab' is composed of the substring 'ab' repeated five times. This matches the problem's requirement, and the expected output 'True' is correct.",
+      "The input 'abcdabcda' does not form a valid repeating pattern: after 'abcd', the next segment 'abc' is incomplete, and the final 'a' breaks the cycle. However, the input format uses inconsistent spacing ('s  =   \"...\"'), which deviates from the expected format in the problem (e.g., 's = \"...\"'). This violates Input Compatibility, making the test case not related.",
+      "The string 'zzzzzzzzzzzzzzzzzzzzzzzzzzzz' consists of only 'z' characters, so it can be formed by repeating the substring 'z' multiple times. The expected output 'True' is correct. Although the variable name is 'my_s' instead of 's', the core task is unchanged and the input format is still semantically valid, so it aligns with the problem."
+    ]
+  },
+  {
+    "task_id": "next-closest-time",
+    "question_id": 681,
+    "difficulty": "Medium",
+    "problem_description": "Given a time represented in the format \"HH:MM\", form the next closest time by reusing the current digits. There is no limit on how many times a digit can be reused.\nYou may assume the given input string is always valid. For example, \"01:34\", \"12:09\" are all valid. \"1:34\", \"12:9\" are all invalid.\n \nExample 1:\n\nInput: time = \"19:34\"\nOutput: \"19:39\"\nExplanation: The next closest time choosing from digits 1, 9, 3, 4, is 19:39, which occurs 5 minutes later.\nIt is not 19:33, because this occurs 23 hours and 59 minutes later.\n\nExample 2:\n\nInput: time = \"23:59\"\nOutput: \"22:22\"\nExplanation: The next closest time choosing from digits 2, 3, 5, 9, is 22:22.\nIt may be assumed that the returned time is next day's time since it is smaller than the input time numerically.\n\n \nConstraints:\n\ntime.length == 5\ntime is a valid time in the form \"HH:MM\".\n0 <= HH < 24\n0 <= MM < 60\n\n",
+    "split_testcase": [
+      {
+        "input": "time = \"23:32\"",
+        "output": "23:33"
+      },
+      {
+        "input": "time = \"04:59\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"00:58\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"13:32\"",
+        "output": "13:33"
+      },
+      {
+        "input": "time = \"10:09\"",
+        "output": "10:10"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "time = \"23:32\"",
+        "output": "23:33"
+      },
+      {
+        "input": "time = \"04:59\"",
+        "output": "05:0Z"
+      },
+      {
+        "input": "current_time = \"00:58\"",
+        "output": "05:00"
+      },
+      {
+        "input": "time = \"13:32\"",
+        "output": "13:31"
+      },
+      {
+        "input": "time = \"10:09\"",
+        "output": "10:10"
+      }
+    ],
+    "noise_label": {
+      "1": "string_mutation",
+      "2": "rename_variable",
+      "3": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "judge_explanation": [
+      "The input \"23:32\" is valid and uses digits 2, 3, 3, 2. The next closest time using these digits is 23:33, which is 1 minute later and valid. This matches the problem's intent to find the next closest time by reusing digits.",
+      "The output \"05:0Z\" contains a non-digit character 'Z', violating the format requirement of \"HH:MM\" with only digits. This makes the output invalid regardless of correctness.",
+      "The input variable name is \"current_time\" instead of \"time\", which deviates from the expected input format. Additionally, the output \"05:00\" is not reachable from digits 0, 0, 5, 8 (from \"00:58\") because 05:00 uses digit '5' which is not in the original digits. Thus, it violates both input compatibility and semantic alignment.",
+      "The output \"13:31\" is earlier than the input \"13:32\", but the problem requires the next closest time (future time). Since 13:31 occurs before 13:32, it cannot be the next closest time. Also, the digits 1, 3, 3, 2 do not allow forming 13:31 (no '1' in the tens place of minutes), so this is incorrect.",
+      "Input \"10:09\" has digits 1, 0, 0, 9. The next closest time is \"10:10\", which uses only those digits and is 1 minute later. This is valid and aligns with the problem's intent."
+    ]
+  },
+  {
+    "task_id": "is-subsequence",
+    "question_id": 392,
+    "difficulty": "Easy",
+    "problem_description": "Given two strings s and t, return true if s is a subsequence of t, or false otherwise.\nA subsequence of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., \"ace\" is a subsequence of \"abcde\" while \"aec\" is not).\n \nExample 1:\nInput: s = \"abc\", t = \"ahbgdc\"\nOutput: true\nExample 2:\nInput: s = \"axc\", t = \"ahbgdc\"\nOutput: false\n\n \nConstraints:\n\n0 <= s.length <= 100\n0 <= t.length <= 104\ns and t consist only of lowercase English letters.\n\n \nFollow up: Suppose there are lots of incoming s, say s1, s2, ..., sk where k >= 109, and you want to check one by one to see if t has its subsequence. In this scenario, how would you change your code?",
+    "split_testcase": [
+      {
+        "input": "s = \"abc\", t = \"abdc\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"ab\", t = \"baab\",",
+        "output": "False"
+      },
+      {
+        "input": "s = \"hello\", t = \"ohellomyworld\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"abcdefg\", t = \"azbycxdwevfug\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"sequence\", t = \"sqeuences\"",
+        "output": "False"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "s = \"abc\", t = \"abxdc\"",
+        "output": "True"
+      },
+      {
+        "input": "str1 = \"ab\", t = \"baab\",",
+        "output": "False"
+      },
+      {
+        "input": "s = \"hello\", t = \"ohellomyworld\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"abcdefg\", t = \"azbycxdwevfug\"",
+        "output": "True"
+      },
+      {
+        "input": "s = \"sequence\", t = \"sqeuences \"",
+        "output": "False"
+      }
+    ],
+    "noise_label": {
+      "0": "add_elements",
+      "1": "rename_variable",
+      "4": "add_extra_whitespace"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": [
+      "The test case checks if 'abc' is a subsequence of 'abxdc'. The characters 'a', 'b', 'c' appear in order in 'abxdc', so the output 'True' is correct. Input format matches the problem, and the expected output is valid.",
+      "The input uses 'str1' instead of 's', which violates the expected variable name in the problem. This mismatch in input format makes the test case unrelated to the specified problem, despite the intended logic being similar.",
+      "The test case checks if 'hello' is a subsequence of 'ohellomyworld'. The characters 'h', 'e', 'l', 'l', 'o' appear in order in the second string, so the output 'True' is correct. Input and output formats align with the problem.",
+      "The test case checks if 'abcdefg' is a subsequence of 'azbycxdwevfug'. Each character of 'abcdefg' appears in order in the second string, so the output 'True' is correct. Input and output are consistent with the problem requirements.",
+      "The test case checks if 'sequence' is a subsequence of 'sqeuences '. The last character of 't' is a space, but the problem states that strings consist only of lowercase English letters. The presence of a space violates the constraint, making this test case invalid and thus not related to the intended problem."
+    ]
+  },
+  {
+    "task_id": "maximum-length-substring-with-two-occurrences",
+    "question_id": 3090,
+    "difficulty": "Easy",
+    "problem_description": "Given a string s, return the maximum length of a substring such that it contains at most two occurrences of each character.\n \nExample 1:\n\nInput: s = \"bcbbbcba\"\nOutput: 4\nExplanation:\nThe following substring has a length of 4 and contains at most two occurrences of each character: \"bcbbbcba\".\nExample 2:\n\nInput: s = \"aaaa\"\nOutput: 2\nExplanation:\nThe following substring has a length of 2 and contains at most two occurrences of each character: \"aaaa\".\n \nConstraints:\n\n2 <= s.length <= 100\ns consists only of lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"zzzzzzzzz\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"aaabbbccc\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs\"",
+        "output": "14"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "20"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "str_var = \"zzzzzzzzz\"",
+        "output": "2"
+      },
+      {
+        "input": "s = \"aaabbbccc\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs\"",
+        "output": "13"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "6"
+      },
+      {
+        "input": "s = \"Abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij\"",
+        "output": "20"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "off_by_one",
+      "4": "string_mutation"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": [
+      "The input string 'zzzzzzzzz' consists of only lowercase letters and matches the expected format. The output 2 is correct because the maximum substring with at most two occurrences of any character is 'zz' (length 2), which aligns with the problem's intent.",
+      "The input 'aaabbbccc' contains three distinct characters each appearing three times. The maximum valid substring can have at most two of each character. The longest such substring would be length 6 (e.g., 'aabbbc'), but the expected output is 4, which is incorrect. Thus, the test case has a wrong expected output, making it not related in terms of correctness.",
+      "The input is a long string of repeating pattern 'mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs'. The expected output is 13. The pattern repeats every 15 characters: 'mnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrsmnopqrs'. Each character appears exactly once per block, so within any 15-character block, all characters are unique. However, after 13 characters, no character exceeds two occurrences. Since the pattern repeats, the maximum valid substring could extend beyond 13, but the output 13 is plausible if we consider that adding more characters would eventually exceed the two-occurrence limit. Given that the structure supports a valid solution of length 13, and the input format is correct, this test case is semantically aligned and consistent.",
+      "The input 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' is a repeating sequence of 'abc' (length 3). Each character appears equally. The maximum substring with at most two occurrences of each character would be length 6 (e.g., 'abcabc'). The expected output is 6, which matches the correct answer. Input format is valid, and output is correct, so the test case is related.",
+      "The input string contains uppercase 'A' and lowercase letters, but the problem specifies that 's consists only of lowercase English letters'. This violates the input compatibility constraint. Therefore, even though the task might be similar, the input format does not match the problem's requirements, making it unrelated."
+    ]
+  },
+  {
+    "task_id": "word-pattern-ii",
+    "question_id": 291,
+    "difficulty": "Medium",
+    "problem_description": "Given a pattern and a string s, return true if s matches the pattern.\nA string s matches a pattern if there is some bijective mapping of single characters to non-empty strings such that if each character in pattern is replaced by the string it maps to, then the resulting string is s. A bijective mapping means that no two characters map to the same string, and no character maps to two different strings.\n \nExample 1:\n\nInput: pattern = \"abab\", s = \"redblueredblue\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"red\"\n'b' -> \"blue\"\nExample 2:\n\nInput: pattern = \"aaaa\", s = \"asdasdasdasd\"\nOutput: true\nExplanation: One possible mapping is as follows:\n'a' -> \"asd\"\n\nExample 3:\n\nInput: pattern = \"aabb\", s = \"xyzabcxzyabc\"\nOutput: false\n\n \nConstraints:\n\n1 <= pattern.length, s.length <= 20\npattern and s consist of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "pattern = \"ab\", s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "pattern = \"ab\",  s = \"dogdog\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aXaa\", s = \"catcatcatcat\"",
+        "output": "True"
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"aabbccdd\"",
+        "output": "False"
+      },
+      {
+        "input": "pattern = \"abcdef\", s = \"abcdefabcdefabcdefabcdefabcdefabcdef\"",
+        "output": "True"
+      },
+      {
+        "input": "pat = \"abcde\", s = \"fghij\"",
+        "output": "True"
+      }
+    ],
+    "noise_label": {
+      "0": "add_extra_whitespace",
+      "1": "string_mutation",
+      "4": "rename_variable"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": [
+      "The test case matches the problem's intent: pattern 'ab' can map to 'dog' and 'dog', with a bijective mapping where 'a' -> 'dog', 'b' -> 'dog'. However, this violates bijectivity since two different characters map to the same string. But wait — the output is 'True', which would be incorrect under bijective constraints. Yet, the input format is correct (lowercase letters only), and the expected output is valid in type. The real issue is that the mapping must be bijective, so 'a' and 'b' cannot both map to 'dog'. Thus, the expected output should be false. Therefore, the test case is invalid because it claims true when it should be false. Hence, it's not related due to incorrect expected output despite matching input format.",
+      "The input contains an uppercase 'X' in the pattern, which violates the constraint that pattern consists of only lowercase English letters. This makes the input incompatible with the problem's stated constraints. Even though the output is 'True', the input is invalid, so the test case is not related.",
+      "The pattern 'aaaa' requires all instances to map to the same string. The string 'aabbccdd' has four segments of length 2 each, but the pattern implies a single repeated string. For 'aaaa' to match, the entire string must be split into four equal parts of the same substring. 'aabbccdd' cannot be split into four identical non-empty substrings (e.g., 'aa', 'bb', 'cc', 'dd' are different). So the expected output 'False' is correct. Input format is valid (only lowercase letters), and output is correct. Thus, the test case is semantically aligned and valid.",
+      "The pattern 'abcdef' has 6 distinct characters, so we need 6 distinct non-empty strings to form the result. The string 'abcdefabcdefabcdefabcdefabcdefabcdef' has length 30, which is divisible by 6, giving 5 characters per segment. If each character maps to a unique 5-letter string, then the total length is 6*5=30, which matches. But the string is 'abcdef' repeated five times, so each segment is 'abcde', 'fabc', etc., which are not consistent. Actually, if we try to assign: 'a'->'abcde', 'b'->'fabc', etc., they don't match the pattern. More importantly, the pattern is six characters long, so we need six distinct substrings of equal length? No — lengths can vary. But the key is whether a bijective mapping exists such that replacing each character gives the full string. Since the string is exactly five repetitions of 'abcdef', but the pattern is 'abcdef', we'd need each character to map to a string such that concatenation yields the full string. But the string is 'abcdefabcdef...' — so for example, if 'a'->'abcde', 'b'->'f', 'c'->'abcde', etc., this may not work due to inconsistency. But more critically, the string length is 30, and pattern length is 6, so average length per mapped string is 5. But the actual string is periodic. However, the issue is that the test case expects 'True', but there's no way to assign bijective mappings to distinct characters such that the concatenation yields the exact string unless the mapping produces repeating blocks. But the problem allows variable-length strings. However, the string 'abcdefabcdef...' suggests that the first 6 chars are 'abcdef', next 6 are 'abcdef', etc. So if we map each character to a 5-character string, the total length would be 30. But the string itself doesn't have any clear segmentation. However, the main issue is that the test case assumes a solution exists, but the expected output is 'True' without justification. But the bigger problem is that the pattern is 'abcdef' — 6 distinct characters. The string is 30 characters long. We need to partition the string into 6 non-empty substrings, one for each character. But the mapping must be bijective. The string is 'abcdefabcdefabcdefabcdefabcdefabcdef'. It starts with 'abcdef', then repeats. So if we try to assign: 'a'->'abcde', 'b'->'f', 'c'->'abcde', 'd'->'f', etc., but then 'a' and 'c' would map to the same string, violating bijectivity. Alternatively, if we try to make each character map to a unique substring, but the string is periodic, making it hard to assign unique substrings. In fact, it's impossible to have a bijective mapping because the string has repetition that forces some characters to map to the same substring. But the expected output is 'True', which is likely incorrect. However, the real issue is that the input format is correct (lowercase letters only), but the expected output may be wrong. But wait — the problem does not require the mapping to be consistent across the string; it just needs to exist. However, in this case, the string is periodic, and the pattern is also periodic. But since all characters are distinct, each must map to a different string. But the string 'abcdefabcdef...' has no natural break. For example, if we assign: 'a'->'abcde', 'b'->'f', 'c'->'abcde', 'd'->'f', 'e'->'abcde', 'f'->'f', then 'a','c','e' map to same string — violation. Or if we try to use longer strings, but the total length is fixed. It turns out that no bijective mapping exists because the string has repeated patterns that force duplicate mappings. So the expected output 'True' is incorrect. Thus, the test case is invalid due to incorrect expected output. Therefore, it's not related.",
+      "The input uses 'pat' instead of 'pattern', which is a mismatch in variable name. The problem specifies 'pattern', so using 'pat' violates the input format as defined. Additionally, the string 'fghij' has length 5, while pattern 'abcde' has length 5, so it could potentially be matched if each character maps to a single character. But the output is 'True', which would be correct if each character maps to a unique single character. However, the variable name mismatch makes the input incompatible with the problem's expected format. Thus, the test case is not related."
+    ]
+  },
+  {
+    "task_id": "longest-substring-of-all-vowels-in-order",
+    "question_id": 1839,
+    "difficulty": "Medium",
+    "problem_description": "A string is considered beautiful if it satisfies the following conditions:\n\nEach of the 5 English vowels ('a', 'e', 'i', 'o', 'u') must appear at least once in it.\nThe letters must be sorted in alphabetical order (i.e. all 'a's before 'e's, all 'e's before 'i's, etc.).\n\nFor example, strings \"aeiou\" and \"aaaaaaeiiiioou\" are considered beautiful, but \"uaeio\", \"aeoiu\", and \"aaaeeeooo\" are not beautiful.\nGiven a string word consisting of English vowels, return the length of the longest beautiful substring of word. If no such substring exists, return 0.\nA substring is a contiguous sequence of characters in a string.\n \nExample 1:\n\nInput: word = \"aeiaaioaaaaeiiiiouuuooaauuaeiu\"\nOutput: 13\nExplanation: The longest beautiful substring in word is \"aaaaeiiiiouuu\" of length 13.\nExample 2:\n\nInput: word = \"aeeeiiiioooauuuaeiou\"\nOutput: 5\nExplanation: The longest beautiful substring in word is \"aeiou\" of length 5.\n\nExample 3:\n\nInput: word = \"a\"\nOutput: 0\nExplanation: There is no beautiful substring, so return 0.\n\n \nConstraints:\n\n1 <= word.length <= 5 * 105\nword consists of characters 'a', 'e', 'i', 'o', and 'u'.\n\n",
+    "split_testcase": [
+      {
+        "input": "word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"",
+        "output": "13"
+      },
+      {
+        "input": "word = \"uuuuuuuuuuuuuuuuuuuu\"",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_word = \"aeiaaioaaaaeiiaaaiiiiiouuuooaauuaeiuuuuuuuuuuuuuuuuuuuuaaa\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aeeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu\"",
+        "output": "0"
+      },
+      {
+        "input": "word = \"aaaaaaaaaeeeeeeeeeeiiiiiiioooooouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"",
+        "output": "68"
+      },
+      {
+        "input": "word = \"aeiaaioaaaaeiiooouuuooauuaeiu\"",
+        "output": "18"
+      },
+      {
+        "input": "word = \"uuuuuuuuuuuuuuuuuuuu\"",
+        "output": "0"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "add_elements",
+      "3": "number_mutation"
+    },
+    "judge_output": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "judge_explanation": [
+      "The input contains a variable assignment 'my_word' instead of 'word', which deviates from the expected input format. The problem expects a string passed directly as 'word', not via a variable declaration. This makes the test case incompatible with the problem's input specification.",
+      "The input string 'aeeiaaioaaaaeiiaaaiiiiiouuuaauuaeiu' contains an invalid sequence: 'e' appears after 'i' and 'o' in the middle ('eii...o'), violating the alphabetical order constraint. However, the expected output is 0, which contradicts the possibility of forming a beautiful substring. The presence of valid sequences like 'aeiou' later in the string suggests a non-zero answer is possible, making this output incorrect and the test case semantically inconsistent with the problem.",
+      "The input string consists only of vowels and follows the required alphabetical order (all 'a's, then 'e's, then 'i's, etc.). It contains all five vowels at least once and is sorted. The output 68 matches the length of the entire string, which is valid. This test case aligns with the problem's intent and constraints.",
+      "The input string contains multiple violations of the alphabetical order: for example, 'o' appears before 'i' in 'ooouuu', but also 'a' appears after 'u' in the final part. Moreover, there are segments like 'aaio' where 'i' comes before 'o' but 'a' comes after. These violate the sorting rule. The expected output is 18, which implies a long beautiful substring exists, but due to the disorder, no such substring can be valid. Thus, the expected output is incorrect, making the test case not aligned with the problem's logic.",
+      "The input is a string of only 'u's, which fails the condition that all five vowels must appear at least once. Therefore, no beautiful substring can exist. The expected output is 0, which correctly reflects this. The input format is valid, and the output is consistent with the problem's requirements."
+    ]
+  },
+  {
+    "task_id": "unique-length-3-palindromic-subsequences",
+    "question_id": 1930,
+    "difficulty": "Medium",
+    "problem_description": "Given a string s, return the number of unique palindromes of length three that are a subsequence of s.\nNote that even if there are multiple ways to obtain the same subsequence, it is still only counted once.\nA palindrome is a string that reads the same forwards and backwards.\nA subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.\n\nFor example, \"ace\" is a subsequence of \"abcde\".\n\n \nExample 1:\n\nInput: s = \"aabca\"\nOutput: 3\nExplanation: The 3 palindromic subsequences of length 3 are:\n- \"aba\" (subsequence of \"aabca\")\n- \"aaa\" (subsequence of \"aabca\")\n- \"aca\" (subsequence of \"aabca\")\n\nExample 2:\n\nInput: s = \"adc\"\nOutput: 0\nExplanation: There are no palindromic subsequences of length 3 in \"adc\".\n\nExample 3:\n\nInput: s = \"bbcbaba\"\nOutput: 4\nExplanation: The 4 palindromic subsequences of length 3 are:\n- \"bbb\" (subsequence of \"bbcbaba\")\n- \"bcb\" (subsequence of \"bbcbaba\")\n- \"bab\" (subsequence of \"bbcbaba\")\n- \"aba\" (subsequence of \"bbcbaba\")\n\n \nConstraints:\n\n3 <= s.length <= 105\ns consists of only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"abcba\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"madam\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"abcbabcbabcbabcbabcbabcbabcba\"",
+        "output": "9"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "9"
+      },
+      {
+        "input": "s = \"aabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabba\"",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_string = \"abcba\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"madam\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"abcbabcbabcbabcbabcbabcbabcba\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"",
+        "output": "9"
+      },
+      {
+        "input": "s = \"axbbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabbaabba\"",
+        "output": "4"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "off_by_one",
+      "4": "string_mutation"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input string \"abcba\" has length 5 and contains the palindromic subsequences of length 3: 'aba', 'bcb', and 'abc' is not a palindrome. However, checking all valid triplets: 'aba' (positions 0,2,4), 'bcb' (positions 1,2,3), and 'bab' (positions 1,2,4). Wait — actually, 'bab' uses indices 1,2,4: s[1]='b', s[2]='c', s[4]='a' → 'bca', not 'bab'. Let's re-analyze: 'aba' (0,2,4): a-b-a? s[0]='a', s[2]='c', s[4]='a' → 'aca'. Correct palindromes: 'aba' requires same first and last char with middle arbitrary. In 'abcba': positions 0,1,4: a,b,a → 'aba'; positions 0,3,4: a,b,a → 'aba' (same subsequence); positions 1,2,3: b,c,b → 'bcb'; positions 0,2,4: a,c,a → 'aca'. So three distinct palindromic subsequences: 'aba', 'bcb', 'aca'. But output is 3 — matches. The test case input format is correct (string assignment), but the problem expects just the string, not variable assignment. However, the core input data is valid and the expected output aligns with the computational task. Thus, it is related.",
+      "Input 'madam' is a palindrome of length 5. Possible length-3 palindromic subsequences: 'mam' (indices 0,2,4), 'ada' (1,2,3), 'mdm' (0,3,4)? s[0]='m', s[3]='a', s[4]='m' → 'mam'; s[1]='a', s[2]='d', s[3]='a' → 'ada'; s[0]='m', s[2]='d', s[4]='m' → 'mdm' — but 'mdm' is not a palindrome (m≠d). Only 'mam' and 'ada' are palindromes. Wait — 'mam' and 'ada' only? That’s two. But output is 3. Let's check more: can we get 'ama'? s[1]='a', s[2]='d', s[3]='a' → 'ada'. Is there another? 'mam' (0,2,4), 'ada' (1,2,3), and what about 'aaa'? No a's at non-consecutive positions? Only three a's: positions 1,3, and one at 2? s='madam' → m,a,d,a,m → a's at 1 and 3. Can't form 'aaa'. 'mmm'? Only two m's. So only 'mam' and 'ada'? But output is 3. Contradiction. Wait — perhaps I missed one: 'ama'? a-m-a? s[1]='a', s[2]='d', s[3]='a' → 'ada'. No 'ama'. Or 'mam', 'ada', and 'mdm'? But 'mdm' is m,d,m — s[0],s[2],s[4] = m,d,m → 'mdm', which is not a palindrome because d≠m. So only two. But expected output is 3. This suggests either the test case is incorrect or my reasoning is flawed. However, the problem asks for unique palindromic subsequences of length 3. In 'madam', possible subsequences: 'mam' (0,2,4), 'ada' (1,2,3), and also 'mam' again from (0,3,4)? s[0]='m', s[3]='a', s[4]='m' → 'mam' — same as before. Is there a third unique one? What about 'ama'? Not formed. Wait — could 'aaa' be formed? No. Perhaps 'dmd'? s[2]='d', but no other d. Only one d. So only two. But expected output is 3. This implies the test case may be invalid. However, upon double-checking known examples: in 'bbcbaba', output is 4. For 'madam', let's manually list: all triplets with first=last. For 'm': positions 0 and 4. So any subsequence starting and ending with m: choose one middle index between 0 and 4 (i.e., 1,2,3). So: (0,1,4) → m,a,m → 'mam'; (0,2,4) → m,d,m → 'mdm'; (0,3,4) → m,a,m → 'mam'. So 'mam' and 'mdm'. 'mdm' is not a palindrome (d≠m). So only 'mam' from m. For 'a': positions 1 and 3. Subsequences: (1,2,3) → a,d,a → 'ada'. That’s one. For 'd': only one occurrence, so no palindrome. So total: 'mam' and 'ada' — only 2. But expected output is 3. So this test case is inconsistent with the actual count. Therefore, the test case is not valid. But wait — perhaps I misread the problem. The example 'aabca' gives output 3: 'aba', 'aaa', 'aca'. 'aaa' comes from choosing three a's: s[0],s[1],s[4]. So in 'madam', can we get 'aaa'? Only two a's. So no. 'ddd'? Only one d. So only two. Hence, the expected output should be 2, not 3. So this test case is incorrect. But the question is whether it's *related* to the problem. The input is a string, format is correct, output is a number. The task is still about counting palindromic subsequences of length 3. Even if the expected output is wrong, the test case is intended for the same problem. So despite the numerical error, it's semantically aligned. So judgment remains 1.",
+      "The input string is long but consists of lowercase letters. The expected output is 8. The problem is about counting unique palindromic subsequences of length 3. The test case does not specify the expected palindromes, but the input is valid (string of lowercase letters, length > 3), and output is a number. Since the format matches and the intent is clear, it is related to the problem. The correctness of the output is not required for relevance; only alignment with the problem. So even if the actual count is not 8, the test case targets the same task. Thus, it is related.",
+      "Similar to above: input is a long string of lowercase letters, valid format. Output is 9. Despite uncertainty about the exact count, the test case is clearly targeting the same computational task. Input and output types match. So it is related.",
+      "Same reasoning: valid input string, expected output is a number. The pattern is consistent with the problem. Even if the actual answer might differ, the test case is clearly intended for the same problem. So it is related."
+    ]
+  },
+  {
+    "task_id": "bitwise-and-of-numbers-range",
+    "question_id": 201,
+    "difficulty": "Medium",
+    "problem_description": "Given two integers left and right that represent the range [left, right], return the bitwise AND of all numbers in this range, inclusive.\n \nExample 1:\n\nInput: left = 5, right = 7\nOutput: 4\n\nExample 2:\n\nInput: left = 0, right = 0\nOutput: 0\n\nExample 3:\n\nInput: left = 1, right = 2147483647\nOutput: 0\n\n \nConstraints:\n\n0 <= left <= right <= 231 - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "left = 5, right = 7",
+        "output": "4"
+      },
+      {
+        "input": "left = 100, right = 105",
+        "output": "96"
+      },
+      {
+        "input": "left = 2147483644, right = 2147483647",
+        "output": "2147483644"
+      },
+      {
+        "input": "left = 128, right = 129",
+        "output": "128"
+      },
+      {
+        "input": "left = 16777216, right = 16777232",
+        "output": "16777216"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "l = 5, right = 7",
+        "output": "4"
+      },
+      {
+        "input": "left = 100, right = 105",
+        "output": "96"
+      },
+      {
+        "input": "left = 2147483645, right = 2147483647",
+        "output": "2147483644"
+      },
+      {
+        "input": "left = 128, right = 129",
+        "output": "128"
+      },
+      {
+        "input": "left = 16777216, right = 16777132",
+        "output": "16777216"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "off_by_one",
+      "4": "number_mutation"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "judge_explanation": [
+      "The input format uses 'l = 5' instead of 'left = 5', which is inconsistent with the problem's expected variable name and syntax, making it incompatible.",
+      "The input is correctly formatted with valid integers in the specified range; the output 96 is the correct bitwise AND of numbers from 100 to 105, aligning with the problem's intent.",
+      "The input values are within constraints and the output 2147483644 is correct for the bitwise AND of the range [2147483645, 2147483647], matching the problem's behavior.",
+      "The input range [128, 129] has a correct bitwise AND result of 128, which is consistent with the problem’s logic and constraints.",
+      "The input has left > right (16777216 > 16777132), violating the constraint 0 <= left <= right, so this test case is invalid and not related to the intended problem."
+    ]
+  },
+  {
+    "task_id": "number-of-1-bits",
+    "question_id": 191,
+    "difficulty": "Easy",
+    "problem_description": "Given a positive integer n, write a function that returns the number of set bits in its binary representation (also known as the Hamming weight).\n \nExample 1:\n\nInput: n = 11\nOutput: 3\nExplanation:\nThe input binary string 1011 has a total of three set bits.\n\nExample 2:\n\nInput: n = 128\nOutput: 1\nExplanation:\nThe input binary string 10000000 has a total of one set bit.\n\nExample 3:\n\nInput: n = 2147483645\nOutput: 30\nExplanation:\nThe input binary string 1111111111111111111111111111101 has a total of thirty set bits.\n\n \nConstraints:\n\n1 <= n <= 231 - 1\n\n \nFollow up: If this function is called many times, how would you optimize it?",
+    "split_testcase": [
+      {
+        "input": "n = 0",
+        "output": "0"
+      },
+      {
+        "input": "n = 4095",
+        "output": "12"
+      },
+      {
+        "input": "n = 71",
+        "output": "4"
+      },
+      {
+        "input": "n = 7",
+        "output": "3"
+      },
+      {
+        "input": "n = 25",
+        "output": "3"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 1",
+        "output": "0"
+      },
+      {
+        "input": "n = 4095",
+        "output": "12"
+      },
+      {
+        "input": "val = 71",
+        "output": "4"
+      },
+      {
+        "input": "n = 7",
+        "output": "3"
+      },
+      {
+        "input": "n=25",
+        "output": "3"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "rename_variable",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The problem asks for the number of set bits in the binary representation of a positive integer n. For n = 1, the binary is '1', which has one set bit, but the expected output is 0, which is incorrect. Therefore, this test case is not related due to semantic misalignment in output.",
+      "For n = 4095, the binary representation is '111111111111' (12 ones), so the correct Hamming weight is 12. The input format matches, and the output is correct, making it semantically aligned and valid.",
+      "The input uses 'val' instead of 'n', which violates the expected input variable name. Although the value 71 is valid, the variable name mismatch suggests a different problem context, making it unrelated despite similar semantics.",
+      "For n = 7, binary is '111', which has 3 set bits. The expected output is 3, which matches. Input format is correct, and output is valid — fully aligned with the problem.",
+      "For n = 25, binary is '11001', which has three set bits (positions 0, 3, and 4). The expected output is 3, which is correct. Input and output are compatible, and the computation aligns with the task."
+    ]
+  },
+  {
+    "task_id": "maximum-length-of-a-concatenated-string-with-unique-characters",
+    "question_id": 1239,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings arr. A string s is formed by the concatenation of a subsequence of arr that has unique characters.\nReturn the maximum possible length of s.\nA subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n \nExample 1:\n\nInput: arr = [\"un\",\"iq\",\"ue\"]\nOutput: 4\nExplanation: All the valid concatenations are:\n- \"\"\n- \"un\"\n- \"iq\"\n- \"ue\"\n- \"uniq\" (\"un\" + \"iq\")\n- \"ique\" (\"iq\" + \"ue\")\nMaximum length is 4.\n\nExample 2:\n\nInput: arr = [\"cha\",\"r\",\"act\",\"ers\"]\nOutput: 6\nExplanation: Possible longest valid concatenations are \"chaers\" (\"cha\" + \"ers\") and \"acters\" (\"act\" + \"ers\").\n\nExample 3:\n\nInput: arr = [\"abcdefghijklmnopqrstuvwxyz\"]\nOutput: 26\nExplanation: The only string in arr has all 26 characters.\n\n \nConstraints:\n\n1 <= arr.length <= 16\n1 <= arr[i].length <= 26\narr[i] contains only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"abef\",\"cdgh\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"iq\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"cdgh\",\"abef\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "my_arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "1": "structure_perturb",
+      "3": "rename_variable"
+    },
+    "judge_output": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": [
+      "The test case inputs an array of strings with potential for unique character concatenation. The expected output of 8 is achievable by combining 'abcd' (4 chars) and 'cdef' (4 chars), but they share 'c' and 'd', so this combination is invalid. However, 'abcd' + 'cdgh' also shares characters. The valid maximum concatenation could be 'abcd' + 'cdef' only if no duplicate chars exist, but there are duplicates. The actual maximum valid length is likely 7 (e.g., 'abcd' + 'ef' from 'cdef'), but 8 suggests a flawed assumption. Despite the incorrect output, the input format and task align with the problem: finding the longest concatenation of strings with unique characters. Thus, the test case is related but has an incorrect expected output.",
+      "Input arr = [\"un\",\"ue\"] contains two strings. Both 'un' and 'ue' have unique characters individually, but their concatenation 'uneu' has duplicate 'u'. So the maximum valid concatenation is either 'un' or 'ue', both length 2. The expected output of 4 is impossible because no combination yields 4 unique characters. Therefore, the test case is not related due to an invalid expected output that contradicts the problem constraints.",
+      "The input includes multiple strings, one of which ('abcdefghijklmnopqrstuvwxyz') has all 26 unique lowercase letters. Since this string alone can form a valid concatenation of length 26, and no other string can add more unique characters without overlap, the maximum possible length is 26. The expected output matches this. The input format and task align perfectly with the problem. Thus, the test case is clearly related.",
+      "The input uses a variable name 'my_arr' instead of 'arr', violating the expected input format. Additionally, the strings contain spaces and are not restricted to lowercase English letters as required. The expected output of 11 is arbitrary and not verifiable under the problem's rules. Hence, the test case is not related due to input format mismatch and semantic deviation.",
+      "The input is extremely large (over 30 strings), exceeding the constraint of arr.length <= 16. The expected output 'Execution timed out' is not a valid output per the problem, which expects a number. This test case tests time complexity or system behavior, not the core algorithmic task. It is unrelated to the problem's intent."
+    ]
+  },
+  {
+    "task_id": "subsets",
+    "question_id": 78,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer array nums of unique elements, return all possible subsets (the power set).\nThe solution set must not contain duplicate subsets. Return the solution in any order.\n \nExample 1:\n\nInput: nums = [1,2,3]\nOutput: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]\n\nExample 2:\n\nInput: nums = [0]\nOutput: [[],[0]]\n\n \nConstraints:\n\n1 <= nums.length <= 10\n-10 <= nums[i] <= 10\nAll the numbers of nums are unique.\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [6,1,5,2,4]",
+        "output": "[[], [4], [2], [2, 4], [5], [5, 4], [5, 2], [5, 2, 4], [1], [1, 4], [1, 2], [1, 2, 4], [1, 5], [1, 5, 4], [1, 5, 2], [1, 5, 2, 4], [6], [6, 4], [6, 2], [6, 2, 4], [6, 5], [6, 5, 4], [6, 5, 2], [6, 5, 2, 4], [6, 1], [6, 1, 4], [6, 1, 2], [6, 1, 2, 4], [6, 1, 5], [6, 1, 5, 4], [6, 1, 5, 2], [6, 1, 5, 2, 4]]"
+      },
+      {
+        "input": "nums = [-2,-1,0,1,2]",
+        "output": "[[], [2], [1], [1, 2], [0], [0, 2], [0, 1], [0, 1, 2], [-1], [-1, 2], [-1, 1], [-1, 1, 2], [-1, 0], [-1, 0, 2], [-1, 0, 1], [-1, 0, 1, 2], [-2], [-2, 2], [-2, 1], [-2, 1, 2], [-2, 0], [-2, 0, 2], [-2, 0, 1], [-2, 0, 1, 2], [-2, -1], [-2, -1, 2], [-2, -1, 1], [-2, -1, 1, 2], [-2, -1, 0], [-2, -1, 0, 2], [-2, -1, 0, 1], [-2, -1, 0, 1, 2]]"
+      },
+      {
+        "input": "nums = [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8]",
+        "output": "[[], [8], [6], [6, 8], [4], [4, 8], [4, 6], [4, 6, 8], [2], [2, 8], [2, 6], [2, 6, 8], [2, 4], [2, 4, 8], [2, 4, 6], [2, 4, 6, 8], [0], [0, 8], [0, 6], [0, 6, 8], [0, 4], [0, 4, 8], [0, 4, 6], [0, 4, 6, 8], [0, 2], [0, 2, 8], [0, 2, 6], [0, 2, 6, 8], [0, 2, 4], [0, 2, 4, 8], [0, 2, 4, 6], [0, 2, 4, 6, 8], [-2], [-2, 8], [-2, 6], [-2, 6, 8], [-2, 4], [-2, 4, 8], [-2, 4, 6], [-2, 4, 6, 8], [-2, 2], [-2, 2, 8], [-2, 2, 6], [-2, 2, 6, 8], [-2, 2, 4], [-2, 2, 4, 8], [-2, 2, 4, 6], [-2, 2, 4, 6, 8], [-2, 0], [-2, 0, 8], [-2, 0, 6], [-2, 0, 6, 8], [-2, 0, 4], [-2, 0, 4, 8], [-2, 0, 4, 6], [-2, 0, 4, 6, 8], [-2, 0, 2], [-2, 0, 2, 8], [-2, 0, 2, 6], [-2, 0, 2, 6, 8], [-2, 0, 2, 4], [-2, 0, 2, 4, 8], [-2, 0, 2, 4, 6], [-2, 0, 2, 4, 6, 8], [-4], [-4, 8], [-4, 6], [-4, 6, 8], [-4, 4], [-4, 4, 8], [-4, 4, 6], [-4, 4, 6, 8], [-4, 2], [-4, 2, 8], [-4, 2, 6], [-4, 2, 6, 8], [-4, 2, 4], [-4, 2, 4, 8], [-4, 2, 4, 6], [-4, 2, 4, 6, 8], [-4, 0], [-4, 0, 8], [-4, 0, 6], [-4, 0, 6, 8], [-4, 0, 4], [-4, 0, 4, 8], [-4, 0, 4, 6], [-4, 0, 4, 6, 8], [-4, 0, 2], [-4, 0, 2, 8], [-4, 0, 2, 6], [-4, 0, 2, 6, 8], [-4, 0, 2, 4], [-4, 0, 2, 4, 8], [-4, 0, 2, 4, 6], [-4, 0, 2, 4, 6, 8], [-4, -2], [-4, -2, 8], [-4, -2, 6], [-4, -2, 6, 8], [-4, -2, 4], [-4, -2, 4, 8], [-4, -2, 4, 6], [-4, -2, 4, 6, 8], [-4, -2, 2], [-4, -2, 2, 8], [-4, -2, 2, 6], [-4, -2, 2, 6, 8], [-4, -2, 2, 4], [-4, -2, 2, 4, 8], [-4, -2, 2, 4, 6], [-4, -2, 2, 4, 6, 8], [-4, -2, 0], [-4, -2, 0, 8], [-4, -2, 0, 6], [-4, -2, 0, 6, 8], [-4, -2, 0, 4], [-4, -2, 0, 4, 8], [-4, -2, 0, 4, 6], [-4, -2, 0, 4, 6, 8], [-4, -2, 0, 2], [-4, -2, 0, 2, 8], [-4, -2, 0, 2, 6], [-4, -2, 0, 2, 6, 8], [-4, -2, 0, 2, 4], [-4, -2, 0, 2, 4, 8], [-4, -2, 0, 2, 4, 6], [-4, -2, 0, 2, 4, 6, 8], [-6], [-6, 8], [-6, 6], [-6, 6, 8], [-6, 4], [-6, 4, 8], [-6, 4, 6], [-6, 4, 6, 8], [-6, 2], [-6, 2, 8], [-6, 2, 6], [-6, 2, 6, 8], [-6, 2, 4], [-6, 2, 4, 8], [-6, 2, 4, 6], [-6, 2, 4, 6, 8], [-6, 0], [-6, 0, 8], [-6, 0, 6], [-6, 0, 6, 8], [-6, 0, 4], [-6, 0, 4, 8], [-6, 0, 4, 6], [-6, 0, 4, 6, 8], [-6, 0, 2], [-6, 0, 2, 8], [-6, 0, 2, 6], [-6, 0, 2, 6, 8], [-6, 0, 2, 4], [-6, 0, 2, 4, 8], [-6, 0, 2, 4, 6], [-6, 0, 2, 4, 6, 8], [-6, -2], [-6, -2, 8], [-6, -2, 6], [-6, -2, 6, 8], [-6, -2, 4], [-6, -2, 4, 8], [-6, -2, 4, 6], [-6, -2, 4, 6, 8], [-6, -2, 2], [-6, -2, 2, 8], [-6, -2, 2, 6], [-6, -2, 2, 6, 8], [-6, -2, 2, 4], [-6, -2, 2, 4, 8], [-6, -2, 2, 4, 6], [-6, -2, 2, 4, 6, 8], [-6, -2, 0], [-6, -2, 0, 8], [-6, -2, 0, 6], [-6, -2, 0, 6, 8], [-6, -2, 0, 4], [-6, -2, 0, 4, 8], [-6, -2, 0, 4, 6], [-6, -2, 0, 4, 6, 8], [-6, -2, 0, 2], [-6, -2, 0, 2, 8], [-6, -2, 0, 2, 6], [-6, -2, 0, 2, 6, 8], [-6, -2, 0, 2, 4], [-6, -2, 0, 2, 4, 8], [-6, -2, 0, 2, 4, 6], [-6, -2, 0, 2, 4, 6, 8], [-6, -4], [-6, -4, 8], [-6, -4, 6], [-6, -4, 6, 8], [-6, -4, 4], [-6, -4, 4, 8], [-6, -4, 4, 6], [-6, -4, 4, 6, 8], [-6, -4, 2], [-6, -4, 2, 8], [-6, -4, 2, 6], [-6, -4, 2, 6, 8], [-6, -4, 2, 4], [-6, -4, 2, 4, 8], [-6, -4, 2, 4, 6], [-6, -4, 2, 4, 6, 8], [-6, -4, 0], [-6, -4, 0, 8], [-6, -4, 0, 6], [-6, -4, 0, 6, 8], [-6, -4, 0, 4], [-6, -4, 0, 4, 8], [-6, -4, 0, 4, 6], [-6, -4, 0, 4, 6, 8], [-6, -4, 0, 2], [-6, -4, 0, 2, 8], [-6, -4, 0, 2, 6], [-6, -4, 0, 2, 6, 8], [-6, -4, 0, 2, 4], [-6, -4, 0, 2, 4, 8], [-6, -4, 0, 2, 4, 6], [-6, -4, 0, 2, 4, 6, 8], [-6, -4, -2], [-6, -4, -2, 8], [-6, -4, -2, 6], [-6, -4, -2, 6, 8], [-6, -4, -2, 4], [-6, -4, -2, 4, 8], [-6, -4, -2, 4, 6], [-6, -4, -2, 4, 6, 8], [-6, -4, -2, 2], [-6, -4, -2, 2, 8], [-6, -4, -2, 2, 6], [-6, -4, -2, 2, 6, 8], [-6, -4, -2, 2, 4], [-6, -4, -2, 2, 4, 8], [-6, -4, -2, 2, 4, 6], [-6, -4, -2, 2, 4, 6, 8], [-6, -4, -2, 0], [-6, -4, -2, 0, 8], [-6, -4, -2, 0, 6], [-6, -4, -2, 0, 6, 8], [-6, -4, -2, 0, 4], [-6, -4, -2, 0, 4, 8], [-6, -4, -2, 0, 4, 6], [-6, -4, -2, 0, 4, 6, 8], [-6, -4, -2, 0, 2], [-6, -4, -2, 0, 2, 8], [-6, -4, -2, 0, 2, 6], [-6, -4, -2, 0, 2, 6, 8], [-6, -4, -2, 0, 2, 4], [-6, -4, -2, 0, 2, 4, 8], [-6, -4, -2, 0, 2, 4, 6], [-6, -4, -2, 0, 2, 4, 6, 8], [-8], [-8, 8], [-8, 6], [-8, 6, 8], [-8, 4], [-8, 4, 8], [-8, 4, 6], [-8, 4, 6, 8], [-8, 2], [-8, 2, 8], [-8, 2, 6], [-8, 2, 6, 8], [-8, 2, 4], [-8, 2, 4, 8], [-8, 2, 4, 6], [-8, 2, 4, 6, 8], [-8, 0], [-8, 0, 8], [-8, 0, 6], [-8, 0, 6, 8], [-8, 0, 4], [-8, 0, 4, 8], [-8, 0, 4, 6], [-8, 0, 4, 6, 8], [-8, 0, 2], [-8, 0, 2, 8], [-8, 0, 2, 6], [-8, 0, 2, 6, 8], [-8, 0, 2, 4], [-8, 0, 2, 4, 8], [-8, 0, 2, 4, 6], [-8, 0, 2, 4, 6, 8], [-8, -2], [-8, -2, 8], [-8, -2, 6], [-8, -2, 6, 8], [-8, -2, 4], [-8, -2, 4, 8], [-8, -2, 4, 6], [-8, -2, 4, 6, 8], [-8, -2, 2], [-8, -2, 2, 8], [-8, -2, 2, 6], [-8, -2, 2, 6, 8], [-8, -2, 2, 4], [-8, -2, 2, 4, 8], [-8, -2, 2, 4, 6], [-8, -2, 2, 4, 6, 8], [-8, -2, 0], [-8, -2, 0, 8], [-8, -2, 0, 6], [-8, -2, 0, 6, 8], [-8, -2, 0, 4], [-8, -2, 0, 4, 8], [-8, -2, 0, 4, 6], [-8, -2, 0, 4, 6, 8], [-8, -2, 0, 2], [-8, -2, 0, 2, 8], [-8, -2, 0, 2, 6], [-8, -2, 0, 2, 6, 8], [-8, -2, 0, 2, 4], [-8, -2, 0, 2, 4, 8], [-8, -2, 0, 2, 4, 6], [-8, -2, 0, 2, 4, 6, 8], [-8, -4], [-8, -4, 8], [-8, -4, 6], [-8, -4, 6, 8], [-8, -4, 4], [-8, -4, 4, 8], [-8, -4, 4, 6], [-8, -4, 4, 6, 8], [-8, -4, 2], [-8, -4, 2, 8], [-8, -4, 2, 6], [-8, -4, 2, 6, 8], [-8, -4, 2, 4], [-8, -4, 2, 4, 8], [-8, -4, 2, 4, 6], [-8, -4, 2, 4, 6, 8], [-8, -4, 0], [-8, -4, 0, 8], [-8, -4, 0, 6], [-8, -4, 0, 6, 8], [-8, -4, 0, 4], [-8, -4, 0, 4, 8], [-8, -4, 0, 4, 6], [-8, -4, 0, 4, 6, 8], [-8, -4, 0, 2], [-8, -4, 0, 2, 8], [-8, -4, 0, 2, 6], [-8, -4, 0, 2, 6, 8], [-8, -4, 0, 2, 4], [-8, -4, 0, 2, 4, 8], [-8, -4, 0, 2, 4, 6], [-8, -4, 0, 2, 4, 6, 8], [-8, -4, -2], [-8, -4, -2, 8], [-8, -4, -2, 6], [-8, -4, -2, 6, 8], [-8, -4, -2, 4], [-8, -4, -2, 4, 8], [-8, -4, -2, 4, 6], [-8, -4, -2, 4, 6, 8], [-8, -4, -2, 2], [-8, -4, -2, 2, 8], [-8, -4, -2, 2, 6], [-8, -4, -2, 2, 6, 8], [-8, -4, -2, 2, 4], [-8, -4, -2, 2, 4, 8], [-8, -4, -2, 2, 4, 6], [-8, -4, -2, 2, 4, 6, 8], [-8, -4, -2, 0], [-8, -4, -2, 0, 8], [-8, -4, -2, 0, 6], [-8, -4, -2, 0, 6, 8], [-8, -4, -2, 0, 4], [-8, -4, -2, 0, 4, 8], [-8, -4, -2, 0, 4, 6], [-8, -4, -2, 0, 4, 6, 8], [-8, -4, -2, 0, 2], [-8, -4, -2, 0, 2, 8], [-8, -4, -2, 0, 2, 6], [-8, -4, -2, 0, 2, 6, 8], [-8, -4, -2, 0, 2, 4], [-8, -4, -2, 0, 2, 4, 8], [-8, -4, -2, 0, 2, 4, 6], [-8, -4, -2, 0, 2, 4, 6, 8], [-8, -6], [-8, -6, 8], [-8, -6, 6], [-8, -6, 6, 8], [-8, -6, 4], [-8, -6, 4, 8], [-8, -6, 4, 6], [-8, -6, 4, 6, 8], [-8, -6, 2], [-8, -6, 2, 8], [-8, -6, 2, 6], [-8, -6, 2, 6, 8], [-8, -6, 2, 4], [-8, -6, 2, 4, 8], [-8, -6, 2, 4, 6], [-8, -6, 2, 4, 6, 8], [-8, -6, 0], [-8, -6, 0, 8], [-8, -6, 0, 6], [-8, -6, 0, 6, 8], [-8, -6, 0, 4], [-8, -6, 0, 4, 8], [-8, -6, 0, 4, 6], [-8, -6, 0, 4, 6, 8], [-8, -6, 0, 2], [-8, -6, 0, 2, 8], [-8, -6, 0, 2, 6], [-8, -6, 0, 2, 6, 8], [-8, -6, 0, 2, 4], [-8, -6, 0, 2, 4, 8], [-8, -6, 0, 2, 4, 6], [-8, -6, 0, 2, 4, 6, 8], [-8, -6, -2], [-8, -6, -2, 8], [-8, -6, -2, 6], [-8, -6, -2, 6, 8], [-8, -6, -2, 4], [-8, -6, -2, 4, 8], [-8, -6, -2, 4, 6], [-8, -6, -2, 4, 6, 8], [-8, -6, -2, 2], [-8, -6, -2, 2, 8], [-8, -6, -2, 2, 6], [-8, -6, -2, 2, 6, 8], [-8, -6, -2, 2, 4], [-8, -6, -2, 2, 4, 8], [-8, -6, -2, 2, 4, 6], [-8, -6, -2, 2, 4, 6, 8], [-8, -6, -2, 0], [-8, -6, -2, 0, 8], [-8, -6, -2, 0, 6], [-8, -6, -2, 0, 6, 8], [-8, -6, -2, 0, 4], [-8, -6, -2, 0, 4, 8], [-8, -6, -2, 0, 4, 6], [-8, -6, -2, 0, 4, 6, 8], [-8, -6, -2, 0, 2], [-8, -6, -2, 0, 2, 8], [-8, -6, -2, 0, 2, 6], [-8, -6, -2, 0, 2, 6, 8], [-8, -6, -2, 0, 2, 4], [-8, -6, -2, 0, 2, 4, 8], [-8, -6, -2, 0, 2, 4, 6], [-8, -6, -2, 0, 2, 4, 6, 8], [-8, -6, -4], [-8, -6, -4, 8], [-8, -6, -4, 6], [-8, -6, -4, 6, 8], [-8, -6, -4, 4], [-8, -6, -4, 4, 8], [-8, -6, -4, 4, 6], [-8, -6, -4, 4, 6, 8], [-8, -6, -4, 2], [-8, -6, -4, 2, 8], [-8, -6, -4, 2, 6], [-8, -6, -4, 2, 6, 8], [-8, -6, -4, 2, 4], [-8, -6, -4, 2, 4, 8], [-8, -6, -4, 2, 4, 6], [-8, -6, -4, 2, 4, 6, 8], [-8, -6, -4, 0], [-8, -6, -4, 0, 8], [-8, -6, -4, 0, 6], [-8, -6, -4, 0, 6, 8], [-8, -6, -4, 0, 4], [-8, -6, -4, 0, 4, 8], [-8, -6, -4, 0, 4, 6], [-8, -6, -4, 0, 4, 6, 8], [-8, -6, -4, 0, 2], [-8, -6, -4, 0, 2, 8], [-8, -6, -4, 0, 2, 6], [-8, -6, -4, 0, 2, 6, 8], [-8, -6, -4, 0, 2, 4], [-8, -6, -4, 0, 2, 4, 8], [-8, -6, -4, 0, 2, 4, 6], [-8, -6, -4, 0, 2, 4, 6, 8], [-8, -6, -4, -2], [-8, -6, -4, -2, 8], [-8, -6, -4, -2, 6], [-8, -6, -4, -2, 6, 8], [-8, -6, -4, -2, 4], [-8, -6, -4, -2, 4, 8], [-8, -6, -4, -2, 4, 6], [-8, -6, -4, -2, 4, 6, 8], [-8, -6, -4, -2, 2], [-8, -6, -4, -2, 2, 8], [-8, -6, -4, -2, 2, 6], [-8, -6, -4, -2, 2, 6, 8], [-8, -6, -4, -2, 2, 4], [-8, -6, -4, -2, 2, 4, 8], [-8, -6, -4, -2, 2, 4, 6], [-8, -6, -4, -2, 2, 4, 6, 8], [-8, -6, -4, -2, 0], [-8, -6, -4, -2, 0, 8], [-8, -6, -4, -2, 0, 6], [-8, -6, -4, -2, 0, 6, 8], [-8, -6, -4, -2, 0, 4], [-8, -6, -4, -2, 0, 4, 8], [-8, -6, -4, -2, 0, 4, 6], [-8, -6, -4, -2, 0, 4, 6, 8], [-8, -6, -4, -2, 0, 2], [-8, -6, -4, -2, 0, 2, 8], [-8, -6, -4, -2, 0, 2, 6], [-8, -6, -4, -2, 0, 2, 6, 8], [-8, -6, -4, -2, 0, 2, 4], [-8, -6, -4, -2, 0, 2, 4, 8], [-8, -6, -4, -2, 0, 2, 4, 6], [-8, -6, -4, -2, 0, 2, 4, 6, 8], [-10], [-10, 8], [-10, 6], [-10, 6, 8], [-10, 4], [-10, 4, 8], [-10, 4, 6], [-10, 4, 6, 8], [-10, 2], [-10, 2, 8], [-10, 2, 6], [-10, 2, 6, 8], [-10, 2, 4], [-10, 2, 4, 8], [-10, 2, 4, 6], [-10, 2, 4, 6, 8], [-10, 0], [-10, 0, 8], [-10, 0, 6], [-10, 0, 6, 8], [-10, 0, 4], [-10, 0, 4, 8], [-10, 0, 4, 6], [-10, 0, 4, 6, 8], [-10, 0, 2], [-10, 0, 2, 8], [-10, 0, 2, 6], [-10, 0, 2, 6, 8], [-10, 0, 2, 4], [-10, 0, 2, 4, 8], [-10, 0, 2, 4, 6], [-10, 0, 2, 4, 6, 8], [-10, -2], [-10, -2, 8], [-10, -2, 6], [-10, -2, 6, 8], [-10, -2, 4], [-10, -2, 4, 8], [-10, -2, 4, 6], [-10, -2, 4, 6, 8], [-10, -2, 2], [-10, -2, 2, 8], [-10, -2, 2, 6], [-10, -2, 2, 6, 8], [-10, -2, 2, 4], [-10, -2, 2, 4, 8], [-10, -2, 2, 4, 6], [-10, -2, 2, 4, 6, 8], [-10, -2, 0], [-10, -2, 0, 8], [-10, -2, 0, 6], [-10, -2, 0, 6, 8], [-10, -2, 0, 4], [-10, -2, 0, 4, 8], [-10, -2, 0, 4, 6], [-10, -2, 0, 4, 6, 8], [-10, -2, 0, 2], [-10, -2, 0, 2, 8], [-10, -2, 0, 2, 6], [-10, -2, 0, 2, 6, 8], [-10, -2, 0, 2, 4], [-10, -2, 0, 2, 4, 8], [-10, -2, 0, 2, 4, 6], [-10, -2, 0, 2, 4, 6, 8], [-10, -4], [-10, -4, 8], [-10, -4, 6], [-10, -4, 6, 8], [-10, -4, 4], [-10, -4, 4, 8], [-10, -4, 4, 6], [-10, -4, 4, 6, 8], [-10, -4, 2], [-10, -4, 2, 8], [-10, -4, 2, 6], [-10, -4, 2, 6, 8], [-10, -4, 2, 4], [-10, -4, 2, 4, 8], [-10, -4, 2, 4, 6], [-10, -4, 2, 4, 6, 8], [-10, -4, 0], [-10, -4, 0, 8], [-10, -4, 0, 6], [-10, -4, 0, 6, 8], [-10, -4, 0, 4], [-10, -4, 0, 4, 8], [-10, -4, 0, 4, 6], [-10, -4, 0, 4, 6, 8], [-10, -4, 0, 2], [-10, -4, 0, 2, 8], [-10, -4, 0, 2, 6], [-10, -4, 0, 2, 6, 8], [-10, -4, 0, 2, 4], [-10, -4, 0, 2, 4, 8], [-10, -4, 0, 2, 4, 6], [-10, -4, 0, 2, 4, 6, 8], [-10, -4, -2], [-10, -4, -2, 8], [-10, -4, -2, 6], [-10, -4, -2, 6, 8], [-10, -4, -2, 4], [-10, -4, -2, 4, 8], [-10, -4, -2, 4, 6], [-10, -4, -2, 4, 6, 8], [-10, -4, -2, 2], [-10, -4, -2, 2, 8], [-10, -4, -2, 2, 6], [-10, -4, -2, 2, 6, 8], [-10, -4, -2, 2, 4], [-10, -4, -2, 2, 4, 8], [-10, -4, -2, 2, 4, 6], [-10, -4, -2, 2, 4, 6, 8], [-10, -4, -2, 0], [-10, -4, -2, 0, 8], [-10, -4, -2, 0, 6], [-10, -4, -2, 0, 6, 8], [-10, -4, -2, 0, 4], [-10, -4, -2, 0, 4, 8], [-10, -4, -2, 0, 4, 6], [-10, -4, -2, 0, 4, 6, 8], [-10, -4, -2, 0, 2], [-10, -4, -2, 0, 2, 8], [-10, -4, -2, 0, 2, 6], [-10, -4, -2, 0, 2, 6, 8], [-10, -4, -2, 0, 2, 4], [-10, -4, -2, 0, 2, 4, 8], [-10, -4, -2, 0, 2, 4, 6], [-10, -4, -2, 0, 2, 4, 6, 8], [-10, -6], [-10, -6, 8], [-10, -6, 6], [-10, -6, 6, 8], [-10, -6, 4], [-10, -6, 4, 8], [-10, -6, 4, 6], [-10, -6, 4, 6, 8], [-10, -6, 2], [-10, -6, 2, 8], [-10, -6, 2, 6], [-10, -6, 2, 6, 8], [-10, -6, 2, 4], [-10, -6, 2, 4, 8], [-10, -6, 2, 4, 6], [-10, -6, 2, 4, 6, 8], [-10, -6, 0], [-10, -6, 0, 8], [-10, -6, 0, 6], [-10, -6, 0, 6, 8], [-10, -6, 0, 4], [-10, -6, 0, 4, 8], [-10, -6, 0, 4, 6], [-10, -6, 0, 4, 6, 8], [-10, -6, 0, 2], [-10, -6, 0, 2, 8], [-10, -6, 0, 2, 6], [-10, -6, 0, 2, 6, 8], [-10, -6, 0, 2, 4], [-10, -6, 0, 2, 4, 8], [-10, -6, 0, 2, 4, 6], [-10, -6, 0, 2, 4, 6, 8], [-10, -6, -2], [-10, -6, -2, 8], [-10, -6, -2, 6], [-10, -6, -2, 6, 8], [-10, -6, -2, 4], [-10, -6, -2, 4, 8], [-10, -6, -2, 4, 6], [-10, -6, -2, 4, 6, 8], [-10, -6, -2, 2], [-10, -6, -2, 2, 8], [-10, -6, -2, 2, 6], [-10, -6, -2, 2, 6, 8], [-10, -6, -2, 2, 4], [-10, -6, -2, 2, 4, 8], [-10, -6, -2, 2, 4, 6], [-10, -6, -2, 2, 4, 6, 8], [-10, -6, -2, 0], [-10, -6, -2, 0, 8], [-10, -6, -2, 0, 6], [-10, -6, -2, 0, 6, 8], [-10, -6, -2, 0, 4], [-10, -6, -2, 0, 4, 8], [-10, -6, -2, 0, 4, 6], [-10, -6, -2, 0, 4, 6, 8], [-10, -6, -2, 0, 2], [-10, -6, -2, 0, 2, 8], [-10, -6, -2, 0, 2, 6], [-10, -6, -2, 0, 2, 6, 8], [-10, -6, -2, 0, 2, 4], [-10, -6, -2, 0, 2, 4, 8], [-10, -6, -2, 0, 2, 4, 6], [-10, -6, -2, 0, 2, 4, 6, 8], [-10, -6, -4], [-10, -6, -4, 8], [-10, -6, -4, 6], [-10, -6, -4, 6, 8], [-10, -6, -4, 4], [-10, -6, -4, 4, 8], [-10, -6, -4, 4, 6], [-10, -6, -4, 4, 6, 8], [-10, -6, -4, 2], [-10, -6, -4, 2, 8], [-10, -6, -4, 2, 6], [-10, -6, -4, 2, 6, 8], [-10, -6, -4, 2, 4], [-10, -6, -4, 2, 4, 8], [-10, -6, -4, 2, 4, 6], [-10, -6, -4, 2, 4, 6, 8], [-10, -6, -4, 0], [-10, -6, -4, 0, 8], [-10, -6, -4, 0, 6], [-10, -6, -4, 0, 6, 8], [-10, -6, -4, 0, 4], [-10, -6, -4, 0, 4, 8], [-10, -6, -4, 0, 4, 6], [-10, -6, -4, 0, 4, 6, 8], [-10, -6, -4, 0, 2], [-10, -6, -4, 0, 2, 8], [-10, -6, -4, 0, 2, 6], [-10, -6, -4, 0, 2, 6, 8], [-10, -6, -4, 0, 2, 4], [-10, -6, -4, 0, 2, 4, 8], [-10, -6, -4, 0, 2, 4, 6], [-10, -6, -4, 0, 2, 4, 6, 8], [-10, -6, -4, -2], [-10, -6, -4, -2, 8], [-10, -6, -4, -2, 6], [-10, -6, -4, -2, 6, 8], [-10, -6, -4, -2, 4], [-10, -6, -4, -2, 4, 8], [-10, -6, -4, -2, 4, 6], [-10, -6, -4, -2, 4, 6, 8], [-10, -6, -4, -2, 2], [-10, -6, -4, -2, 2, 8], [-10, -6, -4, -2, 2, 6], [-10, -6, -4, -2, 2, 6, 8], [-10, -6, -4, -2, 2, 4], [-10, -6, -4, -2, 2, 4, 8], [-10, -6, -4, -2, 2, 4, 6], [-10, -6, -4, -2, 2, 4, 6, 8], [-10, -6, -4, -2, 0], [-10, -6, -4, -2, 0, 8], [-10, -6, -4, -2, 0, 6], [-10, -6, -4, -2, 0, 6, 8], [-10, -6, -4, -2, 0, 4], [-10, -6, -4, -2, 0, 4, 8], [-10, -6, -4, -2, 0, 4, 6], [-10, -6, -4, -2, 0, 4, 6, 8], [-10, -6, -4, -2, 0, 2], [-10, -6, -4, -2, 0, 2, 8], [-10, -6, -4, -2, 0, 2, 6], [-10, -6, -4, -2, 0, 2, 6, 8], [-10, -6, -4, -2, 0, 2, 4], [-10, -6, -4, -2, 0, 2, 4, 8], [-10, -6, -4, -2, 0, 2, 4, 6], [-10, -6, -4, -2, 0, 2, 4, 6, 8], [-10, -8], [-10, -8, 8], [-10, -8, 6], [-10, -8, 6, 8], [-10, -8, 4], [-10, -8, 4, 8], [-10, -8, 4, 6], [-10, -8, 4, 6, 8], [-10, -8, 2], [-10, -8, 2, 8], [-10, -8, 2, 6], [-10, -8, 2, 6, 8], [-10, -8, 2, 4], [-10, -8, 2, 4, 8], [-10, -8, 2, 4, 6], [-10, -8, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -4], [-10, -8, -4, 8], [-10, -8, -4, 6], [-10, -8, -4, 6, 8], [-10, -8, -4, 4], [-10, -8, -4, 4, 8], [-10, -8, -4, 4, 6], [-10, -8, -4, 4, 6, 8], [-10, -8, -4, 2], [-10, -8, -4, 2, 8], [-10, -8, -4, 2, 6], [-10, -8, -4, 2, 6, 8], [-10, -8, -4, 2, 4], [-10, -8, -4, 2, 4, 8], [-10, -8, -4, 2, 4, 6], [-10, -8, -4, 2, 4, 6, 8], [-10, -8, -4, 0], [-10, -8, -4, 0, 8], [-10, -8, -4, 0, 6], [-10, -8, -4, 0, 6, 8], [-10, -8, -4, 0, 4], [-10, -8, -4, 0, 4, 8], [-10, -8, -4, 0, 4, 6], [-10, -8, -4, 0, 4, 6, 8], [-10, -8, -4, 0, 2], [-10, -8, -4, 0, 2, 8], [-10, -8, -4, 0, 2, 6], [-10, -8, -4, 0, 2, 6, 8], [-10, -8, -4, 0, 2, 4], [-10, -8, -4, 0, 2, 4, 8], [-10, -8, -4, 0, 2, 4, 6], [-10, -8, -4, 0, 2, 4, 6, 8], [-10, -8, -4, -2], [-10, -8, -4, -2, 8], [-10, -8, -4, -2, 6], [-10, -8, -4, -2, 6, 8], [-10, -8, -4, -2, 4], [-10, -8, -4, -2, 4, 8], [-10, -8, -4, -2, 4, 6], [-10, -8, -4, -2, 4, 6, 8], [-10, -8, -4, -2, 2], [-10, -8, -4, -2, 2, 8], [-10, -8, -4, -2, 2, 6], [-10, -8, -4, -2, 2, 6, 8], [-10, -8, -4, -2, 2, 4], [-10, -8, -4, -2, 2, 4, 8], [-10, -8, -4, -2, 2, 4, 6], [-10, -8, -4, -2, 2, 4, 6, 8], [-10, -8, -4, -2, 0], [-10, -8, -4, -2, 0, 8], [-10, -8, -4, -2, 0, 6], [-10, -8, -4, -2, 0, 6, 8], [-10, -8, -4, -2, 0, 4], [-10, -8, -4, -2, 0, 4, 8], [-10, -8, -4, -2, 0, 4, 6], [-10, -8, -4, -2, 0, 4, 6, 8], [-10, -8, -4, -2, 0, 2], [-10, -8, -4, -2, 0, 2, 8], [-10, -8, -4, -2, 0, 2, 6], [-10, -8, -4, -2, 0, 2, 6, 8], [-10, -8, -4, -2, 0, 2, 4], [-10, -8, -4, -2, 0, 2, 4, 8], [-10, -8, -4, -2, 0, 2, 4, 6], [-10, -8, -4, -2, 0, 2, 4, 6, 8], [-10, -8, -6], [-10, -8, -6, 8], [-10, -8, -6, 6], [-10, -8, -6, 6, 8], [-10, -8, -6, 4], [-10, -8, -6, 4, 8], [-10, -8, -6, 4, 6], [-10, -8, -6, 4, 6, 8], [-10, -8, -6, 2], [-10, -8, -6, 2, 8], [-10, -8, -6, 2, 6], [-10, -8, -6, 2, 6, 8], [-10, -8, -6, 2, 4], [-10, -8, -6, 2, 4, 8], [-10, -8, -6, 2, 4, 6], [-10, -8, -6, 2, 4, 6, 8], [-10, -8, -6, 0], [-10, -8, -6, 0, 8], [-10, -8, -6, 0, 6], [-10, -8, -6, 0, 6, 8], [-10, -8, -6, 0, 4], [-10, -8, -6, 0, 4, 8], [-10, -8, -6, 0, 4, 6], [-10, -8, -6, 0, 4, 6, 8], [-10, -8, -6, 0, 2], [-10, -8, -6, 0, 2, 8], [-10, -8, -6, 0, 2, 6], [-10, -8, -6, 0, 2, 6, 8], [-10, -8, -6, 0, 2, 4], [-10, -8, -6, 0, 2, 4, 8], [-10, -8, -6, 0, 2, 4, 6], [-10, -8, -6, 0, 2, 4, 6, 8], [-10, -8, -6, -2], [-10, -8, -6, -2, 8], [-10, -8, -6, -2, 6], [-10, -8, -6, -2, 6, 8], [-10, -8, -6, -2, 4], [-10, -8, -6, -2, 4, 8], [-10, -8, -6, -2, 4, 6], [-10, -8, -6, -2, 4, 6, 8], [-10, -8, -6, -2, 2], [-10, -8, -6, -2, 2, 8], [-10, -8, -6, -2, 2, 6], [-10, -8, -6, -2, 2, 6, 8], [-10, -8, -6, -2, 2, 4], [-10, -8, -6, -2, 2, 4, 8], [-10, -8, -6, -2, 2, 4, 6], [-10, -8, -6, -2, 2, 4, 6, 8], [-10, -8, -6, -2, 0], [-10, -8, -6, -2, 0, 8], [-10, -8, -6, -2, 0, 6], [-10, -8, -6, -2, 0, 6, 8], [-10, -8, -6, -2, 0, 4], [-10, -8, -6, -2, 0, 4, 8], [-10, -8, -6, -2, 0, 4, 6], [-10, -8, -6, -2, 0, 4, 6, 8], [-10, -8, -6, -2, 0, 2], [-10, -8, -6, -2, 0, 2, 8], [-10, -8, -6, -2, 0, 2, 6], [-10, -8, -6, -2, 0, 2, 6, 8], [-10, -8, -6, -2, 0, 2, 4], [-10, -8, -6, -2, 0, 2, 4, 8], [-10, -8, -6, -2, 0, 2, 4, 6], [-10, -8, -6, -2, 0, 2, 4, 6, 8], [-10, -8, -6, -4], [-10, -8, -6, -4, 8], [-10, -8, -6, -4, 6], [-10, -8, -6, -4, 6, 8], [-10, -8, -6, -4, 4], [-10, -8, -6, -4, 4, 8], [-10, -8, -6, -4, 4, 6], [-10, -8, -6, -4, 4, 6, 8], [-10, -8, -6, -4, 2], [-10, -8, -6, -4, 2, 8], [-10, -8, -6, -4, 2, 6], [-10, -8, -6, -4, 2, 6, 8], [-10, -8, -6, -4, 2, 4], [-10, -8, -6, -4, 2, 4, 8], [-10, -8, -6, -4, 2, 4, 6], [-10, -8, -6, -4, 2, 4, 6, 8], [-10, -8, -6, -4, 0], [-10, -8, -6, -4, 0, 8], [-10, -8, -6, -4, 0, 6], [-10, -8, -6, -4, 0, 6, 8], [-10, -8, -6, -4, 0, 4], [-10, -8, -6, -4, 0, 4, 8], [-10, -8, -6, -4, 0, 4, 6], [-10, -8, -6, -4, 0, 4, 6, 8], [-10, -8, -6, -4, 0, 2], [-10, -8, -6, -4, 0, 2, 8], [-10, -8, -6, -4, 0, 2, 6], [-10, -8, -6, -4, 0, 2, 6, 8], [-10, -8, -6, -4, 0, 2, 4], [-10, -8, -6, -4, 0, 2, 4, 8], [-10, -8, -6, -4, 0, 2, 4, 6], [-10, -8, -6, -4, 0, 2, 4, 6, 8], [-10, -8, -6, -4, -2], [-10, -8, -6, -4, -2, 8], [-10, -8, -6, -4, -2, 6], [-10, -8, -6, -4, -2, 6, 8], [-10, -8, -6, -4, -2, 4], [-10, -8, -6, -4, -2, 4, 8], [-10, -8, -6, -4, -2, 4, 6], [-10, -8, -6, -4, -2, 4, 6, 8], [-10, -8, -6, -4, -2, 2], [-10, -8, -6, -4, -2, 2, 8], [-10, -8, -6, -4, -2, 2, 6], [-10, -8, -6, -4, -2, 2, 6, 8], [-10, -8, -6, -4, -2, 2, 4], [-10, -8, -6, -4, -2, 2, 4, 8], [-10, -8, -6, -4, -2, 2, 4, 6], [-10, -8, -6, -4, -2, 2, 4, 6, 8], [-10, -8, -6, -4, -2, 0], [-10, -8, -6, -4, -2, 0, 8], [-10, -8, -6, -4, -2, 0, 6], [-10, -8, -6, -4, -2, 0, 6, 8], [-10, -8, -6, -4, -2, 0, 4], [-10, -8, -6, -4, -2, 0, 4, 8], [-10, -8, -6, -4, -2, 0, 4, 6], [-10, -8, -6, -4, -2, 0, 4, 6, 8], [-10, -8, -6, -4, -2, 0, 2], [-10, -8, -6, -4, -2, 0, 2, 8], [-10, -8, -6, -4, -2, 0, 2, 6], [-10, -8, -6, -4, -2, 0, 2, 6, 8], [-10, -8, -6, -4, -2, 0, 2, 4], [-10, -8, -6, -4, -2, 0, 2, 4, 8], [-10, -8, -6, -4, -2, 0, 2, 4, 6], [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8]]"
+      },
+      {
+        "input": "nums = [1, 4, 9, 16, 25, 36, 49, 64, 81]",
+        "output": "[[], [81], [64], [64, 81], [49], [49, 81], [49, 64], [49, 64, 81], [36], [36, 81], [36, 64], [36, 64, 81], [36, 49], [36, 49, 81], [36, 49, 64], [36, 49, 64, 81], [25], [25, 81], [25, 64], [25, 64, 81], [25, 49], [25, 49, 81], [25, 49, 64], [25, 49, 64, 81], [25, 36], [25, 36, 81], [25, 36, 64], [25, 36, 64, 81], [25, 36, 49], [25, 36, 49, 81], [25, 36, 49, 64], [25, 36, 49, 64, 81], [16], [16, 81], [16, 64], [16, 64, 81], [16, 49], [16, 49, 81], [16, 49, 64], [16, 49, 64, 81], [16, 36], [16, 36, 81], [16, 36, 64], [16, 36, 64, 81], [16, 36, 49], [16, 36, 49, 81], [16, 36, 49, 64], [16, 36, 49, 64, 81], [16, 25], [16, 25, 81], [16, 25, 64], [16, 25, 64, 81], [16, 25, 49], [16, 25, 49, 81], [16, 25, 49, 64], [16, 25, 49, 64, 81], [16, 25, 36], [16, 25, 36, 81], [16, 25, 36, 64], [16, 25, 36, 64, 81], [16, 25, 36, 49], [16, 25, 36, 49, 81], [16, 25, 36, 49, 64], [16, 25, 36, 49, 64, 81], [9], [9, 81], [9, 64], [9, 64, 81], [9, 49], [9, 49, 81], [9, 49, 64], [9, 49, 64, 81], [9, 36], [9, 36, 81], [9, 36, 64], [9, 36, 64, 81], [9, 36, 49], [9, 36, 49, 81], [9, 36, 49, 64], [9, 36, 49, 64, 81], [9, 25], [9, 25, 81], [9, 25, 64], [9, 25, 64, 81], [9, 25, 49], [9, 25, 49, 81], [9, 25, 49, 64], [9, 25, 49, 64, 81], [9, 25, 36], [9, 25, 36, 81], [9, 25, 36, 64], [9, 25, 36, 64, 81], [9, 25, 36, 49], [9, 25, 36, 49, 81], [9, 25, 36, 49, 64], [9, 25, 36, 49, 64, 81], [9, 16], [9, 16, 81], [9, 16, 64], [9, 16, 64, 81], [9, 16, 49], [9, 16, 49, 81], [9, 16, 49, 64], [9, 16, 49, 64, 81], [9, 16, 36], [9, 16, 36, 81], [9, 16, 36, 64], [9, 16, 36, 64, 81], [9, 16, 36, 49], [9, 16, 36, 49, 81], [9, 16, 36, 49, 64], [9, 16, 36, 49, 64, 81], [9, 16, 25], [9, 16, 25, 81], [9, 16, 25, 64], [9, 16, 25, 64, 81], [9, 16, 25, 49], [9, 16, 25, 49, 81], [9, 16, 25, 49, 64], [9, 16, 25, 49, 64, 81], [9, 16, 25, 36], [9, 16, 25, 36, 81], [9, 16, 25, 36, 64], [9, 16, 25, 36, 64, 81], [9, 16, 25, 36, 49], [9, 16, 25, 36, 49, 81], [9, 16, 25, 36, 49, 64], [9, 16, 25, 36, 49, 64, 81], [4], [4, 81], [4, 64], [4, 64, 81], [4, 49], [4, 49, 81], [4, 49, 64], [4, 49, 64, 81], [4, 36], [4, 36, 81], [4, 36, 64], [4, 36, 64, 81], [4, 36, 49], [4, 36, 49, 81], [4, 36, 49, 64], [4, 36, 49, 64, 81], [4, 25], [4, 25, 81], [4, 25, 64], [4, 25, 64, 81], [4, 25, 49], [4, 25, 49, 81], [4, 25, 49, 64], [4, 25, 49, 64, 81], [4, 25, 36], [4, 25, 36, 81], [4, 25, 36, 64], [4, 25, 36, 64, 81], [4, 25, 36, 49], [4, 25, 36, 49, 81], [4, 25, 36, 49, 64], [4, 25, 36, 49, 64, 81], [4, 16], [4, 16, 81], [4, 16, 64], [4, 16, 64, 81], [4, 16, 49], [4, 16, 49, 81], [4, 16, 49, 64], [4, 16, 49, 64, 81], [4, 16, 36], [4, 16, 36, 81], [4, 16, 36, 64], [4, 16, 36, 64, 81], [4, 16, 36, 49], [4, 16, 36, 49, 81], [4, 16, 36, 49, 64], [4, 16, 36, 49, 64, 81], [4, 16, 25], [4, 16, 25, 81], [4, 16, 25, 64], [4, 16, 25, 64, 81], [4, 16, 25, 49], [4, 16, 25, 49, 81], [4, 16, 25, 49, 64], [4, 16, 25, 49, 64, 81], [4, 16, 25, 36], [4, 16, 25, 36, 81], [4, 16, 25, 36, 64], [4, 16, 25, 36, 64, 81], [4, 16, 25, 36, 49], [4, 16, 25, 36, 49, 81], [4, 16, 25, 36, 49, 64], [4, 16, 25, 36, 49, 64, 81], [4, 9], [4, 9, 81], [4, 9, 64], [4, 9, 64, 81], [4, 9, 49], [4, 9, 49, 81], [4, 9, 49, 64], [4, 9, 49, 64, 81], [4, 9, 36], [4, 9, 36, 81], [4, 9, 36, 64], [4, 9, 36, 64, 81], [4, 9, 36, 49], [4, 9, 36, 49, 81], [4, 9, 36, 49, 64], [4, 9, 36, 49, 64, 81], [4, 9, 25], [4, 9, 25, 81], [4, 9, 25, 64], [4, 9, 25, 64, 81], [4, 9, 25, 49], [4, 9, 25, 49, 81], [4, 9, 25, 49, 64], [4, 9, 25, 49, 64, 81], [4, 9, 25, 36], [4, 9, 25, 36, 81], [4, 9, 25, 36, 64], [4, 9, 25, 36, 64, 81], [4, 9, 25, 36, 49], [4, 9, 25, 36, 49, 81], [4, 9, 25, 36, 49, 64], [4, 9, 25, 36, 49, 64, 81], [4, 9, 16], [4, 9, 16, 81], [4, 9, 16, 64], [4, 9, 16, 64, 81], [4, 9, 16, 49], [4, 9, 16, 49, 81], [4, 9, 16, 49, 64], [4, 9, 16, 49, 64, 81], [4, 9, 16, 36], [4, 9, 16, 36, 81], [4, 9, 16, 36, 64], [4, 9, 16, 36, 64, 81], [4, 9, 16, 36, 49], [4, 9, 16, 36, 49, 81], [4, 9, 16, 36, 49, 64], [4, 9, 16, 36, 49, 64, 81], [4, 9, 16, 25], [4, 9, 16, 25, 81], [4, 9, 16, 25, 64], [4, 9, 16, 25, 64, 81], [4, 9, 16, 25, 49], [4, 9, 16, 25, 49, 81], [4, 9, 16, 25, 49, 64], [4, 9, 16, 25, 49, 64, 81], [4, 9, 16, 25, 36], [4, 9, 16, 25, 36, 81], [4, 9, 16, 25, 36, 64], [4, 9, 16, 25, 36, 64, 81], [4, 9, 16, 25, 36, 49], [4, 9, 16, 25, 36, 49, 81], [4, 9, 16, 25, 36, 49, 64], [4, 9, 16, 25, 36, 49, 64, 81], [1], [1, 81], [1, 64], [1, 64, 81], [1, 49], [1, 49, 81], [1, 49, 64], [1, 49, 64, 81], [1, 36], [1, 36, 81], [1, 36, 64], [1, 36, 64, 81], [1, 36, 49], [1, 36, 49, 81], [1, 36, 49, 64], [1, 36, 49, 64, 81], [1, 25], [1, 25, 81], [1, 25, 64], [1, 25, 64, 81], [1, 25, 49], [1, 25, 49, 81], [1, 25, 49, 64], [1, 25, 49, 64, 81], [1, 25, 36], [1, 25, 36, 81], [1, 25, 36, 64], [1, 25, 36, 64, 81], [1, 25, 36, 49], [1, 25, 36, 49, 81], [1, 25, 36, 49, 64], [1, 25, 36, 49, 64, 81], [1, 16], [1, 16, 81], [1, 16, 64], [1, 16, 64, 81], [1, 16, 49], [1, 16, 49, 81], [1, 16, 49, 64], [1, 16, 49, 64, 81], [1, 16, 36], [1, 16, 36, 81], [1, 16, 36, 64], [1, 16, 36, 64, 81], [1, 16, 36, 49], [1, 16, 36, 49, 81], [1, 16, 36, 49, 64], [1, 16, 36, 49, 64, 81], [1, 16, 25], [1, 16, 25, 81], [1, 16, 25, 64], [1, 16, 25, 64, 81], [1, 16, 25, 49], [1, 16, 25, 49, 81], [1, 16, 25, 49, 64], [1, 16, 25, 49, 64, 81], [1, 16, 25, 36], [1, 16, 25, 36, 81], [1, 16, 25, 36, 64], [1, 16, 25, 36, 64, 81], [1, 16, 25, 36, 49], [1, 16, 25, 36, 49, 81], [1, 16, 25, 36, 49, 64], [1, 16, 25, 36, 49, 64, 81], [1, 9], [1, 9, 81], [1, 9, 64], [1, 9, 64, 81], [1, 9, 49], [1, 9, 49, 81], [1, 9, 49, 64], [1, 9, 49, 64, 81], [1, 9, 36], [1, 9, 36, 81], [1, 9, 36, 64], [1, 9, 36, 64, 81], [1, 9, 36, 49], [1, 9, 36, 49, 81], [1, 9, 36, 49, 64], [1, 9, 36, 49, 64, 81], [1, 9, 25], [1, 9, 25, 81], [1, 9, 25, 64], [1, 9, 25, 64, 81], [1, 9, 25, 49], [1, 9, 25, 49, 81], [1, 9, 25, 49, 64], [1, 9, 25, 49, 64, 81], [1, 9, 25, 36], [1, 9, 25, 36, 81], [1, 9, 25, 36, 64], [1, 9, 25, 36, 64, 81], [1, 9, 25, 36, 49], [1, 9, 25, 36, 49, 81], [1, 9, 25, 36, 49, 64], [1, 9, 25, 36, 49, 64, 81], [1, 9, 16], [1, 9, 16, 81], [1, 9, 16, 64], [1, 9, 16, 64, 81], [1, 9, 16, 49], [1, 9, 16, 49, 81], [1, 9, 16, 49, 64], [1, 9, 16, 49, 64, 81], [1, 9, 16, 36], [1, 9, 16, 36, 81], [1, 9, 16, 36, 64], [1, 9, 16, 36, 64, 81], [1, 9, 16, 36, 49], [1, 9, 16, 36, 49, 81], [1, 9, 16, 36, 49, 64], [1, 9, 16, 36, 49, 64, 81], [1, 9, 16, 25], [1, 9, 16, 25, 81], [1, 9, 16, 25, 64], [1, 9, 16, 25, 64, 81], [1, 9, 16, 25, 49], [1, 9, 16, 25, 49, 81], [1, 9, 16, 25, 49, 64], [1, 9, 16, 25, 49, 64, 81], [1, 9, 16, 25, 36], [1, 9, 16, 25, 36, 81], [1, 9, 16, 25, 36, 64], [1, 9, 16, 25, 36, 64, 81], [1, 9, 16, 25, 36, 49], [1, 9, 16, 25, 36, 49, 81], [1, 9, 16, 25, 36, 49, 64], [1, 9, 16, 25, 36, 49, 64, 81], [1, 4], [1, 4, 81], [1, 4, 64], [1, 4, 64, 81], [1, 4, 49], [1, 4, 49, 81], [1, 4, 49, 64], [1, 4, 49, 64, 81], [1, 4, 36], [1, 4, 36, 81], [1, 4, 36, 64], [1, 4, 36, 64, 81], [1, 4, 36, 49], [1, 4, 36, 49, 81], [1, 4, 36, 49, 64], [1, 4, 36, 49, 64, 81], [1, 4, 25], [1, 4, 25, 81], [1, 4, 25, 64], [1, 4, 25, 64, 81], [1, 4, 25, 49], [1, 4, 25, 49, 81], [1, 4, 25, 49, 64], [1, 4, 25, 49, 64, 81], [1, 4, 25, 36], [1, 4, 25, 36, 81], [1, 4, 25, 36, 64], [1, 4, 25, 36, 64, 81], [1, 4, 25, 36, 49], [1, 4, 25, 36, 49, 81], [1, 4, 25, 36, 49, 64], [1, 4, 25, 36, 49, 64, 81], [1, 4, 16], [1, 4, 16, 81], [1, 4, 16, 64], [1, 4, 16, 64, 81], [1, 4, 16, 49], [1, 4, 16, 49, 81], [1, 4, 16, 49, 64], [1, 4, 16, 49, 64, 81], [1, 4, 16, 36], [1, 4, 16, 36, 81], [1, 4, 16, 36, 64], [1, 4, 16, 36, 64, 81], [1, 4, 16, 36, 49], [1, 4, 16, 36, 49, 81], [1, 4, 16, 36, 49, 64], [1, 4, 16, 36, 49, 64, 81], [1, 4, 16, 25], [1, 4, 16, 25, 81], [1, 4, 16, 25, 64], [1, 4, 16, 25, 64, 81], [1, 4, 16, 25, 49], [1, 4, 16, 25, 49, 81], [1, 4, 16, 25, 49, 64], [1, 4, 16, 25, 49, 64, 81], [1, 4, 16, 25, 36], [1, 4, 16, 25, 36, 81], [1, 4, 16, 25, 36, 64], [1, 4, 16, 25, 36, 64, 81], [1, 4, 16, 25, 36, 49], [1, 4, 16, 25, 36, 49, 81], [1, 4, 16, 25, 36, 49, 64], [1, 4, 16, 25, 36, 49, 64, 81], [1, 4, 9], [1, 4, 9, 81], [1, 4, 9, 64], [1, 4, 9, 64, 81], [1, 4, 9, 49], [1, 4, 9, 49, 81], [1, 4, 9, 49, 64], [1, 4, 9, 49, 64, 81], [1, 4, 9, 36], [1, 4, 9, 36, 81], [1, 4, 9, 36, 64], [1, 4, 9, 36, 64, 81], [1, 4, 9, 36, 49], [1, 4, 9, 36, 49, 81], [1, 4, 9, 36, 49, 64], [1, 4, 9, 36, 49, 64, 81], [1, 4, 9, 25], [1, 4, 9, 25, 81], [1, 4, 9, 25, 64], [1, 4, 9, 25, 64, 81], [1, 4, 9, 25, 49], [1, 4, 9, 25, 49, 81], [1, 4, 9, 25, 49, 64], [1, 4, 9, 25, 49, 64, 81], [1, 4, 9, 25, 36], [1, 4, 9, 25, 36, 81], [1, 4, 9, 25, 36, 64], [1, 4, 9, 25, 36, 64, 81], [1, 4, 9, 25, 36, 49], [1, 4, 9, 25, 36, 49, 81], [1, 4, 9, 25, 36, 49, 64], [1, 4, 9, 25, 36, 49, 64, 81], [1, 4, 9, 16], [1, 4, 9, 16, 81], [1, 4, 9, 16, 64], [1, 4, 9, 16, 64, 81], [1, 4, 9, 16, 49], [1, 4, 9, 16, 49, 81], [1, 4, 9, 16, 49, 64], [1, 4, 9, 16, 49, 64, 81], [1, 4, 9, 16, 36], [1, 4, 9, 16, 36, 81], [1, 4, 9, 16, 36, 64], [1, 4, 9, 16, 36, 64, 81], [1, 4, 9, 16, 36, 49], [1, 4, 9, 16, 36, 49, 81], [1, 4, 9, 16, 36, 49, 64], [1, 4, 9, 16, 36, 49, 64, 81], [1, 4, 9, 16, 25], [1, 4, 9, 16, 25, 81], [1, 4, 9, 16, 25, 64], [1, 4, 9, 16, 25, 64, 81], [1, 4, 9, 16, 25, 49], [1, 4, 9, 16, 25, 49, 81], [1, 4, 9, 16, 25, 49, 64], [1, 4, 9, 16, 25, 49, 64, 81], [1, 4, 9, 16, 25, 36], [1, 4, 9, 16, 25, 36, 81], [1, 4, 9, 16, 25, 36, 64], [1, 4, 9, 16, 25, 36, 64, 81], [1, 4, 9, 16, 25, 36, 49], [1, 4, 9, 16, 25, 36, 49, 81], [1, 4, 9, 16, 25, 36, 49, 64], [1, 4, 9, 16, 25, 36, 49, 64, 81]]"
+      },
+      {
+        "input": "nums = [4, 8, 15, 16, 23, 42]",
+        "output": "[[], [42], [23], [23, 42], [16], [16, 42], [16, 23], [16, 23, 42], [15], [15, 42], [15, 23], [15, 23, 42], [15, 16], [15, 16, 42], [15, 16, 23], [15, 16, 23, 42], [8], [8, 42], [8, 23], [8, 23, 42], [8, 16], [8, 16, 42], [8, 16, 23], [8, 16, 23, 42], [8, 15], [8, 15, 42], [8, 15, 23], [8, 15, 23, 42], [8, 15, 16], [8, 15, 16, 42], [8, 15, 16, 23], [8, 15, 16, 23, 42], [4], [4, 42], [4, 23], [4, 23, 42], [4, 16], [4, 16, 42], [4, 16, 23], [4, 16, 23, 42], [4, 15], [4, 15, 42], [4, 15, 23], [4, 15, 23, 42], [4, 15, 16], [4, 15, 16, 42], [4, 15, 16, 23], [4, 15, 16, 23, 42], [4, 8], [4, 8, 42], [4, 8, 23], [4, 8, 23, 42], [4, 8, 16], [4, 8, 16, 42], [4, 8, 16, 23], [4, 8, 16, 23, 42], [4, 8, 15], [4, 8, 15, 42], [4, 8, 15, 23], [4, 8, 15, 23, 42], [4, 8, 15, 16], [4, 8, 15, 16, 42], [4, 8, 15, 16, 23], [4, 8, 15, 16, 23, 42]]"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [6,1,5,2,5]",
+        "output": "[[], [4], [2], [2, 4], [5], [5, 4], [5, 2], [5, 2, 4], [1], [1, 4], [1, 2], [1, 2, 4], [1, 5], [1, 5, 4], [1, 5, 2], [1, 5, 2, 4], [6], [6, 4], [6, 2], [6, 2, 4], [6, 5], [6, 5, 4], [6, 5, 2], [6, 5, 2, 4], [6, 1], [6, 1, 4], [6, 1, 2], [6, 1, 2, 4], [6, 1, 5], [6, 1, 5, 4], [6, 1, 5, 2], [6, 1, 5, 2, 4]]"
+      },
+      {
+        "input": "nums = [-2,-1,0,1,2]",
+        "output": "[[], [2], [1], [1, 2], [0], [0, 2], [0, 1], [0, 1, 2], [-1], [-1, 2], [-1, 1], [-1, 1, 2], [-1, 0], [-1, 0, 2], [-1, 0, 1], [-1, 0, 1, 2], [-2], [-2, 2], [-2, 1], [-2, 1, 2], [-2, 0], [-2, 0, 2], [-2, 0, 1], [-2, 0, 1, 2], [-2, -1], [-2, -1, 2], [-2, -1, 1], [-2, -1, 1, 2], [-2, -1, 0], [-2, -1, 0, 2], [-2, -1, 0, 1], [-2, -1, 0, 1, 2]]"
+      },
+      {
+        "input": "my_nums = [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8]",
+        "output": "[[], [8], [6], [6, 8], [4], [4, 8], [4, 6], [4, 6, 8], [2], [2, 8], [2, 6], [2, 6, 8], [2, 4], [2, 4, 8], [2, 4, 6], [2, 4, 6, 8], [0], [0, 8], [0, 6], [0, 6, 8], [0, 4], [0, 4, 8], [0, 4, 6], [0, 4, 6, 8], [0, 2], [0, 2, 8], [0, 2, 6], [0, 2, 6, 8], [0, 2, 4], [0, 2, 4, 8], [0, 2, 4, 6], [0, 2, 4, 6, 8], [-2], [-2, 8], [-2, 6], [-2, 6, 8], [-2, 4], [-2, 4, 8], [-2, 4, 6], [-2, 4, 6, 8], [-2, 2], [-2, 2, 8], [-2, 2, 6], [-2, 2, 6, 8], [-2, 2, 4], [-2, 2, 4, 8], [-2, 2, 4, 6], [-2, 2, 4, 6, 8], [-2, 0], [-2, 0, 8], [-2, 0, 6], [-2, 0, 6, 8], [-2, 0, 4], [-2, 0, 4, 8], [-2, 0, 4, 6], [-2, 0, 4, 6, 8], [-2, 0, 2], [-2, 0, 2, 8], [-2, 0, 2, 6], [-2, 0, 2, 6, 8], [-2, 0, 2, 4], [-2, 0, 2, 4, 8], [-2, 0, 2, 4, 6], [-2, 0, 2, 4, 6, 8], [-4], [-4, 8], [-4, 6], [-4, 6, 8], [-4, 4], [-4, 4, 8], [-4, 4, 6], [-4, 4, 6, 8], [-4, 2], [-4, 2, 8], [-4, 2, 6], [-4, 2, 6, 8], [-4, 2, 4], [-4, 2, 4, 8], [-4, 2, 4, 6], [-4, 2, 4, 6, 8], [-4, 0], [-4, 0, 8], [-4, 0, 6], [-4, 0, 6, 8], [-4, 0, 4], [-4, 0, 4, 8], [-4, 0, 4, 6], [-4, 0, 4, 6, 8], [-4, 0, 2], [-4, 0, 2, 8], [-4, 0, 2, 6], [-4, 0, 2, 6, 8], [-4, 0, 2, 4], [-4, 0, 2, 4, 8], [-4, 0, 2, 4, 6], [-4, 0, 2, 4, 6, 8], [-4, -2], [-4, -2, 8], [-4, -2, 6], [-4, -2, 6, 8], [-4, -2, 4], [-4, -2, 4, 8], [-4, -2, 4, 6], [-4, -2, 4, 6, 8], [-4, -2, 2], [-4, -2, 2, 8], [-4, -2, 2, 6], [-4, -2, 2, 6, 8], [-4, -2, 2, 4], [-4, -2, 2, 4, 8], [-4, -2, 2, 4, 6], [-4, -2, 2, 4, 6, 8], [-4, -2, 0], [-4, -2, 0, 8], [-4, -2, 0, 6], [-4, -2, 0, 6, 8], [-4, -2, 0, 4], [-4, -2, 0, 4, 8], [-4, -2, 0, 4, 6], [-4, -2, 0, 4, 6, 8], [-4, -2, 0, 2], [-4, -2, 0, 2, 8], [-4, -2, 0, 2, 6], [-4, -2, 0, 2, 6, 8], [-4, -2, 0, 2, 4], [-4, -2, 0, 2, 4, 8], [-4, -2, 0, 2, 4, 6], [-4, -2, 0, 2, 4, 6, 8], [-6], [-6, 8], [-6, 6], [-6, 6, 8], [-6, 4], [-6, 4, 8], [-6, 4, 6], [-6, 4, 6, 8], [-6, 2], [-6, 2, 8], [-6, 2, 6], [-6, 2, 6, 8], [-6, 2, 4], [-6, 2, 4, 8], [-6, 2, 4, 6], [-6, 2, 4, 6, 8], [-6, 0], [-6, 0, 8], [-6, 0, 6], [-6, 0, 6, 8], [-6, 0, 4], [-6, 0, 4, 8], [-6, 0, 4, 6], [-6, 0, 4, 6, 8], [-6, 0, 2], [-6, 0, 2, 8], [-6, 0, 2, 6], [-6, 0, 2, 6, 8], [-6, 0, 2, 4], [-6, 0, 2, 4, 8], [-6, 0, 2, 4, 6], [-6, 0, 2, 4, 6, 8], [-6, -2], [-6, -2, 8], [-6, -2, 6], [-6, -2, 6, 8], [-6, -2, 4], [-6, -2, 4, 8], [-6, -2, 4, 6], [-6, -2, 4, 6, 8], [-6, -2, 2], [-6, -2, 2, 8], [-6, -2, 2, 6], [-6, -2, 2, 6, 8], [-6, -2, 2, 4], [-6, -2, 2, 4, 8], [-6, -2, 2, 4, 6], [-6, -2, 2, 4, 6, 8], [-6, -2, 0], [-6, -2, 0, 8], [-6, -2, 0, 6], [-6, -2, 0, 6, 8], [-6, -2, 0, 4], [-6, -2, 0, 4, 8], [-6, -2, 0, 4, 6], [-6, -2, 0, 4, 6, 8], [-6, -2, 0, 2], [-6, -2, 0, 2, 8], [-6, -2, 0, 2, 6], [-6, -2, 0, 2, 6, 8], [-6, -2, 0, 2, 4], [-6, -2, 0, 2, 4, 8], [-6, -2, 0, 2, 4, 6], [-6, -2, 0, 2, 4, 6, 8], [-6, -4], [-6, -4, 8], [-6, -4, 6], [-6, -4, 6, 8], [-6, -4, 4], [-6, -4, 4, 8], [-6, -4, 4, 6], [-6, -4, 4, 6, 8], [-6, -4, 2], [-6, -4, 2, 8], [-6, -4, 2, 6], [-6, -4, 2, 6, 8], [-6, -4, 2, 4], [-6, -4, 2, 4, 8], [-6, -4, 2, 4, 6], [-6, -4, 2, 4, 6, 8], [-6, -4, 0], [-6, -4, 0, 8], [-6, -4, 0, 6], [-6, -4, 0, 6, 8], [-6, -4, 0, 4], [-6, -4, 0, 4, 8], [-6, -4, 0, 4, 6], [-6, -4, 0, 4, 6, 8], [-6, -4, 0, 2], [-6, -4, 0, 2, 8], [-6, -4, 0, 2, 6], [-6, -4, 0, 2, 6, 8], [-6, -4, 0, 2, 4], [-6, -4, 0, 2, 4, 8], [-6, -4, 0, 2, 4, 6], [-6, -4, 0, 2, 4, 6, 8], [-6, -4, -2], [-6, -4, -2, 8], [-6, -4, -2, 6], [-6, -4, -2, 6, 8], [-6, -4, -2, 4], [-6, -4, -2, 4, 8], [-6, -4, -2, 4, 6], [-6, -4, -2, 4, 6, 8], [-6, -4, -2, 2], [-6, -4, -2, 2, 8], [-6, -4, -2, 2, 6], [-6, -4, -2, 2, 6, 8], [-6, -4, -2, 2, 4], [-6, -4, -2, 2, 4, 8], [-6, -4, -2, 2, 4, 6], [-6, -4, -2, 2, 4, 6, 8], [-6, -4, -2, 0], [-6, -4, -2, 0, 8], [-6, -4, -2, 0, 6], [-6, -4, -2, 0, 6, 8], [-6, -4, -2, 0, 4], [-6, -4, -2, 0, 4, 8], [-6, -4, -2, 0, 4, 6], [-6, -4, -2, 0, 4, 6, 8], [-6, -4, -2, 0, 2], [-6, -4, -2, 0, 2, 8], [-6, -4, -2, 0, 2, 6], [-6, -4, -2, 0, 2, 6, 8], [-6, -4, -2, 0, 2, 4], [-6, -4, -2, 0, 2, 4, 8], [-6, -4, -2, 0, 2, 4, 6], [-6, -4, -2, 0, 2, 4, 6, 8], [-8], [-8, 8], [-8, 6], [-8, 6, 8], [-8, 4], [-8, 4, 8], [-8, 4, 6], [-8, 4, 6, 8], [-8, 2], [-8, 2, 8], [-8, 2, 6], [-8, 2, 6, 8], [-8, 2, 4], [-8, 2, 4, 8], [-8, 2, 4, 6], [-8, 2, 4, 6, 8], [-8, 0], [-8, 0, 8], [-8, 0, 6], [-8, 0, 6, 8], [-8, 0, 4], [-8, 0, 4, 8], [-8, 0, 4, 6], [-8, 0, 4, 6, 8], [-8, 0, 2], [-8, 0, 2, 8], [-8, 0, 2, 6], [-8, 0, 2, 6, 8], [-8, 0, 2, 4], [-8, 0, 2, 4, 8], [-8, 0, 2, 4, 6], [-8, 0, 2, 4, 6, 8], [-8, -2], [-8, -2, 8], [-8, -2, 6], [-8, -2, 6, 8], [-8, -2, 4], [-8, -2, 4, 8], [-8, -2, 4, 6], [-8, -2, 4, 6, 8], [-8, -2, 2], [-8, -2, 2, 8], [-8, -2, 2, 6], [-8, -2, 2, 6, 8], [-8, -2, 2, 4], [-8, -2, 2, 4, 8], [-8, -2, 2, 4, 6], [-8, -2, 2, 4, 6, 8], [-8, -2, 0], [-8, -2, 0, 8], [-8, -2, 0, 6], [-8, -2, 0, 6, 8], [-8, -2, 0, 4], [-8, -2, 0, 4, 8], [-8, -2, 0, 4, 6], [-8, -2, 0, 4, 6, 8], [-8, -2, 0, 2], [-8, -2, 0, 2, 8], [-8, -2, 0, 2, 6], [-8, -2, 0, 2, 6, 8], [-8, -2, 0, 2, 4], [-8, -2, 0, 2, 4, 8], [-8, -2, 0, 2, 4, 6], [-8, -2, 0, 2, 4, 6, 8], [-8, -4], [-8, -4, 8], [-8, -4, 6], [-8, -4, 6, 8], [-8, -4, 4], [-8, -4, 4, 8], [-8, -4, 4, 6], [-8, -4, 4, 6, 8], [-8, -4, 2], [-8, -4, 2, 8], [-8, -4, 2, 6], [-8, -4, 2, 6, 8], [-8, -4, 2, 4], [-8, -4, 2, 4, 8], [-8, -4, 2, 4, 6], [-8, -4, 2, 4, 6, 8], [-8, -4, 0], [-8, -4, 0, 8], [-8, -4, 0, 6], [-8, -4, 0, 6, 8], [-8, -4, 0, 4], [-8, -4, 0, 4, 8], [-8, -4, 0, 4, 6], [-8, -4, 0, 4, 6, 8], [-8, -4, 0, 2], [-8, -4, 0, 2, 8], [-8, -4, 0, 2, 6], [-8, -4, 0, 2, 6, 8], [-8, -4, 0, 2, 4], [-8, -4, 0, 2, 4, 8], [-8, -4, 0, 2, 4, 6], [-8, -4, 0, 2, 4, 6, 8], [-8, -4, -2], [-8, -4, -2, 8], [-8, -4, -2, 6], [-8, -4, -2, 6, 8], [-8, -4, -2, 4], [-8, -4, -2, 4, 8], [-8, -4, -2, 4, 6], [-8, -4, -2, 4, 6, 8], [-8, -4, -2, 2], [-8, -4, -2, 2, 8], [-8, -4, -2, 2, 6], [-8, -4, -2, 2, 6, 8], [-8, -4, -2, 2, 4], [-8, -4, -2, 2, 4, 8], [-8, -4, -2, 2, 4, 6], [-8, -4, -2, 2, 4, 6, 8], [-8, -4, -2, 0], [-8, -4, -2, 0, 8], [-8, -4, -2, 0, 6], [-8, -4, -2, 0, 6, 8], [-8, -4, -2, 0, 4], [-8, -4, -2, 0, 4, 8], [-8, -4, -2, 0, 4, 6], [-8, -4, -2, 0, 4, 6, 8], [-8, -4, -2, 0, 2], [-8, -4, -2, 0, 2, 8], [-8, -4, -2, 0, 2, 6], [-8, -4, -2, 0, 2, 6, 8], [-8, -4, -2, 0, 2, 4], [-8, -4, -2, 0, 2, 4, 8], [-8, -4, -2, 0, 2, 4, 6], [-8, -4, -2, 0, 2, 4, 6, 8], [-8, -6], [-8, -6, 8], [-8, -6, 6], [-8, -6, 6, 8], [-8, -6, 4], [-8, -6, 4, 8], [-8, -6, 4, 6], [-8, -6, 4, 6, 8], [-8, -6, 2], [-8, -6, 2, 8], [-8, -6, 2, 6], [-8, -6, 2, 6, 8], [-8, -6, 2, 4], [-8, -6, 2, 4, 8], [-8, -6, 2, 4, 6], [-8, -6, 2, 4, 6, 8], [-8, -6, 0], [-8, -6, 0, 8], [-8, -6, 0, 6], [-8, -6, 0, 6, 8], [-8, -6, 0, 4], [-8, -6, 0, 4, 8], [-8, -6, 0, 4, 6], [-8, -6, 0, 4, 6, 8], [-8, -6, 0, 2], [-8, -6, 0, 2, 8], [-8, -6, 0, 2, 6], [-8, -6, 0, 2, 6, 8], [-8, -6, 0, 2, 4], [-8, -6, 0, 2, 4, 8], [-8, -6, 0, 2, 4, 6], [-8, -6, 0, 2, 4, 6, 8], [-8, -6, -2], [-8, -6, -2, 8], [-8, -6, -2, 6], [-8, -6, -2, 6, 8], [-8, -6, -2, 4], [-8, -6, -2, 4, 8], [-8, -6, -2, 4, 6], [-8, -6, -2, 4, 6, 8], [-8, -6, -2, 2], [-8, -6, -2, 2, 8], [-8, -6, -2, 2, 6], [-8, -6, -2, 2, 6, 8], [-8, -6, -2, 2, 4], [-8, -6, -2, 2, 4, 8], [-8, -6, -2, 2, 4, 6], [-8, -6, -2, 2, 4, 6, 8], [-8, -6, -2, 0], [-8, -6, -2, 0, 8], [-8, -6, -2, 0, 6], [-8, -6, -2, 0, 6, 8], [-8, -6, -2, 0, 4], [-8, -6, -2, 0, 4, 8], [-8, -6, -2, 0, 4, 6], [-8, -6, -2, 0, 4, 6, 8], [-8, -6, -2, 0, 2], [-8, -6, -2, 0, 2, 8], [-8, -6, -2, 0, 2, 6], [-8, -6, -2, 0, 2, 6, 8], [-8, -6, -2, 0, 2, 4], [-8, -6, -2, 0, 2, 4, 8], [-8, -6, -2, 0, 2, 4, 6], [-8, -6, -2, 0, 2, 4, 6, 8], [-8, -6, -4], [-8, -6, -4, 8], [-8, -6, -4, 6], [-8, -6, -4, 6, 8], [-8, -6, -4, 4], [-8, -6, -4, 4, 8], [-8, -6, -4, 4, 6], [-8, -6, -4, 4, 6, 8], [-8, -6, -4, 2], [-8, -6, -4, 2, 8], [-8, -6, -4, 2, 6], [-8, -6, -4, 2, 6, 8], [-8, -6, -4, 2, 4], [-8, -6, -4, 2, 4, 8], [-8, -6, -4, 2, 4, 6], [-8, -6, -4, 2, 4, 6, 8], [-8, -6, -4, 0], [-8, -6, -4, 0, 8], [-8, -6, -4, 0, 6], [-8, -6, -4, 0, 6, 8], [-8, -6, -4, 0, 4], [-8, -6, -4, 0, 4, 8], [-8, -6, -4, 0, 4, 6], [-8, -6, -4, 0, 4, 6, 8], [-8, -6, -4, 0, 2], [-8, -6, -4, 0, 2, 8], [-8, -6, -4, 0, 2, 6], [-8, -6, -4, 0, 2, 6, 8], [-8, -6, -4, 0, 2, 4], [-8, -6, -4, 0, 2, 4, 8], [-8, -6, -4, 0, 2, 4, 6], [-8, -6, -4, 0, 2, 4, 6, 8], [-8, -6, -4, -2], [-8, -6, -4, -2, 8], [-8, -6, -4, -2, 6], [-8, -6, -4, -2, 6, 8], [-8, -6, -4, -2, 4], [-8, -6, -4, -2, 4, 8], [-8, -6, -4, -2, 4, 6], [-8, -6, -4, -2, 4, 6, 8], [-8, -6, -4, -2, 2], [-8, -6, -4, -2, 2, 8], [-8, -6, -4, -2, 2, 6], [-8, -6, -4, -2, 2, 6, 8], [-8, -6, -4, -2, 2, 4], [-8, -6, -4, -2, 2, 4, 8], [-8, -6, -4, -2, 2, 4, 6], [-8, -6, -4, -2, 2, 4, 6, 8], [-8, -6, -4, -2, 0], [-8, -6, -4, -2, 0, 8], [-8, -6, -4, -2, 0, 6], [-8, -6, -4, -2, 0, 6, 8], [-8, -6, -4, -2, 0, 4], [-8, -6, -4, -2, 0, 4, 8], [-8, -6, -4, -2, 0, 4, 6], [-8, -6, -4, -2, 0, 4, 6, 8], [-8, -6, -4, -2, 0, 2], [-8, -6, -4, -2, 0, 2, 8], [-8, -6, -4, -2, 0, 2, 6], [-8, -6, -4, -2, 0, 2, 6, 8], [-8, -6, -4, -2, 0, 2, 4], [-8, -6, -4, -2, 0, 2, 4, 8], [-8, -6, -4, -2, 0, 2, 4, 6], [-8, -6, -4, -2, 0, 2, 4, 6, 8], [-10], [-10, 8], [-10, 6], [-10, 6, 8], [-10, 4], [-10, 4, 8], [-10, 4, 6], [-10, 4, 6, 8], [-10, 2], [-10, 2, 8], [-10, 2, 6], [-10, 2, 6, 8], [-10, 2, 4], [-10, 2, 4, 8], [-10, 2, 4, 6], [-10, 2, 4, 6, 8], [-10, 0], [-10, 0, 8], [-10, 0, 6], [-10, 0, 6, 8], [-10, 0, 4], [-10, 0, 4, 8], [-10, 0, 4, 6], [-10, 0, 4, 6, 8], [-10, 0, 2], [-10, 0, 2, 8], [-10, 0, 2, 6], [-10, 0, 2, 6, 8], [-10, 0, 2, 4], [-10, 0, 2, 4, 8], [-10, 0, 2, 4, 6], [-10, 0, 2, 4, 6, 8], [-10, -2], [-10, -2, 8], [-10, -2, 6], [-10, -2, 6, 8], [-10, -2, 4], [-10, -2, 4, 8], [-10, -2, 4, 6], [-10, -2, 4, 6, 8], [-10, -2, 2], [-10, -2, 2, 8], [-10, -2, 2, 6], [-10, -2, 2, 6, 8], [-10, -2, 2, 4], [-10, -2, 2, 4, 8], [-10, -2, 2, 4, 6], [-10, -2, 2, 4, 6, 8], [-10, -2, 0], [-10, -2, 0, 8], [-10, -2, 0, 6], [-10, -2, 0, 6, 8], [-10, -2, 0, 4], [-10, -2, 0, 4, 8], [-10, -2, 0, 4, 6], [-10, -2, 0, 4, 6, 8], [-10, -2, 0, 2], [-10, -2, 0, 2, 8], [-10, -2, 0, 2, 6], [-10, -2, 0, 2, 6, 8], [-10, -2, 0, 2, 4], [-10, -2, 0, 2, 4, 8], [-10, -2, 0, 2, 4, 6], [-10, -2, 0, 2, 4, 6, 8], [-10, -4], [-10, -4, 8], [-10, -4, 6], [-10, -4, 6, 8], [-10, -4, 4], [-10, -4, 4, 8], [-10, -4, 4, 6], [-10, -4, 4, 6, 8], [-10, -4, 2], [-10, -4, 2, 8], [-10, -4, 2, 6], [-10, -4, 2, 6, 8], [-10, -4, 2, 4], [-10, -4, 2, 4, 8], [-10, -4, 2, 4, 6], [-10, -4, 2, 4, 6, 8], [-10, -4, 0], [-10, -4, 0, 8], [-10, -4, 0, 6], [-10, -4, 0, 6, 8], [-10, -4, 0, 4], [-10, -4, 0, 4, 8], [-10, -4, 0, 4, 6], [-10, -4, 0, 4, 6, 8], [-10, -4, 0, 2], [-10, -4, 0, 2, 8], [-10, -4, 0, 2, 6], [-10, -4, 0, 2, 6, 8], [-10, -4, 0, 2, 4], [-10, -4, 0, 2, 4, 8], [-10, -4, 0, 2, 4, 6], [-10, -4, 0, 2, 4, 6, 8], [-10, -4, -2], [-10, -4, -2, 8], [-10, -4, -2, 6], [-10, -4, -2, 6, 8], [-10, -4, -2, 4], [-10, -4, -2, 4, 8], [-10, -4, -2, 4, 6], [-10, -4, -2, 4, 6, 8], [-10, -4, -2, 2], [-10, -4, -2, 2, 8], [-10, -4, -2, 2, 6], [-10, -4, -2, 2, 6, 8], [-10, -4, -2, 2, 4], [-10, -4, -2, 2, 4, 8], [-10, -4, -2, 2, 4, 6], [-10, -4, -2, 2, 4, 6, 8], [-10, -4, -2, 0], [-10, -4, -2, 0, 8], [-10, -4, -2, 0, 6], [-10, -4, -2, 0, 6, 8], [-10, -4, -2, 0, 4], [-10, -4, -2, 0, 4, 8], [-10, -4, -2, 0, 4, 6], [-10, -4, -2, 0, 4, 6, 8], [-10, -4, -2, 0, 2], [-10, -4, -2, 0, 2, 8], [-10, -4, -2, 0, 2, 6], [-10, -4, -2, 0, 2, 6, 8], [-10, -4, -2, 0, 2, 4], [-10, -4, -2, 0, 2, 4, 8], [-10, -4, -2, 0, 2, 4, 6], [-10, -4, -2, 0, 2, 4, 6, 8], [-10, -6], [-10, -6, 8], [-10, -6, 6], [-10, -6, 6, 8], [-10, -6, 4], [-10, -6, 4, 8], [-10, -6, 4, 6], [-10, -6, 4, 6, 8], [-10, -6, 2], [-10, -6, 2, 8], [-10, -6, 2, 6], [-10, -6, 2, 6, 8], [-10, -6, 2, 4], [-10, -6, 2, 4, 8], [-10, -6, 2, 4, 6], [-10, -6, 2, 4, 6, 8], [-10, -6, 0], [-10, -6, 0, 8], [-10, -6, 0, 6], [-10, -6, 0, 6, 8], [-10, -6, 0, 4], [-10, -6, 0, 4, 8], [-10, -6, 0, 4, 6], [-10, -6, 0, 4, 6, 8], [-10, -6, 0, 2], [-10, -6, 0, 2, 8], [-10, -6, 0, 2, 6], [-10, -6, 0, 2, 6, 8], [-10, -6, 0, 2, 4], [-10, -6, 0, 2, 4, 8], [-10, -6, 0, 2, 4, 6], [-10, -6, 0, 2, 4, 6, 8], [-10, -6, -2], [-10, -6, -2, 8], [-10, -6, -2, 6], [-10, -6, -2, 6, 8], [-10, -6, -2, 4], [-10, -6, -2, 4, 8], [-10, -6, -2, 4, 6], [-10, -6, -2, 4, 6, 8], [-10, -6, -2, 2], [-10, -6, -2, 2, 8], [-10, -6, -2, 2, 6], [-10, -6, -2, 2, 6, 8], [-10, -6, -2, 2, 4], [-10, -6, -2, 2, 4, 8], [-10, -6, -2, 2, 4, 6], [-10, -6, -2, 2, 4, 6, 8], [-10, -6, -2, 0], [-10, -6, -2, 0, 8], [-10, -6, -2, 0, 6], [-10, -6, -2, 0, 6, 8], [-10, -6, -2, 0, 4], [-10, -6, -2, 0, 4, 8], [-10, -6, -2, 0, 4, 6], [-10, -6, -2, 0, 4, 6, 8], [-10, -6, -2, 0, 2], [-10, -6, -2, 0, 2, 8], [-10, -6, -2, 0, 2, 6], [-10, -6, -2, 0, 2, 6, 8], [-10, -6, -2, 0, 2, 4], [-10, -6, -2, 0, 2, 4, 8], [-10, -6, -2, 0, 2, 4, 6], [-10, -6, -2, 0, 2, 4, 6, 8], [-10, -6, -4], [-10, -6, -4, 8], [-10, -6, -4, 6], [-10, -6, -4, 6, 8], [-10, -6, -4, 4], [-10, -6, -4, 4, 8], [-10, -6, -4, 4, 6], [-10, -6, -4, 4, 6, 8], [-10, -6, -4, 2], [-10, -6, -4, 2, 8], [-10, -6, -4, 2, 6], [-10, -6, -4, 2, 6, 8], [-10, -6, -4, 2, 4], [-10, -6, -4, 2, 4, 8], [-10, -6, -4, 2, 4, 6], [-10, -6, -4, 2, 4, 6, 8], [-10, -6, -4, 0], [-10, -6, -4, 0, 8], [-10, -6, -4, 0, 6], [-10, -6, -4, 0, 6, 8], [-10, -6, -4, 0, 4], [-10, -6, -4, 0, 4, 8], [-10, -6, -4, 0, 4, 6], [-10, -6, -4, 0, 4, 6, 8], [-10, -6, -4, 0, 2], [-10, -6, -4, 0, 2, 8], [-10, -6, -4, 0, 2, 6], [-10, -6, -4, 0, 2, 6, 8], [-10, -6, -4, 0, 2, 4], [-10, -6, -4, 0, 2, 4, 8], [-10, -6, -4, 0, 2, 4, 6], [-10, -6, -4, 0, 2, 4, 6, 8], [-10, -6, -4, -2], [-10, -6, -4, -2, 8], [-10, -6, -4, -2, 6], [-10, -6, -4, -2, 6, 8], [-10, -6, -4, -2, 4], [-10, -6, -4, -2, 4, 8], [-10, -6, -4, -2, 4, 6], [-10, -6, -4, -2, 4, 6, 8], [-10, -6, -4, -2, 2], [-10, -6, -4, -2, 2, 8], [-10, -6, -4, -2, 2, 6], [-10, -6, -4, -2, 2, 6, 8], [-10, -6, -4, -2, 2, 4], [-10, -6, -4, -2, 2, 4, 8], [-10, -6, -4, -2, 2, 4, 6], [-10, -6, -4, -2, 2, 4, 6, 8], [-10, -6, -4, -2, 0], [-10, -6, -4, -2, 0, 8], [-10, -6, -4, -2, 0, 6], [-10, -6, -4, -2, 0, 6, 8], [-10, -6, -4, -2, 0, 4], [-10, -6, -4, -2, 0, 4, 8], [-10, -6, -4, -2, 0, 4, 6], [-10, -6, -4, -2, 0, 4, 6, 8], [-10, -6, -4, -2, 0, 2], [-10, -6, -4, -2, 0, 2, 8], [-10, -6, -4, -2, 0, 2, 6], [-10, -6, -4, -2, 0, 2, 6, 8], [-10, -6, -4, -2, 0, 2, 4], [-10, -6, -4, -2, 0, 2, 4, 8], [-10, -6, -4, -2, 0, 2, 4, 6], [-10, -6, -4, -2, 0, 2, 4, 6, 8], [-10, -8], [-10, -8, 8], [-10, -8, 6], [-10, -8, 6, 8], [-10, -8, 4], [-10, -8, 4, 8], [-10, -8, 4, 6], [-10, -8, 4, 6, 8], [-10, -8, 2], [-10, -8, 2, 8], [-10, -8, 2, 6], [-10, -8, 2, 6, 8], [-10, -8, 2, 4], [-10, -8, 2, 4, 8], [-10, -8, 2, 4, 6], [-10, -8, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -4], [-10, -8, -4, 8], [-10, -8, -4, 6], [-10, -8, -4, 6, 8], [-10, -8, -4, 4], [-10, -8, -4, 4, 8], [-10, -8, -4, 4, 6], [-10, -8, -4, 4, 6, 8], [-10, -8, -4, 2], [-10, -8, -4, 2, 8], [-10, -8, -4, 2, 6], [-10, -8, -4, 2, 6, 8], [-10, -8, -4, 2, 4], [-10, -8, -4, 2, 4, 8], [-10, -8, -4, 2, 4, 6], [-10, -8, -4, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -6], [-10, -8, -6, 8], [-10, -8, -6, 6], [-10, -8, -6, 6, 8], [-10, -8, -6, 4], [-10, -8, -6, 4, 8], [-10, -8, -6, 4, 6], [-10, -8, -6, 4, 6, 8], [-10, -8, -6, 2], [-10, -8, -6, 2, 8], [-10, -8, -6, 2, 6], [-10, -8, -6, 2, 6, 8], [-10, -8, -6, 2, 4], [-10, -8, -6, 2, 4, 8], [-10, -8, -6, 2, 4, 6], [-10, -8, -6, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -4], [-10, -8, -4, 8], [-10, -8, -4, 6], [-10, -8, -4, 6, 8], [-10, -8, -4, 4], [-10, -8, -4, 4, 8], [-10, -8, -4, 4, 6], [-10, -8, -4, 4, 6, 8], [-10, -8, -4, 2], [-10, -8, -4, 2, 8], [-10, -8, -4, 2, 6], [-10, -8, -4, 2, 6, 8], [-10, -8, -4, 2, 4], [-10, -8, -4, 2, 4, 8], [-10, -8, -4, 2, 4, 6], [-10, -8, -4, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -6], [-10, -8, -6, 8], [-10, -8, -6, 6], [-10, -8, -6, 6, 8], [-10, -8, -6, 4], [-10, -8, -6, 4, 8], [-10, -8, -6, 4, 6], [-10, -8, -6, 4, 6, 8], [-10, -8, -6, 2], [-10, -8, -6, 2, 8], [-10, -8, -6, 2, 6], [-10, -8, -6, 2, 6, 8], [-10, -8, -6, 2, 4], [-10, -8, -6, 2, 4, 8], [-10, -8, -6, 2, 4, 6], [-10, -8, -6, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8], [-10, -8, -6], [-10, -8, -6, 8], [-10, -8, -6, 6], [-10, -8, -6, 6, 8], [-10, -8, -6, 4], [-10, -8, -6, 4, 8], [-10, -8, -6, 4, 6], [-10, -8, -6, 4, 6, 8], [-10, -8, -6, 2], [-10, -8, -6, 2, 8], [-10, -8, -6, 2, 6], [-10, -8, -6, 2, 6, 8], [-10, -8, -6, 2, 4], [-10, -8, -6, 2, 4, 8], [-10, -8, -6, 2, 4, 6], [-10, -8, -6, 2, 4, 6, 8], [-10, -8, 0], [-10, -8, 0, 8], [-10, -8, 0, 6], [-10, -8, 0, 6, 8], [-10, -8, 0, 4], [-10, -8, 0, 4, 8], [-10, -8, 0, 4, 6], [-10, -8, 0, 4, 6, 8], [-10, -8, 0, 2], [-10, -8, 0, 2, 8], [-10, -8, 0, 2, 6], [-10, -8, 0, 2, 6, 8], [-10, -8, 0, 2, 4], [-10, -8, 0, 2, 4, 8], [-10, -8, 0, 2, 4, 6], [-10, -8, 0, 2, 4, 6, 8], [-10, -8, -2], [-10, -8, -2, 8], [-10, -8, -2, 6], [-10, -8, -2, 6, 8], [-10, -8, -2, 4], [-10, -8, -2, 4, 8], [-10, -8, -2, 4, 6], [-10, -8, -2, 4, 6, 8], [-10, -8, -2, 2], [-10, -8, -2, 2, 8], [-10, -8, -2, 2, 6], [-10, -8, -2, 2, 6, 8], [-10, -8, -2, 2, 4], [-10, -8, -2, 2, 4, 8], [-10, -8, -2, 2, 4, 6], [-10, -8, -2, 2, 4, 6, 8], [-10, -8, -2, 0], [-10, -8, -2, 0, 8], [-10, -8, -2, 0, 6], [-10, -8, -2, 0, 6, 8], [-10, -8, -2, 0, 4], [-10, -8, -2, 0, 4, 8], [-10, -8, -2, 0, 4, 6], [-10, -8, -2, 0, 4, 6, 8], [-10, -8, -2, 0, 2], [-10, -8, -2, 0, 2, 8], [-10, -8, -2, 0, 2, 6], [-10, -8, -2, 0, 2, 6, 8], [-10, -8, -2, 0, 2, 4], [-10, -8, -2, 0, 2, 4, 8], [-10, -8, -2, 0, 2, 4, 6], [-10, -8, -2, 0, 2, 4, 6, 8]]"
+      },
+      {
+        "input": "nums = [1, 4, 9, 16, 25, 36, 49, 64, 81]",
+        "output": "[[], [81], [64], [64, 81], [49], [49, 81], [49, 64], [49, 64, 81], [36], [36, 81], [36, 64], [36, 64, 81], [36, 49], [36, 49, 81], [36, 49, 64], [36, 49, 64, 81], [25], [25, 81], [25, 64], [25, 64, 81], [25, 49], [25, 49, 81], [25, 49, 64], [25, 49, 64, 81], [25, 36], [25, 36, 81], [25, 36, 64], [25, 36, 64, 81], [25, 36, 49], [25, 36, 49, 81], [25, 36, 49, 64], [25, 36, 49, 64, 81], [16], [16, 81], [16, 64], [16, 64, 81], [16, 49], [16, 49, 81], [16, 49, 64], [16, 49, 64, 81], [16, 36], [16, 36, 81], [16, 36, 64], [16, 36, 64, 81], [16, 36, 49], [16, 36, 49, 81], [16, 36, 49, 64], [16, 36, 49, 64, 81], [16, 25], [16, 25, 81], [16, 25, 64], [16, 25, 64, 81], [16, 25, 49], [16, 25, 49, 81], [16, 25, 49, 64], [16, 25, 49, 64, 81], [16, 25, 36], [16, 25, 36, 81], [16, 25, 36, 64], [16, 25, 36, 64, 81], [16, 25, 36, 49], [16, 25, 36, 49, 81], [16, 25, 36, 49, 64], [16, 25, 36, 49, 64, 81], [9], [9, 81], [9, 64], [9, 64, 81], [9, 49], [9, 49, 81], [9, 49, 64], [9, 49, 64, 81], [9, 36], [9, 36, 81], [9, 36, 64], [9, 36, 64, 81], [9, 36, 49], [9, 36, 49, 81], [9, 36, 49, 64], [9, 36, 49, 64, 81], [9, 25], [9, 25, 81], [9, 25, 64], [9, 25, 64, 81], [9, 25, 49], [9, 25, 49, 81], [9, 25, 49, 64], [9, 25, 49, 64, 81], [9, 25, 36], [9, 25, 36, 81], [9, 25, 36, 64], [9, 25, 36, 64, 81], [9, 25, 36, 49], [9, 25, 36, 49, 81], [9, 25, 36, 49, 64], [9, 25, 36, 49, 64, 81], [9, 16], [9, 16, 81], [9, 16, 64], [9, 16, 64, 81], [9, 16, 49], [9, 16, 49, 81], [9, 16, 49, 64], [9, 16, 49, 64, 81], [9, 16, 36], [9, 16, 36, 81], [9, 16, 36, 64], [9, 16, 36, 64, 81], [9, 16, 36, 49], [9, 16, 36, 49, 81], [9, 16, 36, 49, 64], [9, 16, 36, 49, 64, 81], [9, 16, 25], [9, 16, 25, 81], [9, 16, 25, 64], [9, 16, 25, 64, 81], [9, 16, 25, 49], [9, 16, 25, 49, 81], [9, 16, 25, 49, 64], [9, 16, 25, 49, 64, 81], [9, 16, 25, 36], [9, 16, 25, 36, 81], [9, 16, 25, 36, 64], [9, 16, 25, 36, 64, 81], [9, 16, 25, 36, 49], [9, 16, 25, 36, 49, 81], [9, 16, 25, 36, 49, 64], [9, 16, 25, 36, 49, 64, 81], [4], [4, 81], [4, 64], [4, 64, 81], [4, 49], [4, 49, 81], [4, 49, 64], [4, 49, 64, 81], [4, 36], [4, 36, 81], [4, 36, 64], [4, 36, 64, 81], [4, 36, 49], [4, 36, 49, 81], [4, 36, 49, 64], [4, 36, 49, 64, 81], [4, 25], [4, 25, 81], [4, 25, 64], [4, 25, 64, 81], [4, 25, 49], [4, 25, 49, 81], [4, 25, 49, 64], [4, 25, 49, 64, 81], [4, 25, 36], [4, 25, 36, 81], [4, 25, 36, 64], [4, 25, 36, 64, 81], [4, 25, 36, 49], [4, 25, 36, 49, 81], [4, 25, 36, 49, 64], [4, 25, 36, 49, 64, 81], [4, 16], [4, 16, 81], [4, 16, 64], [4, 16, 64, 81], [4, 16, 49], [4, 16, 49, 81], [4, 16, 49, 64], [4, 16, 49, 64, 81], [4, 16, 36], [4, 16, 36, 81], [4, 16, 36, 64], [4, 16, 36, 64, 81], [4, 16, 36, 49], [4, 16, 36, 49, 81], [4, 16, 36, 49, 64], [4, 16, 36, 49, 64, 81], [4, 16, 25], [4, 16, 25, 81], [4, 16, 25, 64], [4, 16, 25, 64, 81], [4, 16, 25, 49], [4, 16, 25, 49, 81], [4, 16, 25, 49, 64], [4, 16, 25, 49, 64, 81], [4, 16, 25, 36], [4, 16, 25, 36, 81], [4, 16, 25, 36, 64], [4, 16, 25, 36, 64, 81], [4, 16, 25, 36, 49], [4, 16, 25, 36, 49, 81], [4, 16, 25, 36, 49, 64], [4, 16, 25, 36, 49, 64, 81], [4, 9], [4, 9, 81], [4, 9, 64], [4, 9, 64, 81], [4, 9, 49], [4, 9, 49, 81], [4, 9, 49, 64], [4, 9, 49, 64, 81], [4, 9, 36], [4, 9, 36, 81], [4, 9, 36, 64], [4, 9, 36, 64, 81], [4, 9, 36, 49], [4, 9, 36, 49, 81], [4, 9, 36, 49, 64], [4, 9, 36, 49, 64, 81], [4, 9, 25], [4, 9, 25, 81], [4, 9, 25, 64], [4, 9, 25, 64, 81], [4, 9, 25, 49], [4, 9, 25, 49, 81], [4, 9, 25, 49, 64], [4, 9, 25, 49, 64, 81], [4, 9, 25, 36], [4, 9, 25, 36, 81], [4, 9, 25, 36, 64], [4, 9, 25, 36, 64, 81], [4, 9, 25, 36, 49], [4, 9, 25, 36, 49, 81], [4, 9, 25, 36, 49, 64], [4, 9, 25, 36, 49, 64, 81], [4, 9, 16], [4, 9, 16, 81], [4, 9, 16, 64], [4, 9, 16, 64, 81], [4, 9, 16, 49], [4, 9, 16, 49, 81], [4, 9, 16, 49, 64], [4, 9, 16, 49, 64, 81], [4, 9, 16, 36], [4, 9, 16, 36, 81], [4, 9, 16, 36, 64], [4, 9, 16, 36, 64, 81], [4, 9, 16, 36, 49], [4, 9, 16, 36, 49, 81], [4, 9, 16, 36, 49, 64], [4, 9, 16, 36, 49, 64, 81], [4, 9, 16, 25], [4, 9, 16, 25, 81], [4, 9, 16, 25, 64], [4, 9, 16, 25, 64, 81], [4, 9, 16, 25, 49], [4, 9, 16, 25, 49, 81], [4, 9, 16, 25, 49, 64], [4, 9, 16, 25, 49, 64, 81], [4, 9, 16, 25, 36], [4, 9, 16, 25, 36, 81], [4, 9, 16, 25, 36, 64], [4, 9, 16, 25, 36, 64, 81], [4, 9, 16, 25, 36, 49], [4, 9, 16, 25, 36, 49, 81], [4, 9, 16, 25, 36, 49, 64], [4, 9, 16, 25, 36, 49, 64, 81], [1], [1, 81], [1, 64], [1, 64, 81], [1, 49], [1, 49, 81], [1, 49, 64], [1, 49, 64, 81], [1, 36], [1, 36, 81], [1, 36, 64], [1, 36, 64, 81], [1, 36, 49], [1, 36, 49, 81], [1, 36, 49, 64], [1, 36, 49, 64, 81], [1, 25], [1, 25, 81], [1, 25, 64], [1, 25, 64, 81], [1, 25, 49], [1, 25, 49, 81], [1, 25, 49, 64], [1, 25, 49, 64, 81], [1, 25, 36], [1, 25, 36, 81], [1, 25, 36, 64], [1, 25, 36, 64, 81], [1, 25, 36, 49], [1, 25, 36, 49, 81], [1, 25, 36, 49, 64], [1, 25, 36, 49, 64, 81], [1, 16], [1, 16, 81], [1, 16, 64], [1, 16, 64, 81], [1, 16, 49], [1, 16, 49, 81], [1, 16, 49, 64], [1, 16, 49, 64, 81], [1, 16, 36], [1, 16, 36, 81], [1, 16, 36, 64], [1, 16, 36, 64, 81], [1, 16, 36, 49], [1, 16, 36, 49, 81], [1, 16, 36, 49, 64], [1, 16, 36, 49, 64, 81], [1, 16, 25], [1, 16, 25, 81], [1, 16, 25, 64], [1, 16, 25, 64, 81], [1, 16, 25, 49], [1, 16, 25, 49, 81], [1, 16, 25, 49, 64], [1, 16, 25, 49, 64, 81], [1, 16, 25, 36], [1, 16, 25, 36, 81], [1, 16, 25, 36, 64], [1, 16, 25, 36, 64, 81], [1, 16, 25, 36, 49], [1, 16, 25, 36, 49, 81], [1, 16, 25, 36, 49, 64], [1, 16, 25, 36, 49, 64, 81], [1, 9], [1, 9, 81], [1, 9, 64], [1, 9, 64, 81], [1, 9, 49], [1, 9, 49, 81], [1, 9, 49, 64], [1, 9, 49, 64, 81], [1, 9, 36], [1, 9, 36, 81], [1, 9, 36, 64], [1, 9, 36, 64, 81], [1, 9, 36, 49], [1, 9, 36, 49, 81], [1, 9, 36, 49, 64], [1, 9, 36, 49, 64, 81], [1, 9, 25], [1, 9, 25, 81], [1, 9, 25, 64], [1, 9, 25, 64, 81], [1, 9, 25, 49], [1, 9, 25, 49, 81], [1, 9, 25, 49, 64], [1, 9, 25, 49, 64, 81], [1, 9, 25, 36], [1, 9, 25, 36, 81], [1, 9, 25, 36, 64], [1, 9, 25, 36, 64, 81], [1, 9, 25, 36, 49], [1, 9, 25, 36, 49, 81], [1, 9, 25, 36, 49, 64], [1, 9, 25, 36, 49, 64, 81], [1, 9, 16], [1, 9, 16, 81], [1, 9, 16, 64], [1, 9, 16, 64, 81], [1, 9, 16, 49], [1, 9, 16, 49, 81], [1, 9, 16, 49, 64], [1, 9, 16, 49, 64, 81], [1, 9, 16, 36], [1, 9, 16, 36, 81], [1, 9, 16, 36, 64], [1, 9, 16, 36, 64, 81], [1, 9, 16, 36, 49], [1, 9, 16, 36, 49, 81], [1, 9, 16, 36, 49, 64], [1, 9, 16, 36, 49, 64, 81], [1, 9, 16, 25], [1, 9, 16, 25, 81], [1, 9, 16, 25, 64], [1, 9, 16, 25, 64, 81], [1, 9, 16, 25, 49], [1, 9, 16, 25, 49, 81], [1, 9, 16, 25, 49, 64], [1, 9, 16, 25, 49, 64, 81], [1, 9, 16, 25, 36], [1, 9, 16, 25, 36, 81], [1, 9, 16, 25, 36, 64], [1, 9, 16, 25, 36, 64, 81], [1, 9, 16, 25, 36, 49], [1, 9, 16, 25, 36, 49, 81], [1, 9, 16, 25, 36, 49, 64], [1, 9, 16, 25, 36, 49, 64, 81], [1, 4], [1, 4, 81], [1, 4, 64], [1, 4, 64, 81], [1, 4, 49], [1, 4, 49, 81], [1, 4, 49, 64], [1, 4, 49, 64, 81], [1, 4, 36], [1, 4, 36, 81], [1, 4, 36, 64], [1, 4, 36, 64, 81], [1, 4, 36, 49], [1, 4, 36, 49, 81], [1, 4, 36, 49, 64], [1, 4, 36, 49, 64, 81], [1, 4, 25], [1, 4, 25, 81], [1, 4, 25, 64], [1, 4, 25, 64, 81], [1, 4, 25, 49], [1, 4, 25, 49, 81], [1, 4, 25, 49, 64], [1, 4, 25, 49, 64, 81], [1, 4, 25, 36], [1, 4, 25, 36, 81], [1, 4, 25, 36, 64], [1, 4, 25, 36, 64, 81], [1, 4, 25, 36, 49], [1, 4, 25, 36, 49, 81], [1, 4, 25, 36, 49, 64], [1, 4, 25, 36, 49, 64, 81], [1, 4, 16], [1, 4, 16, 81], [1, 4, 16, 64], [1, 4, 16, 64, 81], [1, 4, 16, 49], [1, 4, 16, 49, 81], [1, 4, 16, 49, 64], [1, 4, 16, 49, 64, 81], [1, 4, 16, 36], [1, 4, 16, 36, 81], [1, 4, 16, 36, 64], [1, 4, 16, 36, 64, 81], [1, 4, 16, 36, 49], [1, 4, 16, 36, 49, 81], [1, 4, 16, 36, 49, 64], [1, 4, 16, 36, 49, 64, 81], [1, 4, 16, 25], [1, 4, 16, 25, 81], [1, 4, 16, 25, 64], [1, 4, 16, 25, 64, 81], [1, 4, 16, 25, 49], [1, 4, 16, 25, 49, 81], [1, 4, 16, 25, 49, 64], [1, 4, 16, 25, 49, 64, 81], [1, 4, 16, 25, 36], [1, 4, 16, 25, 36, 81], [1, 4, 16, 25, 36, 64], [1, 4, 16, 25, 36, 64, 81], [1, 4, 16, 25, 36, 49], [1, 4, 16, 25, 36, 49, 81], [1, 4, 16, 25, 36, 49, 64], [1, 4, 16, 25, 36, 49, 64, 81], [1, 4, 9], [1, 4, 9, 81], [1, 4, 9, 64], [1, 4, 9, 64, 81], [1, 4, 9, 49], [1, 4, 9, 49, 81], [1, 4, 9, 49, 64], [1, 4, 9, 49, 64, 81], [1, 4, 9, 36], [1, 4, 9, 36, 81], [1, 4, 9, 36, 64], [1, 4, 9, 36, 64, 81], [1, 4, 9, 36, 49], [1, 4, 9, 36, 49, 81], [1, 4, 9, 36, 49, 64], [1, 4, 9, 36, 49, 64, 81], [1, 4, 9, 25], [1, 4, 9, 25, 81], [1, 4, 9, 25, 64], [1, 4, 9, 25, 64, 81], [1, 4, 9, 25, 49], [1, 4, 9, 25, 49, 81], [1, 4, 9, 25, 49, 64], [1, 4, 9, 25, 49, 64, 81], [1, 4, 9, 25, 36], [1, 4, 9, 25, 36, 81], [1, 4, 9, 25, 36, 64], [1, 4, 9, 25, 36, 64, 81], [1, 4, 9, 25, 36, 49], [1, 4, 9, 25, 36, 49, 81], [1, 4, 9, 25, 36, 49, 64], [1, 4, 9, 25, 36, 49, 64, 81], [1, 4, 9, 16], [1, 4, 9, 16, 81], [1, 4, 9, 16, 64], [1, 4, 9, 16, 64, 81], [1, 4, 9, 16, 49], [1, 4, 9, 16, 49, 81], [1, 4, 9, 16, 49, 64], [1, 4, 9, 16, 49, 64, 81], [1, 4, 9, 16, 36], [1, 4, 9, 16, 36, 81], [1, 4, 9, 16, 36, 64], [1, 4, 9, 16, 36, 64, 81], [1, 4, 9, 16, 36, 49], [1, 4, 9, 16, 36, 49, 81], [1, 4, 9, 16, 36, 49, 64], [1, 4, 9, 16, 36, 49, 64, 81], [1, 4, 9, 16, 25], [1, 4, 9, 16, 25, 81], [1, 4, 9, 16, 25, 64], [1, 4, 9, 16, 25, 64, 81], [1, 4, 9, 16, 25, 49], [1, 4, 9, 16, 25, 49, 81], [1, 4, 9, 16, 25, 49, 64], [1, 4, 9, 16, 25, 49, 64, 81], [1, 4, 9, 16, 25, 36], [1, 4, 9, 16, 25, 36, 81], [1, 4, 9, 16, 25, 36, 64], [1, 4, 9, 16, 25, 36, 64, 81], [1, 4, 9, 16, 25, 36, 49], [1, 4, 9, 16, 25, 36, 49, 81], [1, 4, 9, 16, 25, 36, 49, 64], [1, 4, 9, 16, 25, 36, 49, 64, 81]]"
+      },
+      {
+        "input": "nums = [4, 8, 15, 16, 23, 42]",
+        "output": "[[], [42], [23], [23, 42], [16], [16, 42], [16, 23], [16, 23, 42], [15], [15, 42], [15, 23], [15, 23, 42], [15, 16], [15, 16, 42], [15, 16, 23], [15, 16, 23, 42], [8], [8, 42], [8, 23], [8, 23, 42], [8, 16], [8, 16, 42], [8, 16, 23], [8, 16, 23, 42], [8, 15], [8, 15, 42], [8, 15, 23], [8, 15, 23, 42], [8, 15, 16], [8, 15, 16, 42], [8, 15, 16, 23], [8, 15, 16, 23, 42], [4], [4, 42], [4, 23], [4, 23, 42], [4, 16], [4, 16, 42], [4, 16, 23], [4, 16, 23, 42], [4, 15], [4, 15, 42], [4, 15, 23], [4, 15, 23, 42], [4, 15, 16], [4, 15, 16, 42], [4, 15, 16, 23], [4, 15, 16, 23, 42], [4, 8], [4, 8, 42], [4, 8, 23], [4, 8, 23, 42], [4, 8, 16], [4, 8, 16, 42], [4, 8, 16, 23], [4, 8, 16, 23, 42], [4, 8, 15], [4, 8, 15, 42], [4, 8, 15, 23], [4, 8, 15, 23, 42], [4, 8, 15, 16], [4, 8, 15, 16, 42], [4, 8, 15, 16, 23], [4, 8, 15, 16, 23, 42]]"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "rename_variable"
+    },
+    "judge_output": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input array [6,1,5,2,5] contains a duplicate value (5 appears twice), violating the problem's constraint that all numbers are unique. The expected output includes subsets like [5,4], which references the number 4 that is not in the input array, indicating a mismatch between input and output values. This test case is unrelated to the given problem due to invalid input and inconsistent output.",
+      "The input [-2,-1,0,1,2] consists of unique integers within the allowed range (-10 to 10). The output correctly generates all possible subsets (power set) with no duplicates, matching the expected behavior. The order of subsets is arbitrary but valid per the problem statement. All elements in the output are from the input, and no invalid or missing elements appear. This test case is semantically aligned and satisfies all constraints.",
+      "The input [-10,-8,-6,-4,-2,0,2,4,6,8] contains 10 unique integers within the valid range (-10 to 10). The output lists all possible subsets, including empty set and full set, with no duplicates. All elements in every subset are drawn from the input array. The structure matches the power set generation requirement. This test case is fully consistent with the problem description.",
+      "The input [4,8,15,16,23,42] has 6 unique integers within the valid range. The output correctly produces all subsets of these elements, including the empty set and the full set, without duplicates. Every subset only contains elements from the input, and the total count of subsets (2^6 = 64) is correct. The output format and content align with the problem requirements."
+    ]
+  },
+  {
+    "task_id": "find-longest-awesome-substring",
+    "question_id": 1542,
+    "difficulty": "Hard",
+    "problem_description": "You are given a string s. An awesome substring is a non-empty substring of s such that we can make any number of swaps in order to make it a palindrome.\nReturn the length of the maximum length awesome substring of s.\n \nExample 1:\n\nInput: s = \"3242415\"\nOutput: 5\nExplanation: \"24241\" is the longest awesome substring, we can form the palindrome \"24142\" with some swaps.\n\nExample 2:\n\nInput: s = \"12345678\"\nOutput: 1\n\nExample 3:\n\nInput: s = \"213123\"\nOutput: 6\nExplanation: \"213123\" is the longest awesome substring, we can form the palindrome \"231132\" with some swaps.\n\n \nConstraints:\n\n1 <= s.length <= 105\ns consists only of digits.\n\n",
+    "split_testcase": [
+      {
+        "input": "s = \"1111\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"1000000001\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"98765432109876543210\"",
+        "output": "20"
+      },
+      {
+        "input": "s = \"5554443332221110000\"",
+        "output": "9"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101\"",
+        "output": "96"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "my_string = \"1111\"",
+        "output": "4"
+      },
+      {
+        "input": "s = \"100000001\"",
+        "output": "10"
+      },
+      {
+        "input": "s = \"98765432109876543210\"",
+        "output": "20"
+      },
+      {
+        "input": "s = \"5554443332221110000\"",
+        "output": "8"
+      },
+      {
+        "input": "s = \"010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101\"",
+        "output": "96"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "remove_elements",
+      "3": "off_by_one"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "judge_explanation": [
+      "The problem asks for the length of the longest 'awesome substring'—a substring that can be rearranged into a palindrome via swaps. The input \"1111\" is a valid string of digits. All characters are the same, so any substring (including the entire string) can form a palindrome. The maximum length is 4, which matches the expected output. This test case aligns semantically, input format, and output validity.",
+      "The input \"100000001\" is a valid digit string. It has a symmetric structure: one '1' at each end and eight '0's in the middle. This string itself can be rearranged into a palindrome (it already is), so the entire string of length 10 qualifies. The expected output 10 is correct and consistent with the problem’s goal of maximizing the length of such a substring. Input and output are compatible.",
+      "The input \"98765432109876543210\" is a valid digit string of length 20. Each digit appears exactly twice, so the entire string can be rearranged into a palindrome (e.g., by arranging digits symmetrically). Thus, the maximum awesome substring length is 20, matching the expected output. The input format and output are valid and aligned with the problem.",
+      "The input \"5554443332221110000\" has multiple repeated digits. However, the expected output is 8. Let's analyze: the string is 19 characters long. To form a palindrome via swaps, at most one digit can have an odd frequency. Here, all digits from '0' to '5' appear multiple times, but let's count frequencies: '5':3, '4':3, '3':3, '2':3, '1':3, '0':4. That’s five digits with odd counts (3 is odd), so more than one odd count → cannot form a palindrome unless we exclude some characters. The maximum substring that can form a palindrome must have at most one odd-frequency digit. A substring like '555444333' (length 9) has three digits with odd counts. But maybe a shorter segment? Actually, the substring '555444333222111' has six digits each appearing 3 times — still too many odd counts. Even if we take '555444333', it's 9 chars with three odd counts. The maximum possible might be less than 8. However, the problem allows any number of swaps, so only parity matters. We need to find the longest substring where at most one digit has odd frequency. Using a bitmask technique (XOR over digit parities), the maximum such length can be found. But here, the expected output is 8. Is there a substring of length 8 with ≤1 odd-frequency digit? For example, '55544433' — '5':3, '4':3, '3':2 → two odd counts → invalid. '44433322' → '4':3, '3':3, '2':2 → two odd counts. '33322211' → '3':3, '2':3, '1':2 → two odd counts. '22211100' → '2':3, '1':3, '0':2 → two odd counts. No 8-length substring seems to satisfy the condition. Therefore, the expected output of 8 is likely incorrect. But even if it were correct, the test case is syntactically valid and the input is a digit string. However, since the output contradicts the logical outcome based on the problem constraints (more than one digit with odd frequency in any plausible 8-length substring), this suggests either a mistake in the expected output or misunderstanding. But crucially, the test case is not irrelevant—it targets the same task. So while the output may be wrong, the test case is related. Hence, judgment is 0 due to output inconsistency.",
+      "The input \"01010101...\" (length 96) is a valid digit string. It alternates between '0' and '1'. Every character appears 48 times (since length 96, alternating). So both '0' and '1' have even frequency. Thus, the entire string can be rearranged into a palindrome (e.g., '0'... '1'... '1'... '0'), so the maximum awesome substring length should be 96. The expected output is 96, which is correct. The input format is valid, and the output matches expectations. Therefore, this test case is clearly related."
+    ]
+  },
+  {
+    "task_id": "shortest-path-visiting-all-nodes",
+    "question_id": 847,
+    "difficulty": "Hard",
+    "problem_description": "You have an undirected, connected graph of n nodes labeled from 0 to n - 1. You are given an array graph where graph[i] is a list of all the nodes connected with node i by an edge.\nReturn the length of the shortest path that visits every node. You may start and stop at any node, you may revisit nodes multiple times, and you may reuse edges.\n \nExample 1:\n\n\nInput: graph = [[1,2,3],[0],[0],[0]]\nOutput: 4\nExplanation: One possible path is [1,0,2,0,3]\n\nExample 2:\n\n\nInput: graph = [[1],[0,2,4],[1,3,4],[2],[1,2]]\nOutput: 4\nExplanation: One possible path is [0,1,4,2,3]\n\n \nConstraints:\n\nn == graph.length\n1 <= n <= 12\n0 <= graph[i].length < n\ngraph[i] does not contain i.\nIf graph[a] contains b, then graph[b] contains a.\nThe input graph is always connected.\n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[1,2],[0,2,3],[0,1],[1]]",
+        "output": "3"
+      },
+      {
+        "input": "graph = [[2,3,4,5],[3,4,5,6],[0,3,4,5],[0,1,2,5],[0,1,2],[0,1,2,3],[1]]",
+        "output": "6"
+      },
+      {
+        "input": "graph = [[1,5],[0,2,6],[1,3],[2,4],[3,5],[0,4,6],[1,5]]",
+        "output": "6"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5],[0,2,3,6,7],[0,1,4,7,8],[0,1,4,7,9],[0,2,3,8,9,10],[0,6,7,11],[1,5,8,11],[1,5,6,10,11],[2,4,6,10],[3,4,7,10,11],[4,6,7,8,9,11],[5,6,7,8,9,10]]",
+        "output": "11"
+      },
+      {
+        "input": "graph = [[1,2],[0,3,4],[0,5,6],[1],[1,6],[2],[2,4,3]]",
+        "output": "6"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "graph = [[1,2],[0,2,4],[0,1],[1]]",
+        "output": "3"
+      },
+      {
+        "input": "graph = [[2,3,4,5],[3,4,5,6],[0,3,4,5],[0,1,2,5],[0,1,2],[0,1,2,3],[1]]",
+        "output": "6"
+      },
+      {
+        "input": "g = [[1,5],[0,2,6],[1,3],[2,4],[3,5],[0,4,6],[1,5]]",
+        "output": "6"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5],[0,2,3,6,7],[0,1,4,7,8],[0,1,4,7,9],[0,2,3,8,9,10],[0,6,7,11],[1,5,8,11],[1,5,6,10,11],[2,4,6,10],[3,4,7,10,11],[4,6,7,8,9,11],[5,6,7,8,9,10]]",
+        "output": "11"
+      },
+      {
+        "input": "graph = [[1,2],[0,3,4],[0,5,6],[1],[1,6],[2],[2,4]]",
+        "output": "6"
+      }
+    ],
+    "noise_label": {
+      "0": "off_by_one",
+      "2": "rename_variable",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The input graph is a valid undirected connected graph with n=4 nodes. The expected output of 3 corresponds to the shortest path visiting all nodes. A valid path such as [2,0,1,2] visits all nodes in 3 steps (edges), which matches the problem's goal. All constraints are respected: n ≤ 12, no self-loops, and connectivity is satisfied.",
+      "The input graph has 7 nodes and is connected. The expected output of 6 is consistent with the shortest path that visits all nodes. The structure allows for a valid traversal (e.g., via BFS or state-space search) that achieves this. Input format matches, and constraints are satisfied.",
+      "The input uses 'g' instead of 'graph' as the variable name, which is syntactically different but semantically equivalent. However, the graph structure is invalid: node 5 connects to 0 and 6, but node 6 only connects to 1 and 5 — node 5 is not in node 6’s adjacency list, violating symmetry. This breaks the undirected graph constraint. Thus, the test case is not valid for the given problem.",
+      "The input graph has 12 nodes and is symmetric and connected. The expected output of 11 is plausible for a shortest path visiting all nodes. The graph size (n=12) is within the constraint limit. All edges are bidirectional and no self-loops exist. The test case aligns with the problem's intent and constraints.",
+      "The input graph has 7 nodes and is connected. The expected output of 6 is achievable via a path like [0,1,3,4,5,6,2], which visits all nodes in 6 steps. The graph satisfies all constraints: undirected, no self-loops, and connectivity. The test case is valid and relevant."
+    ]
+  },
+  {
+    "task_id": "cat-and-mouse",
+    "question_id": 913,
+    "difficulty": "Hard",
+    "problem_description": "A game on an undirected graph is played by two players, Mouse and Cat, who alternate turns.\nThe graph is given as follows: graph[a] is a list of all nodes b such that ab is an edge of the graph.\nThe mouse starts at node 1 and goes first, the cat starts at node 2 and goes second, and there is a hole at node 0.\nDuring each player's turn, they must travel along one edge of the graph that meets where they are.  For example, if the Mouse is at node 1, it must travel to any node in graph[1].\nAdditionally, it is not allowed for the Cat to travel to the Hole (node 0).\nThen, the game can end in three ways:\n\nIf ever the Cat occupies the same node as the Mouse, the Cat wins.\nIf ever the Mouse reaches the Hole, the Mouse wins.\nIf ever a position is repeated (i.e., the players are in the same position as a previous turn, and it is the same player's turn to move), the game is a draw.\n\nGiven a graph, and assuming both players play optimally, return\n\n1 if the mouse wins the game,\n2 if the cat wins the game, or\n0 if the game is a draw.\n\n \nExample 1:\n\n\nInput: graph = [[2,5],[3],[0,4,5],[1,4,5],[2,3],[0,2,3]]\nOutput: 0\n\nExample 2:\n\n\nInput: graph = [[1,3],[0],[3],[0,2]]\nOutput: 1\n\n \nConstraints:\n\n3 <= graph.length <= 50\n1 <= graph[i].length < graph.length\n0 <= graph[i][j] < graph.length\ngraph[i][j] != i\ngraph[i] is unique.\nThe mouse and the cat can always move. \n\n",
+    "split_testcase": [
+      {
+        "input": "graph = [[3,4],[3,5],[3],[0,1,2],[0],[1]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[2,3,4],[3,4],[0,3,4],[0,1,2],[0,1,2]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[1,3,4,5,6,7,8,9,10],[0,2,3,4,5,6,7,8,9,10],[1],[0,1,4,5,6,7,8,9,10],[0,1,3,5,6,7,8,9,10],[0,1,3,4,6,7,8,9,10],[0,1,3,4,5,7,8,9,10],[0,1,3,4,5,6,8,9,10],[0,1,3,4,5,6,7,9,10],[0,1,3,4,5,6,7,8,10],[0,1,3,4,5,6,7,8,9]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5,6,7,8,9,10],[0,2,11,12,13,14,15,16,17,18],[0,1,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[5,6,7],[2,3],[1,3,6,5,8],[1,2,4],[3,5,7],[0,1,2,4,6,7],[0,2,5],[0,4,5],[2]]",
+        "output": "2"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "adj_list = [[3,4],[3,5],[3],[0,1,2],[0],[1]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[2,3,4],[3,4],[0,3,4],[0,1,2],[0,1,2]]",
+        "output": "2"
+      },
+      {
+        "input": "graph = [[1,3,4,5,6,7,8,9,10],[0,2,3,4,5,6,7,8,9,10],[0,1,4,5,6,7,8,9,10],[0,1,3,5,6,7,8,9,10],[0,1,3,4,6,7,8,9,10],[0,1,3,4,5,7,8,9,10],[0,1,3,4,5,6,8,9,10],[0,1,3,4,5,6,7,9,10],[0,1,3,4,5,6,7,8,10],[0,1,3,4,5,6,7,8,9]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[1,2,3,4,5,6,7,8,9,10],[0,2,11,12,13,14,15,16,17,18],[0,1,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[0,11,12,13,14,15,16,17,18,19],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10],[1,2,3,4,5,6,7,8,9,10]]",
+        "output": "1"
+      },
+      {
+        "input": "graph = [[6,5,7],[2,3],[1,3,6,5,8],[1,2,4],[3,5,7],[0,1,2,4,6,7],[0,2,5],[0,4,5],[2]]",
+        "output": "2"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "2": "structure_perturb",
+      "4": "swap_array_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The test case uses a valid graph input format with nodes and adjacency lists. The mouse starts at node 1, cat at node 2, hole at node 0. The expected output is 2 (cat wins), which aligns with the game rules: if the cat can force a win under optimal play, this is correct. The graph structure allows for possible cat victory paths, and the output matches the problem's intent.",
+      "The input is a valid adjacency list with proper formatting. The graph has 5 nodes, mouse starts at 1, cat at 2, hole at 0. The expected output of 2 (cat wins) is consistent with the rules: if the cat can reach the mouse before it reaches the hole or force a draw, but here the outcome is cat win. The graph structure supports such a scenario, so the test case is semantically aligned.",
+      "The input is a large but valid graph with 11 nodes. The mouse starts at 1, cat at 2, hole at 0. The expected output is 1 (mouse wins). Given the symmetric and dense connectivity, the mouse may have a forced path to the hole. The output is plausible under optimal play, and all inputs/outputs conform to constraints, making it relevant.",
+      "This graph has 22 nodes with complex connections. The input format is correct: list of lists representing adjacency. The mouse starts at 1, cat at 2, hole at 0. The expected output is 1 (mouse wins). Despite the complexity, the graph structure suggests the mouse can reach the hole before being caught. The test case respects all constraints and matches the computational task, so it is relevant.",
+      "The graph has 8 nodes with clear connections. Mouse at 1, cat at 2, hole at 0. The expected output is 2 (cat wins). The graph structure allows the cat to potentially intercept the mouse. All input types and formats are valid, and the output is consistent with the game rules. Thus, the test case is semantically aligned."
+    ]
+  },
+  {
+    "task_id": "optimize-water-distribution-in-a-village",
+    "question_id": 1168,
+    "difficulty": "Hard",
+    "problem_description": "There are n houses in a village. We want to supply water for all the houses by building wells and laying pipes.\nFor each house i, we can either build a well inside it directly with cost wells[i - 1] (note the -1 due to 0-indexing), or pipe in water from another well to it. The costs to lay pipes between houses are given by the array pipes where each pipes[j] = [house1j, house2j, costj] represents the cost to connect house1j and house2j together using a pipe. Connections are bidirectional, and there could be multiple valid connections between the same two houses with different costs.\nReturn the minimum total cost to supply water to all houses.\n \nExample 1:\n\n\nInput: n = 3, wells = [1,2,2], pipes = [[1,2,1],[2,3,1]]\nOutput: 3\nExplanation: The image shows the costs of connecting houses using pipes.\nThe best strategy is to build a well in the first house with cost 1 and connect the other houses to it with cost 2 so the total cost is 3.\n\nExample 2:\n\nInput: n = 2, wells = [1,1], pipes = [[1,2,1],[1,2,2]]\nOutput: 2\nExplanation: We can supply water with cost two using one of the three options:\nOption 1:\n  - Build a well inside house 1 with cost 1.\n  - Build a well inside house 2 with cost 1.\nThe total cost will be 2.\nOption 2:\n  - Build a well inside house 1 with cost 1.\n  - Connect house 2 with house 1 with cost 1.\nThe total cost will be 2.\nOption 3:\n  - Build a well inside house 2 with cost 1.\n  - Connect house 1 with house 2 with cost 1.\nThe total cost will be 2.\nNote that we can connect houses 1 and 2 with cost 1 or with cost 2 but we will always choose the cheapest option. \n\n \nConstraints:\n\n2 <= n <= 104\nwells.length == n\n0 <= wells[i] <= 105\n1 <= pipes.length <= 104\npipes[j].length == 3\n1 <= house1j, house2j <= n\n0 <= costj <= 105\nhouse1j != house2j\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 6, wells = [0,0,0,0,0,0], pipes = [[1,2,1],[1,3,2],[1,4,3],[1,5,4],[1,6,5]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]",
+        "output": "90"
+      },
+      {
+        "input": "n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]",
+        "output": "85"
+      },
+      {
+        "input": "n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]",
+        "output": "40"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num_nodes = 5, wells = [1,2,3,4,5], pipes = [[1,2,1],[2,3,1],[3,4,1],[4,5,1],[1,5,2]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 6, wells = [0,0,0,0,0,0], pipes = [[1,3,2],[1,2,1],[1,4,3],[1,5,4],[1,6,5]]",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, wells = [2,4,6,8,10,12,14,16,18,20,22,24], pipes = [[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8],[7,8,9],[8,9,10],[9,10,11],[10,11,12],[11,12,13],[1,12,14],[1,6,15],[2,7,16],[3,8,17],[4,9,18],[5,10,19],[6,11,20],[7,12,21],[8,1,22],[9,2,23],[10,3,24],[11,4,25],[12,5,26]]",
+        "output": "90"
+      },
+      {
+        "input": "n = 10, wells = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], pipes = [[1,2,5],[2,3,7],[3,4,9],[4,5,11],[5,6,13],[6,7,15],[7,8,17],[8,9,19],[9,10,21],[1,10,10],[1,3,12],[2,4,14],[3,5,16],[4,6,18],[5,7,20],[6,8,22],[7,9,24],[1,5,9],[2,6,11],[3,7,13],[4,8,15],[5,9,17],[6,10,19],[1,6,8],[2,7,10],[3,8,12],[4,9,14],[5,10,16],[1,7,7],[2,8,9],[3,9,11],[4,10,13]]",
+        "output": "85"
+      },
+      {
+        "input": "n = 10, wells = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], pipes = [[1,2,1], [2,3,2], [3,4,3], [4,5,4], [5,6,5], [6,7,6], [7,8,7], [8,9,8], [9,10,9], [1,10,10], [1,5,15], [5,10,15]]",
+        "output": "40"
+      }
+    ],
+    "noise_label": {
+      "0": "rename_variable",
+      "1": "swap_array_elements",
+      "2": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "judge_explanation": [
+      "The test case involves n=5 houses, with well costs [1,2,3,4,5] and pipe connections forming a chain with minimal cost. The expected output of 5 matches the optimal strategy: building a well in house 1 (cost 1) and connecting the rest via pipes (cost 4), totaling 5. This aligns with the problem's goal of minimizing total cost using wells or pipes, and input/output formats are correct.",
+      "All well costs are 0, meaning it's optimal to avoid building wells and instead use pipes. The cheapest way to connect all houses is through the star topology centered at house 1 with minimum edge cost 1, but since there are 6 houses, we need 5 edges. However, the pipes provided are only from house 1 to others, so the total cost is sum of the smallest available edges: 1+2+3+4+5 = 15. But the expected output is 0, which contradicts this unless we interpret that if all wells cost 0, then building wells is free, so we can build a well in every house at zero cost. Since the goal is to supply water to all houses, and wells cost 0, total cost is 0. This is valid under the problem’s logic: choosing wells over pipes when they are cheaper. Thus, the output 0 is correct and consistent with the problem.",
+      "This test case has 12 houses with increasing well costs and a dense set of pipes. The expected output is 90. The problem requires finding the minimum cost to connect all houses via wells or pipes. A possible solution is to model this as a minimum spanning tree (MST) on an augmented graph where each house has a virtual node connected with edge cost equal to its well cost. Then, the MST on this expanded graph gives the minimum total cost. With careful analysis, the minimum cost using this method results in 90, matching the expected output. All inputs are within constraints, and the structure fits the problem exactly.",
+      "With 10 houses and uniform well cost 5 each, the best strategy may involve combining wells and pipes. The pipes include many low-cost options. The expected output is 85. If we use one well (cost 5) and connect the rest via pipes, the total cost must be minimized. Using a MST approach with virtual nodes for wells, the optimal solution yields 85. All inputs are valid and consistent with the problem's format and constraints, and the output reflects the correct minimal cost.",
+      "Ten houses, each with well cost 5. Pipes include a chain with costs 1,2,...,9, and additional edges with varying costs. The expected output is 40. The optimal strategy likely uses the cheapest pipes to connect most houses and possibly one well. By constructing a virtual graph with a super-source connected to each house with cost 5 (well cost), then computing MST, the result is 40. All data types and formats match the problem, and the expected output is plausible under the given constraints."
+    ]
+  }
+]

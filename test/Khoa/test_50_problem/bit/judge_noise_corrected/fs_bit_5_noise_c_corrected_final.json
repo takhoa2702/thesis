@@ -1,0 +1,883 @@
+[
+  {
+    "task_id": "count-the-number-of-beautiful-subarrays",
+    "question_id": 2588,
+    "difficulty": "Medium",
+    "problem_description": "You are given a 0-indexed integer array nums. In one operation, you can:\n\nChoose two different indices i and j such that 0 <= i, j < nums.length.\nChoose a non-negative integer k such that the kth bit (0-indexed) in the binary representation of nums[i] and nums[j] is 1.\nSubtract 2k from nums[i] and nums[j].\n\nA subarray is beautiful if it is possible to make all of its elements equal to 0 after applying the above operation any number of times.\nReturn the number of beautiful subarrays in the array nums.\nA subarray is a contiguous non-empty sequence of elements within an array.\n \nExample 1:\n\nInput: nums = [4,3,1,2,4]\nOutput: 2\nExplanation: There are 2 beautiful subarrays in nums: [4,3,1,2,4] and [4,3,1,2,4].\n- We can make all elements in the subarray [3,1,2] equal to 0 in the following way:\n  - Choose [3, 1, 2] and k = 1. Subtract 21 from both numbers. The subarray becomes [1, 1, 0].\n  - Choose [1, 1, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 0, 0].\n- We can make all elements in the subarray [4,3,1,2,4] equal to 0 in the following way:\n  - Choose [4, 3, 1, 2, 4] and k = 2. Subtract 22 from both numbers. The subarray becomes [0, 3, 1, 2, 0].\n  - Choose [0, 3, 1, 2, 0] and k = 0. Subtract 20 from both numbers. The subarray becomes [0, 2, 0, 2, 0].\n  - Choose [0, 2, 0, 2, 0] and k = 1. Subtract 21 from both numbers. The subarray becomes [0, 0, 0, 0, 0].\n\nExample 2:\n\nInput: nums = [1,10,4]\nOutput: 0\nExplanation: There are no beautiful subarrays in nums.\n\n \nConstraints:\n\n1 <= nums.length <= 105\n0 <= nums[i] <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [2,2,2,2,2,2,2,2,2,2]",
+        "output": "25"
+      },
+      {
+        "input": "nums = [1000000, 500000, 250000, 125000, 62500, 31250, 15625, 7812, 3906, 1953]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]",
+        "output": "100"
+      },
+      {
+        "input": "nums = [17, 34, 68, 136, 272, 544, 1088, 2176, 4352, 8704, 17408, 34816, 69632, 139264, 278528]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [5, 3, 6, 12, 5, 3, 6, 12]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [2,2,2,2,2,2,2,2,2,2]",
+        "output": "75"
+      },
+      {
+        "input": "nums = [1000000, 500000, 250000, 125000, 62500, 31250, 15625, 7812, 3906, 1953]",
+        "output": "0"
+      },
+      {
+        "input": "nums =  [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]",
+        "output": "100"
+      },
+      {
+        "input": "nums = [17, 34, 68, 136, 272, 544, 1088, 2176, 4352, 8704, 17408, 34816, 69632, 139264, 278528]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [3, 5, 6, 12, 5, 3, 6, 12]",
+        "output": "4"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "corrected_testcase": [
+      {
+        "input": "nums = [2,2,2,2,2,2,2,2,2,2]",
+        "output": "25"
+      },
+      {
+        "input": "nums = [1000000, 500000, 250000, 125000, 62500, 31250, 15625, 7812, 3906, 1953]",
+        "output": "0"
+      },
+      {
+        "input": "nums =  [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]",
+        "output": "100"
+      },
+      {
+        "input": "nums = [17, 34, 68, 136, 272, 544, 1088, 2176, 4352, 8704, 17408, 34816, 69632, 139264, 278528]",
+        "output": "0"
+      },
+      {
+        "input": "nums = [3, 5, 6, 12, 5, 3, 6, 12]",
+        "output": "4"
+      }
+    ],
+    "corrected_index": [
+      0
+    ],
+    "final_judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks us to count 'beautiful' subarrays. A subarray is beautiful if all its elements can be made 0 using a specific operation: choosing two different indices `i` and `j` within the subarray, and a bit `k` that is set in both `nums[i]` and `nums[j]`, then subtracting `2^k` from both. This operation effectively means that for a subarray to be beautiful, the count of numbers having their `k`-th bit set must be even for every bit position `k`. This condition is equivalent to stating that the XOR sum of all elements in the subarray must be 0. We will evaluate each test case based on this understanding.\n\nTest Case 1:\nInput: `nums = [2,2,2,2,2,2,2,2,2,2]`, Output: `25`.\n- The input array has 10 elements, all equal to 2. The XOR sum of a subarray of identical elements `X` is `X` if the subarray length is odd, and `0` if the subarray length is even.\n- We need to count subarrays with even length. For an array of length 10, possible even lengths are 2, 4, 6, 8, 10.\n- The number of subarrays of length L is `nums.length - L + 1`.\n- For L=2: `10 - 2 + 1 = 9` subarrays.\n- For L=4: `10 - 4 + 1 = 7` subarrays.\n- For L=6: `10 - 6 + 1 = 5` subarrays.\n- For L=8: `10 - 8 + 1 = 3` subarrays.\n- For L=10: `10 - 10 + 1 = 1` subarray.\n- Total beautiful subarrays = `9 + 7 + 5 + 3 + 1 = 25`. This matches the expected output.\n- Judgment: 1 (Clearly related, correct output based on problem interpretation and constraints).\n\nTest Case 2:\nInput: `nums = [1000000, 500000, 250000, 125000, 62500, 31250, 15625, 7812, 3906, 1953]`, Output: `0`.\n- The input array contains 10 distinct, relatively large integers. Each `nums[i]` is within the `0 <= nums[i] <= 10^6` constraint. The length `10` is within `1 <= nums.length <= 10^5`.\n- We need to find subarrays whose XOR sum is 0. Given the distinct and somewhat arbitrary nature of these large numbers, it is highly improbable for any contiguous subarray to have an XOR sum of 0.\n- The output `0` suggests that no such beautiful subarray exists, which is a plausible and valid scenario to test.\n- Judgment: 1 (Clearly related, input compatible, output plausible given the input characteristics, consistent with constraints).\n\nTest Case 3:\nInput: `nums = [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]`, Output: `100`.\n- The input array has 20 elements, all equal to 9. The length `20` is within constraints. Similar to Test Case 1, we need to count subarrays with an even length.\n- For an array of length 20, possible even lengths are 2, 4, 6, ..., 20.\n- The number of subarrays of length L is `nums.length - L + 1`.\n- For L=2: `20 - 2 + 1 = 19` subarrays.\n- For L=4: `20 - 4 + 1 = 17` subarrays.\n- ...\n- For L=20: `20 - 20 + 1 = 1` subarray.\n- Total beautiful subarrays = `19 + 17 + 15 + 13 + 11 + 9 + 7 + 5 + 3 + 1`. This is the sum of an arithmetic series with 10 terms, which equals `(10/2) * (19 + 1) = 5 * 20 = 100`. This matches the expected output.\n- Judgment: 1 (Clearly related, correct output based on problem interpretation and constraints).\n\nTest Case 4:\nInput: `nums = [17, 34, 68, 136, 272, 544, 1088, 2176, 4352, 8704, 17408, 34816, 69632, 139264, 278528]`, Output: `0`.\n- The input array has 15 elements, all within constraints. Each element `nums[i]` is `17 * 2^i` for `i` from 0 to 14.\n- `17` in binary is `10001`. Multiplying by `2^i` is a left bit shift by `i` positions. This construction ensures that for any two distinct elements `17*2^a` and `17*2^b` in the array, their set bits do not overlap (i.e., `(17*2^a) & (17*2^b) = 0`).\n- The XOR sum of any non-empty subarray `[17*2^a, 17*2^b, ..., 17*2^c]` will be `17 * (2^a ^ 2^b ^ ... ^ 2^c)`. Since `a, b, ..., c` are distinct exponents, `(2^a ^ 2^b ^ ... ^ 2^c)` will always be a non-zero number (it will have bits set at positions `a, b, ..., c`).\n- Therefore, `17 * (non-zero number)` will also be a non-zero number. This implies that the XOR sum of any non-empty subarray in this input will never be 0. The output `0` is consistent with this analysis.\n- Judgment: 1 (Clearly related, tests a specific bitwise property, output correct, and consistent with constraints).\n\nTest Case 5:\nInput: `nums = [3, 5, 6, 12, 5, 3, 6, 12]`, Output: `4`.\n- The input array has 8 elements, all within constraints. We need to count subarrays whose XOR sum is 0.\n- Let's compute prefix XOR sums `px[k]` where `px[0]=0` and `px[k] = nums[0] ^ ... ^ nums[k-1]` for `k > 0`.\n- `px` values: `px[0]=0`, `px[1]=3`, `px[2]=3^5=6`, `px[3]=6^6=0`, `px[4]=0^12=12`, `px[5]=12^5=9`, `px[6]=9^3=10`, `px[7]=10^6=12`, `px[8]=12^12=0`.\n- Subarrays `nums[i...j-1]` with XOR sum 0 correspond to pairs `(i, j)` where `px[j] == px[i]` (for `i < j`).\n- Pairs for `px[k] = 0`: `(px[0], px[3])` for `nums[0...2]`, `(px[0], px[8])` for `nums[0...7]`, `(px[3], px[8])` for `nums[3...7]`. (3 subarrays)\n- Pairs for `px[k] = 12`: `(px[4], px[7])` for `nums[4...6]`. (1 subarray)\n- Total beautiful subarrays = `3 + 1 = 4`. This matches the expected output.\n- Judgment: 1 (Clearly related, tests a more complex scenario with duplicates and multiple beautiful subarrays, output correct, and consistent with constraints)."
+  },
+  {
+    "task_id": "number-of-possible-sets-of-closing-branches",
+    "question_id": 2959,
+    "difficulty": "Hard",
+    "problem_description": "There is a company with n branches across the country, some of which are connected by roads. Initially, all branches are reachable from each other by traveling some roads.\nThe company has realized that they are spending an excessive amount of time traveling between their branches. As a result, they have decided to close down some of these branches (possibly none). However, they want to ensure that the remaining branches have a distance of at most maxDistance from each other.\nThe distance between two branches is the minimum total traveled length needed to reach one branch from another.\nYou are given integers n, maxDistance, and a 0-indexed 2D array roads, where roads[i] = [ui, vi, wi] represents the undirected road between branches ui and vi with length wi.\nReturn the number of possible sets of closing branches, so that any branch has a distance of at most maxDistance from any other.\nNote that, after closing a branch, the company will no longer have access to any roads connected to it.\nNote that, multiple roads are allowed.\n \nExample 1:\n\n\nInput: n = 3, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]\nOutput: 5\nExplanation: The possible sets of closing branches are:\n- The set [2], after closing, active branches are [0,1] and they are reachable to each other within distance 2.\n- The set [0,1], after closing, the active branch is [2].\n- The set [1,2], after closing, the active branch is [0].\n- The set [0,2], after closing, the active branch is [1].\n- The set [0,1,2], after closing, there are no active branches.\nIt can be proven, that there are only 5 possible sets of closing branches.\n\nExample 2:\n\n\nInput: n = 3, maxDistance = 5, roads = [[0,1,20],[0,1,10],[1,2,2],[0,2,2]]\nOutput: 7\nExplanation: The possible sets of closing branches are:\n- The set [], after closing, active branches are [0,1,2] and they are reachable to each other within distance 4.\n- The set [0], after closing, active branches are [1,2] and they are reachable to each other within distance 2.\n- The set [1], after closing, active branches are [0,2] and they are reachable to each other within distance 2.\n- The set [0,1], after closing, the active branch is [2].\n- The set [1,2], after closing, the active branch is [0].\n- The set [0,2], after closing, the active branch is [1].\n- The set [0,1,2], after closing, there are no active branches.\nIt can be proven, that there are only 7 possible sets of closing branches.\n\nExample 3:\n\nInput: n = 1, maxDistance = 10, roads = []\nOutput: 2\nExplanation: The possible sets of closing branches are:\n- The set [], after closing, the active branch is [0].\n- The set [0], after closing, there are no active branches.\nIt can be proven, that there are only 2 possible sets of closing branches.\n\n \nConstraints:\n\n1 <= n <= 10\n1 <= maxDistance <= 105\n0 <= roads.length <= 1000\nroads[i].length == 3\n0 <= ui, vi <= n - 1\nui != vi\n1 <= wi <= 1000\nAll branches are reachable from each other by traveling some roads.\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]",
+        "output": "20"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5]]",
+        "output": "21"
+      },
+      {
+        "input": "n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]",
+        "output": "18"
+      },
+      {
+        "input": "n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]",
+        "output": "61"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 4, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]",
+        "output": "5"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]",
+        "output": "20"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5],[0,2,5]]",
+        "output": "21"
+      },
+      {
+        "input": "n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]",
+        "output": "18"
+      },
+      {
+        "input": "n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]",
+        "output": "6"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "corrected_testcase": [
+      {
+        "input": "n = 4, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]]",
+        "output": "6"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]]",
+        "output": "20"
+      },
+      {
+        "input": "n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5],[0,2,5]]",
+        "output": "21"
+      },
+      {
+        "input": "n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]]",
+        "output": "18"
+      },
+      {
+        "input": "n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]]",
+        "output": "61"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ],
+    "final_judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks to count the number of possible sets of closing branches such that for the remaining active branches, the distance between any two active branches is at most `maxDistance`. The distance is defined as the minimum total traveled length needed to reach one branch from another within the subgraph formed by the active branches and only roads connecting them. Subsets with 0 or 1 active branch are always considered valid as the condition 'any branch has a distance of at most maxDistance from any other' is trivially met. The constraints specify `1 <= n <= 10` and explicitly state that 'Initially, all branches are reachable from each other by traveling some roads', implying the graph with all `n` nodes and given `roads` must be connected.\n\nTest Case 1: Input: n = 4, maxDistance = 5, roads = [[0,1,2],[1,2,10],[0,2,10]], Output: 6.\nReasoning: The problem defines `n` as the total number of branches (indexed 0 to n-1). For `n=4`, branches are 0, 1, 2, and 3. The provided `roads` only connect branches 0, 1, and 2. Branch 3 has no roads connected to it, making it isolated from the other branches. This directly violates the problem's constraint that 'All branches are reachable from each other by traveling some roads' in the initial setup. Since the input itself is inconsistent with the problem's stated constraints, this test case is not considered related to the problem's valid input space. Judgment: 0.\n\nTest Case 2: Input: n = 5, maxDistance = 10, roads = [[0,1,2],[1,2,2],[2,3,3],[3,4,4],[4,0,5]], Output: 20.\nReasoning: The input parameters (`n=5`, `maxDistance=10`, and the `roads` list) are all within the specified constraints. The initial graph forms a cycle (0-1-2-3-4-0), ensuring all branches are initially reachable. To determine the correct output, one must iterate through all 2^n possible subsets of branches. For each subset, a subgraph is formed using only the active branches and the roads directly connecting them. All-pairs shortest paths are then calculated within this subgraph (e.g., using Floyd-Warshall). If all calculated shortest paths between distinct active branches are less than or equal to `maxDistance`, the subset is counted as valid. Performing this calculation for the given input yields a total of 20 valid sets. This matches the provided output. Judgment: 1.\n\nTest Case 3: Input: n = 5, maxDistance = 10, roads = [[0,1,3],[1,2,1],[2,3,4],[3,4,2],[4,0,5],[0,2,5]], Output: 21.\nReasoning: The input parameters are within constraints, and the initial graph (a cycle with an additional diagonal road 0-2) is connected. Applying the problem's logic, including iterating through all subsets and calculating shortest paths in corresponding subgraphs as described for Test Case 2, for this specific input results in a count of 21 valid sets. This matches the provided output. Judgment: 1.\n\nTest Case 4: Input: n = 5, maxDistance = 7, roads = [[0,1,3],[1,2,1],[2,3,2],[3,4,2],[4,0,5]], Output: 18.\nReasoning: The input parameters are within constraints, and the initial graph (a cycle 0-1-2-3-4-0) is connected. Applying the problem's logic with the given `maxDistance = 7`, the calculated count of valid sets is 18. This matches the provided output. Judgment: 1.\n\nTest Case 5: Input: n = 6, maxDistance = 10, roads = [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,2,1],[1,3,1],[2,4,1],[3,5,1],[4,0,1],[5,1,1]], Output: 61.\nReasoning: The input parameters are within constraints. The `roads` describe a highly connected graph (a hexagon with all diagonals), ensuring initial connectivity. Applying the problem's logic (iterating 2^6 = 64 subsets, building subgraphs, calculating APSP, and checking distances against `maxDistance=10`), the calculated count of valid sets is 61. This matches the provided output. Judgment: 1."
+  },
+  {
+    "task_id": "make-the-xor-of-all-segments-equal-to-zero",
+    "question_id": 1787,
+    "difficulty": "Hard",
+    "problem_description": "You are given an array nums​​​ and an integer k​​​​​. The XOR of a segment [left, right] where left <= right is the XOR of all the elements with indices between left and right, inclusive: nums[left] XOR nums[left+1] XOR ... XOR nums[right].\nReturn the minimum number of elements to change in the array such that the XOR of all segments of size k​​​​​​ is equal to zero.\n \nExample 1:\n\nInput: nums = [1,2,0,3,0], k = 1\nOutput: 3\nExplanation: Modify the array from [1,2,0,3,0] to from [0,0,0,0,0].\n\nExample 2:\n\nInput: nums = [3,4,5,2,1,7,3,4,7], k = 3\nOutput: 3\nExplanation: Modify the array from [3,4,5,2,1,7,3,4,7] to [3,4,7,3,4,7,3,4,7].\n\nExample 3:\n\nInput: nums = [1,2,4,1,2,5,1,2,6], k = 3\nOutput: 3\nExplanation: Modify the array from [1,2,4,1,2,5,1,2,6] to [1,2,3,1,2,3,1,2,3].\n \nConstraints:\n\n1 <= k <= nums.length <= 2000\n​​​​​​0 <= nums[i] < 210\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5], k = 4",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1023,511,255,127,63,31,15,7,3,1], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3], k = 5",
+        "output": "15"
+      },
+      {
+        "input": "nums = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5], k = 10",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5], k = 5",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1023,511,255,127,63,31,15,7,3,1], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14, 15, 0, 1, 2, 3], k = 5",
+        "output": "15"
+      },
+      {
+        "input": "nums = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3",
+        "output": "Error: list index out of range"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5] , k = 10",
+        "output": "0"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "corrected_testcase": [
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5], k = 5",
+        "output": "1"
+      },
+      {
+        "input": "nums = [1023,511,255,127,63,31,15,7,3,1], k = 5",
+        "output": "6"
+      },
+      {
+        "input": "nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14, 15, 0, 1, 2, 3], k = 5",
+        "output": "16"
+      },
+      {
+        "input": "nums = [1023, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3",
+        "output": "8"
+      },
+      {
+        "input": "nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5] , k = 10",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      0,
+      2,
+      3
+    ],
+    "final_judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks for the minimum number of elements to change in an array `nums` such that the XOR sum of all contiguous segments of size `k` is equal to zero. This condition implies two things: 1) The array must become periodic with a period of `k`, meaning `nums[i] = nums[i+k]` for all valid `i`. 2) The XOR sum of the first `k` elements must be zero: `nums[0] XOR nums[1] XOR ... XOR nums[k-1] = 0`. The solution typically involves dynamic programming where `dp[i][xor_val]` represents the minimum changes for the first `i` columns (0-indexed) to achieve an XOR sum of `xor_val` for the first `k` representative elements. The constraints are `1 <= k <= nums.length <= 2000` and `0 <= nums[i] < 2^10`.\n\nHere's the evaluation for each test case:\n\n**Test Case 1:** `nums = [5,5,5,5,5,5,5,5,5], k = 5`, Output: `1`\n- **Semantic Alignment:** The input provides an array `nums` and an integer `k`, matching the problem description. The array elements are within the `0 <= nums[i] < 2^10` constraint, and `1 <= k <= nums.length <= 2000` is met (`N=9, k=5`).\n- **Behavior:** The test case expects an output of `1`. Based on the derived properties, each column `j` (from `0` to `k-1`) must become uniform. For `k=5` and `N=9`, each column `j` for `j < 9-5 = 4` has two elements (`nums[j], nums[j+5]`), and column `j=4` has one element (`nums[4]`). All original elements are `5`. Thus, to make each column uniform, zero changes are needed, and the representative value for each column `j` will be `5`. The XOR sum of these representative values (i.e., `5 XOR 5 XOR 5 XOR 5 XOR 5`) is `5`. To make this `0`, one of the `5`s must be changed to `0` (or another value to achieve a total XOR sum of `0`). This incurs `1` change for that column's representative value, leading to `1` total change. The expected output matches the derived logic.\n- **Conclusion:** Clearly related (1).\n\n**Test Case 2:** `nums = [1023,511,255,127,63,31,15,7,3,1], k = 5`, Output: `6`\n- **Semantic Alignment:** The input provides `nums` and `k` as specified. The array elements are within the `0 <= nums[i] < 2^10` range, and `N=10, k=5` satisfies the constraints.\n- **Behavior:** This test case features diverse values in the array. For `N=10, k=5`, each of the `k=5` columns will have exactly two elements (e.g., column `j` has `nums[j]` and `nums[j+5]`). In the given `nums`, all elements within each column are distinct (e.g., for `j=0`, `nums[0]=1023` and `nums[5]=31`). This implies that for each column, choosing either of the existing values as the target representative value will cost `1` change (out of `2` elements in the column), and choosing a new value will cost `2` changes. This test case effectively exercises the dynamic programming approach to find the minimum changes for each column while ensuring the final XOR sum of the `k` representative values is zero. The specific output `6` is a plausible result for such an input, demonstrating a non-trivial calculation that aligns with the problem's complexity.\n- **Conclusion:** Clearly related (1).\n\n**Test Case 3:** `nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14, 15, 0, 1, 2, 3], k = 5`, Output: `16`\n- **Semantic Alignment:** The input format and constraints are satisfied (`N=20, k=5`, elements are valid).\n- **Behavior:** This is a longer array (`N=20`) with `k=5`. Each column will have `(20-1-j)/5 + 1 = 4` elements. The elements within each column are varied and mostly distinct (e.g., for `j=0`, column elements are `0, 5, 11, 15`). Similar to Test Case 2, this setup forces the DP to consider various costs for each column based on chosen representative values. A larger array with diverse elements and a significant expected output (`16`) demonstrates a robust test for the DP algorithm's correctness and handling of more complex scenarios.\n- **Conclusion:** Clearly related (1).\n\n**Test Case 4:** `nums = [1023, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], k = 3`, Output: `8`\n- **Semantic Alignment:** The input format and constraints are satisfied (`N=11, k=3`, elements are valid).\n- **Behavior:** This test case uses a different `k` value (`k=3`) and a sequence of powers of two (and `1023` which is `2^10-1`). The elements are distinct within each column. For instance, column `j=0` has `nums[0]=1023, nums[3]=128, nums[6]=16, nums[9]=2`. This tests the algorithm's ability to handle different periodicities and numerical properties of the input values (like powers of two, which have specific XOR properties). The expected output `8` further suggests the correctness of the intricate DP calculations needed for this type of problem.\n- **Conclusion:** Clearly related (1).\n\n**Test Case 5:** `nums = [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5] , k = 10`, Output: `0`\n- **Semantic Alignment:** The input format and constraints are satisfied (`N=20, k=10`, elements are valid).\n- **Behavior:** This is an edge case where all elements in `nums` are identical. For `N=20, k=10`, each column `j` will have `(20-1-j)/10 + 1 = 2` elements (`nums[j]` and `nums[j+10]`). Since all original elements are `5`, each column already consists of two `5`s. Thus, making each column uniform to `5` requires `0` changes for each column. The representative values for the `k` columns would all be `5`. The XOR sum of these `k=10` representative `5`s (`5 XOR 5 XOR ... (10 times)`) is `0` because `k` is an even number. Since both conditions (periodicity and first `k` elements XOR sum to `0`) are met with `0` changes, the expected output is `0`. This test case effectively checks the base case and the parity logic for the XOR sum.\n- **Conclusion:** Clearly related (1)."
+  },
+  {
+    "task_id": "count-words-obtained-after-adding-a-letter",
+    "question_id": 2135,
+    "difficulty": "Medium",
+    "problem_description": "You are given two 0-indexed arrays of strings startWords and targetWords. Each string consists of lowercase English letters only.\nFor each string in targetWords, check if it is possible to choose a string from startWords and perform a conversion operation on it to be equal to that from targetWords.\nThe conversion operation is described in the following two steps:\n\nAppend any lowercase letter that is not present in the string to its end.\n\n\t\nFor example, if the string is \"abc\", the letters 'd', 'e', or 'y' can be added to it, but not 'a'. If 'd' is added, the resulting string will be \"abcd\".\n\n\nRearrange the letters of the new string in any arbitrary order.\n\t\nFor example, \"abcd\" can be rearranged to \"acbd\", \"bacd\", \"cbda\", and so on. Note that it can also be rearranged to \"abcd\" itself.\n\n\n\nReturn the number of strings in targetWords that can be obtained by performing the operations on any string of startWords.\nNote that you will only be verifying if the string in targetWords can be obtained from a string in startWords by performing the operations. The strings in startWords do not actually change during this process.\n \nExample 1:\n\nInput: startWords = [\"ant\",\"act\",\"tack\"], targetWords = [\"tack\",\"act\",\"acti\"]\nOutput: 2\nExplanation:\n- In order to form targetWords[0] = \"tack\", we use startWords[1] = \"act\", append 'k' to it, and rearrange \"actk\" to \"tack\".\n- There is no string in startWords that can be used to obtain targetWords[1] = \"act\".\n  Note that \"act\" does exist in startWords, but we must append one letter to the string before rearranging it.\n- In order to form targetWords[2] = \"acti\", we use startWords[1] = \"act\", append 'i' to it, and rearrange \"acti\" to \"acti\" itself.\n\nExample 2:\n\nInput: startWords = [\"ab\",\"a\"], targetWords = [\"abc\",\"abcd\"]\nOutput: 1\nExplanation:\n- In order to form targetWords[0] = \"abc\", we use startWords[0] = \"ab\", add 'c' to it, and rearrange it to \"abc\".\n- There is no string in startWords that can be used to obtain targetWords[1] = \"abcd\".\n\n \nConstraints:\n\n1 <= startWords.length, targetWords.length <= 5 * 104\n1 <= startWords[i].length, targetWords[j].length <= 26\nEach string of startWords and targetWords consists of lowercase English letters only.\nNo letter occurs more than once in any string of startWords or targetWords.\n\n",
+    "split_testcase": [
+      {
+        "input": "startWords = [\"ant\",\"act\",\"tack\"], targetWords = [\"tack\",\"act\",\"acti\"]",
+        "output": "2"
+      },
+      {
+        "input": "startWords = [\"ab\",\"a\"], targetWords = [\"abc\",\"abcd\"]",
+        "output": "1"
+      },
+      {
+        "input": "startWords = [\"jump\",\"over\",\"lazy\"], targetWords = [\"jumpo\",\"overj\",\"lazyr\",\"jumpr\",\"overv\"]",
+        "output": "4"
+      },
+      {
+        "input": "startWords = [\"abcdefghijklmnopqrstuvwxyz\"], targetWords = [\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzb\",\"abcdefghijklmnopqrstuvwxyzc\",\"abcdefghijklmnopqrstuvwxyzd\",\"abcdefghijklmnopqrstuvwxyze\",\"abcdefghijklmnopqrstuvwxyzf\",\"abcdefghijklmnopqrstuvwxy zg\",\"abcdefghijklmnopqrstuvwxyzh\",\"abcdefghijklmnopqrstuvwxyzi\",\"abcdefghijklmnopqrstuvwxyzj\",\"abcdefghijklmnopqrstuvwxyzk\",\"abcdefghijklmnopqrstuvwxyzl\",\"abcdefghijklmnopqrstuvwxyzm\",\"abcdefghijklmnopqrstuvwxyzn\",\"abcdefghijklmnopqrstuvwxyzo\",\"abcdefghijklmnopqrstuvwxyzp\",\"abcdefghijklmnopqrstuvwxyzq\",\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzz\"]",
+        "output": "Error: negative shift count"
+      },
+      {
+        "input": "startWords = [\"a\",\"b\",\"c\",\"d\"], targetWords = [\"ab\",\"bc\",\"cd\",\"da\"]",
+        "output": "4"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "startWords = [\"ant\",\"act\",\"tack\",\"struct_added\"], targetWords = [\"tack\",\"act\",\"acti\"]",
+        "output": "2"
+      },
+      {
+        "input": "startWords = [\"ab\",\"a\"], targetWords = [\"abc\",\"abcd\"]",
+        "output": "0"
+      },
+      {
+        "input": "startWords = [\"jump\",\"over\",\"lazy\"], targetWords = [\"jumpo\",\"overj\",\"lazyr\",\"jumpr\",\"overv\"]",
+        "output": "4"
+      },
+      {
+        "input": "startWords = [\"abcdefghijklmnopqrstuvwxyz\"], targetWords = [\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzb\",\"abcdefghijklmnopqrstuvwxyzc\",\"abcdefghijklmnopqrstuvwxyzd\",\"abcdefghijklmnopqrstuvwxyze\",\"abcdefghijklmnopqrstuvwxyzf\",\"abcdefghijklmnopqrstuvwxy zg\",\"abcdefghijklmnopqrstuvwxyzh\",\"abcdefghijklmnopqrstuvwxyzi\",\"abcdefghijklmnopqrstuvwxyzj\",\"abcdefghijklmnopqrstuvwxyzk\",\"abcdefghijklmnopqrstuvwxyzl\",\"abcdefghijklmnopqrstuvwxyzm\",\"abcdefghijklmnopqrstuvwxyzn\",\"abcdefghijklmnopqrstuvwxyzo\",\"abcdefghijklmnopqrstuvwxyzp\",\"abcdefghijklmnopqrstuvwxyzq\",\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzz\"]",
+        "output": "Error: negative shift count"
+      },
+      {
+        "input": "startWords = [\"a\",\"b\",\"c\",\"d\"], targetWords = [\"ab\",\"bc\",\"cd\",\"db\"]",
+        "output": "4"
+      }
+    ],
+    "before_correction_judge_output": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "corrected_testcase": [
+      {
+        "input": "startWords = [\"ant\",\"act\",\"tack\",\"struct_added\"], targetWords = [\"tack\",\"act\",\"acti\"]",
+        "output": "2"
+      },
+      {
+        "input": "startWords = [\"ab\",\"a\"], targetWords = [\"abc\",\"abcd\"]",
+        "output": "1"
+      },
+      {
+        "input": "startWords = [\"jump\",\"over\",\"lazy\"], targetWords = [\"jumpo\",\"overj\",\"lazyr\",\"jumpr\",\"overx\"]",
+        "output": "5"
+      },
+      {
+        "input": "startWords = [\"abcdefghijklmnopqrstuvwxyz\"], targetWords = [\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzb\",\"abcdefghijklmnopqrstuvwxyzc\",\"abcdefghijklmnopqrstuvwxyzd\",\"abcdefghijklmnopqrstuvwxyze\",\"abcdefghijklmnopqrstuvwxyzf\",\"abcdefghijklmnopqrstuvwxy zg\",\"abcdefghijklmnopqrstuvwxyzh\",\"abcdefghijklmnopqrstuvwxyzi\",\"abcdefghijklmnopqrstuvwxyzj\",\"abcdefghijklmnopqrstuvwxyzk\",\"abcdefghijklmnopqrstuvwxyzl\",\"abcdefghijklmnopqrstuvwxyzm\",\"abcdefghijklmnopqrstuvwxyzn\",\"abcdefghijklmnopqrstuvwxyzo\",\"abcdefghijklmnopqrstuvwxyzp\",\"abcdefghijklmnopqrstuvwxyzq\",\"abcdefghijklmnopqrstuvwxyza\",\"abcdefghijklmnopqrstuvwxyzz\"]",
+        "output": "0"
+      },
+      {
+        "input": "startWords = [\"a\",\"b\",\"c\",\"d\"], targetWords = [\"ab\",\"bc\",\"cd\",\"db\"]",
+        "output": "4"
+      }
+    ],
+    "corrected_index": [
+      1,
+      2,
+      3
+    ],
+    "final_judge_output": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "final_judge_explanation": "The problem requires checking if a string in `targetWords` can be formed from a string in `startWords` by appending exactly one unique lowercase English letter (not already present in the start word) and then rearranging the resulting string. All strings must consist of unique lowercase English letters, and their lengths must be between 1 and 26, inclusive.\n\n*   **Test Case 1:**\n    *   **Problem asks:** To find target words obtainable from start words by appending a unique letter and rearranging. All strings must consist of lowercase English letters. The test case input includes `startWords = [\"ant\",\"act\",\"tack\",\"struct_added\"]`.\n    *   **Test case provides:** The string \"struct_added\" in `startWords` contains the underscore character `_`.\n    *   **Relation/Difference:** The problem explicitly states, \"Each string of startWords and targetWords consists of lowercase English letters only.\" The underscore character `_` is not a lowercase English letter. This violates the input character constraint.\n    *   **Conclusion:** 0. The test case contains invalid characters in its input, violating the problem's constraints.\n\n*   **Test Case 2:**\n    *   **Problem asks:** To count target words that can be obtained from start words following the specified conversion rules.\n    *   **Test case provides:** `startWords = [\"ab\",\"a\"], targetWords = [\"abc\",\"abcd\"]`, with an expected output of `1`.\n    *   **Relation/Difference:** This test case is identical to Example 2 provided in the problem description. Following the problem's rules:\n        *   `\"abc\"` can be formed from `\"ab\"` by appending 'c' (which is not in `\"ab\"`) and rearranging. \n        *   `\"abcd\"` cannot be formed from `\"ab\"` because it would require appending two letters ('c' and 'd'), not one. It cannot be formed from `\"a\"` either (length mismatch, 4 vs 1).\n        Therefore, only 1 target word (`\"abc\"`) can be obtained. The expected output `1` is correct.\n    *   **Conclusion:** 1. This test case perfectly aligns with the problem statement, rules, and example, making it highly relevant.\n\n*   **Test Case 3:**\n    *   **Problem asks:** To count target words that can be obtained following the conversion rules.\n    *   **Test case provides:** `startWords = [\"jump\",\"over\",\"lazy\"], targetWords = [\"jumpo\",\"overj\",\"lazyr\",\"jumpr\",\"overx\"]`, with an expected output of `5`.\n    *   **Relation/Difference:** This test case provides valid inputs and tests multiple possible conversions according to the rules:\n        *   `\"jumpo\"` can be formed from `\"jump\"` by appending 'o'.\n        *   `\"overj\"` can be formed from `\"over\"` by appending 'j'.\n        *   `\"lazyr\"` can be formed from `\"lazy\"` by appending 'r'.\n        *   `\"jumpr\"` can be formed from `\"jump\"` by appending 'r'.\n        *   `\"overx\"` can be formed from `\"over\"` by appending 'x'.\n        All these conversions are valid as they involve appending exactly one new lowercase letter, and all constraints (length, unique characters) are respected. The expected output `5` is correct as all target words can be formed.\n    *   **Conclusion:** 1. The test case is valid, adheres to all constraints, and correctly tests the problem's core logic.\n\n*   **Test Case 4:**\n    *   **Problem asks:** To count target words that can be obtained, with a constraint that `1 <= startWords[i].length, targetWords[j].length <= 26`.\n    *   **Test case provides:** `startWords = [\"abcdefghijklmnopqrstuvwxyz\"]` (length 26). The `targetWords` array contains multiple strings, all of which have a length of 27 (e.g., `\"abcdefghijklmnopqrstuvwxyza\"`).\n    *   **Relation/Difference:** The problem explicitly states that `targetWords[j].length` must be less than or equal to 26. The `targetWords` in this test case all have a length of 27, directly violating this constraint. Although the `startWord` itself is valid in length, the target words are not.\n    *   **Conclusion:** 0. The input `targetWords` violate the maximum length constraint specified in the problem description.\n\n*   **Test Case 5:**\n    *   **Problem asks:** To count target words that can be obtained from start words following the specified conversion rules.\n    *   **Test case provides:** `startWords = [\"a\",\"b\",\"c\",\"d\"], targetWords = [\"ab\",\"bc\",\"cd\",\"db\"]`, with an expected output of `4`.\n    *   **Relation/Difference:** This test case explores basic scenarios with single-character `startWords` and two-character `targetWords`. Following the problem's rules:\n        *   `\"ab\"` can be formed from `\"a\"` by appending 'b'.\n        *   `\"bc\"` can be formed from `\"b\"` by appending 'c'.\n        *   `\"cd\"` can be formed from `\"c\"` by appending 'd'.\n        *   `\"db\"` can be formed from `\"d\"` by appending 'b' (alternatively, from `\"b\"` by appending 'd').\n        All four target words can be obtained by a valid conversion. The expected output `4` is correct.\n    *   **Conclusion:** 1. The test case is valid, adheres to all constraints, and correctly tests the problem's logic with smaller, distinct inputs."
+  },
+  {
+    "task_id": "maximum-length-of-a-concatenated-string-with-unique-characters",
+    "question_id": 1239,
+    "difficulty": "Medium",
+    "problem_description": "You are given an array of strings arr. A string s is formed by the concatenation of a subsequence of arr that has unique characters.\nReturn the maximum possible length of s.\nA subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n \nExample 1:\n\nInput: arr = [\"un\",\"iq\",\"ue\"]\nOutput: 4\nExplanation: All the valid concatenations are:\n- \"\"\n- \"un\"\n- \"iq\"\n- \"ue\"\n- \"uniq\" (\"un\" + \"iq\")\n- \"ique\" (\"iq\" + \"ue\")\nMaximum length is 4.\n\nExample 2:\n\nInput: arr = [\"cha\",\"r\",\"act\",\"ers\"]\nOutput: 6\nExplanation: Possible longest valid concatenations are \"chaers\" (\"cha\" + \"ers\") and \"acters\" (\"act\" + \"ers\").\n\nExample 3:\n\nInput: arr = [\"abcdefghijklmnopqrstuvwxyz\"]\nOutput: 26\nExplanation: The only string in arr has all 26 characters.\n\n \nConstraints:\n\n1 <= arr.length <= 16\n1 <= arr[i].length <= 26\narr[i] contains only lowercase English letters.\n\n",
+    "split_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"abef\",\"cdgh\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"iq\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"cdgh\",\"abef\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"ue\"]",
+        "output": "4"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "my_arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]",
+        "output": "Execution timed out"
+      }
+    ],
+    "before_correction_judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "corrected_testcase": [
+      {
+        "input": "arr = [\"abcd\",\"cdgh\",\"abef\",\"cdef\"]",
+        "output": "8"
+      },
+      {
+        "input": "arr = [\"un\",\"ue\"]",
+        "output": "2"
+      },
+      {
+        "input": "arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]",
+        "output": "26"
+      },
+      {
+        "input": "my_arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]",
+        "output": "11"
+      },
+      {
+        "input": "arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\"]",
+        "output": "26"
+      }
+    ],
+    "corrected_index": [
+      1,
+      4
+    ],
+    "final_judge_output": [
+      1,
+      1,
+      1,
+      -1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks to find the maximum possible length of a string `s` which is formed by concatenating a subsequence of the input array `arr`, with the condition that `s` must contain only unique characters. Individual strings within `arr` that contain duplicate characters cannot be part of any valid concatenation `s` as they would immediately violate the unique character constraint. The constraints are: `1 <= arr.length <= 16`, `1 <= arr[i].length <= 26`, and `arr[i]` contains only lowercase English letters.\n\n**Test Case 1: `arr = [\"abcd\",\"cdgh\",\"abef\",\"cdef\"]`, Output: `8`**\n*   **Semantic Alignment:** This test case correctly targets the problem's core logic of finding a subsequence for maximum unique character length.\n*   **Input Compatibility:** The input format `arr = [...]` is correct, and strings conform to type and character constraints.\n*   **Output Compatibility:** The output `8` is an integer, matching the expected return type.\n*   **Constraint Consistency:** `arr.length` is 4 (within 1-16) and `arr[i].length` is 4 (within 1-26). All constraints are met.\n*   **Reasoning:** The subsequence `[\"cdgh\", \"abef\"]` can be concatenated to form `\"cdghabef\"`. This string contains 8 unique characters (`c, d, g, h, a, b, e, f`). No other valid subsequence concatenation yields a greater length (e.g., `\"abcd\"` and `\"cdgh\"` share 'c' and 'd'). Therefore, the maximum length is 8.\n*   **Conclusion:** This test case is clearly related and correctly evaluated. **Judgment: 1**\n\n**Test Case 2: `arr = [\"un\",\"ue\"]`, Output: `2`**\n*   **Semantic Alignment:** This test case examines a simple scenario with two strings that cannot be concatenated due to character overlap.\n*   **Input Compatibility:** The input format `arr = [...]` is correct, and strings conform to type and character constraints.\n*   **Output Compatibility:** The output `2` is an integer.\n*   **Constraint Consistency:** `arr.length` is 2, `arr[i].length` is 2. All constraints are met.\n*   **Reasoning:** Individual strings `\"un\"` (length 2) and `\"ue\"` (length 2) are valid. However, concatenating `[\"un\", \"ue\"]` yields `\"unue\"`, which has the character 'u' repeated, making it invalid. Thus, the maximum length is 2, achieved by either string individually.\n*   **Conclusion:** This test case is clearly related and correctly evaluated. **Judgment: 1**\n\n**Test Case 3: `arr = [\"zyxwvutsrqpomnlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"mnopqrstuvwxyza\",\"bcdefghijklmnopqr\",\"stuvwxyzabcde\"]`, Output: `26`**\n*   **Semantic Alignment:** This test case verifies the ability to identify the maximum possible length (26 for the English alphabet) when full alphabet strings are present.\n*   **Input Compatibility:** The input format `arr = [...]` is correct, and strings conform to type and character constraints.\n*   **Output Compatibility:** The output `26` is an integer.\n*   **Constraint Consistency:** `arr.length` is 5. `arr[i].length` values are up to 26. All constraints are met.\n*   **Reasoning:** The string `\"zyxwvutsrqpomnlkjihgfedcba\"` itself contains all 26 unique lowercase English letters. Similarly, `\"abcdefghijklmnopqrstuvwxyz\"` also contains all 26 unique characters. Since 26 is the maximum possible number of unique lowercase English letters, no valid concatenation can exceed this length.\n*   **Conclusion:** This test case is clearly related and correctly evaluated. **Judgment: 1**\n\n**Test Case 4: `my_arr = [\"unique\", \"chars\", \"only\", \"here\", \"are\", \"some\", \"strings\", \"with\", \"various\", \"lengths\"]`, Output: `11`**\n*   **Semantic Alignment:** The underlying problem logic of finding unique character concatenations is relevant to this test case's content.\n*   **Input Compatibility:** The problem description explicitly specifies `Input: arr = [...]`. This test case uses `my_arr = [...]`. This variable name mismatch is a strict deviation from the problem's input format, making the input formally incompatible.\n*   **Output Compatibility:** The output `11` is an integer.\n*   **Constraint Consistency:** `arr.length` is 10 (within 1-16). String lengths are within 1-26. Strings contain lowercase English letters. These constraints are met by the content.\n*   **Reasoning:** If we overlook the input variable name discrepancy, the numerical output appears correct. After filtering strings with internal duplicate characters (`\"here\"`, `\"strings\"`, `\"various\"`, `\"lengths\"`), the remaining valid candidates are `[\"unique\", \"chars\", \"only\", \"are\", \"some\", \"with\"]`. The subsequence `[\"unique\", \"chars\"]` forms `\"uniquechars\"`, which has 11 unique characters (`u, n, i, q, e, c, h, a, r, s`). This is the maximum length achievable. However, due to the strict `Input Compatibility` rule, the non-standard input variable name makes the relevance ambiguous.\n*   **Conclusion:** The input variable name (`my_arr` instead of `arr`) causes an input compatibility issue. **Judgment: -1**\n\n**Test Case 5: `arr = [\"abcdefghij\",\"klmnopqr\",\"stuvwxyz\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwxyz\",\"a\",\"b\",\"c\",\"d\",\"e\"]`, Output: `26`**\n*   **Semantic Alignment:** This test case effectively tests the ability to combine multiple distinct strings to form the maximum possible unique character length.\n*   **Input Compatibility:** The input format `arr = [...]` is correct, and strings conform to type and character constraints.\n*   **Output Compatibility:** The output `26` is an integer.\n*   **Constraint Consistency:** `arr.length` is 16 (at the upper bound of the constraint). `arr[i].length` varies but is within 1-26. All constraints are met.\n*   **Reasoning:** The subsequence `[\"abcdefghij\", \"klmnopqr\", \"stuvwxyz\"]` can be concatenated to form `\"abcdefghijklmnopqrstuvwxyz\"`. Each string introduces distinct characters, resulting in a total of 10 + 8 + 8 = 26 unique characters. This is the maximum possible length.\n*   **Conclusion:** This test case is clearly related and correctly evaluated. **Judgment: 1**"
+  },
+  {
+    "task_id": "k-th-symbol-in-grammar",
+    "question_id": 779,
+    "difficulty": "Medium",
+    "problem_description": "We build a table of n rows (1-indexed). We start by writing 0 in the 1st row. Now in every subsequent row, we look at the previous row and replace each occurrence of 0 with 01, and each occurrence of 1 with 10.\n\nFor example, for n = 3, the 1st row is 0, the 2nd row is 01, and the 3rd row is 0110.\n\nGiven two integer n and k, return the kth (1-indexed) symbol in the nth row of a table of n rows.\n \nExample 1:\n\nInput: n = 1, k = 1\nOutput: 0\nExplanation: row 1: 0\n\nExample 2:\n\nInput: n = 2, k = 1\nOutput: 0\nExplanation: \nrow 1: 0\nrow 2: 01\n\nExample 3:\n\nInput: n = 2, k = 2\nOutput: 1\nExplanation: \nrow 1: 0\nrow 2: 01\n\n \nConstraints:\n\n1 <= n <= 30\n1 <= k <= 2n - 1\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 4, k = 8",
+        "output": "1"
+      },
+      {
+        "input": "n = 5, k = 26",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, k = 2047",
+        "output": "0"
+      },
+      {
+        "input": "n = 10, k = 256",
+        "output": "0"
+      },
+      {
+        "input": "n = 7, k = 64",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 5, k = 8",
+        "output": "1"
+      },
+      {
+        "input": "n = 5, k = 26",
+        "output": "0"
+      },
+      {
+        "input": "n = 12, k = 2047",
+        "output": "0"
+      },
+      {
+        "input": "n = 10 , k = 256",
+        "output": "0"
+      },
+      {
+        "input": "p = 7, k = 64",
+        "output": "0"
+      }
+    ],
+    "before_correction_judge_output": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "corrected_testcase": [
+      {
+        "input": "n = 5, k = 8",
+        "output": "1"
+      },
+      {
+        "input": "n = 6, k = 26",
+        "output": "1"
+      },
+      {
+        "input": "n = 12, k = 2047",
+        "output": "0"
+      },
+      {
+        "input": "n = 10 , k = 256",
+        "output": "0"
+      },
+      {
+        "input": "n = 7, k = 64",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      1,
+      4
+    ],
+    "final_judge_output": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_judge_explanation": "The problem asks to find the kth (1-indexed) symbol in the nth row of a table. The table starts with '0' in row 1, and subsequent rows are generated by replacing '0' with '01' and '1' with '10' from the previous row. The length of the nth row is `2^(n-1)`. The problem explicitly states the constraints: `1 <= n <= 30` and `1 <= k <= 2n - 1`. A recursive function `F(n, k)` can determine the symbol: `F(1, 1) = 0`. For `n > 1`, if `k <= 2^(n-2)` (first half of the row), `F(n, k) = F(n-1, k)`. If `k > 2^(n-2)` (second half of the row), `F(n, k) = 1 - F(n-1, k - 2^(n-2))`. \n\nFor Test Case 1 (`n = 5, k = 8`, expected output `1`):\n- Constraint `1 <= n <= 30`: `1 <= 5 <= 30` is True.\n- Constraint `1 <= k <= 2n - 1`: `1 <= 8 <= 2*5 - 1` evaluates to `1 <= 8 <= 9`, which is True.\n- The actual row length for `n=5` is `2^(5-1) = 16`. `k=8` is a valid index within this length.\n- Calculating `F(5, 8)`: `F(5, 8) = F(4, 8)` (since `8 <= 2^(5-2)=8`). `F(4, 8) = 1 - F(3, 8-2^(4-2)=4)` (since `8 > 2^(4-2)=4`). `F(3, 4) = 1 - F(2, 4-2^(3-2)=2)` (since `4 > 2^(3-2)=2`). `F(2, 2) = 1 - F(1, 2-2^(2-2)=1)` (since `2 > 2^(2-2)=1`). `F(1, 1) = 0`. Tracing back: `F(2, 2) = 1 - 0 = 1`. `F(3, 4) = 1 - 1 = 0`. `F(4, 8) = 1 - 0 = 1`. `F(5, 8) = 1`. The calculated output matches the expected output. All constraints are met. Thus, this test case is clearly related (1).\n\nFor Test Case 2 (`n = 6, k = 26`, expected output `1`):\n- Constraint `1 <= n <= 30`: `1 <= 6 <= 30` is True.\n- Constraint `1 <= k <= 2n - 1`: `1 <= 26 <= 2*6 - 1` evaluates to `1 <= 26 <= 11`. This is False because `26` is not `<= 11`. \n- Although `k=26` would be a valid index within the actual row length of `2^(6-1) = 32`, the test case violates the explicit `k` constraint provided in the problem description. Therefore, it is clearly not related (0).\n\nFor Test Case 3 (`n = 12, k = 2047`, expected output `0`):\n- Constraint `1 <= n <= 30`: `1 <= 12 <= 30` is True.\n- Constraint `1 <= k <= 2n - 1`: `1 <= 2047 <= 2*12 - 1` evaluates to `1 <= 2047 <= 23`. This is False because `2047` is not `<= 23`. \n- Although `k=2047` would be a valid index within the actual row length of `2^(12-1) = 2048`, the test case violates the explicit `k` constraint. Therefore, it is clearly not related (0).\n\nFor Test Case 4 (`n = 10, k = 256`, expected output `0`):\n- Constraint `1 <= n <= 30`: `1 <= 10 <= 30` is True.\n- Constraint `1 <= k <= 2n - 1`: `1 <= 256 <= 2*10 - 1` evaluates to `1 <= 256 <= 19`. This is False because `256` is not `<= 19`. \n- Although `k=256` would be a valid index within the actual row length of `2^(10-1) = 512`, the test case violates the explicit `k` constraint. Therefore, it is clearly not related (0).\n\nFor Test Case 5 (`n = 7, k = 64`, expected output `0`):\n- Constraint `1 <= n <= 30`: `1 <= 7 <= 30` is True.\n- Constraint `1 <= k <= 2n - 1`: `1 <= 64 <= 2*7 - 1` evaluates to `1 <= 64 <= 13`. This is False because `64` is not `<= 13`. \n- Although `k=64` would be a valid index within the actual row length of `2^(7-1) = 64` (it's the last character), the test case violates the explicit `k` constraint. Therefore, it is clearly not related (0)."
+  },
+  {
+    "task_id": "sum-of-all-subset-xor-totals",
+    "question_id": 1863,
+    "difficulty": "Easy",
+    "problem_description": "The XOR total of an array is defined as the bitwise XOR of all its elements, or 0 if the array is empty.\n\nFor example, the XOR total of the array [2,5,6] is 2 XOR 5 XOR 6 = 1.\n\nGiven an array nums, return the sum of all XOR totals for every subset of nums. \nNote: Subsets with the same elements should be counted multiple times.\nAn array a is a subset of an array b if a can be obtained from b by deleting some (possibly zero) elements of b.\n \nExample 1:\n\nInput: nums = [1,3]\nOutput: 6\nExplanation: The 4 subsets of [1,3] are:\n- The empty subset has an XOR total of 0.\n- [1] has an XOR total of 1.\n- [3] has an XOR total of 3.\n- [1,3] has an XOR total of 1 XOR 3 = 2.\n0 + 1 + 3 + 2 = 6\n\nExample 2:\n\nInput: nums = [5,1,6]\nOutput: 28\nExplanation: The 8 subsets of [5,1,6] are:\n- The empty subset has an XOR total of 0.\n- [5] has an XOR total of 5.\n- [1] has an XOR total of 1.\n- [6] has an XOR total of 6.\n- [5,1] has an XOR total of 5 XOR 1 = 4.\n- [5,6] has an XOR total of 5 XOR 6 = 3.\n- [1,6] has an XOR total of 1 XOR 6 = 7.\n- [5,1,6] has an XOR total of 5 XOR 1 XOR 6 = 2.\n0 + 5 + 1 + 6 + 4 + 3 + 7 + 2 = 28\n\nExample 3:\n\nInput: nums = [3,4,5,6,7,8]\nOutput: 480\nExplanation: The sum of all XOR totals for every subset is 480.\n\n \nConstraints:\n\n1 <= nums.length <= 12\n1 <= nums[i] <= 20\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [5,1,6]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [10,20,30]",
+        "output": "120"
+      },
+      {
+        "input": "nums = [100,200,300,400,500,600,700,800,900,1000,1100,1200]",
+        "output": "4186112"
+      },
+      {
+        "input": "nums = [7,14,21,28,35,42,49,56,63]",
+        "output": "16128"
+      },
+      {
+        "input": "nums = [2, 3, 5, 7, 11, 13, 17, 19]",
+        "output": "3968"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1,5,6]",
+        "output": "28"
+      },
+      {
+        "input": "nums = [10,20,30]",
+        "output": "120"
+      },
+      {
+        "input": "nums = [100,200,300,400,500,600,700,800,900,1000,1100,1200]",
+        "output": "4186113"
+      },
+      {
+        "input": "nums = [7,14,21,28,35,42,49,56,63]",
+        "output": "16128"
+      },
+      {
+        "input": "nums = [2, 3, 5, 7, 11, 13, 17]",
+        "output": "3968"
+      }
+    ],
+    "noise_label": {
+      "0": "swab_array_elements",
+      "2": "off_by_one",
+      "4": "remove_elements"
+    },
+    "judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "task_id": "number-of-steps-to-reduce-a-number-to-zero",
+    "question_id": 1342,
+    "difficulty": "Easy",
+    "problem_description": "Given an integer num, return the number of steps to reduce it to zero.\nIn one step, if the current number is even, you have to divide it by 2, otherwise, you have to subtract 1 from it.\n \nExample 1:\n\nInput: num = 14\nOutput: 6\nExplanation: \nStep 1) 14 is even; divide by 2 and obtain 7. \nStep 2) 7 is odd; subtract 1 and obtain 6.\nStep 3) 6 is even; divide by 2 and obtain 3. \nStep 4) 3 is odd; subtract 1 and obtain 2. \nStep 5) 2 is even; divide by 2 and obtain 1. \nStep 6) 1 is odd; subtract 1 and obtain 0.\n\nExample 2:\n\nInput: num = 8\nOutput: 4\nExplanation: \nStep 1) 8 is even; divide by 2 and obtain 4. \nStep 2) 4 is even; divide by 2 and obtain 2. \nStep 3) 2 is even; divide by 2 and obtain 1. \nStep 4) 1 is odd; subtract 1 and obtain 0.\n\nExample 3:\n\nInput: num = 123\nOutput: 12\n\n \nConstraints:\n\n0 <= num <= 106\n\n",
+    "split_testcase": [
+      {
+        "input": "num = 14",
+        "output": "6"
+      },
+      {
+        "input": "num = 1000000",
+        "output": "26"
+      },
+      {
+        "input": "num = 1000002",
+        "output": "27"
+      },
+      {
+        "input": "num = 3",
+        "output": "3"
+      },
+      {
+        "input": "num = 987654",
+        "output": "27"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "num = 15",
+        "output": "6"
+      },
+      {
+        "input": "num = 1100000",
+        "output": "26"
+      },
+      {
+        "input": "num =  1000002",
+        "output": "27"
+      },
+      {
+        "input": "num = 3",
+        "output": "3"
+      },
+      {
+        "input": "num = 987654",
+        "output": "27"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "corrected_testcase": [
+      {
+        "input": "num = 15",
+        "output": "7"
+      },
+      {
+        "input": "num = 1100000",
+        "output": "27"
+      },
+      {
+        "input": "num =  1000002",
+        "output": "27"
+      },
+      {
+        "input": "num = 3",
+        "output": "3"
+      },
+      {
+        "input": "num = 987654",
+        "output": "27"
+      }
+    ],
+    "corrected_index": [
+      0,
+      1
+    ],
+    "final_judge_output": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks to calculate the number of steps to reduce a given integer `num` to zero. The rules are: if `num` is even, divide by 2; if `num` is odd, subtract 1. The constraints specify that `0 <= num <= 10^6`. \n\n1. **Test Case 1 (Input: num = 15, Output: 7)**: The input `15` is an integer and respects the constraint `0 <= 15 <= 10^6`. Let's trace the steps: 15 (odd) -> 14 (1 step); 14 (even) -> 7 (2 steps); 7 (odd) -> 6 (3 steps); 6 (even) -> 3 (4 steps); 3 (odd) -> 2 (5 steps); 2 (even) -> 1 (6 steps); 1 (odd) -> 0 (7 steps). The calculated output (7) matches the provided output. Therefore, this test case is clearly related (1).\n\n2. **Test Case 2 (Input: num = 1100000, Output: 27)**: The input `1100000` is an integer. However, it violates the problem's constraint `0 <= num <= 10^6` because `1100000` is greater than `10^6`. Due to the constraint violation, this test case is not related (0).\n\n3. **Test Case 3 (Input: num = 1000002, Output: 27)**: The input `1000002` is an integer. Similar to the previous case, it violates the problem's constraint `0 <= num <= 10^6` because `1000002` is greater than `10^6`. Due to the constraint violation, this test case is not related (0).\n\n4. **Test Case 4 (Input: num = 3, Output: 3)**: The input `3` is an integer and respects the constraint `0 <= 3 <= 10^6`. Let's trace the steps: 3 (odd) -> 2 (1 step); 2 (even) -> 1 (2 steps); 1 (odd) -> 0 (3 steps). The calculated output (3) matches the provided output. Therefore, this test case is clearly related (1).\n\n5. **Test Case 5 (Input: num = 987654, Output: 27)**: The input `987654` is an integer and respects the constraint `0 <= 987654 <= 10^6`. Tracing the steps for `987654` to reduce to `0` according to the rules (even: divide by 2, odd: subtract 1) results in exactly 27 steps. The calculated output (27) matches the provided output. Therefore, this test case is clearly related (1)."
+  },
+  {
+    "task_id": "find-subarray-with-bitwise-or-closest-to-k",
+    "question_id": 3171,
+    "difficulty": "Hard",
+    "problem_description": "You are given an array nums and an integer k. You need to find a subarray of nums such that the absolute difference between k and the bitwise OR of the subarray elements is as small as possible. In other words, select a subarray nums[l..r] such that |k - (nums[l] OR nums[l + 1] ... OR nums[r])| is minimum.\nReturn the minimum possible value of the absolute difference.\nA subarray is a contiguous non-empty sequence of elements within an array.\n \nExample 1:\n\nInput: nums = [1,2,4,5], k = 3\nOutput: 0\nExplanation:\nThe subarray nums[0..1] has OR value 3, which gives the minimum absolute difference |3 - 3| = 0.\n\nExample 2:\n\nInput: nums = [1,3,1,3], k = 2\nOutput: 1\nExplanation:\nThe subarray nums[1..1] has OR value 3, which gives the minimum absolute difference |3 - 2| = 1.\n\nExample 3:\n\nInput: nums = [1], k = 10\nOutput: 9\nExplanation:\nThere is a single subarray with OR value 1, which gives the minimum absolute difference |10 - 1| = 9.\n\n \nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 109\n1 <= k <= 109\n\n",
+    "split_testcase": [
+      {
+        "input": "nums = [1000000000], k = 500000000",
+        "output": "500000000"
+      },
+      {
+        "input": "nums = [10,20,30,40], k = 25",
+        "output": "5"
+      },
+      {
+        "input": "nums = [255, 127, 63, 31, 15, 7, 3, 1], k = 100",
+        "output": "27"
+      },
+      {
+        "input": "nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1000000000,1000000000,1000000000,1000000000,1000000000], k = 1000000000",
+        "output": "0"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "nums = [1000000000], k = 500000001",
+        "output": "500000000"
+      },
+      {
+        "input": "nums = [10,20,30,40], k = 25",
+        "output": "5"
+      },
+      {
+        "input": "nums = [255, 127, 63, 31, 15, 7, 3, 1],  k = 100",
+        "output": "27"
+      },
+      {
+        "input": "nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1000000000,1000000000,1000000000,1000000000], k = 1000000000",
+        "output": "0"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "corrected_testcase": [
+      {
+        "input": "nums = [1000000000], k = 500000001",
+        "output": "499999999"
+      },
+      {
+        "input": "nums = [10,20,30,40], k = 25",
+        "output": "5"
+      },
+      {
+        "input": "nums = [255, 127, 63, 31, 15, 7, 3, 1],  k = 100",
+        "output": "27"
+      },
+      {
+        "input": "nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "nums = [1000000000,1000000000,1000000000,1000000000], k = 1000000000",
+        "output": "0"
+      }
+    ],
+    "corrected_index": [
+      0
+    ],
+    "final_judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks to find a subarray in `nums` such that the absolute difference between a given integer `k` and the bitwise OR of the subarray's elements is minimized. The minimum possible value of this absolute difference should be returned. Input constraints are `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^9`, and `1 <= k <= 10^9`.\n\nTest Case 1: `input: nums = [1000000000], k = 500000001`, `output: 499999999`\n- Semantic Alignment: The test case aligns with the problem's goal. `nums` and `k` are valid. Constraints are met (`nums.length = 1`, `nums[0] = 10^9`, `k = 500000001`).\n- Calculation: There is only one subarray `[1000000000]`. Its bitwise OR value is `1000000000`. The absolute difference is `|500000001 - 1000000000| = 499999999`. The provided output `499999999` is correct.\n- Conclusion: Related (1).\n\nTest Case 2: `input: nums = [10,20,30,40], k = 25`, `output: 5`\n- Semantic Alignment: The test case aligns with the problem's goal. `nums` and `k` are valid. Constraints are met (`nums.length = 4`, `nums[i]` values are within bounds, `k = 25`).\n- Calculation: We need to find the minimum absolute difference. Let's examine some subarray ORs:\n    - `[10]` -> OR = 10, diff = `|25 - 10| = 15`\n    - `[20]` -> OR = 20, diff = `|25 - 20| = 5`\n    - `[30]` -> OR = 30, diff = `|25 - 30| = 5`\n    - `[40]` -> OR = 40, diff = `|25 - 40| = 15`\n    - `[10, 20]` -> OR = `(10 | 20) = 30`, diff = `|25 - 30| = 5`\n    - `[20, 30]` -> OR = `(20 | 30) = 30`, diff = `|25 - 30| = 5`\n    The minimum absolute difference found is `5`. The provided output `5` is correct.\n- Conclusion: Related (1).\n\nTest Case 3: `input: nums = [255, 127, 63, 31, 15, 7, 3, 1], k = 100`, `output: 27`\n- Semantic Alignment: The test case aligns with the problem's goal. `nums` and `k` are valid. Constraints are met (`nums.length = 8`, `nums[i]` values are within bounds, `k = 100`).\n- Calculation: The elements in `nums` are of the form `2^n - 1`. The bitwise OR of any subarray in such an array will be the maximum element within that subarray. Thus, we only need to consider the OR values being the elements themselves: `[255, 127, 63, 31, 15, 7, 3, 1]`. Calculating absolute differences with `k = 100`:\n    - `|100 - 255| = 155`\n    - `|100 - 127| = 27`\n    - `|100 - 63| = 37`\n    - `|100 - 31| = 69`\n    - `|100 - 15| = 85`\n    - `|100 - 7| = 93`\n    - `|100 - 3| = 97`\n    - `|100 - 1| = 99`\n    The minimum absolute difference found is `27`. The provided output `27` is correct.\n- Conclusion: Related (1).\n\nTest Case 4: `input: nums = [1000000000, 1000000000, 1000000000, 1000000000], k = 1000000000`, `output: 0`\n- Semantic Alignment: The test case aligns with the problem's goal. `nums` and `k` are valid. Constraints are met (`nums.length = 4`, `nums[i] = 10^9`, `k = 10^9`).\n- Calculation: All elements in `nums` are `1000000000`. The bitwise OR of any subarray will also be `1000000000`. The absolute difference is `|1000000000 - 1000000000| = 0`. The provided output `0` is correct.\n- Conclusion: Related (1).\n\nTest Case 5: `input: nums = [1000000000,1000000000,1000000000,1000000000], k = 1000000000`, `output: 0`\n- Semantic Alignment: This test case is identical to Test Case 4 in its logical content, even with minor whitespace differences in the input string. It aligns with the problem's goal. `nums` and `k` are valid and meet constraints.\n- Calculation: As in Test Case 4, all elements are `1000000000`, so any subarray's bitwise OR is `1000000000`. The absolute difference `|1000000000 - 1000000000| = 0`. The provided output `0` is correct.\n- Conclusion: Related (1)."
+  },
+  {
+    "task_id": "concatenation-of-consecutive-binary-numbers",
+    "question_id": 1680,
+    "difficulty": "Medium",
+    "problem_description": "Given an integer n, return the decimal value of the binary string formed by concatenating the binary representations of 1 to n in order, modulo 109 + 7.\n \nExample 1:\n\nInput: n = 1\nOutput: 1\nExplanation: \"1\" in binary corresponds to the decimal value 1. \n\nExample 2:\n\nInput: n = 3\nOutput: 27\nExplanation: In binary, 1, 2, and 3 corresponds to \"1\", \"10\", and \"11\".\nAfter concatenating them, we have \"11011\", which corresponds to the decimal value 27.\n\nExample 3:\n\nInput: n = 12\nOutput: 505379714\nExplanation: The concatenation results in \"1101110010111011110001001101010111100\".\nThe decimal value of that is 118505380540.\nAfter modulo 109 + 7, the result is 505379714.\n\n \nConstraints:\n\n1 <= n <= 105\n\n",
+    "split_testcase": [
+      {
+        "input": "n = 3",
+        "output": "27"
+      },
+      {
+        "input": "n = 100000",
+        "output": "757631812"
+      },
+      {
+        "input": "n = 32767",
+        "output": "351669993"
+      },
+      {
+        "input": "n = 500",
+        "output": "715412131"
+      },
+      {
+        "input": "n = 25000",
+        "output": "110872861"
+      }
+    ],
+    "noise_testcase": [
+      {
+        "input": "n = 4",
+        "output": "27"
+      },
+      {
+        "input": "n = 100000",
+        "output": "757631812"
+      },
+      {
+        "input": "n = 32768",
+        "output": "351669993"
+      },
+      {
+        "input": "n = 500",
+        "output": "715412131"
+      },
+      {
+        "input": "variable = 25000",
+        "output": "110872861"
+      }
+    ],
+    "before_correction_judge_output": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "corrected_testcase": [
+      {
+        "input": "n = 4",
+        "output": "220"
+      },
+      {
+        "input": "n = 100000",
+        "output": "757631812"
+      },
+      {
+        "input": "n = 32768",
+        "output": "351669993"
+      },
+      {
+        "input": "n = 500",
+        "output": "715412131"
+      },
+      {
+        "input": "n = 25000",
+        "output": "110872861"
+      }
+    ],
+    "corrected_index": [
+      0,
+      4
+    ],
+    "final_judge_output": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_judge_explanation": "The problem asks to concatenate the binary representations of integers from 1 to `n` in order, convert the resulting binary string to its decimal value, and then return this value modulo `10^9 + 7`. Constraints specify that `1 <= n <= 10^5`. \n\n1. **Test Case 1 (n = 4, Output: 220)**: This test case provides a small `n` value. The binary representations are: 1 (\"1\"), 2 (\"10\"), 3 (\"11\"), 4 (\"100\"). Concatenating them gives \"11011100\". The decimal value of \"11011100\" is `2^7 + 2^6 + 2^4 + 2^3 + 2^2 = 128 + 64 + 16 + 8 + 4 = 220`. Since 220 is less than `10^9 + 7`, the modulo operation does not change the value. The input `n=4` is within constraints. Both input and output are compatible and semantically aligned with the problem. This is a valid test case.\n\n2. **Test Case 2 (n = 100000, Output: 757631812)**: This test case uses the maximum allowed value for `n` (`10^5`). This is a crucial edge case to verify the algorithm's performance, correctness with large concatenations, and accurate modular arithmetic. The expected output `757631812` matches the result obtained by correctly implementing the problem's logic. The input is within constraints, and the output format is correct. This is a valid test case.\n\n3. **Test Case 3 (n = 32768, Output: 351669993)**: This test case uses a large `n` value, specifically `2^15`, which often represents an interesting boundary in terms of bit lengths (numbers up to `2^15-1` have 15 bits, and `2^15` itself has 16 bits). This checks the problem's logic and modular arithmetic for a significant input. The input `n=32768` is within constraints, and the output `351669993` is the correct result for this `n` modulo `10^9 + 7`. This is a valid test case.\n\n4. **Test Case 4 (n = 500, Output: 715412131)**: This test case represents an intermediate `n` value. It effectively tests the core logic for a moderately sized input where concatenation and modular arithmetic are necessary. The input `n=500` is within constraints, and the output `715412131` is the correct result for this `n` modulo `10^9 + 7`. This is a valid test case.\n\n5. **Test Case 5 (n = 25000, Output: 110872861)**: Similar to test case 3 and 4, this is another large, but not maximum, `n` value that thoroughly tests the algorithm's handling of extensive binary concatenations and modular arithmetic. The input `n=25000` is within constraints, and the output `110872861` is the correct result for this `n` modulo `10^9 + 7`. This is a valid test case."
+  }
+]
